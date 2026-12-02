@@ -62,7 +62,7 @@
 #  note goes away in the month the site confirms them. Category, rank and
 #  other notes are never touched. HRI, Humanoids and SIGGRAPH Asia are in
 #  neither list and stay hand-maintained. Rules: scripts/deadlines/merge.py.
-#  Last automated update: 2026-11-01 (5 venues changed)
+#  Last automated update: 2026-12-02 (5 venues changed)
 # ==========================================================================
 
 # ---- Robotics -------------------------------------------------------------
@@ -255,10 +255,20 @@
   flag: "🇳🇿"
   dates: September 27 - October 1, 2027
   website: https://conferences.miccai.org/2027/en/
-  note: MICCAI 2027 meets at the New Zealand International Convention Centre. Deadline not announced; MICCAI 2026 closed 26 Feb 2026.
+  note: Dates come from the ccf-deadlines community list and are not yet confirmed on the official site.
   timeline:
+    - label: Abstract Submission
+      date: 2027-02-11
+      tz: PT
     - label: Paper Submission
-      date: tba
+      date: 2027-02-25
+      tz: PT
+    - label: Rebuttal Ends
+      date: 2027-05-13
+      tz: PT
+    - label: Notification
+      date: 2027-06-11
+      tz: PT
 
 - name: SIGGRAPH
   edition: 2027
@@ -424,37 +434,33 @@
       date: 2026-12-16
 
 - name: WWW
-  edition: 2027
+  edition: 2028
   category: aiml
   rank: "A*"
-  location: Dublin, Ireland
-  flag: "🇮🇪"
-  dates: May 10-14, 2027
+  location: TBA
   website: https://www2027.thewebconf.org/
+  note: WWW 2027 closed 25 Oct 2026. The 2028 call is not out yet.
   timeline:
-    - label: Full Paper Abstract
-      date: 2026-10-18
-      tz: AoE
-    - label: Full Paper Submission
-      date: 2026-10-25
-      tz: AoE
-    - label: Short Paper Abstract
-      date: 2026-11-09
-      tz: AoE
-    - label: Short Paper Submission
-      date: 2026-11-16
-      tz: AoE
+    - label: Paper Submission
+      date: tba
 
 - name: ICML
   edition: 2027
   category: aiml
   rank: "A*"
   location: South America (city TBA)
+  dates: August 2-4, 2027
   website: https://icml.cc/
-  note: icml.cc places ICML 2027 in South America. The call for papers and its dates are not out yet.
   timeline:
+    - label: Abstract Submission
+      date: 2027-01-14
+      tz: AoE
     - label: Paper Submission
-      date: tba
+      date: 2027-01-22
+      tz: AoE
+    - label: Notification
+      date: 2027-05-03
+      tz: AoE
 
 - name: IJCAI
   edition: 2027
@@ -476,24 +482,14 @@
       tz: AoE
 
 - name: KDD
-  edition: 2027
+  edition: 2028
   category: aiml
   rank: "A*"
-  location: San Jose, CA, USA
-  flag: "🇺🇸"
-  dates: August 1-5, 2027
+  location: TBA
   website: https://kdd2027.kdd.org/
-  note: KDD runs two submission cycles. The second falls in February 2027; its exact date is not published yet.
+  note: KDD 2027 closed 19 Jul 2026. The 2028 call is not out yet.
   timeline:
-    - label: Round 1 Abstract
-      date: 2026-07-19
-      tz: AoE
-    - label: Round 1 Submission
-      date: 2026-07-26
-      tz: AoE
-    - label: Round 1 Notification
-      date: 2026-11-14
-    - label: Round 2 Submission
+    - label: Paper Submission
       date: tba
 
 - name: NeurIPS
@@ -911,12 +907,17 @@
   edition: 2027
   category: hci
   rank: "A*"
-  location: TBA
-  website: https://uist.acm.org/2026/
-  note: UIST 2026 closed 31 Mar 2026 and runs November 2 - 5, 2026 in GM Renaissance Center, Detroit, MI, USA. The 2027 call is not out yet.
+  location: VIECON - Vienna Congress & Convention Center, Vienna, Austria
+  flag: "🇦🇹"
+  dates: October 27-29, 2027
+  website: https://uist.acm.org/2027/
   timeline:
+    - label: Abstract Submission
+      date: 2027-03-31
+      tz: AoE
     - label: Paper Submission
-      date: tba
+      date: 2027-04-07
+      tz: AoE
 
 - name: ASSETS
   edition: 2027
