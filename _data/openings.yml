@@ -10,9 +10,9 @@
 #  Update openings: python scripts/manage.py openings run
 # ==========================================================================
 
-last_updated: '2026-12-06T00:51:02.146901+00:00'
-last_updated_human: 6 December 2026
-total_count: 79
+last_updated: '2026-12-07T01:05:34.813798+00:00'
+last_updated_human: 7 December 2026
+total_count: 70
 openings:
   - id: ellis-institute-finland-tampere-university-phd-postd
     title: 'PhD & Postdoc Positions in Embodied AI and Robot Learning'
@@ -61,11 +61,11 @@ openings:
     source: ELLIS Institute Finland / Tampere University
     source_url: 'https://donghao51.github.io/open-positions'
     application_url: 'https://donghao51.github.io/open-positions/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from ELLIS Institute Finland / Tampere University
   - id: university-of-zurich-phd-postdoctoral-fellowships-in
     title: 'PhD & Postdoctoral Fellowships in Machine Learning and Robotics'
@@ -110,11 +110,11 @@ openings:
     source: University of Zurich (RPG Lab)
     source_url: 'https://rpg.ifi.uzh.ch/positions.html'
     application_url: 'https://rpg.ifi.uzh.ch/positions.html'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from University of Zurich (RPG Lab)
   - id: national-university-of-singapore-nus-phd-postdoc-pos
     title: 'PhD & Postdoc Positions in Embodied Minds and Agents'
@@ -162,11 +162,11 @@ openings:
     source: National University of Singapore (LEMA Lab)
     source_url: 'https://lema-nus.github.io/'
     application_url: 'https://lema-nus.github.io/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from National University of Singapore (LEMA Lab)
   - id: mbzuai-phd-postdoctoral-positions-in-computer-vision
     title: 'PhD & Postdoctoral Positions in Computer Vision and Visual Intelligence'
@@ -201,11 +201,11 @@ openings:
     source: MBZUAI Vision Lab
     source_url: 'https://sites.google.com/view/fahadkhans/open-positions'
     application_url: 'https://sites.google.com/view/fahadkhans/open-positions'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from MBZUAI Vision Lab
   - id: university-of-southern-california-phd-postdoctoral-p
     title: 'PhD & Postdoctoral Positions in 3D Computer Vision and Robot Perception'
@@ -243,11 +243,11 @@ openings:
     source: USC Iris Computer Vision Lab
     source_url: 'https://sites.usc.edu/iris-cvlab/position'
     application_url: 'https://sites.usc.edu/iris-cvlab/position/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from USC Iris Computer Vision Lab
   - id: epfl-phd-postdoctoral-research-positions-in-robot-le
     title: 'PhD & Postdoctoral Research Positions in Robot Learning'
@@ -285,11 +285,11 @@ openings:
     source: EPFL SPRING Lab
     source_url: 'https://spring.epfl.ch/open_positions.html'
     application_url: 'https://spring.epfl.ch/open_positions.html'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from EPFL SPRING Lab
   - id: technology-innovation-institute-research-scientist-r
     title: 'Research Scientist & Robotics Engineer in Autonomous Systems and World Models'
@@ -331,11 +331,11 @@ openings:
     source: Technology Innovation Institute (TII)
     source_url: 'https://tii.ae/'
     application_url: 'https://www.tii.ae/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from Technology Innovation Institute (TII)
   - id: kaust-postdoctoral-fellowships-and-phd-openings-in-v
     title: Postdoctoral Fellowships and PhD Openings in Visual Computing and AI
@@ -373,11 +373,11 @@ openings:
     source: KAUST Visual Computing Center
     source_url: 'https://vcc.kaust.edu.sa/'
     application_url: 'https://vcc.kaust.edu.sa/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from KAUST Visual Computing Center
   - id: kaust-postdoctoral-research-fellow-in-computer-visio
     title: Postdoctoral Research Fellow in Computer Vision and Deep Learning
@@ -414,11 +414,11 @@ openings:
     source: KAUST (OPRA)
     source_url: 'https://opra.kaust.edu.sa/postdocs/prospective'
     application_url: 'https://opra.kaust.edu.sa/postdocs/prospective'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from KAUST (OPRA)
   - id: eth-zurich-phd-and-postdoc-positions-in-autonomous-m
     title: PhD and Postdoc Positions in Autonomous Mobile Robotics and Perception
@@ -457,11 +457,11 @@ openings:
     source: ETH Zürich (ASL)
     source_url: 'https://asl.ethz.ch/'
     application_url: 'https://asl.ethz.ch/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from ETH Zürich (ASL)
   - id: eth-zurich-phd-postdoc-positions-in-legged-robotics-
     title: 'PhD & Postdoc Positions in Legged Robotics and Dexterous Manipulation'
@@ -499,11 +499,11 @@ openings:
     source: ETH Zürich (RSL)
     source_url: 'https://rsl.ethz.ch/'
     application_url: 'https://rsl.ethz.ch/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from ETH Zürich (RSL)
   - id: eth-zurich-doctoral-and-postdoctoral-positions-in-3d
     title: Doctoral and Postdoctoral Positions in 3D Computer Vision and Spatial AI
@@ -528,7 +528,7 @@ openings:
                            The CVG group is part of the Institute for Visual Computing (IVC).
                            Our research and education focuses on computer vision with a particular focus on
                            geometric aspects. Our goal is to study and develop techniques to extract 3D shape, motion,
-                           appearance and calibration information from images. Specifically, our group is working on the problems of structure-from-motion, self-calibration, photometric calibration, camera networks, stereo and rectification, shape-from-silhouettes, multi-view matching, 3D modeling and image-based representations. We aim to develop new theories and algorithms, as well as systems and applications. Our current focus is on mobile computer vision and modeling large-scale scenes and dynamic events. Meet the Team Featured Research 3D Scenes 3D Scene Understanding We address 3D scene semantic and instance segmentation. Read More Geometry Image Matching Point correspondences for visual localization and mapping. Read More Geometry General Robust Estimation We address the pr
+                           appearance and calibration information from images. Specifically, our group is working on the problems of structure-from-motion, self-calibration, photometric calibration, camera networks, stereo and rectification, shape-from-silhouettes, multi-view matching, 3D modeling and image-based representations. We aim to develop new theories and algorithms, as well as systems and applications. Our current focus is on mobile computer vision and modeling large-scale scenes and dynamic events. Meet the Team Featured Research 3D Scenes 3D Reconstruction 3D dense reconstruction from RGB-(D) images or point clouds. Read More 3D Scenes 3D Scene Understanding We address 3D scene semantic and instance segmentation. Read More 3D Scenes Datasets We create datasets for 3D r
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -553,11 +553,11 @@ openings:
     source: ETH Zürich (CVG)
     source_url: 'https://cvg.ethz.ch/'
     application_url: 'https://cvg.ethz.ch/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from ETH Zürich (CVG)
   - id: epfl-phd-postdoctoral-positions-in-robot-learning-an
     title: 'PhD & Postdoctoral Positions in Robot Learning and Control'
@@ -597,11 +597,11 @@ openings:
     source: EPFL (LASA)
     source_url: 'https://epfl.ch/labs/lasa'
     application_url: 'https://www.epfl.ch/labs/lasa/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from EPFL (LASA)
   - id: epfl-postdoc-and-phd-positions-in-deep-learning-and-
     title: Postdoc and PhD Positions in Deep Learning and Computer Vision
@@ -638,11 +638,11 @@ openings:
     source: EPFL (CVLab)
     source_url: 'https://epfl.ch/labs/cvlab'
     application_url: 'https://www.epfl.ch/labs/cvlab/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from EPFL (CVLab)
   - id: technical-university-of-munich-tum-doctoral-research
     title: 'Doctoral Researcher & Postdoc Openings in Visual SLAM and 3D Perception'
@@ -684,11 +684,11 @@ openings:
     source: TU Munich (Cremers Lab)
     source_url: 'https://cvg.cit.tum.de/'
     application_url: 'https://cvg.cit.tum.de/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from TU Munich (Cremers Lab)
   - id: max-planck-institute-postdoctoral-fellowships-in-aut
     title: Postdoctoral Fellowships in Autonomous Systems and Robot Learning
@@ -725,11 +725,11 @@ openings:
     source: Max Planck Institute for Intelligent Systems
     source_url: 'https://is.mpg.de/jobs'
     application_url: 'https://is.mpg.de/jobs'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from Max Planck Institute for Intelligent Systems
   - id: university-of-oxford-postdoctoral-research-assistant
     title: Postdoctoral Research Assistant in Autonomous Robot Navigation and Learning
@@ -775,11 +775,11 @@ openings:
     source: Oxford Robotics Institute
     source_url: 'https://ori.ox.ac.uk/'
     application_url: 'https://ori.ox.ac.uk/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from Oxford Robotics Institute
   - id: imperial-college-london-research-associate-phd-posit
     title: 'Research Associate & PhD Positions in Robot Learning and Dexterity'
@@ -819,11 +819,11 @@ openings:
     source: Imperial College London
     source_url: 'https://imperial.ac.uk/robot-intelligence'
     application_url: 'https://www.imperial.ac.uk/robot-intelligence/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from Imperial College London
   - id: kth-royal-institute-of-technology-doctoral-and-postd
     title: Doctoral and Postdoc Openings in Robotics, Perception, and Learning
@@ -867,11 +867,11 @@ openings:
     source: KTH Royal Institute of Technology
     source_url: 'https://kth.se/is/rpl'
     application_url: 'https://www.kth.se/is/rpl'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from KTH Royal Institute of Technology
   - id: inria-postdoctoral-and-phd-fellowships-in-robotics-a
     title: Postdoctoral and PhD Fellowships in Robotics and Computer Vision
@@ -909,410 +909,12 @@ openings:
     source: Inria
     source_url: 'https://inria.fr/en/join-inria'
     application_url: 'https://www.inria.fr/en/join-inria'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from Inria
-  - id: university-of-mississippi-postdoctoral-research-asso
-    title: Postdoctoral Research Associate - Robotics and AI
-    position_type: Postdoc
-    institution: University of Mississippi
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: University
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-    description: >-
-      Postdoctoral Research Associate - Robotics and AI at University of Mississippi. Location: University, MS. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (University of Mississippi)
-    source_url: 'https://linkedin.com/jobs/view/postdoctoral-research-associate-robotics-and-ai-at-university-of-mississippi-4446115965'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (University of Mississippi)
-  - id: oak-ridge-national-laboratory-postdoctoral-research-
-    title: Postdoctoral Research Associate - Robotics and Navigation
-    position_type: Postdoc
-    institution: Oak Ridge National Laboratory
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Oak Ridge
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-    description: >-
-      Postdoctoral Research Associate - Robotics and Navigation at Oak Ridge National Laboratory. Location: Oak Ridge, TN. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Oak Ridge National Laboratory)
-    source_url: >-
-      https://linkedin.com/jobs/view/postdoctoral-research-associate-robotics-and-navigation-at-oak-ridge-national-laboratory-4447202462
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (Oak Ridge National Laboratory)
-  - id: johns-hopkins-applied-physics-laboratory-2027-phd-gr
-    title: 2027 PhD Graduate - Postdoctoral Researcher in Robotics and Autonomous Systems
-    position_type: Postdoc
-    institution: Johns Hopkins Applied Physics Laboratory
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Laurel
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-      - Autonomous Systems
-    description: >-
-      2027 PhD Graduate - Postdoctoral Researcher in Robotics and Autonomous Systems at Johns Hopkins Applied Physics Laboratory. Location: Laurel, MD. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: Updated
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-        - Autonomous Systems
-      technical_alignment: Involves Robot Learning, Autonomous Systems methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Johns Hopkins Applied Physics Laboratory)
-    source_url: >-
-      https://linkedin.com/jobs/view/2027-phd-graduate-postdoctoral-researcher-in-robotics-and-autonomous-systems-at-johns-hopkins-applied-physics-laboratory-4459558126
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (Johns Hopkins Applied Physics Laboratory)
-      - date: '2026-12-06'
-        event: Description updated from source
-  - id: florida-international-university-postdoctoral-resear
-    title: Postdoctoral Researcher - Applied Robotics
-    position_type: Postdoc
-    institution: Florida International University
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Miami
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-    description: >-
-      Postdoctoral Researcher - Applied Robotics at Florida International University. Location: Miami, FL. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Florida International University)
-    source_url: 'https://linkedin.com/jobs/view/postdoctoral-researcher-applied-robotics-at-florida-international-university-4475118058'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (Florida International University)
-  - id: north-carolina-agricultural-and-technical-state-univ
-    title: Post Doc Research Associate, Autonomy
-    position_type: Research Associate
-    institution: North Carolina Agricultural and Technical State University
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Greensboro
-    country: USA
-    region: USA
-    research_topics:
-      - Autonomous Systems
-    description: >-
-      Post Doc Research Associate, Autonomy at North Carolina Agricultural and Technical State University. Location: Greensboro, NC. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Potentially Relevant
-    relevance_explanation:
-      matched_topics:
-        - Autonomous Systems
-      technical_alignment: Touches related methods in Autonomous Systems.
-      research_alignment: Adjacent domain in visual intelligence or robotic systems.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (North Carolina Agricultural and Technical State University)
-    source_url: >-
-      https://linkedin.com/jobs/view/post-doc-research-associate-autonomy-at-north-carolina-agricultural-and-technical-state-university-4480501300
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (North Carolina Agricultural and Technical State University)
-  - id: toyota-research-institute-postdoctoral-researcher-tr
-    title: Postdoctoral Researcher, Trustworthy Learning under Uncertainty (TLU), Robotics
-    position_type: Postdoc
-    institution: Toyota Research Institute
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Los Altos
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-    description: >-
-      Postdoctoral Researcher, Trustworthy Learning under Uncertainty (TLU), Robotics at Toyota Research Institute. Location: Los Altos, CA. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Toyota Research Institute)
-    source_url: >-
-      https://linkedin.com/jobs/view/postdoctoral-researcher-trustworthy-learning-under-uncertainty-tlu-robotics-at-toyota-research-institute-4498276368
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (Toyota Research Institute)
-  - id: cedars-sinai-postdoctoral-scientist-center-for-auton
-    title: Postdoctoral Scientist -Center for Autonomous Robotic Surgery (Robotics Track)
-    position_type: Postdoc
-    institution: Cedars-Sinai
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: West Hollywood
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-      - Autonomous Systems
-    description: >-
-      Postdoctoral Scientist -Center for Autonomous Robotic Surgery (Robotics Track) at Cedars-Sinai. Location: West Hollywood, CA. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-        - Autonomous Systems
-      technical_alignment: Involves Robot Learning, Autonomous Systems methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Cedars-Sinai)
-    source_url: >-
-      https://linkedin.com/jobs/view/postdoctoral-scientist-center-for-autonomous-robotic-surgery-robotics-track-at-cedars-sinai-4489350485
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (Cedars-Sinai)
-  - id: brookhaven-national-laboratory-postdoctoral-research
-    title: Postdoctoral Research Associate - Robotics and Embodied AI
-    position_type: Postdoc
-    institution: Brookhaven National Laboratory
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Upton
-    country: USA
-    region: USA
-    research_topics:
-      - Embodied AI
-      - Robot Learning
-    description: >-
-      Postdoctoral Research Associate - Robotics and Embodied AI at Brookhaven National Laboratory. Location: Upton, NY. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Highly Relevant
-    relevance_explanation:
-      matched_topics:
-        - Embodied AI
-        - Robot Learning
-      technical_alignment: Focuses directly on Embodied AI, Robot Learning and physical robot control.
-      research_alignment: Core alignment with Physical Super Intelligence and world model thesis directions.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Brookhaven National Laboratory)
-    source_url: >-
-      https://linkedin.com/jobs/view/postdoctoral-research-associate-robotics-and-embodied-ai-at-brookhaven-national-laboratory-4480541885
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (Brookhaven National Laboratory)
-  - id: university-of-arkansas-post-doctoral-fellow-research
-    title: Post Doctoral Fellow Researcher - Robotics, Advanced Manufacturing and Materials Innovation- 12 MONTH
-    position_type: Postdoc
-    institution: University of Arkansas
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Fayetteville
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-    description: >-
-      Post Doctoral Fellow Researcher - Robotics, Advanced Manufacturing and Materials Innovation- 12 MONTH at University of Arkansas. Location: Fayetteville, AR. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (University of Arkansas)
-    source_url: >-
-      https://linkedin.com/jobs/view/post-doctoral-fellow-researcher-robotics-advanced-manufacturing-and-materials-innovation-12-month-at-university-of-arkansas-4479264152
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (University of Arkansas)
-  - id: florida-atlantic-university-postdoctoral-fellow-appl
-    title: Postdoctoral Fellow Application of Machine Learning and Robotics
-    position_type: Postdoc
-    institution: Florida Atlantic University
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Fort Pierce
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-      - Machine Learning
-    description: >-
-      Postdoctoral Fellow Application of Machine Learning and Robotics at Florida Atlantic University. Location: Fort Pierce, FL. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-        - Machine Learning
-      technical_alignment: Involves Robot Learning, Machine Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Florida Atlantic University)
-    source_url: >-
-      https://linkedin.com/jobs/view/postdoctoral-fellow-application-of-machine-learning-and-robotics-at-florida-atlantic-university-4389409007
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from LinkedIn (Florida Atlantic University)
   - id: los-alamos-national-laboratory-postdoctoral-research
     title: Postdoctoral Research Associate for AI and Computer Vision
     position_type: Postdoc
@@ -1346,11 +948,11 @@ openings:
     source: LinkedIn (Los Alamos National Laboratory)
     source_url: >-
       https://linkedin.com/jobs/view/postdoctoral-research-associate-for-ai-and-computer-vision-at-los-alamos-national-laboratory-4455542611
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from LinkedIn (Los Alamos National Laboratory)
   - id: nasa-jet-propulsion-laboratory-jpl-postdoctoral-edge
     title: 'JPL Postdoctoral: Edge Vision Language Models and Foundation Models'
@@ -1387,12 +989,212 @@ openings:
     source: LinkedIn (NASA Jet Propulsion Laboratory)
     source_url: >-
       https://linkedin.com/jobs/view/jpl-postdoctoral-edge-vision-language-models-and-foundation-models-at-nasa-jet-propulsion-laboratory-4473571777
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from LinkedIn (NASA Jet Propulsion Laboratory)
+  - id: tiktok-research-scientist-graduate-tiktok-recommenda
+    title: Research Scientist Graduate (TikTok Recommendation-Agentic AI) - 2026 Start (PhD)
+    position_type: PhD
+    institution: TikTok
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: San Jose
+    country: USA
+    region: USA
+    research_topics:
+      - Agentic Robotics
+    description: >-
+      Research Scientist Graduate (TikTok Recommendation-Agentic AI) - 2026 Start (PhD) at TikTok. Location: San Jose, CA. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Agentic Robotics
+      technical_alignment: Involves Agentic Robotics methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (TikTok)
+    source_url: >-
+      https://linkedin.com/jobs/view/research-scientist-graduate-tiktok-recommendation-agentic-ai-2026-start-phd-at-tiktok-4262549247
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
+    history:
+      - date: '2026-12-07'
+        event: Discovered from LinkedIn (TikTok)
+  - id: tiktok-research-scientist-world-models-graduate-inte
+    title: >-
+      Research Scientist, World Models Graduate (Intelligent Creation) - Global Frontier Tech Recruitment Program - 2027 Start (PhD)
+    position_type: PhD
+    institution: TikTok
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: San Jose
+    country: USA
+    region: USA
+    research_topics:
+      - World Models
+    description: >-
+      Research Scientist, World Models Graduate (Intelligent Creation) - Global Frontier Tech Recruitment Program - 2027 Start (PhD) at TikTok. Location: San Jose, CA. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - World Models
+      technical_alignment: Involves World Models methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (TikTok)
+    source_url: >-
+      https://linkedin.com/jobs/view/research-scientist-world-models-graduate-intelligent-creation-global-frontier-tech-recruitment-program-2027-start-phd-at-tiktok-4497382680
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
+    history:
+      - date: '2026-12-07'
+        event: Discovered from LinkedIn (TikTok)
+  - id: nvidia-phd-research-scientist-fundamental-generative
+    title: PhD Research Scientist, Fundamental Generative AI - New College Grad 2026
+    position_type: PhD
+    institution: NVIDIA
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Santa Clara
+    country: USA
+    region: USA
+    research_topics:
+      - Machine Learning
+    description: >-
+      PhD Research Scientist, Fundamental Generative AI - New College Grad 2026 at NVIDIA. Location: Santa Clara, CA. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Potentially Relevant
+    relevance_explanation:
+      matched_topics:
+        - Machine Learning
+      technical_alignment: Touches related methods in Machine Learning.
+      research_alignment: Adjacent domain in visual intelligence or robotic systems.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (NVIDIA)
+    source_url: >-
+      https://linkedin.com/jobs/view/phd-research-scientist-fundamental-generative-ai-new-college-grad%C2%A02026-at-nvidia-4471983112
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
+    history:
+      - date: '2026-12-07'
+        event: Discovered from LinkedIn (NVIDIA)
+  - id: nvidia-research-scientist-physical-ai-foundation-mod
+    title: Research Scientist, Physical AI - Foundation Models - PhD New College Grad 2026
+    position_type: PhD
+    institution: NVIDIA
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Santa Clara
+    country: USA
+    region: USA
+    research_topics:
+      - Embodied AI
+      - Physical AI
+      - Foundation Models
+    description: >-
+      Research Scientist, Physical AI - Foundation Models - PhD New College Grad 2026 at NVIDIA. Location: Santa Clara, CA. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Highly Relevant
+    relevance_explanation:
+      matched_topics:
+        - Embodied AI
+        - Physical AI
+        - Foundation Models
+      technical_alignment: Focuses directly on Embodied AI, Physical AI and physical robot control.
+      research_alignment: Core alignment with Physical Super Intelligence and world model thesis directions.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (NVIDIA)
+    source_url: >-
+      https://linkedin.com/jobs/view/research-scientist-physical-ai-foundation-models-phd-new-college-grad-2026-at-nvidia-4398197686
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
+    history:
+      - date: '2026-12-07'
+        event: Discovered from LinkedIn (NVIDIA)
+  - id: tiktok-usds-joint-venture-machine-learning-engineer-
+    title: Machine Learning Engineer Graduate (E-Commerce) - 2027 Start (PhD)
+    position_type: PhD
+    institution: TikTok USDS Joint Venture
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: San Jose
+    country: USA
+    region: USA
+    research_topics:
+      - Machine Learning
+    description: >-
+      Machine Learning Engineer Graduate (E-Commerce) - 2027 Start (PhD) at TikTok USDS Joint Venture. Location: San Jose, CA. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Potentially Relevant
+    relevance_explanation:
+      matched_topics:
+        - Machine Learning
+      technical_alignment: Touches related methods in Machine Learning.
+      research_alignment: Adjacent domain in visual intelligence or robotic systems.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (TikTok USDS Joint Venture)
+    source_url: >-
+      https://linkedin.com/jobs/view/machine-learning-engineer-graduate-e-commerce-2027-start-phd-at-tiktok-usds-joint-venture-4451651651
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
+    history:
+      - date: '2026-12-07'
+        event: Discovered from LinkedIn (TikTok USDS Joint Venture)
   - id: uk-academic-institution-faculty-in-robotics-faculty-
     title: Faculty in Robotics
     position_type: Faculty
@@ -1426,11 +1228,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTF441/faculty-in-robotics'
     application_url: 'https://www.jobs.ac.uk/job/DTF441/faculty-in-robotics'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-senior-technician-robotics-f
     title: Senior Technician (Robotics)
@@ -1465,11 +1267,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTV390/senior-technician-robotics'
     application_url: 'https://www.jobs.ac.uk/job/DTV390/senior-technician-robotics'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-senior-lecturer-in-robotics-
     title: Senior Lecturer in Robotics Engineering
@@ -1504,11 +1306,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTS630/senior-lecturer-in-robotics-engineering'
     application_url: 'https://www.jobs.ac.uk/job/DTS630/senior-lecturer-in-robotics-engineering'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-faculty-position-in-school-o
     title: Faculty Position in School of Robotics (Full Rank)
@@ -1543,11 +1345,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTK058/faculty-position-in-school-of-robotics-full-rank'
     application_url: 'https://www.jobs.ac.uk/job/DTK058/faculty-position-in-school-of-robotics-full-rank'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-pdra-in-embodied-intelligenc
     title: PDRA in Embodied Intelligence and Soft Matter Robotics
@@ -1584,11 +1386,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTQ169/pdra-in-embodied-intelligence-and-soft-matter-robotics'
     application_url: 'https://www.jobs.ac.uk/job/DTQ169/pdra-in-embodied-intelligence-and-soft-matter-robotics'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-research-associatefellow-dig
     title: 'Research Associate/Fellow: Digital Chemical Robotics'
@@ -1623,11 +1425,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTR096/research-associate-fellow-digital-chemical-robotics'
     application_url: 'https://www.jobs.ac.uk/job/DTR096/research-associate-fellow-digital-chemical-robotics'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-research-assistant-in-vision
     title: Research Assistant in Vision-Based Control of Soft Robots
@@ -1662,11 +1464,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTV832/research-assistant-in-vision-based-control-of-soft-robots'
     application_url: 'https://www.jobs.ac.uk/job/DTV832/research-assistant-in-vision-based-control-of-soft-robots'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-studentship-the-physics-
     title: 'PhD Studentship: The Physics of Learning in Robotic Metamaterials'
@@ -1701,11 +1503,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTN744/phd-studentship-the-physics-of-learning-in-robotic-metamaterials'
     application_url: 'https://www.jobs.ac.uk/job/DTN744/phd-studentship-the-physics-of-learning-in-robotic-metamaterials'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-studentship-in-soft-robo
     title: PhD Studentship in Soft Robotics and Embodied Intelligence
@@ -1742,11 +1544,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTP262/phd-studentship-in-soft-robotics-and-embodied-intelligence'
     application_url: 'https://www.jobs.ac.uk/job/DTP262/phd-studentship-in-soft-robotics-and-embodied-intelligence'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-research-associatefellows-ch
     title: 'Research Associate/Fellow(s): Chemical Robotics and Cheminformatics'
@@ -1781,11 +1583,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTR036/research-associate-fellows-chemical-robotics-and-cheminformatics'
     application_url: 'https://www.jobs.ac.uk/job/DTR036/research-associate-fellows-chemical-robotics-and-cheminformatics'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-efficient-physical-ai-for-re
     title: Efficient Physical AI for Real-World Robotics - Funded PhD Studentship
@@ -1824,11 +1626,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTI242/efficient-physical-ai-for-real-world-robotics-funded-phd-studentship'
     application_url: 'https://www.jobs.ac.uk/job/DTI242/efficient-physical-ai-for-real-world-robotics-funded-phd-studentship'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-studentship-part-time-in
     title: PhD Studentship (Part-Time) in Control Systems and Robotics (Postgraduate Research Teaching Associate)
@@ -1865,11 +1667,11 @@ openings:
       https://jobs.ac.uk/job/DTG045/phd-studentship-part-time-in-control-systems-and-robotics-postgraduate-research-teaching-associate
     application_url: >-
       https://www.jobs.ac.uk/job/DTG045/phd-studentship-part-time-in-control-systems-and-robotics-postgraduate-research-teaching-associate
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-project-resilient-proces
     title: 'PhD project: Resilient Processes of Nuclear Fusion Plant Maintenance and Decommissioning using Robotic Technologies'
@@ -1906,50 +1708,11 @@ openings:
       https://jobs.ac.uk/job/DTJ092/phd-project-resilient-processes-of-nuclear-fusion-plant-maintenance-and-decommissioning-using-robotic-technologies
     application_url: >-
       https://www.jobs.ac.uk/job/DTJ092/phd-project-resilient-processes-of-nuclear-fusion-plant-maintenance-and-decommissioning-using-robotic-technologies
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
-        event: Discovered from jobs.ac.uk (UK Academic Institution)
-  - id: uk-academic-institution-landers-and-moorings-technic
-    title: Landers and Moorings Technician
-    position_type: PhD
-    institution: UK Academic Institution
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Not specified
-    country: UK
-    region: UK
-    research_topics:
-      - Robot Learning
-    description: >-
-      Landers and Moorings Technician Marine Robotics and Instrumentation Team Scottish Association for Marine Science - SAMS Location: Oban Salary: £32,546 to £36,130 per annum. Grade 5 Date Placed: 01 Dec
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: jobs.ac.uk (UK Academic Institution)
-    source_url: 'https://jobs.ac.uk/job/DTU527/landers-and-moorings-technician'
-    application_url: 'https://www.jobs.ac.uk/job/DTU527/landers-and-moorings-technician'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-ai-vision-and-automation-eng
     title: AI Vision and Automation Engineer (KTP Associate)
@@ -1984,11 +1747,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTP760/ai-vision-and-automation-engineer-ktp-associate'
     application_url: 'https://www.jobs.ac.uk/job/DTP760/ai-vision-and-automation-engineer-ktp-associate'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-research-fellow-research-fel
     title: Research Fellow
@@ -2025,11 +1788,50 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTV378/research-fellow'
     application_url: 'https://www.jobs.ac.uk/job/DTV378/research-fellow'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
+        event: Discovered from jobs.ac.uk (UK Academic Institution)
+  - id: uk-academic-institution-landers-and-moorings-technic
+    title: Landers and Moorings Technician
+    position_type: PhD
+    institution: UK Academic Institution
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Not specified
+    country: UK
+    region: UK
+    research_topics:
+      - Robot Learning
+    description: >-
+      Landers and Moorings Technician Marine Robotics and Instrumentation Team Scottish Association for Marine Science - SAMS Location: Oban Salary: £32,546 to £36,130 per annum. Grade 5 Date Placed: 01 Dec
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+      technical_alignment: Involves Robot Learning methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: jobs.ac.uk (UK Academic Institution)
+    source_url: 'https://jobs.ac.uk/job/DTU527/landers-and-moorings-technician'
+    application_url: 'https://www.jobs.ac.uk/job/DTU527/landers-and-moorings-technician'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
+    history:
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-research-fellow-in-smart-pol
     title: Research Fellow in Smart Polymer Electrospray Propulsion (5440)
@@ -2064,11 +1866,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTT745/research-fellow-in-smart-polymer-electrospray-propulsion-5440'
     application_url: 'https://www.jobs.ac.uk/job/DTT745/research-fellow-in-smart-polymer-electrospray-propulsion-5440'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-studentship-computer-vis
     title: 'PhD Studentship: Computer vision to predict falls from everyday movement in older adults'
@@ -2104,11 +1906,11 @@ openings:
     source_url: 'https://jobs.ac.uk/job/DTL112/phd-studentship-computer-vision-to-predict-falls-from-everyday-movement-in-older-adults'
     application_url: >-
       https://www.jobs.ac.uk/job/DTL112/phd-studentship-computer-vision-to-predict-falls-from-everyday-movement-in-older-adults
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-in-computing-sciences-an
     title: PhD in Computing Sciences and Artificial Intelligence
@@ -2143,11 +1945,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTK444/phd-in-computing-sciences-and-artificial-intelligence'
     application_url: 'https://www.jobs.ac.uk/job/DTK444/phd-in-computing-sciences-and-artificial-intelligence'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-studentship-digital-move
     title: >-
@@ -2187,11 +1989,11 @@ openings:
       https://jobs.ac.uk/job/DTL118/phd-studentship-digital-movement-biomarkers-of-mood-and-fatigue-in-older-adults-using-computer-vision-artificial-intelligence-and-functional-movement-analysis-to-detect-anxiety-depression-and-fatigue-in-people-with-and-without-multiple-longterm-conditions
     application_url: >-
       https://www.jobs.ac.uk/job/DTL118/phd-studentship-digital-movement-biomarkers-of-mood-and-fatigue-in-older-adults-using-computer-vision-artificial-intelligence-and-functional-movement-analysis-to-detect-anxiety-depression-and-fatigue-in-people-with-and-without-multiple-longterm-conditions
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-studentship-building-3d-
     title: 'PhD Studentship: Building 3D Games and Procedural Worlds with Agentic AI'
@@ -2226,11 +2028,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTN953/phd-studentship-building-3d-games-and-procedural-worlds-with-agentic-ai'
     application_url: 'https://www.jobs.ac.uk/job/DTN953/phd-studentship-building-3d-games-and-procedural-worlds-with-agentic-ai'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-studentship-fse-phd-pres
     title: >-
@@ -2268,11 +2070,11 @@ openings:
       https://jobs.ac.uk/job/DTP787/phd-studentship-fse-phd-presidents-doctoral-scholarship-neuromorphic-systems-for-low-latency-and-efficient-multimodal-processing
     application_url: >-
       https://www.jobs.ac.uk/job/DTP787/phd-studentship-fse-phd-presidents-doctoral-scholarship-neuromorphic-systems-for-low-latency-and-efficient-multimodal-processing
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-postdoctoral-research-associ
     title: Postdoctoral Research Associate in EdgeAI
@@ -2307,50 +2109,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTS575/postdoctoral-research-associate-in-edgeai'
     application_url: 'https://www.jobs.ac.uk/job/DTS575/postdoctoral-research-associate-in-edgeai'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
-        event: Discovered from jobs.ac.uk (UK Academic Institution)
-  - id: uk-academic-institution-research-associate-in-physic
-    title: Research Associate in Physics-Informed Machine Learning for Polymer Science
-    position_type: Research Associate
-    institution: UK Academic Institution
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Not specified
-    country: UK
-    region: UK
-    research_topics:
-      - Machine Learning
-    description: >-
-      Research Associate in Physics-Informed Machine Learning for Polymer Science School of Mathematical & Physical Sciences University of Sheffield Location: Sheffield, Hybrid Salary: £39,560 to £41,885 Date Placed: 11 Nov
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Potentially Relevant
-    relevance_explanation:
-      matched_topics:
-        - Machine Learning
-      technical_alignment: Touches related methods in Machine Learning.
-      research_alignment: Adjacent domain in visual intelligence or robotic systems.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: jobs.ac.uk (UK Academic Institution)
-    source_url: 'https://jobs.ac.uk/job/DTP801/research-associate-in-physics-informed-machine-learning-for-polymer-science'
-    application_url: 'https://www.jobs.ac.uk/job/DTP801/research-associate-in-physics-informed-machine-learning-for-polymer-science'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-generative-ai-for-accelerate
     title: Generative AI for accelerated materials discovery and design
@@ -2385,11 +2148,50 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTT826/generative-ai-for-accelerated-materials-discovery-and-design'
     application_url: 'https://www.jobs.ac.uk/job/DTT826/generative-ai-for-accelerated-materials-discovery-and-design'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
+        event: Discovered from jobs.ac.uk (UK Academic Institution)
+  - id: uk-academic-institution-research-associate-in-physic
+    title: Research Associate in Physics-Informed Machine Learning for Polymer Science
+    position_type: Research Associate
+    institution: UK Academic Institution
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Not specified
+    country: UK
+    region: UK
+    research_topics:
+      - Machine Learning
+    description: >-
+      Research Associate in Physics-Informed Machine Learning for Polymer Science School of Mathematical & Physical Sciences University of Sheffield Location: Sheffield, Hybrid Salary: £39,560 to £41,885 Date Placed: 11 Nov
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Potentially Relevant
+    relevance_explanation:
+      matched_topics:
+        - Machine Learning
+      technical_alignment: Touches related methods in Machine Learning.
+      research_alignment: Adjacent domain in visual intelligence or robotic systems.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: jobs.ac.uk (UK Academic Institution)
+    source_url: 'https://jobs.ac.uk/job/DTP801/research-associate-in-physics-informed-machine-learning-for-polymer-science'
+    application_url: 'https://www.jobs.ac.uk/job/DTP801/research-associate-in-physics-informed-machine-learning-for-polymer-science'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
+    history:
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-postdoctoral-associate-in-ai
     title: Postdoctoral Associate in AI for Precision Medicine and Therapeutics
@@ -2424,11 +2226,11 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTH301/postdoctoral-associate-in-ai-for-precision-medicine-and-therapeutics'
     application_url: 'https://www.jobs.ac.uk/job/DTH301/postdoctoral-associate-in-ai-for-precision-medicine-and-therapeutics'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-phd-studentship-sovereign-ag
     title: 'PhD Studentship: Sovereign Agentic AI: Distilling Small Language Model Agents for Local Deployment'
@@ -2465,11 +2267,11 @@ openings:
       https://jobs.ac.uk/job/DTK885/phd-studentship-sovereign-agentic-ai-distilling-small-language-model-agents-for-local-deployment
     application_url: >-
       https://www.jobs.ac.uk/job/DTK885/phd-studentship-sovereign-agentic-ai-distilling-small-language-model-agents-for-local-deployment
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: dutch-universities-academictransfer-phd-positions-in
     title: Phd positions in tactile flight autonomous drone navigation through touch
@@ -2509,11 +2311,11 @@ openings:
     source_url: 'https://academictransfer.com/en/jobs/365610/phd-positions-in-tactile-flight-autonomous-drone-navigation-through-touch'
     application_url: >-
       https://www.academictransfer.com/en/jobs/365610/phd-positions-in-tactile-flight-autonomous-drone-navigation-through-touch/
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-3-phd-positions-
     title: 3 phd positions in intelligent materials
@@ -2548,11 +2350,11 @@ openings:
     source: AcademicTransfer (Netherlands)
     source_url: 'https://academictransfer.com/en/jobs/366032/3-phd-positions-in-intelligent-materials'
     application_url: 'https://www.academictransfer.com/en/jobs/366032/3-phd-positions-in-intelligent-materials/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-phd-on-worker-au
     title: Phd on worker augmenting technology implementation
@@ -2567,7 +2369,7 @@ openings:
     research_topics:
       - Robot Learning
     description: >-
-      PhD on worker-augmenting technology implementation Are you eager to study how workers can shape the AI and robotic systems they use, so that technology helps them to improve their quality of working life and their performance? We are looking for a PhD candidate to become part of a multidisciplinary research p… Deadline tomorrow Published 7 Nov ’26 Eindhoven Eindhoven University of Technology (TU/e)
+      PhD on worker-augmenting technology implementation Are you eager to study how workers can shape the AI and robotic systems they use, so that technology helps them to improve their quality of working life and their performance? We are looking for a PhD candidate to become part of a multidisciplinary research p… Deadline today Published 7 Nov ’26 Eindhoven Eindhoven University of Technology (TU/e)
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -2587,11 +2389,11 @@ openings:
     source: AcademicTransfer (Netherlands)
     source_url: 'https://academictransfer.com/en/jobs/365397/phd-on-worker-augmenting-technology-implementation'
     application_url: 'https://www.academictransfer.com/en/jobs/365397/phd-on-worker-augmenting-technology-implementation/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-assistant-profes
     title: Assistant professor of digital design construction
@@ -2626,13 +2428,13 @@ openings:
     source: AcademicTransfer (Netherlands)
     source_url: 'https://academictransfer.com/en/jobs/365979/assistant-professor-of-digital-design-construction'
     application_url: 'https://www.academictransfer.com/en/jobs/365979/assistant-professor-of-digital-design-construction/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Description updated from source
   - id: dutch-universities-academictransfer-postdoc-in-robot
     title: Postdoc in robotic instruments for minimally invasive surgery
@@ -2667,11 +2469,11 @@ openings:
     source: AcademicTransfer (Netherlands)
     source_url: 'https://academictransfer.com/en/jobs/365413/postdoc-in-robotic-instruments-for-minimally-invasive-surgery'
     application_url: 'https://www.academictransfer.com/en/jobs/365413/postdoc-in-robotic-instruments-for-minimally-invasive-surgery/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-master-thesis-au
     title: Master thesis autonomous synthesis and characterization of thin films
@@ -2687,7 +2489,7 @@ openings:
       - Robot Learning
       - Autonomous Systems
     description: >-
-      Master thesis: Autonomous synthesis and characterization of thin films Work Activities Automated thin-film fabrication, particularly spin coating systems integrated with robotic handling and high throughput characterization now enable the synthesis of hundreds of samples per day, exceeding 500 samples in HELIOS setup built at AM… Deadline 8 Dec ’26 Published 11 Jun ’26 Amsterdam AMOLF
+      Master thesis: Autonomous synthesis and characterization of thin films Work Activities Automated thin-film fabrication, particularly spin coating systems integrated with robotic handling and high throughput characterization now enable the synthesis of hundreds of samples per day, exceeding 500 samples in HELIOS setup built at AM… Deadline tomorrow Published 11 Jun ’26 Amsterdam AMOLF
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -2708,11 +2510,11 @@ openings:
     source: AcademicTransfer (Netherlands)
     source_url: 'https://academictransfer.com/en/jobs/361753/master-thesis-autonomous-synthesis-and-characterization-of-thin-films'
     application_url: 'https://www.academictransfer.com/en/jobs/361753/master-thesis-autonomous-synthesis-and-characterization-of-thin-films/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-phd-researcher-o
     title: Phd researcher on ai assisted reverse engineering of integrated circuits 1 fte
@@ -2749,11 +2551,11 @@ openings:
       https://academictransfer.com/en/jobs/365894/phd-researcher-on-ai-assisted-reverse-engineering-of-integrated-circuits-1-fte
     application_url: >-
       https://www.academictransfer.com/en/jobs/365894/phd-researcher-on-ai-assisted-reverse-engineering-of-integrated-circuits-1-fte/
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-phd-kandidaat-ai
     title: Phd kandidaat ai ondersteunde reverse engineering van geintegreerde schakelingen 10 fte
@@ -2790,11 +2592,11 @@ openings:
       https://academictransfer.com/en/jobs/365895/phd-kandidaat-ai-ondersteunde-reverse-engineering-van-geintegreerde-schakelingen-10-fte
     application_url: >-
       https://www.academictransfer.com/en/jobs/365895/phd-kandidaat-ai-ondersteunde-reverse-engineering-van-geintegreerde-schakelingen-10-fte/
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-postdoc-position
     title: Postdoc position genai4earth
@@ -2809,7 +2611,7 @@ openings:
     research_topics:
       - Machine Learning
     description: >-
-      Postdoc position - GenAI4Earth How can artificial intelligence help us better understand the complex relationships between nature, agriculture and our changing planet? And how can we turn this knowledge into solutions for a more sustainable future? Deadline 8 Dec ’26 Published 23 Nov ’26 Wageningen Wageningen University & Research
+      Postdoc position - GenAI4Earth How can artificial intelligence help us better understand the complex relationships between nature, agriculture and our changing planet? And how can we turn this knowledge into solutions for a more sustainable future? Deadline tomorrow Published 23 Nov ’26 Wageningen Wageningen University & Research
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -2829,11 +2631,11 @@ openings:
     source: AcademicTransfer (Netherlands)
     source_url: 'https://academictransfer.com/en/jobs/365790/postdoc-position-genai4earth'
     application_url: 'https://www.academictransfer.com/en/jobs/365790/postdoc-position-genai4earth/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-phd-position-on-
     title: Phd position on safe experience based learning for autonomous drone flight control
@@ -2870,11 +2672,11 @@ openings:
       https://academictransfer.com/en/jobs/365705/phd-position-on-safe-experience-based-learning-for-autonomous-drone-flight-control
     application_url: >-
       https://www.academictransfer.com/en/jobs/365705/phd-position-on-safe-experience-based-learning-for-autonomous-drone-flight-control/
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-phd-position-in-
     title: Phd position in high throughput single molecule biophysics
@@ -2909,11 +2711,11 @@ openings:
     source: AcademicTransfer (Netherlands)
     source_url: 'https://academictransfer.com/en/jobs/366149/phd-position-in-high-throughput-single-molecule-biophysics'
     application_url: 'https://www.academictransfer.com/en/jobs/366149/phd-position-in-high-throughput-single-molecule-biophysics/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-phd-candidate-de
     title: Phd candidate development of ultrasonic diffusion weighted mri
@@ -2948,169 +2750,12 @@ openings:
     source: AcademicTransfer (Netherlands)
     source_url: 'https://academictransfer.com/en/jobs/365755/phd-candidate-development-of-ultrasonic-diffusion-weighted-mri'
     application_url: 'https://www.academictransfer.com/en/jobs/365755/phd-candidate-development-of-ultrasonic-diffusion-weighted-mri/'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from AcademicTransfer (Netherlands)
-  - id: university-of-amsterdam-postdoc-on-3d-real-to-sim-ro
-    title: Postdoc on 3D Real-to-Sim Robot World Models (UvA+TOYOTA)
-    position_type: Postdoc
-    institution: University of Amsterdam
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Not specified
-    country: Netherlands
-    region: Europe
-    research_topics:
-      - World Models
-      - Robot Learning
-    description: >-
-      Are you fascinated by robots that can learn to manipulate the physical world - safely, reliably, and from just a handful of demonstrations? The University of Amsterdam’s VISLab is looking for a Postdoctoral Researcher in Robot World Models to push…
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Highly Relevant
-    relevance_explanation:
-      matched_topics:
-        - World Models
-        - Robot Learning
-      technical_alignment: Focuses directly on World Models, Robot Learning and physical robot control.
-      research_alignment: Core alignment with Physical Super Intelligence and world model thesis directions.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: EURAXESS Jobs (Latest)
-    source_url: 'https://euraxess.ec.europa.eu/jobs/482080'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from EURAXESS Jobs (Latest)
-  - id: university-research-institute-self-supervised-learni
-    title: Self-Supervised Learning applied to non-invasive predictions of clinical measurements associated with liver surgery
-    position_type: PhD
-    institution: University / Research Institute
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Not specified
-    country: Not specified
-    region: Europe
-    research_topics:
-      - Computer Vision
-      - Efficient Post-Training
-    description: >-
-      Key words:&nbsp;representation learning, knowledge distillation, clinical imagesThe internship will be co-supervised by Irene Vignon-Clémentel (Directrice de recherche), Hugues Talbot (Directeur de recherche) and Francesco Songia (PhD student).…
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Computer Vision
-        - Efficient Post-Training
-      technical_alignment: Involves Computer Vision, Efficient Post-Training methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: EURAXESS Jobs (Latest)
-    source_url: 'https://euraxess.ec.europa.eu/jobs/482083'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from EURAXESS Jobs (Latest)
-  - id: university-research-institute-phd-position-fm-visual
-    title: PhD Position F/M Visualization of the Plausibility and Bias for Data Resources used in a Geographic Digital Twin
-    position_type: PhD
-    institution: University / Research Institute
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Not specified
-    country: Not specified
-    region: Europe
-    research_topics:
-      - Machine Learning
-    description: >-
-      [Notice: This advertised topic targets students focused on visualization and data analysis, with a background in artificial intelligence. It is not focused purely on AI. Also, please note that we only consider applications sent in English.] In the…
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Potentially Relevant
-    relevance_explanation:
-      matched_topics:
-        - Machine Learning
-      technical_alignment: Touches related methods in Machine Learning.
-      research_alignment: Adjacent domain in visual intelligence or robotic systems.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: EURAXESS Jobs (Latest)
-    source_url: 'https://euraxess.ec.europa.eu/jobs/482084'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from EURAXESS Jobs (Latest)
-  - id: university-research-institute-phd-position-in-multim
-    title: >-
-      PhD Position in Multimodal Medical Imaging and Modelling of Knee Shape and Tissue Property Variability - Marie Skłodowska-Curie Doctoral Network (EDI-MSK)
-    position_type: PhD
-    institution: University / Research Institute
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Not specified
-    country: Not specified
-    region: Europe
-    research_topics:
-      - Multimodal Learning
-    description: >-
-      This PhD project (DC3) aims to develop and validate a statistical shape and appearance model (SSAM) of the lower limb that integrates anatomical geometry and mechanical tissue properties, enabling the investigation of age-, sex- and osteoarthritis-…
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Potentially Relevant
-    relevance_explanation:
-      matched_topics:
-        - Multimodal Learning
-      technical_alignment: Touches related methods in Multimodal Learning.
-      research_alignment: Adjacent domain in visual intelligence or robotic systems.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: EURAXESS Jobs (Latest)
-    source_url: 'https://euraxess.ec.europa.eu/jobs/482086'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
-    history:
-      - date: '2026-12-06'
-        event: Discovered from EURAXESS Jobs (Latest)
   - id: university-research-institute-founding-robotics-engi
     title: Founding Robotics Engineer - Subsea/Autonomy
     position_type: Research Engineer
@@ -3145,11 +2790,11 @@ openings:
       potential_gaps: None identified
     source: OpenRobotics ROS Discourse
     source_url: 'https://discourse.openrobotics.org/t/founding-robotics-engineer-subsea-autonomy/59020'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from OpenRobotics ROS Discourse
   - id: university-research-institute-tenure-line-faculty-po
     title: Tenure-Line Faculty Positions in Physical AI @ Penn State College of IST in University Park, PA
@@ -3186,11 +2831,11 @@ openings:
     source: OpenRobotics ROS Discourse
     source_url: >-
       https://discourse.openrobotics.org/t/tenure-line-faculty-positions-in-physical-ai-penn-state-college-of-ist-in-university-park-pa/58673
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from OpenRobotics ROS Discourse
   - id: university-research-institute-control-state-estimati
     title: 'Control & state estimation contractor (NL, remote + on-site blocks)'
@@ -3224,11 +2869,11 @@ openings:
       potential_gaps: None identified
     source: OpenRobotics ROS Discourse
     source_url: 'https://discourse.openrobotics.org/t/control-state-estimation-contractor-nl-remote-on-site-blocks/58539'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from OpenRobotics ROS Discourse
   - id: university-research-institute-assistant-research-eng
     title: Assistant Research Engineer (AI/ML) - MATRIX Lab - University of Maryland
@@ -3262,9 +2907,9 @@ openings:
       potential_gaps: None identified
     source: OpenRobotics ROS Discourse
     source_url: 'https://discourse.openrobotics.org/t/assistant-research-engineer-ai-ml-matrix-lab-university-of-maryland/58354'
-    first_seen: '2026-12-06'
-    last_seen: '2026-12-06'
-    last_verified: '2026-12-06'
+    first_seen: '2026-12-07'
+    last_seen: '2026-12-07'
+    last_verified: '2026-12-07'
     history:
-      - date: '2026-12-06'
+      - date: '2026-12-07'
         event: Discovered from OpenRobotics ROS Discourse
