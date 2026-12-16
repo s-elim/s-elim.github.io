@@ -115,111 +115,173 @@ themes:
     icon: fa-database
     color: '#ef4444'
     blurb: Where the data comes from and whether the metric measures anything.
-
-themes:
-  - id: world-models
-    label: World Models
-    icon: fa-globe
-    color: '#6366f1'
-    blurb: Action-conditioned latent dynamics, lookahead, controllability.
-  - id: vla
-    label: VLA Models
-    icon: fa-language
-    color: '#0ea5e9'
-    blurb: Vision-language-action policies for robot manipulation.
-  - id: agentic
-    label: Agentic Robotics
-    icon: fa-project-diagram
-    color: '#8b5cf6'
-    blurb: Planning, tool use and self-correction inside the control loop.
-  - id: spatial-3d
-    label: '3D & Spatial Intelligence'
-    icon: fa-cube
-    color: '#0891b2'
-    blurb: Geometry, Gaussian representations, spatial reasoning.
-  - id: pose-6d
-    label: 6D Pose Estimation
-    icon: fa-crosshairs
-    color: '#14b8a6'
-    blurb: Object pose from RGB-D, category-level and novel-object settings.
-  - id: embodied
-    label: 'Embodied & Physical Super Intelligence'
-    icon: fa-robot
-    color: '#ea7317'
-    blurb: Sim-to-real, contact, whole-body control, deployment.
-  - id: causal
-    label: 'Causal Learning & Self-Modeling'
-    icon: fa-code-branch
-    color: '#d946ef'
-    blurb: Interventions, invariance, agents that model their own body.
-  - id: tta
-    label: Test-Time Adaptation
-    icon: fa-bolt
-    color: '#f59e0b'
-    blurb: Adaptation and test-time compute under distribution shift.
-  - id: efficiency
-    label: Efficient Post-Training
-    icon: fa-compress-arrows-alt
-    color: '#10b981'
-    blurb: Fine-tuning, distillation and inference budgets for edge robots.
-  - id: data-benchmarks
-    label: 'Data & Benchmarks'
-    icon: fa-database
-    color: '#ef4444'
-    blurb: Where the data comes from and whether the metric measures anything.
-
-themes:
-  - id: world-models
-    label: World Models
-    icon: fa-globe
-    color: '#6366f1'
-    blurb: Action-conditioned latent dynamics, lookahead, controllability.
-  - id: vla
-    label: VLA Models
-    icon: fa-language
-    color: '#0ea5e9'
-    blurb: Vision-language-action policies for robot manipulation.
-  - id: agentic
-    label: Agentic Robotics
-    icon: fa-project-diagram
-    color: '#8b5cf6'
-    blurb: Planning, tool use and self-correction inside the control loop.
-  - id: spatial-3d
-    label: '3D & Spatial Intelligence'
-    icon: fa-cube
-    color: '#0891b2'
-    blurb: Geometry, Gaussian representations, spatial reasoning.
-  - id: pose-6d
-    label: 6D Pose Estimation
-    icon: fa-crosshairs
-    color: '#14b8a6'
-    blurb: Object pose from RGB-D, category-level and novel-object settings.
-  - id: embodied
-    label: 'Embodied & Physical Super Intelligence'
-    icon: fa-robot
-    color: '#ea7317'
-    blurb: Sim-to-real, contact, whole-body control, deployment.
-  - id: causal
-    label: 'Causal Learning & Self-Modeling'
-    icon: fa-code-branch
-    color: '#d946ef'
-    blurb: Interventions, invariance, agents that model their own body.
-  - id: tta
-    label: Test-Time Adaptation
-    icon: fa-bolt
-    color: '#f59e0b'
-    blurb: Adaptation and test-time compute under distribution shift.
-  - id: efficiency
-    label: Efficient Post-Training
-    icon: fa-compress-arrows-alt
-    color: '#10b981'
-    blurb: Fine-tuning, distillation and inference budgets for edge robots.
-  - id: data-benchmarks
-    label: 'Data & Benchmarks'
-    icon: fa-database
-    color: '#ef4444'
-    blurb: Where the data comes from and whether the metric measures anything.
 ideas:
+  - id: gr00t2-affordance-steering
+    title: '6D affordance & trajectory steering for World-Action Models'
+    theme: agentic
+    also:
+      - spatial-3d
+      - pose-6d
+      - vla
+    status: shaping
+    priority: 5
+    added: '2026-12-16'
+    effort: medium
+    risk: medium
+    venue: CoRL 2027 or CVPR 2028 (natural bridge from AFFORD-X and GaussVLA into WAMs)
+    summary: >-
+      Replace 2D image-space grasp/release points in a WAM API with lightweight 6D grasp-approach poses, oriented
+      affordance masks, and bimanual phase tags — automatically extracted from existing robot demonstrations — to
+      close GR00T 2's admitted "how-to-manipulate" and camera-viewpoint gaps without paying a 38% System 2 waiting tax.
+    why: >-
+      GR00T 2's visual steering proves that marking grasp and release pixels on the camera view lifts YAM what-and-where
+      accuracy from 40% to 92% and trash sorting from 0/20 to 17/20, yet Action (72.2%) and Grasp (55.6%) lag because
+      2D points cannot specify final object orientation, grasp approach, pouring, wiping, or coordinated bimanual
+      handovers (Whitepaper §3.4 p. 13 & App. G.2 p. 108). Worse, GPT-6 Astra takes 5.5–7.5 s per turn (32–38% robot
+      idle time), and 2D projections remain brittle under viewpoint shifts (MolmoSpaces Pick-v2 RandCam drops to 20.3%).
+      Section 3.4 literally calls for "target 6D object poses, goal images, or affordance-based marking" as the next
+      WAM API.
+    angle: >-
+      Build the 3D/6D affordance overlay directly on top of the AFFORD-X and GaussVLA spatial pipeline: extract 6D
+      grasp-approach axes and short 3D keypoint arcs automatically from gripper/hand trajectories in LIBERO-PRO and
+      RoboLab, render them as camera-invariant 3D affordance tokens (not raw 2D pixel stamps), and pair them with a
+      distilled fast verifier to cut S2 waiting time below 10%. Run a matched 3-arm ablation (language only vs. 2D
+      grasp/release points vs. 6D affordance steering) across both nominal and randomized-camera (RandCam) layouts,
+      reporting pass@1, pass@k, S2 idle share, and verifier false-pass rate. The objection I expect is that 6D pose
+      estimation adds noise; the answer is to pass a residual pose posterior (my MSP-FRAMEWORK representation) rather
+      than a brittle point estimate. Cost: ~1–2 GPU-weeks in LIBERO-PRO / RoboLab before testing on SO101/Piper.
+    facts:
+      - label: YAM short-horizon steering (Tab. 22)
+        value: Nominal/Spatial/Exclusion hit 100%, but Action is 72.2% and Grasp is 55.6% (what/where 92% vs. how 59%)
+      - label: System 2 waiting tax (Tab. 23)
+        value: GPT-6 Astra median 7.5 s/turn ($0.26/ep) on YAM trash sorting → robot waits 38% of episode (32% on Dexter)
+      - label: Bimanual & viewpoint fragility
+        value: All 3 YAM trash failures came from two-step single-arm handovers; MolmoSpaces Pick-v2 RandCam drops to 20.3% (Tab. 32)
+      - label: LIBERO-PRO steerability (App. G.2, p. 108)
+        value: 69.6% language-only → 85.0% with oracle time-colored EE path + grasp/release disc across 45 tasks (448 eps)
+    questions:
+      - Does adding oriented 6D approach axes and short 3D motion arcs close GR00T 2's Action (72.2%) and Grasp (55.6%) gap?
+      - Do 3D Gaussian/affordance tokens survive randomized camera viewpoints (RandCam) where 2D pixel stamps break?
+      - Can a distilled affordance-proposal head cut the 32–38% System 2 waiting tax while keeping counterfactual grounding above 80%?
+      - How much of the visual verifier false-pass rate (3/8 real assembly failures on half-driven screws) disappears when contact/force residuals are included in verification?
+    next:
+      - Replicate GR00T 2's LIBERO-PRO 2D mark baseline (p. 108) on our local LIBERO-PRO workspace to establish the exact 69.6% → 85.0% reference curve.
+      - Add 6D grasp-approach vector + release-orientation overlays auto-extracted from LIBERO-PRO demos and run the matched ablation under camera randomization.
+      - Log S2 wait time, pass@1 vs. pass@k, and verifier false-pass rate using the agentic-loop-reliability sheet.
+    source:
+      kind: self
+      author: Md Selim Sarowar
+      label: Raised by my start-to-bottom GR00T 2 Teardown (§3.4, §5, App. G.2)
+      url: https://s-elim.github.io/notes/gr00t2/
+      captured: '2026-12-16'
+    links:
+      - label: GR00T 2 Teardown
+        url: https://s-elim.github.io/notes/gr00t2/
+      - label: GR00T 2 Whitepaper (NVIDIA GEAR, Dec 2026)
+        url: https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf
+      - label: GR00T 2 Project Page
+        url: https://research.nvidia.com/labs/gear/gr00t-2/
+    connects:
+      - 'AFFORD-X: Affordance-Grounded Agentic Policy for Zero-Shot Robot Manipulation'
+      - 'GaussVLA: Geometry-Aware Spatial Reasoning for Vision-Language-Action Model'
+      - 'Planning on a Residual-Based Pose Posterior Closes the Grasp-Success Gap'
+      - 'AGI: Agentic Intelligence and Latent Lookahead for Robust Manipulation'
+    related:
+      - agentic-loop-reliability
+      - video-for-policy-wam
+      - gr00t2-video-token-resolution-budget
+    tags:
+      - GR00T 2
+      - visual steering
+      - WAM API
+      - 6D affordance
+      - agentic robotics
+      - LIBERO-PRO
+      - RandCam
+    note: >-
+      All GR00T 2 numbers verified directly against the Dec 2026 whitepaper (Tabs. 20–23, 32) and project page on 16 Dec 2026.
+
+  - id: gr00t2-video-token-resolution-budget
+    title: 'Task-adaptive video-token budgets for World-Action Models'
+    theme: world-models
+    also:
+      - efficiency
+      - vla
+      - embodied
+    status: spark
+    priority: 4
+    added: '2026-12-16'
+    effort: medium
+    risk: medium
+    venue: ICRA 2028 or CoRL 2027 (builds directly on video-for-policy-wam and Agentic-LWM)
+    summary: >-
+      GR00T 2 Lightning's 4× spatial video compression (Wan 2.2: 70 vs. 280 tokens/frame/view) barely hurts parallel
+      grippers (−6.7 pp on YAM) yet cuts 22-DoF dexterous-hand success in half (68.6% → 34.3%); routing high-resolution
+      future video tokens selectively to wrist cameras and contact phases could recover full dexterity at edge latency.
+    why: >-
+      Section 5 of the GR00T 2 whitepaper admits that most predicted video tokens encode background pixels irrelevant
+      to the next action, and that it remains unknown which parts of the future a WAM must predict, at what resolution,
+      and whether prediction helps mainly in training or at inference. Table 1 gives the sharpest natural experiment in
+      the literature: identical 2B DiT, identical data, 4× fewer spatial tokens — losing only 6.7 pp on YAM (71.7% →
+      65.0%, actually winning Wire into Breaker at 100%) while crashing from 68.6% to 34.3% on Dexter's 22-DoF Sharpa
+      hands. Uniform spatial compression is clearly the wrong trade-off: head cameras and free-space transport need
+      coarse global layout, while wrist cameras during finger contact need fine spatial tokens.
+    angle: >-
+      Decouple spatial token budget across camera slots and task phases inside a hierarchical or multi-resolution WAM:
+      keep coarse tokens (16× / latent JEPA-style) on the third-person/head view and during reaching/transport phases,
+      and allocate fine spatial tokens (8×) only to wrist views (or foveated fingertip crops) during contact-rich grasp
+      and insertion phases. Test in simulation first (RoboDojo precision + dexterous benchmarks) across four matched
+      arms: uniform fine (280), uniform coarse (70), wrist-only fine, and phase-gated foveated fine — reporting
+      closed-loop SR, inference latency (ms), and FLOPs. The main risk is that asymmetric VAEs complicate multi-view
+      cross-attention positional embeddings; a shared multi-scale patchify (1×1 on wrist, 2×2 on head) avoids needing
+      two separate VAEs.
+    facts:
+      - label: GR00T 2 vs. Lightning token grid (§2)
+        value: Wan 2.1 (8× spatial → 280 tok/latent frame/cam) vs. Wan 2.2 (16× spatial → 70 tok/latent frame/cam, 4× fewer)
+      - label: Embodiment-dependent cliff (Tab. 1)
+        value: YAM avg SR 71.7% → 65.0% (−6.7 pp) vs. Dexter 22-DoF avg SR 68.6% → 34.3% (−34.3 pp, −50% relative)
+      - label: Edge speedup (Tab. 26)
+        value: G1 Lightning hits 38.4 ms on RTX 5090 and 124.0 ms onboard Jetson Thor (vs. 152.8–179.8 ms for GR00T 2 on 5090)
+      - label: Unresolved question (§5, p. 26)
+        value: Authors state the comparison does not isolate the cause and ask what aspects of the future a policy should predict
+    questions:
+      - Does keeping fine 8× tokens ONLY on wrist views (with 16× coarse tokens on the head view) recover >90% of GR00T 2's dexterous SR at near-Lightning latency?
+      - How much of GR00T 2's advantage over VLAs comes from future-video supervision at training time vs. actual video denoising at inference time (0v vs. 1v vs. 2v steps)?
+      - Can a lightweight contact/subtask predictor (like GR00T 2's phase-acceleration predictor in App. I.3) gate high-resolution video tokens dynamically?
+    next:
+      - Measure token-count vs. attention FLOP savings for asymmetric (head 70 + 2× wrist 280) vs. symmetric (3×280 and 3×70) grids.
+      - Design the 4-arm matched-compute ablation protocol (including a 0-video-step inference arm and a pure video-loss-off VLA arm).
+      - Check whether Agentic-LWM's hierarchical latent space can supply the coarse head-view prior while keeping fine tokens local to contact.
+    source:
+      kind: self
+      author: Md Selim Sarowar
+      label: Raised by my start-to-bottom GR00T 2 Teardown (§2, Tab. 1, §5)
+      url: https://s-elim.github.io/notes/gr00t2/
+      captured: '2026-12-16'
+    links:
+      - label: GR00T 2 Teardown
+        url: https://s-elim.github.io/notes/gr00t2/
+      - label: Cosmos 3 Teardown (companion WAM analysis)
+        url: https://s-elim.github.io/notes/cosmos3/
+    connects:
+      - 'Agentic-LWM: Grounding Multimodal Policies in Hierarchical Latent World Model'
+      - 'What Matters: Datasets or Robust Frameworks in Modern Robot Learning?'
+      - 'PLUMB-Bench: A Physically Verified Benchmark for Precise, Generalizable Robot Manipulation'
+    related:
+      - video-for-policy-wam
+      - action-sensitivity-jepa
+      - gr00t2-affordance-steering
+    tags:
+      - GR00T 2
+      - GR00T 2 Lightning
+      - world-action models
+      - token efficiency
+      - Wan VAE
+      - dexterity
+      - edge inference
+    note: >-
+      Verified against Whitepaper §2, Tab. 1, §5, and Tab. 26 on 16 Dec 2026; exact FLOP split between video and action tokens is not disclosed in the whitepaper.
+
   - id: agentic-loop-reliability
     title: Report agentic manipulation loops at pass@1, recovery and verifier false-pass
     theme: agentic

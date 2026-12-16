@@ -1,0 +1,192 @@
+  <!-- 09 ----------------------------------------------------------------- -->
+  <section id="s9">
+    <div class="sec-head"><span class="num">09</span><h2>GearArena, digital twins, five sim leaderboards, and 1,024 GB300s</h2></div>
+    <div class="col">
+      <h3>GearArena: blinded real-world A/B evaluation &amp; Bradley-Terry math (§4.3, App. D)</h3>
+      <p data-ev="app">
+        Real-robot success rates drift silently across lighting, calibration, operator mood, and hardware wear — making
+        absolute percentages from July incomparable with November. <strong>GearArena</strong> solves this with
+        <strong>blinded head-to-head A/B (2–4 arm) trials</strong> run in randomized order on the same scene by the same
+        operator within minutes, pooling <strong>195 YAM campaigns</strong>, <strong>16,044 graded YAM rollouts</strong>
+        (plus 2,146 Dex rollouts), and <strong>11,767 YAM pairwise matches</strong> across 10 stations and &gt;20
+        operators (Table 11, Nov 6, 2026 snapshot). Tasks are designed from first principles (<em>Want → Represent →
+        Gauge</em>): saturated tasks (≥0.9 mean rubric) are archived and impossible tasks (≤0.1) shelved.
+        <span class="ev ev--rep">§4.3, pp. 16–17</span> <span class="ev ev--app">App. D, Tabs. 11–13, pp. 66–73</span>
+      </p>
+
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Analogy · Swiss Chess Matches on Identical Boards Within Minutes</div>
+        <p>
+          Comparing absolute robot success rates from different weeks is like comparing two runners' mile times when one
+          ran downhill in cool air and the other ran uphill in a headwind. GearArena puts both policies on the exact same
+          track five minutes apart under a blindfold so weather cancels out. And notice a subtle statistical trap they
+          caught: weighting tasks <em>globally</em> across the whole leaderboard <strong>broke monotonicity</strong> —
+          a policy could beat its opponent head-to-head and still rank below it, shifting ratings by up to 27 Elo!
+          Normalizing task weight <em>per opponent pair</em> (Eq. 7) and recomputing those weights <em>inside</em> each
+          of 500 task-clustered bootstrap resamples (which otherwise shrank CIs by ~30%) fixed the leaderboard math.
+        </p>
+      </div>
+    </div>
+
+    <div class="formula" data-ev="app">
+      <b>Bradley-Terry Elo &amp; Per-Pair Task Normalization (Eqs. 4–8, pp. 68–70):</b><br>
+      P(i beats j) = p<sub>i</sub> / (p<sub>i</sub> + p<sub>j</sub>) &nbsp;(Eq. 4) &nbsp;·&nbsp;
+      p<sub>i</sub> ← W<sub>i</sub> / ∑<sub>j≠i</sub> n<sub>ij</sub>/(p<sub>i</sub> + p<sub>j</sub>) &nbsp;(Eq. 5, Hunter MM; +1 virtual tie to anchor)<br>
+      Elo<sub>i</sub> = 1500 + 400 log<sub>10</sub>(p<sub>i</sub> / p̄) &nbsp;(Eq. 6; Δ100 Elo = 64% win) &nbsp;·&nbsp;
+      w<sub>m</sub> = 1 / |{m′ : pair(m′)=pair(m), task(m′)=task(m)}| &nbsp;(Eq. 7)<br>
+      P(A &gt; B) = (1/B) ∑<sub>b=1..500</sub> 1[Elo<sub>A</sub><sup>(b)</sup> &gt; Elo<sub>B</sub><sup>(b)</sup>] &nbsp;(Eq. 8; task-clustered bootstrap, median V2 95% CI width = 93 Elo)
+    </div>
+
+    <div class="col">
+      <p data-ev="app">
+        On YAM V2 (Table 12), GR00T 2 outrates <strong>π<sub>0.5</sub> by +236 Elo</strong> (95% CI [+171, +325], 80%
+        expected win, P&gt;0.99) and <strong>GR00T 1.7 by +95 Elo</strong> (CI [+50, +148], 63% win, P&gt;0.99), while
+        GR00T 2 Lightning is statistically tied with GR00T 2 (−14 Elo, CI [−58, +28]) at ~3× lower latency (52 vs 171 ms
+        on RTX 5090). Over four months, the best checkpoint climbed <strong>+206 Elo</strong> (Fig. 11). Section D.7
+        honestly lists six limits: suite-specific relative scales, wide CIs from only 16/38 independent task units,
+        30–35% ties, indirect cross-campaign drift absorption, 1 withheld unblinded campaign + 4 paused campaigns at
+        snapshot, and unlogged serving metadata. <span class="ev ev--app">App. D.6–D.7, Tabs. 12–13</span>
+      </p>
+    </div>
+
+    <div class="fig-grid">
+      <figure class="fig-card" data-ev="rep">
+        <div class="fig-card__head">
+          <span><b>Figure 11</b> · GearArena "Mapping the Hill We Climb" (Jul–Nov 2026)</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig11-geararena-climb.webp" data-title="Whitepaper Fig. 11 (p. 17) — GearArena YAM V2 Climb">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig11-geararena-climb.webp" data-title="Whitepaper Fig. 11 (p. 17) — GearArena YAM V2 Climb">
+          <img src="/images/gr00t2/fig11-geararena-climb.webp" alt="Elo trajectory of checkpoints from July to November 2026 climbing +206 Elo" loading="lazy">
+        </div>
+      </figure>
+      <figure class="fig-card" data-ev="rep">
+        <div class="fig-card__head">
+          <span><b>Figure 18</b> · Sim-vs-Real policy correlation (25 YAM tasks, 14 policies)</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig18-sim-real-corr.webp" data-title="Whitepaper Fig. 18 (p. 22) — Simulated vs. Real-World Correlation">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig18-sim-real-corr.webp" data-title="Whitepaper Fig. 18 (p. 22) — Simulated vs. Real-World Correlation">
+          <img src="/images/gr00t2/fig18-sim-real-corr.webp" alt="Three scatter plots showing r=0.93 progress, r=0.92 success rate, r=0.93 Bradley-Terry Elo between simulation and real YAM" loading="lazy">
+        </div>
+      </figure>
+    </div>
+
+    <div class="col">
+      <h3>Real-to-Sim digital twins (SimFoundry + Newton + MuJoCo Warp) &amp; five public leaderboards (§4.5, App. J)</h3>
+      <p data-ev="app">
+        Agentic workflows built on <strong>SimFoundry</strong> reconstruct real workcells from videos, scans, and photos
+        into <strong>Isaac Lab Arena</strong> on <strong>Newton</strong> with the <strong>MuJoCo Warp</strong> solver
+        (plus FEM for deformables and PBD for granular beans). The engineering gem for tight-fit assembly is a
+        <strong>dual-collider architecture (Fig. 64)</strong>: every part carries coarse <em>convex handling hulls</em>
+        for table/grasp contact alongside fine <em>signed-distance-field (SDF) fitting colliders</em> capturing actual
+        bolt threads and bores, separated via collision masks plus an automatic rigid-joint attachment extension.
+        Zero-shot evaluation of 14 real-trained YAM checkpoints across 25 digital twins reaches <strong>Pearson
+        r = 0.93 (progress), 0.92 (SR), 0.93 (BT Elo)</strong> — hitting <strong>95–99% of the binomial noise
+        ceiling</strong> (Eq. 21, p. 122), and <strong>r = 0.98 / 0.95 / 0.97</strong> across 5 generalist checkpoints on
+        10 DROID twins (Fig. 67). <span class="ev ev--rep">§4.5.1–4.5.2, pp. 21–22</span> <span class="ev ev--app">App. J.1–J.2, Figs. 62–67, Eq. 21</span>
+      </p>
+    </div>
+
+    <div class="fig-grid">
+      <figure class="fig-card" data-ev="rep">
+        <div class="fig-card__head">
+          <span><b>Figure 17</b> · Real workcells vs. Newton/MuJoCo Warp digital twins</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig17-real2sim-twins.webp" data-title="Whitepaper Fig. 17 (p. 21) — Real vs. Simulated Digital Twins">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig17-real2sim-twins.webp" data-title="Whitepaper Fig. 17 (p. 21) — Real vs. Simulated Digital Twins">
+          <img src="/images/gr00t2/fig17-real2sim-twins.webp" alt="Six real-to-sim task pairs including plate placement, tossing, scooping beans, drawer opening, and airplane assembly" loading="lazy">
+        </div>
+      </figure>
+      <figure class="fig-card" data-ev="app">
+        <div class="fig-card__head">
+          <span><b>Figure 64</b> · Dual-collider assets (convex hulls + SDF bolt threads)</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig64-dual-collider.webp" data-title="Whitepaper Fig. 64 (p. 121) — Dual-Collider SimFoundry Asset Pipeline">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig64-dual-collider.webp" data-title="Whitepaper Fig. 64 (p. 121) — Dual-Collider SimFoundry Asset Pipeline">
+          <img src="/images/gr00t2/fig64-dual-collider.webp" alt="Tractor body progression from photograph to scan, visual mesh, purple convex handling hull, and teal SDF fitting collider with thread close-up" loading="lazy">
+        </div>
+      </figure>
+    </div>
+
+    <div class="tablewrap">
+      <table class="num">
+        <thead><tr><th>Public Sim Benchmark (App. J.3, Tabs. 29–33, Nov 6 2026)</th><th>GR00T 2 SFT</th><th>GR00T 2 + RL + Agent</th><th>Best Public Competitor</th><th>Notable Strength &amp; Weakness</th></tr></thead>
+        <tbody>
+          <tr><td><b>RoboCasa365</b> (50 tasks, Human300, Tab. 29 &amp; 18)</td><td class="hi-cell">67.2% (#1 policy)</td><td class="hi-cell">88.0% (#1 overall)</td><td>Awomo-0.5I 64.4% (WAM) · HexaShell 1.5 85.6% (Agent)</td><td>Dominates Comp.-Seen (73.6% vs 60.4%); trails Awomo-0.5I on Comp.-Unseen (38.2% vs 45.2%)</td></tr>
+          <tr><td><b>RoboDojo</b> (42 tasks, 6,300 eps, Tab. 30 &amp; 18)</td><td class="hi-cell">35.52% (#1 policy)</td><td class="hi-cell">75.8%* (#1 bank 0)</td><td>WALL-OSS-1.0-lite 34.97% · Q0-Preview 68.9% (Agent)</td><td>#1 Gen (41.2), Precision (40.0), Long-Hor (54.1); weak Open (6.3%) &amp; Memory (36.0%) without agent</td></tr>
+          <tr><td><b>RoboLab</b> (120 real-DROID→sim tasks, Tab. 31)</td><td><b>47.4%</b> (#3 policy)</td><td>70.9% on 10-task DreamDojo RL</td><td>Lakeside 51.0% · BiMind v0.5 49.2% · Cosmos 3 (39.7%)</td><td>Zero-shot real→sim; #1 on Moderate (54.6%), beats π<sub>0.5</sub> (28.0%) &amp; FLUX 3 Action (42.9%)</td></tr>
+          <tr><td><b>MolmoSpaces</b> (9 suites, 8,915 eps, real-DROID, Tab. 32)</td><td><b>45.12%</b> (#2 overall)</td><td>—</td><td>ZoeInside-VLA 49.50% · Cosmos3-Nano 39.00%</td><td>#1 on all 3 PnP suites (+14.6 pp NextTo over Cosmos 3); <span class="warn-cell">drops to 20.3% on Pick-v2 RandCam</span></td></tr>
+          <tr><td><b>G1 Factory</b> (9 humanoid tasks, 900 eps, Tab. 33)</td><td class="hi-cell">84.7% (9/9 wins)</td><td>—</td><td>GR00T 1.7 69.4%</td><td>+15.3 pp overall; hardest remain Drill From-Holder (67%) &amp; Push Button (72%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src" data-ev="app">*RoboDojo agentic entry evaluated on layout bank 0 only (official 3-bank SFT = 35.52%, bank-0 SFT = 35.2%).</p>
+
+    <div class="col">
+      <h3>Petabyte-scale infrastructure: 1,024 GB300s, LanceDS &amp; streaming ingestion (§4.7, App. K)</h3>
+      <p data-ev="app">
+        Joint multi-view video–action pretraining is fundamentally an I/O and video-decoding monster (frame decoding alone
+        is ~<strong>90%</strong> of batch prep time!). NVIDIA runs main pretraining on <strong>1,024 NVIDIA GB300</strong>
+        GPUs inside a 2,016-GPU (28-rack GB300 NVL72) cluster: each Blackwell Ultra GPU carries <strong>288 GB HBM3e</strong>
+        (8 TB/s, ~2.5 PFLOPS BF16), 72 GPUs share one <strong>1.8 TB/s NVLink SHARP</strong> domain, and racks link via
+        <strong>800 Gb/s ConnectX-8 RoCE</strong>. With 288 GB/GPU, <strong>DeepSpeed ZeRO-2</strong> fits full weights,
+        partitioned optimizer state, and a <strong>per-device batch size of 16</strong> with zero pipeline parallelism.
+        <span class="ev ev--rep">§4.7, pp. 24–26</span> <span class="ev ev--app">App. K, Fig. 68, Tabs. 34–35, pp. 128–136</span>
+      </p>
+      <ul class="checks" data-ev="app">
+        <li><b>LanceDS columnar store (App. K.4.3, Table 34):</b> Stores 25 versioned dataset stores (<strong>15.6M
+          episode records, 46.2B timesteps</strong>). Bypassing Linux filesystem readahead on random step-table lookups
+          eliminated a staggering <strong>28×–60× I/O amplification</strong>! Window-aware QC views are precomputed
+          offline; SIMD decoding hits ~7,000 frames/s/thread; variable-length packing fills <strong>94.5%</strong> of
+          32,768-token rows. Over 100 steady-state steps on 1,024 GB300s, LanceDS delivers <strong>~12,000 sample
+          windows/s</strong> with only <strong>0.37 ms mean exposed wait</strong> (0.61 ms p99 — just <strong>0.049%</strong>
+          of step time!).</li>
+        <li><b>Reference-counted 10,000-vCPU ingestion (App. K.6, Table 35):</b> Petabyte-scale monthly raw recordings
+          stream straight from object storage to compute nodes (no shared FS staging), with per-node storage-budget
+          admission and reference-counted claims freed only after upload. Across 100-node jobs (9,600 vCPUs), ingestion
+          hits <strong>722–780 demo-hours/hour</strong>, <strong>≤28 min</strong> to first shard, <strong>97.8% CPU
+          utilization</strong>, and <strong>92.4%</strong> non-wasted conversion time across 5 interrupted jobs (resuming
+          publication in 2.4–5.3 min).</li>
+      </ul>
+    </div>
+
+    <figure class="fig-card" data-ev="app">
+      <div class="fig-card__head">
+        <span><b>Figure 68</b> · End-to-end GR00T 2 hardware &amp; software infrastructure stack</span>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig68-infra-stack.webp" data-title="Whitepaper Fig. 68 (p. 128) — Overall Software and Hardware Stack">Zoom ↗</button>
+      </div>
+      <div class="fig-card__media" data-zoom="/images/gr00t2/fig68-infra-stack.webp" data-title="Whitepaper Fig. 68 (p. 128) — Overall Software and Hardware Stack">
+        <img src="/images/gr00t2/fig68-infra-stack.webp" alt="Vertical stack from GB300, RTX PRO 6000, L40S, Jetson Thor up through Kubernetes/NVSentinel, SkyPilot, Ray, and PyTorch" loading="lazy">
+      </div>
+    </figure>
+  </section>
+
+{% include gr00t2-math-deep.html %}
+
+  <!-- 10 ----------------------------------------------------------------- -->
+  <section id="s10">
+    <div class="sec-head"><span class="num">10</span><h2>Evaluation audit board, functional taxonomy, and concept guide</h2></div>
+    <div class="col">
+      <h3>Full-paper claim and protocol audit</h3>
+      <p data-ev="inf">
+        Every headline benchmark across all 35 tables, scored against its protocol, trial count, baseline parity, and
+        methodological flags. Filter by capability axis or audit flag to see where GR00T 2's evidence is airtight and
+        where caveats apply. <span class="ev ev--inf">Audited across §§1–5 &amp; Apps. A–K</span>
+      </p>
+    </div>
+    <div class="board" id="g2-board"></div>
+
+    <div class="col">
+      <h3>Where GR00T 2 sits among 2025–2026 world and action models</h3>
+      <p data-ev="inf">
+        Hover or click any system on the functional map to compare how it trades visual simulation fidelity against
+        action-grounded control and agentic steerability. <span class="ev ev--inf">Cross-teardown map</span>
+      </p>
+    </div>
+    <div class="taxo" id="g2-taxo"></div>
+
+    <div class="col">
+      <h3>Concept guide (tap any card for the analogy)</h3>
+      <p>Fourteen core mechanisms from the 136-page whitepaper, each compressed to one mechanical picture, one formula, and one intuitive analogy.</p>
+    </div>
+    <div class="gloss" id="g2-gloss"></div>
+  </section>

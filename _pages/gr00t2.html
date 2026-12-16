@@ -1,0 +1,60 @@
+---
+# A standalone document: opt out of the site-wide `layout: single` default
+# in _config.yml so this page is not wrapped in the portfolio chrome.
+layout: null
+permalink: /notes/gr00t2/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GR00T 2 Teardown · Md Selim Sarowar</title>
+  <meta name="description" content="A start-to-bottom interactive teardown of NVIDIA GR00T 2 (all 136 pages): joint video-action DiT, Lightning, Human-1M scaling, X-Adaptability, UMIverse, CPS+GRPO+AutoRL, DreamDojo neural simulation, Agentic MCP and Visual Steering, SONIC humanoid control, GearArena, LanceDS, official figures, an evidence audit, and a fourteen-step 3D and interactive-lab tour.">
+  <link rel="canonical" href="{{ '/notes/gr00t2/' | absolute_url }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GR00T 2 Teardown">
+  <meta property="og:description" content="NVIDIA GEAR's 2B World-Action Model taken apart from page 1 to page 136: architecture, Human-1M scaling, X-Adaptability, RL post-training, agentic steering, humanoid loco-manipulation, and every benchmark audited against its protocol.">
+  <meta property="og:url" content="{{ '/notes/gr00t2/' | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/gr00t2/fig01-overview.webp' | absolute_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <style>
+    :root { color-scheme: light dark; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    body { margin: 0; }
+    img { max-width: 100%; }
+    [hidden] { display: none !important; }
+    .backbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      max-width: 1120px; margin: 0 auto; padding: .7rem 20px 0;
+      font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .74rem;
+    }
+    .backbar a { color: var(--accent, #0d7a72); text-decoration: none; }
+    .backbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .backbar__right { display: inline-flex; align-items: center; gap: .9rem; }
+    .theme-btn {
+      border: 1px solid var(--line-strong, #b9c2ba); border-radius: 999px;
+      background: var(--surface, #fff); color: var(--ink-2, #4c5b57);
+      font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .7rem;
+      padding: .2rem .6rem; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent, #0d7a72); color: var(--accent, #0d7a72); }
+  </style>
+</head>
+<body>
+  <nav class="backbar">
+    <a href="{{ '/research-ideas/' | relative_url }}">← Research ideas</a>
+    <span class="backbar__right">
+      <a href="{{ '/notes/cosmos3/' | relative_url }}">Cosmos 3 teardown</a>
+      <a href="{{ '/' | relative_url }}">s-elim.github.io</a>
+      <button type="button" class="theme-btn" id="g2-theme-toggle" aria-label="Toggle light or dark theme">Theme</button>
+    </span>
+  </nav>
+  {% include gr00t2-explainer.html %}
+</body>
+</html>

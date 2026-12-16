@@ -1,0 +1,126 @@
+  <!-- 12 ----------------------------------------------------------------- -->
+  <section id="s12">
+    <div class="sec-head"><span class="num">12</span><h2>Open problems, missing experiments, and Selim's research arc</h2></div>
+    <div class="col">
+      <h3>The six open bottlenecks admitted in Section 5</h3>
+      <ul class="checks" data-ev="rep">
+        <li><b>Model — what future to predict, memory, touch, and hierarchy interfaces:</b> Most tokens predict future
+          pixels that do not bear on the next action, yet 4× spatial compression (Lightning) halves dexterous-hand
+          success. GR00T 2 sees only 0.8 s of history (copycat/causal-confusion risk stops naive lengthening), takes
+          <em>zero</em> tactile/force inputs, and lacks a richer interface than 2D pixels above or position-only SONIC
+          latents below. <span class="ev ev--rep">§5 Model, pp. 26–27</span></li>
+        <li><b>Data — no exchange rate between sources:</b> We know 400k h human + 10k h UMI + 23.5k h teleop works,
+          and that human-video scaling slope is positive — but we do not know how many hours of human video equal 1 hour
+          of UMI or teleop, nor how little play data suffices for a new robot. <span class="ev ev--rep">§5 Data, p. 27</span></li>
+        <li><b>Evaluation — statistical wall at deployment reliability:</b> Distinguishing 95% from 99% requires ~285 real
+          trials per policy; 99% from 99.9% requires &gt;1,000 (two-sided z-test, α=0.05, 80% power). Automated
+          verification of subtle contact states (half-driven screws!) and "cost-to-reliability" accounting remain open.
+          <span class="ev ev--rep">§5 Evaluation, p. 27</span></li>
+        <li><b>Hardware &amp; Infrastructure:</b> Capture devices and robots should be co-designed (shared kinematics,
+          cameras, tactile format); autonomous RL needs self-resetting contact-hardened cells; WAM compute-optimal
+          scaling laws under real-time inference budgets do not yet exist. <span class="ev ev--rep">§5 Hardware &amp; Infra, pp. 27–28</span></li>
+        <li><b>Deployment &amp; Physical Safety:</b> System 2 waits eat 32–38% of an episode; LLM text-safety alignment
+          does not guarantee safe physical trajectories — a steerable WAM needs real-time physical consequence checks at
+          control rate. <span class="ev ev--rep">§5 Deployment, p. 28</span></li>
+      </ul>
+
+      <h3>Four experiments a reviewer should demand next</h3>
+      <ol>
+        <li data-ev="inf"><p><b>Matched video-loss &amp; inference-imagination ablation (resolving §5's open question):</b>
+          Train two identical 2B Cosmos-Predict2.5 models on the exact same Human-1M + UMI + Teleop mixture — one with
+          future-video prediction active, one with video loss masked (pure VLA) — plus a third arm trained with video
+          loss but skipping video denoising at inference (zero video steps). Report Dexter-50 (unfiltered!) and YAM
+          post-training at matched FLOPs.</p></li>
+        <li data-ev="inf"><p><b>Task-adaptive spatial token routing (explaining the 68.6% → 34.3% Lightning cliff):</b>
+          Keep Wan 2.2 (70 tok/frame) on the head camera and non-contact transport phases, while allocating Wan 2.1
+          (280 tok/frame) <em>only</em> to wrist cameras during grasp/insertion phases — testing whether fine visual
+          tokens only pay off in the contact cone around the fingertips.</p></li>
+        <li data-ev="inf"><p><b>Unfiltered Dexter-50 &amp; paired sim-to-real power check:</b> Publish the full candidate
+          pool behind Dexter-50 (including tasks below 80% at 5-shot) and expand G1 OOD sim-to-real from n = 30
+          (p ≈ 0.12) to n ≥ 80 paired trials so the WAM-vs-VLA simulation advantage crosses significance cleanly.</p></li>
+        <li data-ev="inf"><p><b>Closed-loop 6D affordance steering &amp; verifier false-pass audit:</b> Replace 2D grasp/release
+          pixel marks with 6D grasp-approach poses / affordance fields to close the Action (72.2%) and Grasp (55.6%) gap,
+          and report pass@1, pass@k, recovery rate, and human-audited verifier false-pass rate on every agentic loop.</p></li>
+      </ol>
+
+      <h3>Direct connections to Selim's research arc</h3>
+      <p data-ev="inf">
+        GR00T 2 lands squarely at the intersection of all four layers of your homepage Research Arc — and its admitted
+        limitations map almost one-to-one onto your active manuscripts and research ideas:
+      </p>
+    </div>
+
+    <div class="arc-cards" data-ev="inf">
+      <div class="arc-c">
+        <div class="arc-c__k">Agency · AFFORD-X &amp; AGI</div>
+        <h4>6D Affordance Steering &amp; Verifier Reliability</h4>
+        <p>GR00T 2 §3.4 &amp; App. G.2 explicitly state that 2D pixel marks cannot express orientation, grasp type (55.6%), or pouring — calling directly for <b>"target 6D object poses, goal images, or affordance-based marking"</b>. Meanwhile, 3/8 real assembly failures were visual verifier false-passes on half-driven screws, directly echoing your <code>agentic-loop-reliability</code> audit.</p>
+      </div>
+      <div class="arc-c">
+        <div class="arc-c__k">Imagination · Agentic-LWM &amp; Cosmos 3</div>
+        <h4>Token-Budgeted Latent Imagination</h4>
+        <p>GR00T 2 vs. Lightning exposes the central WAM economics curve: cutting video tokens 4× barely dents YAM (−6.7 pp) but halves 22-DoF hand dexterity (−34.3 pp). Combining hierarchical/latent world models (<em>Agentic-LWM</em>, V-JEPA/H-JEPA) with selective wrist-view detail directly attacks your <code>video-for-policy-wam</code> question.</p>
+      </div>
+      <div class="arc-c">
+        <div class="arc-c__k">Action &amp; Perception · GaussVLA &amp; Pose Posterior</div>
+        <h4>3D Geometry Against Viewpoint Fragility</h4>
+        <p>Two of GR00T 2's sharpest failures are purely geometric: UMI → YAM collapses 60%→0% without virtual-pinhole camera alignment (Tab. 16), and MolmoSpaces drops to <b>20.3% on Pick-v2 RandCam</b> (Tab. 32). Explicit 3D Gaussian spatial tokens (<em>GaussVLA</em>) and residual pose posteriors directly target this camera-geometry Achilles' heel.</p>
+      </div>
+      <div class="arc-c">
+        <div class="arc-c__k">Benchmarks · PLUMB-Bench &amp; What Matters</div>
+        <h4>Calibrated Digital Twins &amp; Data Exchange Rates</h4>
+        <p>GR00T 2's SimFoundry dual-collider twins (r = 0.93 against real GearArena Elo) and V2D human-to-sim pipeline validate physically verified benchmarking (<em>PLUMB-Bench</em>) while leaving open the exact exchange rate between human video, UMI, sim, and real robot hours (<em>What Matters</em> &amp; <code>v2d-pipeline-break</code>).</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="jump" style="margin-top:.8rem">
+        <a class="primary" href="/research-ideas/#idea-gr00t2-affordance-steering">Idea 1: 6D affordance steering for WAMs →</a>
+        <a href="/research-ideas/#idea-gr00t2-video-token-resolution-budget">Idea 2: Task-adaptive WAM video-token budgets →</a>
+        <a href="/research-ideas/#idea-video-for-policy-wam">Related: Does imagined video help?</a>
+        <a href="/research-ideas/#idea-agentic-loop-reliability">Related: Agentic loop reliability</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFS & EQUATIONS --------------------------------------------------- -->
+  <section id="refs">
+    <div class="sec-head"><span class="num">13</span><h2>Complete 21-equation index, sources, and BibTeX</h2></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Eqs.</th><th>Page</th><th>Topic</th><th>Governing Expression</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Eqs. 1–3</td><td class="mono">p. 52</td><td>DexUMI Joint-Space ACP Compliance</td><td class="eq">τ<sub>t</sub> = B<sup>⊤</sup>∑J<sub>i</sub>(q)<sup>⊤</sup>f<sub>i,t</sub> · K<sub>eff</sub> = s<sub>acp</sub>k<sub>p</sub> (1.0→0.3) · a<sub>t</sub> = q<sub>t</sub> + clip(K<sub>eff</sub><sup>−1</sup>τ<sub>t</sub>, ±1 rad)</td></tr>
+          <tr><td class="mono">Eqs. 4–8</td><td class="mono">pp. 68–70</td><td>GearArena Bradley-Terry Elo &amp; Bootstrap</td><td class="eq">P(i&gt;j)=p<sub>i</sub>/(p<sub>i</sub>+p<sub>j</sub>) · Elo=1500+400 log<sub>10</sub>(p<sub>i</sub>/p̄) · per-pair task weight w<sub>m</sub> · 500 task resamples</td></tr>
+          <tr><td class="mono">Eq. 9</td><td class="mono">p. 84</td><td>DexUMI WAM-Native Inpainting</td><td class="eq">x̃ = x + (G<sub>σ=6px</sub> * m) ⊙ (c(x) − x), shared HSV/luma corruption across frames &amp; views</td></tr>
+          <tr><td class="mono">Eqs. 10–11</td><td class="mono">pp. 85–86</td><td>CPS Action-Only Stochastic Denoising</td><td class="eq">μ = (1−σ<sub>k+1</sub>)â<sub>data</sub> + σ<sub>k+1</sub>cos(ηπ/2)ε̂ · s<sub>k</sub> = clip(σ<sub>k+1</sub>sin(ηπ/2), s<sub>min</sub>, s<sub>max</sub>)</td></tr>
+          <tr><td class="mono">Eqs. 12–14</td><td class="mono">pp. 86–87</td><td>Persistent Context-EMA GRPO Advantage</td><td class="eq">b<sub>g,i</sub> = (h<sub>g</sub>m<sub>g</sub> + ∑<sub>j≠i</sub>R<sub>g,j</sub>)/(h<sub>g</sub>+N<sub>g</sub>−1), h=2 · Â = cA/T · m<sub>g</sub> ← 0.25μ<sub>g</sub> + 0.75m<sub>g</sub></td></tr>
+          <tr><td class="mono">Eqs. 15–16</td><td class="mono">p. 87</td><td>Joint-Pass GRPO Surrogate &amp; Self-Imitation</td><td class="eq">J(θ) clipped ratio on joint k∈{0,2} · L<sub>SI</sub> = λ<sub>v</sub>L<sub>video</sub> + λ<sub>a</sub>L<sub>action</sub> on D<sub>succ</sub> from SFT init</td></tr>
+          <tr><td class="mono">Eqs. 17–18</td><td class="mono">p. 88</td><td>Residual RL Offset &amp; HIL-SERL Actor</td><td class="eq">o<sub>j+1</sub> = clip(o<sub>j</sub> + γδa<sub>j</sub>, −B, B) · SAC Q-loss + λ<sub>0</sub>‖μ‖² + λ<sub>bc</sub>‖μ−a‖² on D<sup>+</sup></td></tr>
+          <tr><td class="mono">Eqs. 19–20</td><td class="mono">pp. 94–95</td><td>DreamDojo Latent Carryover &amp; Noise Hardening</td><td class="eq">C<sub>r+1</sub> = Tail<sub>2</sub>([C<sub>r</sub>, F<sub>r</sub>]) · C̃ = (1−σ)C + σε, σ ∈ {0, 0.0245, 0.048, 0.0925}</td></tr>
+          <tr><td class="mono">Eq. 21</td><td class="mono">p. 122</td><td>Sim-vs-Real Binomial Noise Ceiling</td><td class="eq">x̃<sub>c</sub>, ỹ<sub>c</sub> = (1/T<sub>c</sub>)∑Bin(n<sub>ct</sub>, p̂<sub>ct</sub>)/n<sub>ct</sub>; ceiling = median corr(x̃, ỹ) over 1,000 reps</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <h3>Primary sources &amp; companion links</h3>
+      <ul>
+        <li>NVIDIA GEAR, <a href="https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf" target="_blank" rel="noopener">GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation</a> (Whitepaper, Dec 2026, 136 pp.).</li>
+        <li>Project page &amp; interactive videos: <a href="https://research.nvidia.com/labs/gear/gr00t-2/" target="_blank" rel="noopener">research.nvidia.com/labs/gear/gr00t-2/</a>.</li>
+        <li>Open human dataset: <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K" target="_blank" rel="noopener">PhysicalAI-Human-1M-100K</a> &amp; <a href="https://huggingface.co/spaces/nvidia/PhysicalAI-Human-1M-Explorer" target="_blank" rel="noopener">Dataset Explorer</a>.</li>
+        <li>Open hardware prototypes (GEAR UMI, DexUMI, Neck): <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/" target="_blank" rel="noopener">research.nvidia.com/labs/gear/hardware-prototypes/</a>.</li>
+        <li>Key building blocks cited in whitepaper: Cosmos-Predict2.5 (arXiv 2511.00062), Wan 2.1/2.2 (2503.20314), Cosmos-Reason1 (2503.15558), SONIC (Science Robotics 2026), DreamDojo (2602.06949), Flora (2610.31779), ASPIRE (2607.00272), CHORD (2607.00033), SimFoundry (2606.28276), CPS (2509.05952), Training-time RTC (2512.05964), Lance (2504.15247).</li>
+        <li>Sibling deep dives on this site: <a href="/notes/cosmos3/">Cosmos 3 Teardown</a>, <a href="/notes/v-jepa/">V-JEPA 2 &amp; H-JEPA Lecture</a>, <a href="/notes/language-eats-robotics/">Language Will Eat Robotics</a>, <a href="/notes/atlas/">World Labs Atlas</a>.</li>
+      </ul>
+      <pre class="bib">@techreport{nvidia2026gr00t2,
+  title       = &#123;{GR00T 2}: Scaling Robot Foundation Models for
+                 Generalization, Dexterity, and Adaptation},
+  author      = &#123;{NVIDIA et al.}&#125;,
+  institution = {NVIDIA},
+  type        = {Whitepaper},
+  year        = {2026},
+  url         = {https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf}
+}</pre>
+    </div>
+  </section>

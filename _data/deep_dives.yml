@@ -25,6 +25,84 @@
 # ==========================================================================
 
 dives:
+  - id: nvidia-gr00t-2
+    title: NVIDIA GR00T 2
+    subtitle: One 2B joint video–action diffusion transformer across parallel grippers, 22-DoF dexterous hands,
+      and humanoids — taken apart from page 1 to page 136
+    kicker: 'World-action models · 16 Dec 2026'
+    read: 65 min
+    summary: >-
+      GR00T 2 builds a 2B world-action model on Cosmos-Predict2.5-2B, pretrains it on 402,730 h of Human-1M
+      egocentric video, 10,184 h of handheld UMI-10K, and 23,508 h of robot teleoperation across 1,024 GB300 GPUs,
+      and pairs it with a 4× more token-efficient Lightning variant (Wan 2.2 VAE) running onboard a Unitree G1 in
+      124 ms. This teardown walks all 136 pages (main paper plus Appendices A–K): architecture and three-stage
+      curriculum, Human-1M scaling, four zero-teleop X-Adaptability pipelines and UMIverse hardware, CPS plus
+      persistent-EMA GRPO discovered by 35 days of AutoRL, DreamDojo neural-simulation RL, MCP and visual-steering
+      agentic control, SONIC humanoid loco-manipulation, noisy-prefix RTC, GearArena Bradley-Terry math, dual-collider
+      digital twins, and LanceDS — with 29 official whitepaper figures, a 20-benchmark audit board, and a
+      fourteen-step 3D and interactive-lab tour.
+    verdict: >-
+      The core systems achievements are real and substantial: joint video–action pretraining plus human-video scaling
+      unlocks long-horizon 22-DoF dexterity (68.6% vs. 0.0–0.7% for π0.5 and GR00T 1.7) and zero-teleop
+      cross-embodiment transfer (cleanest proof: DexUMI → Sharpa at 35–70% vs. 0–15% target-only, where neither
+      checkpoint ever saw DexUMI). Persistent-EMA GRPO, self-imitation, and MCP/CaP agentic recovery push contact-rich
+      insertions and cluttered assemblies to 88–98%, and Newton/MuJoCo Warp digital twins track real GearArena Elo at
+      r = 0.93. The evidence still leaves important caveats: no matched video-loss-off ablation exists; Dexter-50's
+      95% 5-shot headline filters for tasks reaching ≥80% at 5-shot; Truck Assembly used easier start scenes (65% vs.
+      35% original); G1 OOD sim-to-real superiority (63.3% vs. 40.0%) is Fisher p ≈ 0.12 at n = 30; RoboDojo's #1
+      agentic score (75.8%) ran on 1 of 3 layout banks; DreamDojo RL regresses −19.8 pp on Pick glasses; and visual
+      steering spends 32–38% of each episode waiting on GPT-6 Astra while 2D pixels fail to convey grasp or action
+      strategy.
+    highlights:
+      - >-
+        GR00T 2 vs. Lightning exposes an embodiment-dependent resolution cliff: cutting spatial video tokens 4×
+        (280 → 70 per latent frame per view via Wan 2.2) costs only −6.7 pp on parallel-gripper YAM (71.7% → 65.0%)
+        but halves 22-DoF Sharpa dexterity (68.6% → 34.3%).
+      - >-
+        X-Adaptability splits appearance from geometry: co-training flips imagined arms from human/UMI to YAM
+        automatically, whereas dropping virtual-pinhole wrist-camera alignment crashes UMI → YAM long-horizon success
+        from 60%/50% straight to 0%/0% (Table 16).
+      - >-
+        AutoRL ran 35 days of autonomous experimentation (+10.0 pp across 8 discoveries), culminating in persistent
+        per-context EMA baselines (h = 2, α = 0.25) that keep GRPO gradients alive on uniform-outcome groups;
+        rewinding to SFT and self-imitating winning rollouts then lifts Finger Placement from 72% to 98%.
+      - >-
+        Visual steering with auto-extracted magenta/cyan grasp-release marks raises YAM what-and-where accuracy from
+        40% to 92% and trash sorting from 0/20 to 17/20, but Action (72.2%) and Grasp (55.6%) lag and GPT-6 Astra
+        adds 5.5–7.5 s per turn (32–38% robot idle time).
+      - >-
+        LanceDS eliminates 28×–60× step-table I/O amplification by bypassing filesystem readahead, packing 94.5% of
+        32,768-token rows with 0.37 ms mean exposed wait across 1,024 GB300 GPUs (0.049% of step time).
+    page: /notes/gr00t2/
+    tags:
+      - world-action models
+      - GR00T 2
+      - X-Adaptability
+      - Human-1M
+      - UMIverse
+      - GRPO
+      - DreamDojo
+      - agentic robotics
+      - visual steering
+      - humanoid
+      - SONIC
+      - GearArena
+      - evaluation
+    source:
+      label: 'GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation (NVIDIA Whitepaper, 136 pp.)'
+      url: https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf
+      date: Dec 2026
+    links:
+      - label: Project page & interactive demos
+        url: https://research.nvidia.com/labs/gear/gr00t-2/
+      - label: 'Dataset: PhysicalAI-Human-1M-100K'
+        url: https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K
+      - label: Human-1M Dataset Explorer
+        url: https://huggingface.co/spaces/nvidia/PhysicalAI-Human-1M-Explorer
+      - label: 'Open Hardware: GEAR UMI, DexUMI & Neck'
+        url: https://research.nvidia.com/labs/gear/hardware-prototypes/
+    idea: gr00t2-affordance-steering
+
   - id: vizuara-world-models-vla
     title: World Models and VLA, a Research Companion
     subtitle: "Vizuara's two lecture series, Build a World Model from Scratch and the VLA and World Models for

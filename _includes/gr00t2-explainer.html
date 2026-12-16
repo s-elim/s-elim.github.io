@@ -1,0 +1,111 @@
+{%- comment -%}
+  GR00T 2 Teardown - the interactive explainer.
+
+  Same contract as the Cosmos 3, Atlas and V-JEPA explainers: _pages/gr00t2.html
+  wraps this in a standalone document at /notes/gr00t2/, and the identical body
+  can be assembled as a standalone artifact by scripts/build_dive_artifacts.py.
+  Shared look comes from dive-styles.html; page-specific pieces live in
+  gr00t2-style.html; prose and tour live in modular part files below.
+  No Liquid outside comments and static {% include ... %} directives.
+  Three.js r128 is the only external script, loaded from cdnjs.
+
+  Provenance tags on this page, filterable at the top:
+    data-ev="rep"   [Whitepaper]     main paper §§1-5 (teal)
+    data-ev="app"   [Appendix/Table] appendices A-K, 35 tables, 21 eqs (blue)
+    data-ev="web"   [Project Page]   NVIDIA GEAR project page & scripts (sage)
+    data-ev="inf"   [Inference]      derived analysis, analogies, arithmetic (amber)
+    data-ev="gap"   [Caveat/Gap]     selection bias, p-values, undisclosed items (red)
+{%- endcomment -%}
+{% include dive-styles.html %}
+{% include gr00t2-style.html %}
+
+<div class="wrap" id="g2">
+
+  <header class="head">
+    <div class="plate">Teardown · World-action models · 2026-12-16</div>
+    <h1>GR00T 2, taken apart</h1>
+    <p class="lede">
+      NVIDIA GEAR's GR00T 2 packs a joint multi-view video-and-action diffusion transformer into 2 billion parameters,
+      pretrains it on 402,730 hours of egocentric human video, 10,184 hours of handheld UMI, and 23,508 hours of robot
+      teleoperation, and pushes it into dexterous hands, humanoids, real-world RL, neural simulation, and agentic visual
+      steering. This page dissects all 136 pages from start to bottom, pairs every mechanism with an analogy and its
+      exact equation, embeds the official whitepaper figures, audits every benchmark against its protocol, and ends in a
+      fourteen-step 3D and interactive-lab tour.
+    </p>
+    <div class="byline">
+      <span>Primary source: NVIDIA GEAR Whitepaper (Dec 2026 · 136 pp. · 71 figs · 35 tables · 21 eqs)</span>
+      <span>Companion: research.nvidia.com/labs/gear/gr00t-2 · Human-1M-100K open subset</span>
+      <span>Reading: 65 min · Interactive tour: 20 min</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi__v">2B DiT</div><div class="kpi__k">Cosmos-Predict2.5-2B</div><div class="kpi__s">Wan 2.1 (8×, 280 tok) · Lightning Wan 2.2 (16×, 70 tok)</div></div>
+      <div class="kpi"><div class="kpi__v">436.4k h</div><div class="kpi__k">Pretraining Mixture</div><div class="kpi__s">402.7k h Human-1M + 10.2k h UMI-10K + 23.5k h Teleop</div></div>
+      <div class="kpi"><div class="kpi__v">40 → 95%</div><div class="kpi__k">Dexter-50 Transfer</div><div class="kpi__s">0-shot → 5-shot LoRA (30 min, 1× RTX 5090; ≥80% filter)</div></div>
+      <div class="kpi"><div class="kpi__v">97–98%</div><div class="kpi__k">Agentic Assembly</div><div class="kpi__s">100 cluttered trials/toy (SFT+DAgger+MCP/CaP Agent)</div></div>
+      <div class="kpi"><div class="kpi__v">124 ms</div><div class="kpi__k">Onboard Humanoid</div><div class="kpi__s">Lightning on Jetson Thor → 1.6 s SONIC tokens at 1 Hz</div></div>
+      <div class="kpi"><div class="kpi__v">r = 0.93</div><div class="kpi__k">Sim-vs-Real Elo</div><div class="kpi__s">25 YAM tasks, 14 policies (95–99% of noise ceiling)</div></div>
+    </div>
+
+    <div class="jump">
+      <a class="primary" href="#tour">Open the 14-step tour</a>
+      <a href="#story">Story mode</a>
+      <a href="#s1-contrib">Innovations &amp; literature</a>
+      <a href="#s9-math">Math proofs &amp; logic</a>
+      <a href="#s10">Evaluation audit</a>
+      <a href="#s0">Caveats first</a>
+      <a href="#s12">Missing experiments &amp; my arc</a>
+      <a href="#refs">Equations &amp; BibTeX</a>
+    </div>
+
+    <nav class="toc-strip" aria-label="Sections from start to bottom">
+      <a href="#s0"><b>00</b> Caveats</a>
+      <a href="#s1"><b>01</b> WAM Thesis</a>
+      <a href="#s1-contrib"><b>01A</b> Innovations &amp; Lit</a>
+      <a href="#s2"><b>02</b> Architecture</a>
+      <a href="#s3"><b>03</b> Data &amp; Scaling</a>
+      <a href="#s4"><b>04</b> Fast-Adapt</a>
+      <a href="#s5"><b>05</b> X-Adapt &amp; UMIverse</a>
+      <a href="#s6"><b>06</b> RL &amp; Neural Sim</a>
+      <a href="#s7"><b>07</b> Agentic &amp; Steering</a>
+      <a href="#s8"><b>08</b> Humanoid &amp; Latency</a>
+      <a href="#s9"><b>09</b> Arena, Sim &amp; Infra</a>
+      <a href="#s9-math"><b>09B</b> Math &amp; Proofs</a>
+      <a href="#s10"><b>10</b> Audit &amp; Glossary</a>
+      <a href="#tour"><b>11</b> 14-Step Tour</a>
+      <a href="#s12"><b>12</b> Open Problems &amp; Arc</a>
+    </nav>
+
+    <div class="filter" id="g2-filter">
+      <span class="filter__label">Provenance</span>
+      <label class="sw sw--rep"><input type="checkbox" data-evf="rep" checked><span class="sw__dot"></span> Whitepaper</label>
+      <label class="sw sw--app"><input type="checkbox" data-evf="app" checked><span class="sw__dot"></span> Appendix/Table</label>
+      <label class="sw sw--web"><input type="checkbox" data-evf="web" checked><span class="sw__dot"></span> Project Page</label>
+      <label class="sw sw--inf"><input type="checkbox" data-evf="inf" checked><span class="sw__dot"></span> Inference/Analogy</label>
+      <label class="sw sw--gap"><input type="checkbox" data-evf="gap" checked><span class="sw__dot"></span> Caveat/Gap</label>
+      <span class="filter__note" id="g2-filter-note">All shown</span>
+    </div>
+  </header>
+
+{% include gr00t2-part-1.html %}
+{% include gr00t2-part-2.html %}
+{% include gr00t2-part-3.html %}
+{% include gr00t2-tour.html %}
+{% include gr00t2-closing.html %}
+
+</div>
+
+<!-- Lightbox modal for zooming any official whitepaper figure -->
+<div class="g2-lb" id="g2-lb" hidden role="dialog" aria-modal="true" aria-labelledby="g2-lb-title">
+  <div class="g2-lb__inner">
+    <div class="g2-lb__bar">
+      <span id="g2-lb-title">Figure</span>
+      <button type="button" class="g2-lb__close" id="g2-lb-close">Close (Esc)</button>
+    </div>
+    <div class="g2-lb__imgwrap"><img id="g2-lb-img" src="" alt=""></div>
+    <div class="g2-lb__cap" id="g2-lb-cap"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+{% include gr00t2-script.html %}

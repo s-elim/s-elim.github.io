@@ -1,0 +1,1150 @@
+<script>
+/* ==========================================================================
+   GR00T 2 Teardown — interactive runtime
+   Provenance filter, lightbox zoom, concept guide, 20-row evidence audit
+   board, functional world-model taxonomy SVG, 14-step tour (6 Three.js 3D
+   orbitable scenes + 8 interactive HiDPI canvas labs) & Story Mode.
+   Zero external dependencies beyond optional Three.js r128 (with 2D fallback).
+   ========================================================================== */
+(function () {
+  'use strict';
+  var doc = document;
+  var root = doc.getElementById('g2');
+  if (!root) return;
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function $(s, el) { return (el || doc).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); }
+  function css(name) { return getComputedStyle(doc.documentElement).getPropertyValue(name).trim() || '#0d7a72'; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function h(tag, attrs, html) {
+    var e = doc.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  /* ---- theme toggle in wrapper backbar --------------------------------- */
+  var themeBtn = $('#g2-theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var cur = doc.documentElement.getAttribute('data-theme');
+      var dark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = dark ? 'light' : 'dark';
+      doc.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      redraw2D();
+    });
+  }
+
+  /* ---- provenance filter ----------------------------------------------- */
+  var evBoxes = $$('#g2-filter input[data-evf]');
+  function applyFilter() {
+    var off = {};
+    evBoxes.forEach(function (b) { off[b.getAttribute('data-evf')] = !b.checked; });
+    $$('[data-ev]', root).forEach(function (n) { n.classList.toggle('is-muted', !!off[n.getAttribute('data-ev')]); });
+    var muted = evBoxes.filter(function (b) { return !b.checked; }).map(function (b) { return b.parentNode.textContent.trim(); });
+    var note = $('#g2-filter-note');
+    if (note) note.textContent = muted.length ? 'Muted: ' + muted.join(', ') : 'All shown';
+  }
+  evBoxes.forEach(function (b) { b.addEventListener('change', applyFilter); });
+
+  /* ---- lightbox zoom for official figures ------------------------------ */
+  var lb = $('#g2-lb'), lbImg = $('#g2-lb-img'), lbTitle = $('#g2-lb-title'), lbCap = $('#g2-lb-cap'), lbClose = $('#g2-lb-close');
+  function openLB(src, title, cap) {
+    if (!lb) return;
+    lbImg.src = src; lbImg.alt = title || '';
+    lbTitle.textContent = title || 'Official Figure';
+    lbCap.textContent = cap || '';
+    lb.hidden = false;
+  }
+  function closeLB() { if (lb) lb.hidden = true; }
+  $$('[data-zoom]', root).forEach(function (el) {
+    el.addEventListener('click', function () {
+      var card = el.closest('.fig-card');
+      var capEl = card ? $('.fig-card__cap', card) : null;
+      openLB(el.getAttribute('data-zoom'), el.getAttribute('data-title'), capEl ? capEl.textContent.trim() : '');
+    });
+  });
+  if (lbClose) lbClose.addEventListener('click', closeLB);
+  if (lb) lb.addEventListener('click', function (e) { if (e.target === lb) closeLB(); });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLB(); });
+
+  /* ---- concept guide (14 flip cards) ----------------------------------- */
+  var GLOSS = [
+    ['World-Action Model (WAM)', 'A single diffusion transformer that jointly denoises future multi-view video latents and future robot actions from past observations, state, and language.', 'p(o<sub>t+1:t+H</sub>, a<sub>t:t+H</sub> | o<sub>≤t</sub>, s<sub>t</sub>, l)', 'A film director who storyboards the next two seconds on all three cameras while pulling the puppet strings in sync.'],
+    ['GR00T 2 Lightning', 'Swaps Wan 2.1 (8× spatial → 280 tok/f/cam) for Wan 2.2 (16× spatial → 70 tok/f/cam), cutting video tokens 4× so the 2B DiT runs in 124 ms onboard Jetson Thor.', '224×320: 14×20=280 tok → 7×10=70 tok', 'Trading heavy surgical magnification loupes for lightweight wide-angle glasses — fast enough for walking, too coarse for tiny 22-DoF fingers.'],
+    ['X-Adaptability', 'Learning a new robot skill with zero target-robot teleop: human/UMI demos define the task, task-agnostic play data define the body, cross-embodiment pretraining binds them.', 'Task (human/UMI) + Body (play) → Robot skill', 'Studying grandmaster chess tapes for strategy while doing empty-board finger drills to learn your own hand.'],
+    ['Appearance vs. Geometry Split', 'Co-training absorbs visual appearance shifts automatically, but camera geometry (180° fisheye, 4.9 cm lens offset) must be aligned via virtual-pinhole reprojection.', '74–94 px error → 8–11 px; SR: 0% → 60%', 'A translator easily adapts to a regional accent, but cannot navigate using a warped, shifted map.'],
+    ['Joint-Space ACP Compliance', 'Projects 30-channel DexUMI fingertip forces into joint torques via hand Jacobians, linearly softening stiffness (1.0→0.3) and offsetting joint targets under contact.', 'τ = B<sup>⊤</sup>∑J<sup>⊤</sup>f · K<sub>eff</sub> = s<sub>acp</sub>k<sub>p</sub> (Eqs. 1–3)', 'Relaxing your wrist the instant a knife hits a cutting board so positional error becomes controlled pressure, not a crash.'],
+    ['WAM-Native Inpainting', 'Segments the green DexUMI exoskeleton via HSV + ±2f temporal vote and applies shared Gaussian-feathered (σ=6 px) color/luma corruption during training — replacing ProPainter.', 'x̃ = x + (G<sub>6</sub>*m) ⊙ (c(x) − x) (Eq. 9)', 'Dyeing a stunt actor\'s green suit random dark shades in every take so the director stops relying on suit color.'],
+    ['CPS Action-Only Exploration', 'Coefficients-Preserving Sampling injects calibrated Gaussian noise ONLY into executed action denoising while keeping video deterministic, yielding exact transition log-likelihoods.', 's<sub>k</sub> = clip(σ<sub>k+1</sub> sin(ηπ/2), s<sub>min</sub>, s<sub>max</sub>) (Eq. 11)', 'Adding a tiny calibrated hand tremor to discover better peg alignments while keeping your eyes steady on the target.'],
+    ['Persistent Context-EMA GRPO', 'Pools a per-context historical success EMA (m<sub>g</sub>, α=0.25) with weight h=2 into the leave-one-out baseline so all-pass or all-fail rollout groups keep nonzero gradient.', 'b<sub>g,i</sub> = (2m<sub>g</sub> + ∑<sub>j≠i</sub>R<sub>g,j</sub>)/(N<sub>g</sub> + 1) (Eq. 12)', 'A lab notebook that remembers your usual 70% pass rate so an 0-for-4 slump still delivers a crisp warning signal.'],
+    ['GRPO-Induced Self-Imitation', 'Collects all successful trajectories from the best GRPO run, rewinds back to the SFT checkpoint, and fine-tunes with original joint video–action flow matching (72%→98% Finger Placement).', 'L<sub>SI</sub>(θ) = λ<sub>v</sub>L<sub>v</sub> + λ<sub>a</sub>L<sub>a</sub> on D<sub>succ</sub> (Eq. 16)', 'Throwing away your messy practice notes and re-drilling exclusively from highlight reels of your cleanest takes.'],
+    ['DreamDojo Neural Simulation', 'A video world model adapted from ~300 robot rollouts that carries history in latent space (Eq. 19) with noise hardening (Eq. 20) to supply closed-loop Flow-SDE RL rollouts.', 'C<sub>r+1</sub> = Tail<sub>2</sub>([C<sub>r</sub>, F<sub>r</sub>]) · C̃ = (1−σ)C + σε', 'Practicing with a holographic sparring partner — huge real-world gains (+29 pp), until fragile glass geometry breaks the illusion.'],
+    ['WAM API & Visual Steering', 'Exposes GR00T 2 over MCP alongside CaP/SAM3/cuRobo tools, or lets GPT-6 Astra paint arm-colored grasp discs & release crosses directly onto camera views (what/where 40%→92%).', 'Magenta = Left · Cyan = Right · ○ grasp, + release', 'Handing the site foreman a two-color laser pointer instead of making them shout long paragraphs across a cluttered shop floor.'],
+    ['SONIC Whole-Body Latents', 'A 50 Hz learned whole-body humanoid controller sitting below 1 Hz GR00T 2 Lightning, translating compact 80-token motion chunks into dynamically balanced Unitree G1 joint targets.', 'S2 → Lightning (1 Hz) → SONIC (50 Hz) → PD (1 kHz)', 'Conscious brain decides where to walk and scoop; the cerebellum quietly keeps both feet from tipping over.'],
+    ['Noisy-Prefix RTC', 'Perturbs the committed action prefix with σ=0.1 Gaussian noise during a 5k-step fine-tune while feeding clean prefixes at inference, cutting cross-chunk jerk 69–87% without hurting SR.', '160 ms: 34.8% SR (−69% peak jerk) · 320 ms: −87% p95', 'Practicing relay baton passes with slightly shaky hands so you still watch the lane instead of blindly trusting the handoff.'],
+    ['GearArena & Dual Colliders', 'Blinded within-minute A/B matches fit via Bradley-Terry Elo with per-pair task normalization (Eq. 7) + SimFoundry twins pairing coarse convex hulls with fine SDF bolt threads (r=0.93).', 'P(i&gt;j)=p<sub>i</sub>/(p<sub>i</sub>+p<sub>j</sub>) · r = 0.93 (95–99% ceiling)', 'Running Swiss chess matches on identical boards five minutes apart, then validating them with crash-test dummies that include real screw threads.']
+  ];
+  (function buildGloss() {
+    var box = $('#g2-gloss');
+    if (!box) return;
+    GLOSS.forEach(function (g) {
+      var card = h('button', { type: 'button', class: 'gcard', 'aria-expanded': 'false' });
+      card.style.textAlign = 'left'; card.style.font = 'inherit'; card.style.color = 'inherit';
+      card.innerHTML = '<h4>' + g[0] + '</h4><p>' + g[1] + '</p><div class="formula" style="margin:.45rem 0 0;font-size:.76rem">' + g[2] +
+        '</div><div class="gcard__flip" hidden>' + g[3] + '</div><div class="gcard__cue">tap for the analogy</div>';
+      card.addEventListener('click', function () {
+        var f = $('.gcard__flip', card);
+        f.hidden = !f.hidden;
+        card.setAttribute('aria-expanded', String(!f.hidden));
+      });
+      box.appendChild(card);
+    });
+  })();
+
+  /* ---- 20-row evidence audit board ------------------------------------- */
+  var AXES = {
+    dex: 'dexterity & fast-adapt', xa: 'x-adapt (0-teleop)', rl: 'RL & neural sim',
+    ag: 'agentic & steering', hum: 'humanoid & speed', sim: 'sim & arena'
+  };
+  var FLAGS = {
+    sel: 'selection filter', sc: 'scene/protocol shift', nca: 'no video-off ablation',
+    ns: 'p>0.05 / small n', bk: 'partial bank / snapshot', nd: 'detail undisclosed',
+    wt: 'high S2 wait / cost', reg: 'task regression'
+  };
+  var ROWS = [
+    { n: 'Dexter-50 Few-Shot (Fig. 2, A.3)', ax: ['dex'], m: '50 tasks absent from Dexter data (in YAM/human); 0/1/5-shot rank-32 LoRA (30 min, 1×5090).',
+      c: '40% (0-shot) → 71% (1-shot) → 95% (5-shot); 37/50 at 100%', b: 'No external baseline run on Dexter-50',
+      p: 'Tasks were selected among those achieving ≥80% at 5-shot; excluded task count and trial count/task not disclosed.',
+      f: ['sel', 'nd'], cite: '§3.1, App. A.3', ok: '40/50 succeed ≥1× zero-shot' },
+    { n: 'YAM 6-Task Post-Training (Tab. 1a)', ax: ['dex'], m: '6 long-horizon assembly/insertion tasks (up to 24 stages), up to 20 trials/task.',
+      c: 'GR00T 2: 81.3 prog / 71.7% SR · Lightning: 77.9 / 65.0%', b: 'π0.5 12.5% · GR00T 1.7 8.3% · FastWAM 8.3% · MolmoAct2 7.5% · FLUX3 0%',
+      p: 'Massive margin over 5 baselines. Still no matched video-loss-off ablation on identical backbone.',
+      f: ['nca'], cite: 'Tab. 1a, p. 7', ok: '6 diverse tasks, 5 baselines' },
+    { n: 'Dexter 7-Task Post-Training (Tab. 1b)', ax: ['dex'], m: '7 long-horizon 22-DoF Sharpa hand tasks (chem lab, GB300 memory, truck, label).',
+      c: 'GR00T 2: 86.6 prog / 68.6% SR · Lightning: 62.0 / 34.3%', b: 'GR00T 1.7: 22.0 / 0.7% · π0.5: 21.3 / 0.0%',
+      p: 'Truck Assembly ran on revised easier starts for GR00T 2 (65% vs 35% / 7 of 20 on original starts). Lightning loses half of SR.',
+      f: ['sc', 'nca'], cite: 'Tab. 1b, p. 7', ok: 'Step-change in 22-DoF dexterity' },
+    { n: 'YAM V2 & Dexter Zero-Shot (Tabs. 2–3)', ax: ['dex'], m: '38 unseen YAM V2 tasks + 71 unseen Dexter tasks (3 trials/task, blinded success).',
+      c: 'YAM V2: 31.4 / 36.6 / 29.9% SR · Dexter 71: 72.9 prog / 49.8% SR', b: 'GR00T 1.7: 30.4 / 27.5 / 5.4% (YAM), 18.3% (Dex) · π0.5: 17.9 / 14.2 / 0% (YAM), 26.3% (Dex)',
+      p: 'MolmoAct2 cells are empty (–) in Tab. 2; YAM V2 trial counts vary across ongoing evals; GR00T 1.7 marked preliminary.',
+      f: ['nd', 'bk'], cite: 'App. A.2, pp. 40–41', ok: 'Blinded Dexter 71-task protocol' },
+    { n: 'Human-1M Video Scaling (Fig. 10, C.1.5)', ax: ['xa'], m: '0%, 1%, 10%, 100% of 84.4k h multi-view Human-1M; 72 Dexter tasks (864 real + 2,160 vid/model).',
+      c: 'Real SR: 18 → 27 → 28 → 41% (+23.1 pts, CI [13.4, 33.3]) · Prog: 50 → 70%', b: 'Internal scaling ablation (0% = Dexter-only)',
+      p: '0% skips the shared human-video pretraining stage; 1 training seed/scale; fixed sequential eval order 0%→100% (unblinded).',
+      f: ['sc'], cite: '§4.2.1, App. C.1.5', ok: '1%→10%→100% clean, +9 pts/10× video SR' },
+    { n: 'Human → Dexter 0-Teleop (App. B.1)', ax: ['xa'], m: '100 mocap-glove human demos/task + 1:1 play co-train; 20 real trials/task.',
+      c: '65% Filter · 30% Dropper · 10% Slide · 50% Conveyor Toss (+10 teleop → 95/70/50%)', b: 'GR00T 2 w/o cross-emb: 0/0/0/20% · GR00T 1.7: 0/0/0/5%',
+      p: 'Play-pool size & hyperparams undisclosed; ablation changes embodiments + human data + scale jointly.',
+      f: ['nd'], cite: 'App. B.1, Fig. 27', ok: 'Conveyor toss beats teleop capability' },
+    { n: 'UMI → YAM 0-Teleop (Tab. 4 & 16)', ax: ['xa'], m: '41–75 wild Gripper UMI demos + 0.6:0.4 YAM play + virtual pinhole warp.',
+      c: '60% Dumptruck · 50% NIST · 86% Conveyor (avg 65.3% SR)', b: 'GR00T 1.7: 0/0/28% · π0.5 & LingBot-VA: 0/0/0%',
+      p: 'No warp collapses long-horizon SR to 0%/0%; w/o UMI-10K checkpoint is an earlier dev model (not single-variable).',
+      f: ['sc'], cite: 'App. B.2, E.3', ok: 'Crisp geometry-vs-appearance ablation' },
+    { n: 'DexUMI → XHAND & Sharpa (Tab. 5, Fig. 31)', ax: ['xa'], m: 'DexUMI demos alone on XHAND (ACP force) + retargeted cross-hand to 22-DoF Sharpa.',
+      c: 'XHAND: 60% Banana · 80% Granola · 75% Match · Sharpa: 55/35/60/70%', b: 'GR00T 1.7 & π0.5: 0% all · Sharpa w/o cross-emb: 5/0/0/15%',
+      p: 'No ACP-off ablation on XHAND; demo count per XHAND task undisclosed. Sharpa ablation is the cleanest proof (neither saw DexUMI).',
+      f: ['nd'], cite: 'App. B.3–B.4', ok: 'Cleanest cross-embodiment control' },
+    { n: '1-Video Human → Sim → Real (Tab. 6)', ax: ['xa'], m: 'V2D + CHORD + SAPG + 1.5k perturbed Isaac Lab eps → zero-shot real Sharpa (10 trials).',
+      c: 'Real: 9/10 Hammer · 8/10 Brush · 2/10 Handover (Sim: 20/19/13 of 20)', b: 'GR00T 1.7 & π0.5: 0/10 on all 3 real tasks',
+      p: 'Assumes supplied 3D object mesh; Handover Flask fails 8/10 in real due to observation/inference latency.',
+      f: ['ns', 'reg'], cite: 'App. B.5, Tab. 6', ok: 'Zero real robot data' },
+    { n: 'Real-World Contact-Rich RL (Fig. 5, F.4)', ax: ['rl'], m: '4 precision insertion tasks, 50 real trials/bar, 95% Wilson CIs.',
+      c: 'Self-imitation: 88% Pipe · 98% Finger · 94% Cable · 96% Charger (GRPO: 86/72/92/94%)', b: 'SFT: 66/58/76/40% · Residual RL: 76/84/82/70%',
+      p: 'GRPO vs SFT Fisher test n.s. on Cable & Finger at n=50; training rollout hours & Residual RL human interventions undisclosed.',
+      f: ['nd', 'ns'], cite: '§3.3, App. F.4', ok: '50 trials/bar + 95% Wilson CIs' },
+    { n: 'DreamDojo Neural Sim RL (Figs. 51–53)', ax: ['rl'], m: 'Flow-SDE RL inside adapted DreamDojo; eval outside world model (5k RoboLab + 240 real).',
+      c: 'RoboLab 10-task: 51.3→70.9% · Real 4-task: 42.5→71.7% · 9-instr sort: 51.2→70.4%', b: 'SFT GR00T 2 baseline',
+      p: 'Pick glasses regresses 29.6%→9.8% (−19.8 pp, unexplained); still needs ~300 physical rollouts/task to adapt world model.',
+      f: ['reg', 'nd'], cite: '§4.5.3, App. F.5', ok: '500 eps/task native eval' },
+    { n: 'Cluttered Assembly & Multi-Insert (Fig. 7)', ax: ['ag'], m: '100 randomly dumped trials/toy (5–14 min) + 20 5× cable/charger chains.',
+      c: 'Plane 98 · Tractor 97 · Hot Wheels 97 (/100) · Cables 19/20 · Chargers 20/20', b: 'SFT: 69/51/23 · +DAgger: 84/71/78 · SFT+Agent: 12/20 & 2/20',
+      p: 'S2 LLM identity, latency & cost undisclosed in G.1; 3/8 assembly failures were visual verifier false-passes on half-driven screws.',
+      f: ['nd'], cite: '§3.4, App. G.1', ok: '300 continuous cluttered trials + full autopsy' },
+    { n: 'Visual Steering WAM API (Tabs. 21–23)', ax: ['ag'], m: 'GPT-6 Astra + magenta/cyan grasp/release marks on YAM (144+30) & Dexter (64+20).',
+      c: 'YAM short 83.3% (what/where 92%), trash 17/20 · Dexter short 70.3%, trash 9/20', b: 'Base: 41.7%, 0/20 (YAM) · +Agent Lang: 55.6%, 0/20 (YAM)',
+      p: '32–38% of episode spent waiting on Astra (5.5–7.5 s/turn, $0.14–$0.35/ep); Grasp (55.6%) & Action (72.2%) lag; unseen scenes untested.',
+      f: ['wt', 'sc'], cite: 'App. G.2, Tabs. 21–23', ok: 'Counterfactual pairs 16.7→79.2%' },
+    { n: 'Unitree G1 Loco-Manipulation (Tab. 24)', ax: ['hum'], m: '4 real whole-body tasks (30–48 strict binary trials) onboard Jetson Thor (124 ms) + SONIC.',
+      c: 'Popcorn 100% (48/48) · Table 93.3% · Ground 83.3% · Spill 46.7% (avg 80.8%)', b: 'GR00T 1.7: 62.5% · DP: 18.5% · π0.5: 7.5%',
+      p: 'Spill clean-up (foot-wipe + kneel) remains hard (46.7% vs 43.3% GR00T 1.7); flat objects missed by grippers.',
+      f: ['ns'], cite: 'App. H.2, Tab. 24', ok: 'Onboard real-time, strict binary scoring' },
+    { n: 'G1 WAM vs. VLA Sim2Real (Tab. 25)', ax: ['hum', 'sim'], m: 'Real vs. Real + 250k CMA-ES SONIC sim episodes; 30 trials/cell ID & OOD.',
+      c: 'Lightning OOD: 6.7% → 63.3% (19/30) · ID: 73.3% → 83.3%', b: 'GR00T 1.7 OOD: 6.7→40.0% (12/30) · π0.5 ID drops 40→16.7%',
+      p: 'Authors note 19/30 vs 12/30 gives two-sided Fisher exact p ≈ 0.12 — suggestive rather than statistically conclusive.',
+      f: ['ns'], cite: 'App. H.3, Tab. 25', ok: 'Honest p-value reported' },
+    { n: 'Noisy-Prefix RTC & Phase Speedup (Tabs. 27–28)', ax: ['hum'], m: '1,200 RoboDojo eps at 160/320 ms delay + 3 Dexter tasks with phase retiming.',
+      c: '160 ms: 34.75% (−69% peak jerk) · 320 ms: 21.42% (−87% p95) · Time −15% to −26%', b: 'Naive async: 32.83 / 15.00% · Clean RTC: 30.67 / 21.42%',
+      p: 'Physical sim joint states at 320 ms show +13.4% peak jerk; Tab. 28 trial counts & speed multipliers undisclosed.',
+      f: ['nd'], cite: 'App. I.2–I.3', ok: '1,200 matched layouts' },
+    { n: 'GearArena Blinded A/B (Tabs. 11–13)', ax: ['sim'], m: '16,044 YAM rollouts, 11,767 matches, BT Elo + 500 task-clustered bootstrap resamples.',
+      c: '+236 Elo vs π0.5 (80% win) · +95 Elo vs GR00T 1.7 (63% win) · +206 Elo Jul→Nov', b: 'Lightning statistically tied with GR00T 2 on YAM V2 (−14 Elo, CI [−58, +28])',
+      p: '30–35% ties; median 95% CI width 93 Elo (38 independent tasks); 1 campaign withheld (unblinded); 4 paused at snapshot.',
+      f: ['bk'], cite: '§4.3, App. D', ok: 'Blinded within-minute A/B' },
+    { n: 'Real-to-Sim Proxy Correlation (Fig. 18, J.2)', ax: ['sim'], m: '14 YAM checkpoints × 25 digital twins + 5 DROID checkpoints × 10 twins, zero-shot in sim.',
+      c: 'YAM: r = 0.93 prog, 0.92 SR, 0.93 Elo (95–99% ceiling) · DROID: r = 0.98 / 0.95 / 0.97', b: 'Theoretical binomial noise ceiling (Eq. 21)',
+      p: 'Not yet validated for contact-rich assembly, RL policies that exploit sim bugs, or cross-recipe comparisons (§5).',
+      f: ['sc'], cite: '§4.5.2, App. J.2', ok: '95–99% of theoretical noise ceiling' },
+    { n: 'RoboCasa365 & RoboDojo (Tabs. 18, 29–30)', ax: ['sim', 'ag'], m: 'Public sim leaderboards (Nov 6, 2026); SFT policy & SFT+RL+Agent.',
+      c: 'RC365: 67.2% SFT (#1) / 88.0% Agent (#1) · RD: 35.5% SFT (#1) / 75.8%* Agent (#1)', b: 'RC365: Awomo-0.5I 64.4%, HexaShell 85.6% · RD: WALL-OSS 35.0%, Q0-Preview 68.9%',
+      p: 'RoboDojo agentic entry evaluated on 1 of 3 official layout banks; S2 recovery succeeds only 24.3% on RD (Tab. 19).',
+      f: ['bk'], cite: 'App. G.1, J.3', ok: 'Official 3-bank SFT #1 on both' },
+    { n: 'RoboLab, MolmoSpaces & G1 Factory (Tabs. 31–33)', ax: ['sim'], m: 'Zero-shot real-DROID→sim (RoboLab 1.2k, MolmoSpaces 8.9k) + G1 Factory (900 eps).',
+      c: 'RoboLab 47.4% (#3) · MolmoSpaces 45.12% (#2) · G1 Factory 84.7% (9/9 wins)', b: 'Lakeside 51.0% (RLab) · ZoeInside 49.5% & Cosmos3 39.0% (Molmo) · GR00T 1.7 69.4% (G1)',
+      p: 'MolmoSpaces Pick-v2 RandCam drops to 20.3% (vs 45.5% ZoeInside), exposing camera-viewpoint sensitivity.',
+      f: ['bk', 'reg'], cite: 'App. J.3, pp. 125–127', ok: 'Beats Cosmos 3 on both RoboLab & MolmoSpaces' }
+  ];
+  (function renderBoard() {
+    var box = $('#g2-board');
+    if (!box) return;
+    var st = { ax: {}, fl: {} };
+    var filters = h('div', { class: 'board__filters' });
+    var g1 = h('div', { class: 'grp' }, '<span>Axis</span>');
+    var g2 = h('div', { class: 'grp' }, '<span>Flag</span>');
+    Object.keys(AXES).forEach(function (k) {
+      var b = h('button', { type: 'button', class: 'chip', 'aria-pressed': 'false' }, esc(AXES[k]));
+      b.addEventListener('click', function () { st.ax[k] = !st.ax[k]; b.setAttribute('aria-pressed', String(!!st.ax[k])); draw(); });
+      g1.appendChild(b);
+    });
+    Object.keys(FLAGS).forEach(function (k) {
+      var b = h('button', { type: 'button', class: 'chip', 'aria-pressed': 'false' }, esc(FLAGS[k]));
+      b.addEventListener('click', function () { st.fl[k] = !st.fl[k]; b.setAttribute('aria-pressed', String(!!st.fl[k])); draw(); });
+      g2.appendChild(b);
+    });
+    var cnt = h('span', { class: 'mini', 'aria-live': 'polite' });
+    filters.appendChild(g1); filters.appendChild(g2); filters.appendChild(cnt);
+    var wrap = h('div', { class: 'tablewrap' });
+    var tbl = h('table');
+    tbl.innerHTML = '<thead><tr><th>Benchmark</th><th>Protocol</th><th>GR00T 2</th><th>Best Baseline</th><th>Audit &amp; Flags</th></tr></thead><tbody></tbody>';
+    wrap.appendChild(tbl);
+    box.appendChild(filters); box.appendChild(wrap);
+    var tb = $('tbody', tbl);
+    function draw() {
+      var axOn = Object.keys(st.ax).filter(function (k) { return st.ax[k]; });
+      var flOn = Object.keys(st.fl).filter(function (k) { return st.fl[k]; });
+      var rows = ROWS.filter(function (r) {
+        var okA = !axOn.length || axOn.some(function (a) { return r.ax.indexOf(a) >= 0; });
+        var okF = !flOn.length || flOn.some(function (f) { return r.f.indexOf(f) >= 0; });
+        return okA && okF;
+      });
+      cnt.textContent = rows.length + ' of ' + ROWS.length + ' benchmarks shown';
+      tb.innerHTML = rows.map(function (r) {
+        var fls = r.f.map(function (k) { return '<span class="flag">' + esc(FLAGS[k]) + '</span>'; }).join('') +
+          (r.ok ? '<span class="flag flag--ok">' + esc(r.ok) + '</span>' : '');
+        var axs = r.ax.map(function (k) { return '<span class="axis">' + esc(AXES[k]) + '</span>'; }).join(' · ');
+        return '<tr><td><b>' + esc(r.n) + '</b><br>' + axs + '<br><span class="mini">' + esc(r.cite) + '</span></td>' +
+          '<td>' + esc(r.m) + '</td><td class="mono">' + esc(r.c) + '</td><td class="mono">' + esc(r.b) + '</td>' +
+          '<td>' + esc(r.p) + '<br>' + fls + '</td></tr>';
+      }).join('');
+    }
+    draw();
+  })();
+
+  /* ---- functional world-model taxonomy SVG ----------------------------- */
+  (function renderTaxo() {
+    var box = $('#g2-taxo');
+    if (!box) return;
+    var pts = [
+      { id: 'g2', name: 'GR00T 2 (2B)', x: 82, y: 74, col: '#0d7a72', r: 9,
+        why: 'GR00T 2 (2B WAM): strongest closed-loop manipulation, X-Adaptability, RL post-training, and agentic steerability — predicts low-res 224×320 multi-view video purely to ground actions, not 720p cinema.' },
+      { id: 'g2l', name: 'GR00T 2 Lightning', x: 88, y: 55, col: '#5a9200', r: 8,
+        why: 'GR00T 2 Lightning (2B + Wan 2.2 16×): trades 4× visual resolution for 124 ms onboard Jetson Thor control of Unitree G1 + SONIC; competitive on grippers, loses half of SR on 22-DoF hands.' },
+      { id: 'c3', name: 'Cosmos 3 (16B/64B)', x: 58, y: 88, col: '#2f64a8', r: 8,
+        why: 'Cosmos 3 (16B Nano / 64B Super): flagship high-res 720p audio-video generator + VLM reasoner + DROID policy (39.0% MolmoSpaces vs GR00T 2 45.1%), but slower and without RL/X-Adapt/agentic stack.' },
+      { id: 'vj', name: 'V-JEPA 2-AC / H-JEPA', x: 52, y: 36, col: '#7b4ea8', r: 7,
+        why: 'V-JEPA 2-AC & H-JEPA: pixel-free abstract latent dynamics planned via CEM. Avoids pixel waste, but real-robot evidence stays limited to short-horizon Franka pick-and-place at 16 s/action.' },
+      { id: 'pi', name: 'π0.5 / GR00T 1.7 (VLAs)', x: 64, y: 16, col: '#d55e00', r: 7,
+        why: 'VLAs (π0.5, GR00T 1.7): direct vision-language-to-action policies with no forward world model. Fast, but collapse on long-horizon 22-DoF dexterity and zero-teleop X-Adaptability.' },
+      { id: 'at', name: 'World Labs Atlas', x: 18, y: 90, col: '#a35b07', r: 7,
+        why: 'World Labs Atlas: high-fidelity 3D/4D spatial renderer and Gaussian splat world generator with native camera pose control, but no robot action input or closed-loop dynamics control.' }
+    ];
+    var svg = '<svg viewBox="0 0 720 300" role="img" aria-label="Functional map of world and action models">' +
+      '<rect x="58" y="18" width="636" height="232" rx="8" fill="none" stroke="var(--line-strong)"/>' +
+      '<line x1="376" y1="18" x2="376" y2="250" stroke="var(--line)" stroke-dasharray="4 4"/>' +
+      '<line x1="58" y1="134" x2="694" y2="134" stroke="var(--line)" stroke-dasharray="4 4"/>' +
+      '<text x="376" y="282" text-anchor="middle" fill="var(--ink-2)" font-family="var(--mono)" font-size="11">Closed-Loop Action, RL &amp; Agentic Control Capability →</text>' +
+      '<text x="18" y="134" text-anchor="middle" fill="var(--ink-2)" font-family="var(--mono)" font-size="11" transform="rotate(-90 18 134)">Visual / Generative World Modeling →</text>' +
+      '<text x="72" y="36" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">Renderers / Simulators</text>' +
+      '<text x="680" y="36" text-anchor="end" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">World-Action Models (WAMs)</text>' +
+      '<text x="680" y="242" text-anchor="end" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">Direct Policies (VLAs)</text>';
+    pts.forEach(function (p) {
+      var cx = 58 + (p.x / 100) * 636, cy = 250 - (p.y / 100) * 232;
+      svg += '<g class="tx-pt" data-id="' + p.id + '" style="cursor:pointer" tabindex="0">' +
+        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + p.r + '" fill="' + p.col + '" stroke="var(--surface)" stroke-width="2.5"/>' +
+        '<text x="' + (cx + (p.x > 75 ? -12 : 12)).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="' + (p.x > 75 ? 'end' : 'start') + '" fill="var(--ink)" font-family="var(--mono)" font-size="11" font-weight="600">' + esc(p.name) + '</text></g>';
+    });
+    svg += '</svg><div class="taxo__why" id="g2-taxo-why">' + esc(pts[0].why) + '</div>';
+    box.innerHTML = svg;
+    $$('.tx-pt', box).forEach(function (g) {
+      var p = pts.filter(function (x) { return x.id === g.getAttribute('data-id'); })[0];
+      function show() { $('#g2-taxo-why', box).textContent = p.why; }
+      g.addEventListener('mouseenter', show);
+      g.addEventListener('click', show);
+      g.addEventListener('focus', show);
+    });
+  })();
+
+  /* ========================================================================
+     14-STEP INTERACTIVE TOUR ENGINE (3D Three.js + 2D HiDPI Canvas Labs)
+     ======================================================================== */
+  var tour = $('#g2-tour');
+  if (!tour) return;
+  var steps = $$('.step', tour);
+  var rail = $('#g2-rail');
+  var curStep = 1, playing = !reduced, speed = 1, storyOn = false, storyIdx = 0;
+  var active3D = null, rafId = 0, lastT = performance.now(), simT = 0;
+  var NAMES = [
+    'WAM vs VLA', 'Token Factory', 'Joint/Cached DiT', 'Human-1M Scale',
+    'X-Adapt Geom', 'DexUMI ACP', 'CPS & EMA-GRPO', 'AutoRL & SI',
+    'DreamDojo RL', 'Visual Steering', 'G1 + SONIC', 'Noisy RTC',
+    'GearArena Math', 'Full Stack'
+  ];
+  var STORY = [
+    { s: 1, t: 'Act 1 · Why predict the future?', p: 'Start with the core bet: instead of mapping pixels directly to torques, GR00T 2 denoises future multi-view video and robot actions inside one 2B DiT so human video and robot teleop share one physics engine.' },
+    { s: 4, t: 'Act 2 · Scale human experience first', p: '402,730 hours of Human-1M double zero-shot Dexter success (18%→41%) without adding a single extra robot episode, while Sharpa and Wuji hands are upweighted to 34.6% of robot samples.' },
+    { s: 5, t: 'Act 3 · Transfer without teleoperation', p: 'UMI → YAM and Human → Dexter factorize task intent from body schema. Co-training absorbs appearance, while virtual-pinhole camera warping closes the 74→8 px geometry gap.' },
+    { s: 7, t: 'Act 4 · Sharpen contact with RL', p: 'CPS adds action-only exploration noise; persistent context EMA (h=2) prevents flat-group zero gradients; self-imitation re-trains SFT on winning rollouts to hit 88–98% precision.' },
+    { s: 10, t: 'Act 5 · Let System 2 steer and recover', p: 'GPT-6 Astra paints magenta/cyan grasp and release marks (raising what-and-where to 92% and trash sorting to 17/20), while MCP + CaP pushes 300 cluttered assemblies to 97–98%.' },
+    { s: 11, t: 'Act 6 · Run onboard in real time', p: 'Wan 2.2 compression + TensorRT + FP8 + noisy-prefix RTC run GR00T 2 Lightning in 124 ms on Jetson Thor, feeding 1.6 s SONIC latent chunks to a walking Unitree G1 humanoid.' }
+  ];
+
+  /* build rail */
+  NAMES.forEach(function (nm, i) {
+    var b = h('button', { type: 'button', 'data-go': String(i + 1) }, '<span class="n">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + esc(nm));
+    b.addEventListener('click', function () { storyOn = false; updateStory(); goStep(i + 1); });
+    rail.appendChild(b);
+  });
+  var sb = h('button', { type: 'button', class: 'story', id: 'story' }, '▶ Story mode');
+  sb.addEventListener('click', function () { storyOn = true; storyIdx = 0; updateStory(); goStep(STORY[0].s); });
+  rail.appendChild(sb);
+  $$('a[href="#story"]').forEach(function (lnk) {
+    lnk.addEventListener('click', function (e) {
+      e.preventDefault();
+      storyOn = true; storyIdx = 0; updateStory(); goStep(STORY[0].s);
+      tour.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  var s14Btn = $('#g2-s14-story');
+  if (s14Btn) s14Btn.addEventListener('click', function () { storyOn = true; storyIdx = 0; updateStory(); goStep(STORY[0].s); });
+
+  function updateStory() {
+    var box = $('#g2-story-card');
+    if (!storyOn) { box.hidden = true; return; }
+    var item = STORY[storyIdx];
+    box.hidden = false;
+    box.innerHTML = '<div class="story"><div class="story__k">Story mode · ' + (storyIdx + 1) + ' of ' + STORY.length + ' · ' + esc(item.t) + '</div>' +
+      '<p>' + esc(item.p) + '</p><div class="ctl">' +
+      '<button type="button" class="btn" id="g2-st-prev"' + (storyIdx === 0 ? ' disabled' : '') + '>← Previous act</button>' +
+      '<button type="button" class="btn" id="g2-st-next">' + (storyIdx === STORY.length - 1 ? 'Finish story' : 'Next act →') + '</button>' +
+      '<button type="button" class="btn" id="g2-st-exit">Exit story</button></div></div>';
+    $('#g2-st-prev', box).addEventListener('click', function () { if (storyIdx > 0) { storyIdx--; updateStory(); goStep(STORY[storyIdx].s); } });
+    $('#g2-st-next', box).addEventListener('click', function () { if (storyIdx < STORY.length - 1) { storyIdx++; updateStory(); goStep(STORY[storyIdx].s); } else { storyOn = false; updateStory(); } });
+    $('#g2-st-exit', box).addEventListener('click', function () { storyOn = false; updateStory(); });
+  }
+
+  /* controls */
+  $('#g2-prev').addEventListener('click', function () { if (curStep > 1) goStep(curStep - 1); });
+  $('#g2-next').addEventListener('click', function () { if (curStep < steps.length) goStep(curStep + 1); });
+  $$('#g2-depth button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tour.setAttribute('data-depth', b.getAttribute('data-depth'));
+      $$('#g2-depth button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+  var playBtn = $('#g2-play');
+  playBtn.setAttribute('aria-pressed', String(playing));
+  playBtn.textContent = playing ? 'Pause' : 'Play';
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.setAttribute('aria-pressed', String(playing));
+    playBtn.textContent = playing ? 'Pause' : 'Play';
+  });
+  var spdIn = $('#g2-speed'), spdV = $('#g2-speed-v');
+  spdIn.addEventListener('input', function () { speed = parseFloat(spdIn.value) || 1; spdV.textContent = speed + '×'; });
+  tour.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' && curStep < steps.length) goStep(curStep + 1);
+    if (e.key === 'ArrowLeft' && curStep > 1) goStep(curStep - 1);
+  });
+
+  /* ---- Three.js lightweight scene builder with orbit + fallback -------- */
+  function make3D(stage, builder) {
+    stage.innerHTML = '';
+    if (!window.THREE) {
+      stage.innerHTML = '<div class="stage__msg">3D scene loading (or offline) — interactive controls and calculations remain active below.</div>';
+      return { update: function () {}, destroy: function () {} };
+    }
+    var T = window.THREE;
+    var w = stage.clientWidth || 640, hgt = stage.clientHeight || 380;
+    var renderer;
+    try {
+      renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    } catch (e) {
+      stage.innerHTML = '<div class="stage__msg">WebGL unavailable in this browser — controls and metrics below remain active.</div>';
+      return { update: function () {}, destroy: function () {} };
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, hgt);
+    stage.appendChild(renderer.domElement);
+
+    var scene = new T.Scene();
+    var camera = new T.PerspectiveCamera(40, w / hgt, 0.1, 100);
+    var cam = { th: 0.55, ph: 0.42, r: 9.2, tx: 0, ty: 0, tz: 0 };
+    function placeCam() {
+      camera.position.set(
+        cam.tx + cam.r * Math.sin(cam.th) * Math.cos(cam.ph),
+        cam.ty + cam.r * Math.sin(cam.ph),
+        cam.tz + cam.r * Math.cos(cam.th) * Math.cos(cam.ph)
+      );
+      camera.lookAt(cam.tx, cam.ty, cam.tz);
+    }
+    scene.add(new T.AmbientLight(0xffffff, 0.72));
+    var dir = new T.DirectionalLight(0xffffff, 0.78);
+    dir.position.set(6, 10, 7);
+    scene.add(dir);
+    var grid = new T.GridHelper(12, 12, 0x889994, 0xc8d2ce);
+    grid.position.y = -2.1;
+    grid.material.opacity = 0.25; grid.material.transparent = true;
+    scene.add(grid);
+
+    /* overlay labels */
+    var labels = [];
+    function addLabel(text, vec3, strong) {
+      var d = h('div', { class: 'lbl' + (strong ? ' lbl--strong' : '') }, esc(text));
+      stage.appendChild(d);
+      labels.push({ el: d, pos: vec3 });
+      return d;
+    }
+
+    /* camera controls */
+    var ctrls = h('div', { class: 'stage__cam' },
+      '<button type="button" class="iconbtn" data-c="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" class="iconbtn" data-c="out" aria-label="Zoom out">−</button>' +
+      '<button type="button" class="iconbtn" data-c="rst" aria-label="Reset camera">↺</button>');
+    stage.appendChild(ctrls);
+    var drag = false, px = 0, py = 0;
+    stage.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; drag = true; px = e.clientX; py = e.clientY; stage.classList.add('is-dragging'); });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      cam.th -= (e.clientX - px) * 0.008;
+      cam.ph = clamp(cam.ph + (e.clientY - py) * 0.007, -0.35, 1.35);
+      px = e.clientX; py = e.clientY;
+    });
+    window.addEventListener('pointerup', function () { drag = false; stage.classList.remove('is-dragging'); });
+    $$('button', ctrls).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = b.getAttribute('data-c');
+        if (c === 'in') cam.r = clamp(cam.r * 0.85, 4.2, 18);
+        if (c === 'out') cam.r = clamp(cam.r * 1.18, 4.2, 18);
+        if (c === 'rst') { cam.th = 0.55; cam.ph = 0.42; cam.r = 9.2; }
+      });
+    });
+
+    var custom = builder(T, scene, cam, addLabel);
+    placeCam();
+
+    function onResize() {
+      var nw = stage.clientWidth, nh = stage.clientHeight;
+      if (!nw || !nh) return;
+      camera.aspect = nw / nh; camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+    }
+    window.addEventListener('resize', onResize);
+
+    return {
+      update: function (t) {
+        if (custom && custom.tick) custom.tick(t);
+        placeCam();
+        renderer.render(scene, camera);
+        var sw = stage.clientWidth, sh = stage.clientHeight;
+        labels.forEach(function (L) {
+          var v = L.pos.clone().project(camera);
+          if (v.z > 1) { L.el.style.display = 'none'; return; }
+          L.el.style.display = '';
+          L.el.style.left = ((v.x * 0.5 + 0.5) * sw) + 'px';
+          L.el.style.top = ((-v.y * 0.5 + 0.5) * sh) + 'px';
+        });
+      },
+      destroy: function () {
+        window.removeEventListener('resize', onResize);
+        try { renderer.dispose(); } catch (e) {}
+        stage.innerHTML = '';
+      }
+    };
+  }
+
+  /* ---- 3D SCENE BUILDERS ----------------------------------------------- */
+  function boxMesh(T, w, hgt, d, hex, op) {
+    var m = new T.Mesh(new T.BoxGeometry(w, hgt, d), new T.MeshStandardMaterial({
+      color: hex, roughness: 0.42, metalness: 0.08, transparent: op < 1, opacity: op == null ? 1 : op
+    }));
+    return m;
+  }
+
+  var SCENES_3D = {
+    paradigm: function (T, scene, cam, addLabel) {
+      cam.r = 9.6;
+      var obs = boxMesh(T, 1.3, 1.5, 0.25, 0x009e73, 0.92); obs.position.set(-3.4, 0.2, 0); scene.add(obs);
+      var core = boxMesh(T, 2.0, 2.0, 1.3, 0x0d7a72, 0.88); core.position.set(0, 0.2, 0); scene.add(core);
+      var fut = boxMesh(T, 1.4, 1.5, 0.25, 0x2fc294, 0.9); fut.position.set(3.4, 0.95, 0); scene.add(fut);
+      var act = boxMesh(T, 1.4, 0.65, 0.7, 0xd55e00, 0.92); act.position.set(3.4, -0.75, 0); scene.add(act);
+      var beam = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 1.6, 12), new T.MeshStandardMaterial({ color: 0xe69f00 }));
+      beam.position.set(3.4, 0.1, 0); scene.add(beam);
+      var orbs = [];
+      for (var i = 0; i < 6; i++) {
+        var sp = new T.Mesh(new T.SphereGeometry(0.12, 12, 12), new T.MeshStandardMaterial({ color: i < 3 ? 0x009e73 : 0xd55e00 }));
+        scene.add(sp); orbs.push(sp);
+      }
+      addLabel('3-cam history (0.8 s)', new T.Vector3(-3.4, 1.35, 0));
+      addLabel('2B DiT Backbone', new T.Vector3(0, 1.55, 0), true);
+      var lFut = addLabel('Future Multi-View Video', new T.Vector3(3.4, 2.0, 0));
+      var lAct = addLabel('48/80-Step Action Chunk', new T.Vector3(3.4, -1.45, 0));
+      var mode = 'wam';
+      $$('#g2-s1-mode button').forEach(function (b) {
+        b.onclick = function () {
+          mode = b.getAttribute('data-v');
+          $$('#g2-s1-mode button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          $('#g2-s1-note').textContent = mode === 'vla' ? 'No future video: cannot learn physics from unlabeled human video' :
+            mode === 'vid' ? 'No action head: observes futures but cannot command motors' :
+            'Joint flow matching: actions attend directly to denoised future video';
+        };
+      });
+      return {
+        tick: function (t) {
+          core.rotation.y = Math.sin(t * 0.4) * 0.18;
+          fut.visible = mode !== 'vla'; lFut.style.opacity = mode !== 'vla' ? '1' : '0.2';
+          act.visible = mode !== 'vid'; lAct.style.opacity = mode !== 'vid' ? '1' : '0.2';
+          beam.visible = mode === 'wam';
+          orbs.forEach(function (o, i) {
+            var p = ((t * 0.55 + i * 0.33) % 1);
+            var isA = i >= 3;
+            o.visible = isA ? (mode !== 'vid') : (mode !== 'vla');
+            o.position.set(-3.2 + p * 6.4, (isA ? -0.6 : 0.7) * Math.sin(p * Math.PI * 0.5), Math.sin(t + i) * 0.2);
+          });
+        }
+      };
+    },
+    tokens: function (T, scene, cam, addLabel) {
+      cam.r = 9.4;
+      var group = new T.Group(); scene.add(group);
+      var vae = boxMesh(T, 1.3, 1.9, 1.2, 0x0072b2, 0.85); vae.position.set(-0.8, 0.1, 0); scene.add(vae);
+      var dit = boxMesh(T, 1.6, 2.2, 1.5, 0x0d7a72, 0.88); dit.position.set(2.9, 0.1, 0); scene.add(dit);
+      addLabel('Frozen Wan VAE', new T.Vector3(-0.8, 1.45, 0), true);
+      addLabel('2B DiT Tokens', new T.Vector3(2.9, 1.6, 0), true);
+      var cubes = [];
+      function rebuild() {
+        while (group.children.length) group.remove(group.children[0]);
+        cubes = [];
+        var isLt = $('#g2-s2-var').value === 'lt';
+        var cams = parseInt($('#g2-s2-cam').value, 10);
+        var sched = $('#g2-s2-sched').value;
+        var hw = $('#g2-s2-hw').value;
+        var perFrame = isLt ? 70 : 280;
+        var cols = isLt ? 5 : 10, rows = isLt ? 3 : 6;
+        for (var c = 0; c < cams; c++) {
+          var zOff = (c - (cams - 1) / 2) * 1.15;
+          for (var r = 0; r < rows; r++) for (var k = 0; k < cols; k++) {
+            var bx = boxMesh(T, 0.13, 0.13, 0.13, isLt ? 0x5a9200 : 0x009e73, 0.92);
+            bx.position.set(0.3 + k * 0.18, -0.6 + r * 0.22, zOff);
+            group.add(bx); cubes.push(bx);
+          }
+        }
+        var histLat = 2, futLat = 3;
+        var totalVidTok = cams * (histLat + futLat) * perFrame;
+        var actTok = (cams === 3 && isLt) ? 80 : 48;
+        /* measured Table 26 lookup */
+        var latMap = {
+          'g2_5090_3': 152.8, 'g2_gb300_3': 48.5, 'g2_thor_3': 490,
+          'g2_5090_4': 179.8, 'g2_gb300_4': 54.0, 'g2_thor_4': 580,
+          'lt_5090_3': 38.4, 'lt_gb300_3': 24.0, 'lt_thor_3': 124.0,
+          'lt_5090_4': 52.0, 'lt_gb300_4': 29.0, 'lt_thor_4': 158.0
+        };
+        var key = (isLt ? 'lt' : 'g2') + '_' + hw + '_' + (cams === 4 ? '4' : '3');
+        var ms = latMap[key] || 95;
+        if (sched === '2v4a' && isLt) ms *= 1.38;
+        if (sched === '1v2a' && !isLt) ms *= 0.72;
+        var dexNote = isLt ? '34.3% Dexter SR (−50% vs GR00T 2)' : '68.6% Dexter SR (full spatial detail)';
+        $('#g2-s2-calc').innerHTML =
+          '<div class="stat-tile"><div class="stat-tile__v">' + perFrame + '</div><div class="stat-tile__k">Tokens / latent frame / cam</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">' + totalVidTok.toLocaleString() + '</div><div class="stat-tile__k">Total video tokens (' + cams + ' cams)</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v' + (ms > 200 ? ' warn' : '') + '">' + ms.toFixed(1) + ' ms</div><div class="stat-tile__k">Est. optimized latency (' + hw.toUpperCase() + ')</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">' + actTok + '</div><div class="stat-tile__k">Action chunk (' + dexNote + ')</div></div>';
+      }
+      ['#g2-s2-var', '#g2-s2-cam', '#g2-s2-sched', '#g2-s2-hw'].forEach(function (id) { $(id).onchange = rebuild; });
+      rebuild();
+      return { tick: function (t) { cubes.forEach(function (c, i) { c.position.y += Math.sin(t * 2 + i * 0.25) * 0.0012; }); } };
+    },
+    dit: function (T, scene, cam, addLabel) {
+      cam.r = 9.5;
+      var cols = [];
+      for (var k = 0; k < 4; k++) {
+        var isJ = (k % 2 === 0);
+        var x = -3.0 + k * 2.0;
+        var slab = boxMesh(T, 1.35, isJ ? 2.6 : 1.35, 0.9, isJ ? 0x5a9200 : 0x0d7a72, 0.85);
+        slab.position.set(x, isJ ? 0.1 : -0.5, 0);
+        scene.add(slab);
+        var kv = boxMesh(T, 0.9, 0.45, 0.7, 0x009e73, 0.7);
+        kv.position.set(x, 1.0, 0); kv.visible = !isJ;
+        scene.add(kv);
+        addLabel('k=' + k + (isJ ? ' Joint' : ' Cached'), new T.Vector3(x, -1.55, 0), isJ);
+        cols.push({ slab: slab, kv: kv, isJ: isJ });
+      }
+      var curK = 0, showCps = false;
+      $$('#g2-s3-pass button').forEach(function (b) {
+        b.onclick = function () {
+          curK = parseInt(b.getAttribute('data-v'), 10);
+          $$('#g2-s3-pass button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        };
+      });
+      $('#g2-s3-cps').onchange = function () { showCps = this.checked; };
+      return {
+        tick: function (t) {
+          cols.forEach(function (c, i) {
+            var active = i === curK;
+            c.slab.scale.setScalar(active ? 1.12 : 0.94);
+            c.slab.material.opacity = active ? 0.98 : 0.42;
+            c.slab.position.z = active && showCps ? Math.sin(t * 14) * 0.14 : 0;
+          });
+        }
+      };
+    },
+    xadapt: function (T, scene, cam, addLabel) {
+      cam.r = 9.2;
+      var umiCam = boxMesh(T, 1.1, 0.8, 0.8, 0x0072b2, 0.9); umiCam.position.set(-2.5, 0.9, 0.6); scene.add(umiCam);
+      var yamCam = boxMesh(T, 1.1, 0.8, 0.8, 0x0d7a72, 0.9); yamCam.position.set(-2.5, 0.2, -0.5); scene.add(yamCam);
+      var coneU = new T.Mesh(new T.ConeGeometry(1.7, 3.2, 4, 1, true), new T.MeshBasicMaterial({ color: 0x0072b2, wireframe: true }));
+      coneU.rotation.z = Math.PI / 2; coneU.position.set(-0.4, 0.9, 0.6); scene.add(coneU);
+      var coneY = new T.Mesh(new T.ConeGeometry(0.95, 3.2, 4, 1, true), new T.MeshBasicMaterial({ color: 0x0d7a72, wireframe: true }));
+      coneY.rotation.z = Math.PI / 2; coneY.position.set(-0.4, 0.2, -0.5); scene.add(coneY);
+      var arm = boxMesh(T, 2.2, 0.45, 0.45, 0x5a9200, 0.92); arm.position.set(2.3, 0.1, 0); scene.add(arm);
+      addLabel('UMI Fisheye 180°', new T.Vector3(-2.5, 1.7, 0.6));
+      addLabel('YAM RealSense 78°', new T.Vector3(-2.5, -0.65, -0.5));
+      var lArm = addLabel('Imagined: YAM arm', new T.Vector3(2.3, 0.9, 0), true);
+      function refresh() {
+        var co = $('#g2-s5-co').checked, warp = $('#g2-s5-warp').checked, pre = $('#g2-s5-pre').checked;
+        arm.material.color.setHex(co ? 0x5a9200 : 0xd55e00);
+        lArm.textContent = co ? 'Imagined: YAM metal arm' : 'Imagined: human arm + blue UMI!';
+        coneU.scale.set(warp ? 0.58 : 1.0, 1, warp ? 0.58 : 1.0);
+        coneU.position.set(-0.4, warp ? 0.25 : 0.9, warp ? -0.42 : 0.6);
+        var dt = (!warp) ? 0 : (!co ? 5 : (!pre ? 20 : 60));
+        var nist = (!warp || !pre) ? 0 : (!co ? 0 : 50);
+        var conv = !warp ? 46 : (!pre ? 34 : 86);
+        var err = warp ? '8–11 px' : '74–94 px';
+        $('#g2-s5-calc').innerHTML =
+          '<div class="stat-tile"><div class="stat-tile__v' + (!warp ? ' warn' : '') + '">' + err + '</div><div class="stat-tile__k">Wrist pixel geometry error</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v' + (dt < 20 ? ' warn' : '') + '">' + dt + '%</div><div class="stat-tile__k">Dumptruck SR (Tab. 16)</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v' + (nist < 20 ? ' warn' : '') + '">' + nist + '%</div><div class="stat-tile__k">NIST Disassembly SR</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">' + conv + '%</div><div class="stat-tile__k">Conveyor items sorted</div></div>';
+      }
+      ['#g2-s5-co', '#g2-s5-warp', '#g2-s5-pre'].forEach(function (id) { $(id).onchange = refresh; });
+      refresh();
+      return { tick: function (t) { arm.rotation.z = Math.sin(t * 1.4) * 0.18; } };
+    },
+    humanoid: function (T, scene, cam, addLabel) {
+      cam.r = 9.8;
+      var lvls = [
+        { y: 1.8, col: 0x7b4ea8, lbl: 'S2 Reasoning (offboard · task)' },
+        { y: 0.6, col: 0x5a9200, lbl: 'S1 GR00T 2 Lightning (Thor · 1 Hz · 124 ms)' },
+        { y: -0.6, col: 0x0d7a72, lbl: 'S0 SONIC Whole-Body (Orin NX · 50 Hz)' },
+        { y: -1.7, col: 0xd55e00, lbl: 'Unitree G1 Joint PD (1,000 Hz)' }
+      ];
+      var slabs = lvls.map(function (L) {
+        var m = boxMesh(T, 3.6, 0.55, 1.5, L.col, 0.88); m.position.set(0, L.y, 0); scene.add(m);
+        addLabel(L.lbl, new T.Vector3(0, L.y + 0.52, 0), L.col === 0x5a9200);
+        return m;
+      });
+      var pkt = new T.Mesh(new T.SphereGeometry(0.18, 16, 16), new T.MeshStandardMaterial({ color: 0xe69f00 }));
+      scene.add(pkt);
+      var DATA = {
+        pop: ['100% (48/48)', '83.3%', '41 s / 2 cups', 'Scoop & serve two full popcorn cups'],
+        tbl: ['93.3% (28/30)', '73.3%', '6 objects / trial', 'Walk, grasp, drop 6 diverse items into bins'],
+        spill: ['46.7% (14/30)', '43.3%', 'Hardest task', 'Pick cup, foot-wipe spill with towel, kneel & discard'],
+        sim: ['63.3% (19/30)', '40.0% (12/30)', 'Fisher p ≈ 0.12', 'OOD pick-and-place + 250k CMA-ES SONIC sim eps']
+      };
+      function show(k) {
+        var d = DATA[k];
+        $('#g2-s11-calc').innerHTML =
+          '<div class="stat-tile"><div class="stat-tile__v">' + d[0] + '</div><div class="stat-tile__k">GR00T 2 Lightning</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">' + d[1] + '</div><div class="stat-tile__k">GR00T 1.7 (VLA)</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">' + d[2] + '</div><div class="stat-tile__k">Key Metric / Caveat</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v" style="font-size:.78rem">' + d[3] + '</div><div class="stat-tile__k">Task Protocol</div></div>';
+      }
+      $$('#g2-s11-task button').forEach(function (b) {
+        b.onclick = function () {
+          $$('#g2-s11-task button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          show(b.getAttribute('data-v'));
+        };
+      });
+      show('pop');
+      return {
+        tick: function (t) {
+          var p = (t * 0.7) % 1;
+          pkt.position.set(Math.sin(t * 3) * 0.6, 1.8 - p * 3.5, 0.95);
+          slabs[1].scale.x = 1 + Math.sin(t * 2) * 0.03;
+          slabs[2].scale.x = 1 + Math.sin(t * 8) * 0.025;
+        }
+      };
+    },
+    stack: function (T, scene, cam, addLabel) {
+      cam.r = 10.6;
+      var nodes = [
+        { p: [-3.2, 1.2, 0], c: 0x0072b2, l: '436.4k h Data + Flora' },
+        { p: [-1.1, 1.2, 0], c: 0x009e73, l: '1,024 GB300 + LanceDS' },
+        { p: [1.1, 1.2, 0], c: 0x5a9200, l: '2B GR00T 2 WAM' },
+        { p: [3.2, 1.2, 0], c: 0xe69f00, l: 'CPS+GRPO & DreamDojo' },
+        { p: [1.1, -1.1, 0], c: 0x7b4ea8, l: 'S2 Agent / WAM API' },
+        { p: [-1.4, -1.1, 0], c: 0xd55e00, l: 'RTC + SONIC + Real Robots' }
+      ];
+      var meshes = nodes.map(function (n) {
+        var m = boxMesh(T, 1.5, 0.85, 0.9, n.c, 0.9); m.position.set(n.p[0], n.p[1], n.p[2]); scene.add(m);
+        addLabel(n.l, new T.Vector3(n.p[0], n.p[1] + 0.75, n.p[2]), n.c === 0x5a9200);
+        return m;
+      });
+      var ring = new T.Mesh(new T.TorusGeometry(2.6, 0.04, 12, 48), new T.MeshBasicMaterial({ color: 0x0d7a72, transparent: true, opacity: 0.45 }));
+      ring.rotation.x = Math.PI / 2; scene.add(ring);
+      return { tick: function (t) { ring.rotation.z = t * 0.35; meshes.forEach(function (m, i) { m.position.y = nodes[i].p[1] + Math.sin(t * 1.4 + i) * 0.08; }); } };
+    }
+  };
+
+  /* ---- 2D INTERACTIVE LAB RENDERERS ------------------------------------ */
+  function setupCanvas(stage) {
+    var cv = $('canvas', stage);
+    if (!cv) { stage.innerHTML = ''; cv = h('canvas'); stage.appendChild(cv); }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = stage.clientWidth || 620, hgt = stage.clientHeight || 360;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hgt * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(hgt * dpr);
+    }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, hgt);
+    return { ctx: ctx, w: w, h: hgt };
+  }
+
+  var LABS_2D = {
+    scaling: function (stage) {
+      var c = setupCanvas(stage), ctx = c.ctx, W = c.w, H = c.h;
+      var view = $$('#g2-s4-view button').filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute('data-v');
+      var cav = $('#g2-s4-cav').checked;
+      var ink = css('--ink'), ink2 = css('--ink-2'), line = css('--line-strong'), acc = css('--accent'), nv = css('--m-nv'), warn = css('--warn');
+      ctx.font = '600 12px "IBM Plex Mono", monospace';
+      if (view === 'scale') {
+        var xs = [0, 1, 2, 3], lbls = ['0% (Dex only)', '1% (0.87k h)', '10% (8.1k h)', '100% (84.4k h)'];
+        var rSR = [18, 27, 28, 41], rProg = [50, 58, 61, 70], vSR = [30, 33, 38, 51];
+        var pL = 56, pR = 26, pT = 36, pB = 46, pw = W - pL - pR, ph = H - pT - pB;
+        function X(i) { return pL + (i / 3) * pw; }
+        function Y(v) { return pT + (1 - v / 85) * ph; }
+        if (cav) {
+          ctx.fillStyle = 'rgba(179,38,30,0.09)';
+          ctx.fillRect(X(0), pT, X(1) - X(0), ph);
+          ctx.fillStyle = warn; ctx.fillText('0%→1%: includes shared stage', X(0) + 6, pT + 15);
+        }
+        for (var g = 0; g <= 80; g += 20) {
+          ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pL, Y(g)); ctx.lineTo(W - pR, Y(g)); ctx.stroke();
+          ctx.fillStyle = ink2; ctx.textAlign = 'right'; ctx.fillText(g + '%', pL - 8, Y(g) + 4);
+        }
+        function drawSeries(arr, col, label, dash) {
+          ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.setLineDash(dash || []);
+          ctx.beginPath(); arr.forEach(function (v, i) { i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)); }); ctx.stroke();
+          ctx.setLineDash([]);
+          arr.forEach(function (v, i) {
+            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(i), Y(v), 5, 0, Math.PI * 2); ctx.fill();
+            ctx.textAlign = 'center'; ctx.fillText(v + '%', X(i), Y(v) - 10);
+          });
+        }
+        drawSeries(rProg, acc, 'Real Progress');
+        drawSeries(vSR, '#2f64a8', 'Video SR', [5, 4]);
+        drawSeries(rSR, nv, 'Real SR');
+        ctx.fillStyle = ink; ctx.textAlign = 'center';
+        lbls.forEach(function (l, i) { ctx.fillText(l, X(i), H - 16); });
+        ctx.textAlign = 'left'; ctx.fillStyle = acc; ctx.fillText('● Real Progress (50→70%)', pL, 18);
+        ctx.fillStyle = nv; ctx.fillText('● Real SR (18→41%)', pL + 190, 18);
+        ctx.fillStyle = '#2f64a8'; ctx.fillText('● Video SR (30→51%)', pL + 350, 18);
+        $('#g2-s4-calc').innerHTML =
+          '<div class="stat-tile"><div class="stat-tile__v">18% → 41%</div><div class="stat-tile__k">Real SR (+23.1 pts, CI 13.4–33.3)</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">50% → 70%</div><div class="stat-tile__k">Real Progress (+20.1 pts)</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">+6 / +9 pts</div><div class="stat-tile__k">Per 10× human data (prog / vid SR)</div></div>';
+      } else {
+        var srcs = [
+          { n: 'YAM', h: 64.4, s: 51.2, c: '#0d7a72' },
+          { n: 'ABC-130k', h: 15.3, s: 10.4, c: '#56b4e9' },
+          { n: 'Sharpa (22-DoF)', h: 12.3, s: 20.6, c: '#5a9200' },
+          { n: 'Wuji (20-DoF)', h: 5.3, s: 14.0, c: '#e69f00' },
+          { n: 'DROID', h: 1.5, s: 2.5, c: '#7b4ea8' },
+          { n: 'Unitree G1', h: 1.2, s: 1.3, c: '#d55e00' }
+        ];
+        var pL2 = 132, pT2 = 34, rw = (H - 58) / srcs.length, maxW = W - pL2 - 54;
+        ctx.fillStyle = ink2; ctx.textAlign = 'left'; ctx.fillText('Gray: % of 23.5k robot hours · Color: % of robot training samples (Tab. 10)', 14, 20);
+        srcs.forEach(function (r, i) {
+          var y = pT2 + i * rw;
+          ctx.fillStyle = ink; ctx.textAlign = 'right'; ctx.fillText(r.n, pL2 - 10, y + rw * 0.52);
+          ctx.fillStyle = 'rgba(130,140,135,0.45)'; ctx.fillRect(pL2, y + 6, (r.h / 70) * maxW, rw * 0.34);
+          ctx.fillStyle = r.c; ctx.fillRect(pL2, y + 6 + rw * 0.38, (r.s / 70) * maxW, rw * 0.34);
+          ctx.fillStyle = ink2; ctx.textAlign = 'left';
+          ctx.fillText(r.h + '% h → ' + r.s + '% samp', pL2 + Math.max(r.h, r.s) / 70 * maxW + 6, y + rw * 0.56);
+        });
+        $('#g2-s4-calc').innerHTML =
+          '<div class="stat-tile"><div class="stat-tile__v">17.6% → 34.6%</div><div class="stat-tile__k">Dexterous hand upweighting (2×)</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">402,730 h</div><div class="stat-tile__k">Human-1M (92.3% of raw hours)</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">10,184 h</div><div class="stat-tile__k">UMI-10K (2,897 tasks, 88% non-p&amp;p)</div></div>';
+      }
+    },
+    dexumi: function (stage) {
+      var c = setupCanvas(stage), ctx = c.ctx, W = c.w, H = c.h;
+      var tau = parseFloat($('#g2-s6-tau').value), kp = parseFloat($('#g2-s6-kp').value);
+      $('#g2-s6-tau-v').textContent = tau.toFixed(2) + ' N·m'; $('#g2-s6-kp-v').textContent = kp.toFixed(1);
+      var sacp = tau <= 0.1 ? 1.0 : (tau >= 0.4 ? 0.3 : 1.0 - 0.7 * (tau - 0.1) / 0.3);
+      var keff = sacp * kp;
+      var dq = clamp(tau / keff, -1.0, 1.0);
+      var mid = W * 0.54, pL = 48, pT = 36, pB = 38, pw = mid - pL - 22, ph = H - pT - pB;
+      var ink = css('--ink'), ink2 = css('--ink-2'), acc = css('--accent'), line = css('--line-strong');
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = ink; ctx.fillText('Eq. 2 · Adaptive Stiffness s_acp(τ)', pL, 20);
+      ctx.strokeStyle = line; ctx.strokeRect(pL, pT, pw, ph);
+      ctx.strokeStyle = acc; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (var t = 0; t <= 0.6; t += 0.01) {
+        var s = t <= 0.1 ? 1 : (t >= 0.4 ? 0.3 : 1 - 0.7 * (t - 0.1) / 0.3);
+        var x = pL + (t / 0.6) * pw, y = pT + (1 - s) * ph;
+        t === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      var cx = pL + (tau / 0.6) * pw, cy = pT + (1 - sacp) * ph;
+      ctx.fillStyle = '#d55e00'; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ink2; ctx.fillText('0.1 N·m', pL + (0.1 / 0.6) * pw - 16, H - 14);
+      ctx.fillText('0.4 N·m', pL + (0.4 / 0.6) * pw - 16, H - 14);
+      /* right side: WAM-native inpainting preview */
+      var rx = mid + 14, rw = W - rx - 16, rh = H - 62;
+      ctx.fillStyle = ink; ctx.fillText('Eq. 9 · WAM-Native Inpainting (σ=6 px)', rx, 20);
+      ctx.fillStyle = '#dcd7cb'; ctx.fillRect(rx, pT, rw, rh);
+      /* banana + table props stay untouched */
+      ctx.fillStyle = '#e8c43a'; ctx.beginPath(); ctx.ellipse(rx + rw * 0.65, pT + rh * 0.68, rw * 0.18, 16, -0.3, 0, Math.PI * 2); ctx.fill();
+      var col = stage._hsvCol || 'hsl(220, 22%, 22%)';
+      ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.fillStyle = col;
+      ctx.beginPath(); ctx.roundRect(rx + rw * 0.14, pT + rh * 0.22, rw * 0.38, rh * 0.45, 14); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#fff'; ctx.fillText('corrupted exo', rx + rw * 0.18, pT + rh * 0.47);
+      ctx.fillStyle = '#1c1915'; ctx.fillText('background bit-identical', rx + 8, pT + rh - 10);
+      $('#g2-s6-calc').innerHTML =
+        '<div class="stat-tile"><div class="stat-tile__v">' + sacp.toFixed(2) + '</div><div class="stat-tile__k">s_acp multiplier (1.0→0.3)</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + keff.toFixed(2) + '</div><div class="stat-tile__k">Effective stiffness K_eff</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + dq.toFixed(2) + ' rad</div><div class="stat-tile__k">Virtual target offset Δq</div></div>';
+    },
+    grpo: function (stage) {
+      var c = setupCanvas(stage), ctx = c.ctx, W = c.w, H = c.h;
+      var out = $('#g2-s7-out').value, mg = parseFloat($('#g2-s7-mg').value), hg = parseInt($('#g2-s7-hg').value, 10), eta = parseFloat($('#g2-s7-eta').value);
+      $('#g2-s7-mg-v').textContent = mg.toFixed(2); $('#g2-s7-eta-v').textContent = eta.toFixed(2);
+      var R = out === 'all0' ? [0, 0, 0, 0] : out === 'all1' ? [1, 1, 1, 1] : out === 'mix' ? [1, 0, 1, 0] : [1, 0, 0, 0];
+      var Ng = R.length, sumR = R.reduce(function (a, b) { return a + b; }, 0);
+      var adv = R.map(function (r) { var b = (hg * mg + (sumR - r)) / (hg + Ng - 1); return r - b; });
+      var adv0 = R.map(function (r) { var b = (sumR - r) / (Ng - 1); return r - b; });
+      var nextMg = 0.25 * (sumR / Ng) + 0.75 * mg;
+      var cosE = Math.cos(eta * Math.PI / 2), sinE = Math.sin(eta * Math.PI / 2);
+      var ink = css('--ink'), ink2 = css('--ink-2'), acc = css('--accent'), warn = css('--warn');
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      /* left: CPS circle */
+      var cx = W * 0.24, cy = H * 0.54, rad = Math.min(W * 0.17, H * 0.32);
+      ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.fillText('Eq. 11 · CPS Noise Split (η=' + eta.toFixed(2) + ')', cx, 22);
+      ctx.strokeStyle = css('--line-strong'); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = acc; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + cosE * rad, cy - sinE * rad); ctx.stroke();
+      ctx.fillStyle = acc; ctx.fillText('cos=' + cosE.toFixed(2) + ' (preserve)', cx, cy + rad + 20);
+      ctx.fillStyle = '#d55e00'; ctx.fillText('sin=' + sinE.toFixed(2) + ' (fresh ξ)', cx, cy + rad + 36);
+      /* right: Advantage bars */
+      var rx = W * 0.48, rw = W * 0.48, midY = H * 0.56, scale = H * 0.3;
+      ctx.textAlign = 'left'; ctx.fillStyle = ink; ctx.fillText('Eq. 12 · Per-Attempt Advantage A_g,i', rx, 22);
+      ctx.strokeStyle = css('--line-strong'); ctx.beginPath(); ctx.moveTo(rx, midY); ctx.lineTo(rx + rw, midY); ctx.stroke();
+      var bw = rw / (Ng * 2.5);
+      R.forEach(function (r, i) {
+        var gx = rx + 16 + i * (rw / Ng);
+        var h0 = adv0[i] * scale, h1 = adv[i] * scale;
+        ctx.fillStyle = 'rgba(130,140,135,0.5)'; ctx.fillRect(gx, midY - Math.max(0, h0), bw, Math.abs(h0));
+        ctx.fillStyle = h1 >= 0 ? acc : warn; ctx.fillRect(gx + bw + 3, midY - Math.max(0, h1), bw, Math.abs(h1));
+        ctx.fillStyle = ink2; ctx.fillText('R=' + r, gx + 4, H - 14);
+        ctx.fillStyle = h1 >= 0 ? acc : warn; ctx.fillText(adv[i].toFixed(2), gx + bw, midY - h1 + (h1 >= 0 ? -6 : 13));
+      });
+      var mass = adv.reduce(function (a, b) { return a + Math.abs(b); }, 0);
+      $('#g2-s7-calc').innerHTML =
+        '<div class="stat-tile"><div class="stat-tile__v' + (mass < 0.01 ? ' warn' : '') + '">' + mass.toFixed(2) + '</div><div class="stat-tile__k">Batch |A| gradient mass</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + adv[0].toFixed(3) + '</div><div class="stat-tile__k">Attempt 1 Advantage (h=' + hg + ')</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + nextMg.toFixed(2) + '</div><div class="stat-tile__k">Updated EMA m_g (α=0.25)</div></div>';
+    },
+    autorl: function (stage) {
+      var c = setupCanvas(stage), ctx = c.ctx, W = c.w, H = c.h;
+      var idx = parseInt($('#g2-s8-idx').value, 10);
+      $('#g2-s8-idx-v').textContent = idx + ' / 8';
+      var DISC = [
+        [1.6, 'L2 weight anchor + longer horizon', 'Stopped actor random-walk drift & early truncation'],
+        [3.5, 'Remove critic → RLOO (h=0)', 'Critic explained variance stayed near zero'],
+        [4.1, 'Stage-progress return [0,1] (sim)', 'Broke 0% binary signal deadlock on 6 composite tasks'],
+        [5.0, 'Match exec horizon (16 → 8)', 'Fixed train/eval execution mismatch on long tasks'],
+        [6.5, 'Cut long-task weight (2.5× → 1.5×)', 'Stopped long tasks from crowding out short tasks'],
+        [7.5, 'Group by initial scene & seed', 'Removed within-group difficulty variance'],
+        [7.9, 'Stage-aware within-episode credit', 'Credited completed early stages before late failures'],
+        [10.0, 'Persistent per-context EMA + allocation', 'Kept gradient alive on uniform-outcome groups']
+      ];
+      var pL = 50, pR = 24, pT = 34, pB = 42, pw = W - pL - pR, ph = H - pT - pB;
+      var ink = css('--ink'), ink2 = css('--ink-2'), acc = css('--accent'), nv = css('--m-nv'), line = css('--line-strong');
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = ink; ctx.fillText('AutoRL 35-Day Autonomous Hill Climb on RoboCasa365 (Fig. 48)', pL, 20);
+      for (var g = 0; g <= 10; g += 2) {
+        var yy = pT + (1 - g / 11) * ph;
+        ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(pL, yy); ctx.lineTo(W - pR, yy); ctx.stroke();
+        ctx.fillStyle = ink2; ctx.textAlign = 'right'; ctx.fillText('+' + g + ' pp', pL - 6, yy + 4);
+      }
+      ctx.strokeStyle = nv; ctx.lineWidth = 3; ctx.beginPath();
+      for (var i = 0; i < idx; i++) {
+        var x = pL + ((i + 0.5) / 8) * pw, y = pT + (1 - DISC[i][0] / 11) * ph;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      DISC.forEach(function (d, i) {
+        var x = pL + ((i + 0.5) / 8) * pw, y = pT + (1 - d[0] / 11) * ph;
+        ctx.fillStyle = i < idx ? (i === idx - 1 ? '#d55e00' : acc) : 'rgba(130,140,135,0.35)';
+        ctx.beginPath(); ctx.arc(x, y, i === idx - 1 ? 7 : 5, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = 'center'; ctx.fillStyle = ink2; ctx.fillText('#' + (i + 1), x, H - 16);
+      });
+      var cur = DISC[idx - 1];
+      $('#g2-s8-calc').innerHTML =
+        '<div class="stat-tile"><div class="stat-tile__v">+' + cur[0].toFixed(1) + ' pp</div><div class="stat-tile__k">Cumulative gain over PPO</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v" style="font-size:.82rem">' + esc(cur[1]) + '</div><div class="stat-tile__k">Discovery #' + idx + '</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v" style="font-size:.78rem">' + esc(cur[2]) + '</div><div class="stat-tile__k">Diagnostic Cause</div></div>';
+    },
+    dreamdojo: function (stage) {
+      var c = setupCanvas(stage), ctx = c.ctx, W = c.w, H = c.h;
+      var ds = $$('#g2-s9-set button').filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute('data-v');
+      var sig = parseFloat($('#g2-s9-sig').value);
+      var RL10 = [
+        ['Yogurt in bowl', 41.8, 95.6], ['Fruits / Onion', 43.8, 82.2], ['Throw apple', 58.2, 90.6],
+        ['Spatula to bowl', 57.2, 84.4], ['Toy in bin', 60.8, 80.4], ['Onion to plate', 37.2, 56.2],
+        ['Bowl on bowl', 55.2, 70.4], ['Food packing', 59.8, 69.0], ['Can in bin', 69.6, 70.2], ['Pick glasses (!)', 29.6, 9.8]
+      ];
+      var REAL4 = [
+        ['Bun on white cup', 11.7, 55.0], ['Two-leg peg insert', 43.3, 81.7],
+        ['Test-tube 5th hole', 51.7, 73.3], ['Bun on yellow cup', 63.3, 76.7], ['9-instr sorting', 51.2, 70.4]
+      ];
+      var rows = ds === 'robolab' ? RL10 : REAL4;
+      var pL = 132, pT = 30, rh = (H - 44) / rows.length, maxW = W - pL - 62;
+      var ink = css('--ink'), ink2 = css('--ink-2'), nv = css('--m-nv'), warn = css('--warn');
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = ink; ctx.fillText(ds === 'robolab' ? 'Native RoboLab Eval (5,000 eps) · Gray=SFT, Green/Red=DreamDojo RL' : 'Real-World Eval (60 tr/task) · Gray=SFT, Green=DreamDojo RL', 14, 18);
+      rows.forEach(function (r, i) {
+        var y = pT + i * rh, reg = r[2] < r[1];
+        ctx.fillStyle = reg ? warn : ink; ctx.textAlign = 'right'; ctx.fillText(r[0], pL - 8, y + rh * 0.62);
+        ctx.fillStyle = 'rgba(130,140,135,0.45)'; ctx.fillRect(pL, y + 3, (r[1] / 100) * maxW, rh * 0.34);
+        ctx.fillStyle = reg ? warn : nv; ctx.fillRect(pL, y + 3 + rh * 0.36, (r[2] / 100) * maxW, rh * 0.34);
+        ctx.fillStyle = reg ? warn : ink2; ctx.textAlign = 'left';
+        var d = r[2] - r[1];
+        ctx.fillText((d >= 0 ? '+' : '') + d.toFixed(1) + ' pp', pL + Math.max(r[1], r[2]) / 100 * maxW + 6, y + rh * 0.64);
+      });
+      $('#g2-s9-calc').innerHTML =
+        '<div class="stat-tile"><div class="stat-tile__v">' + (ds === 'robolab' ? '51.3 → 70.9%' : '42.5 → 71.7%') + '</div><div class="stat-tile__k">Mean SR (' + (ds === 'robolab' ? '+19.6 pp' : '+29.2 pp') + ')</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">σ = ' + sig + '</div><div class="stat-tile__k">Latent noise hardening (Eq. 20)</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v warn">−19.8 pp</div><div class="stat-tile__k">Worst task (Pick glasses)</div></div>';
+    },
+    steering: function (stage) {
+      var c = setupCanvas(stage), ctx = c.ctx, W = c.w, H = c.h;
+      var mode = $$('#g2-s10-mode button').filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute('data-v');
+      var arm = $('#g2-s10-arm').value;
+      var colArm = arm === 'L' ? '#e622a3' : '#00b4d8';
+      var CATS = [
+        ['Nominal', 61.1, 88.9, 100], ['Spatial', 50.0, 55.6, 100], ['Exclusion', 27.8, 55.6, 100],
+        ['Ordinal', 33.3, 88.9, 94.4], ['Arm', 50.0, 50.0, 77.8], ['Action', 55.6, 44.4, 72.2],
+        ['Cardinal', 27.8, 38.9, 66.7], ['Grasp', 27.8, 22.2, 55.6]
+      ];
+      var mIdx = mode === 'base' ? 1 : (mode === 'lang' ? 2 : 3);
+      var ink = css('--ink'), ink2 = css('--ink-2'), acc = css('--accent'), warn = css('--warn');
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      /* Left: tabletop camera preview with marks */
+      var tw = W * 0.42, th = H * 0.66, tx = 14, ty = 32;
+      ctx.fillStyle = ink; ctx.fillText('YAM Top Camera View', tx, 20);
+      ctx.fillStyle = '#25312e'; ctx.fillRect(tx, ty, tw, th);
+      /* bins */
+      ['Recycle', 'Compost', 'Trash'].forEach(function (bn, bi) {
+        var bx = tx + 10 + bi * ((tw - 20) / 3), bw = (tw - 32) / 3;
+        ctx.fillStyle = '#7c674e'; ctx.fillRect(bx, ty + 12, bw, 46);
+        ctx.fillStyle = '#fff'; ctx.font = '500 9px "IBM Plex Mono", monospace'; ctx.fillText(bn, bx + 4, ty + 38);
+      });
+      /* clutter objects */
+      var ox = tx + tw * 0.34, oy = ty + th * 0.66, rx = tx + 10 + ((tw - 20) / 3) * 0.5, ry = ty + 35;
+      ctx.fillStyle = '#6ec1e4'; ctx.beginPath(); ctx.arc(ox, oy, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f2b53a'; ctx.fillRect(tx + tw * 0.62, ty + th * 0.58, 22, 22);
+      if (mode === 'vis') {
+        ctx.fillStyle = colArm; ctx.beginPath(); ctx.arc(ox, oy, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = colArm; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(rx - 9, ry); ctx.lineTo(rx + 9, ry); ctx.moveTo(rx, ry - 9); ctx.lineTo(rx, ry + 9); ctx.stroke();
+        ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(rx, ry); ctx.stroke(); ctx.setLineDash([]);
+      }
+      /* bottom waiting-tax bar */
+      var wy = ty + th + 24;
+      ctx.font = '600 10px "IBM Plex Mono", monospace'; ctx.fillStyle = ink;
+      ctx.fillText('YAM Trash Episode (186 s): 38% waiting on GPT-6 Astra!', tx, wy - 6);
+      ctx.fillStyle = acc; ctx.fillRect(tx, wy, tw * 0.62, 16);
+      ctx.fillStyle = warn; ctx.fillRect(tx + tw * 0.62, wy, tw * 0.38, 16);
+      ctx.fillStyle = '#fff'; ctx.fillText('GR00T 2 acting', tx + 6, wy + 12); ctx.fillText('S2 wait 38%', tx + tw * 0.64, wy + 12);
+      /* Right: Table 22 bars */
+      var bx0 = W * 0.56, brw = W * 0.36, bh = (H - 52) / CATS.length;
+      ctx.font = '600 11px "IBM Plex Mono", monospace'; ctx.fillStyle = ink; ctx.fillText('Tab. 22 · YAM pass@1 by Category', bx0 - 54, 20);
+      CATS.forEach(function (r, i) {
+        var y = 30 + i * bh, v = r[mIdx];
+        ctx.fillStyle = ink; ctx.textAlign = 'right'; ctx.fillText(r[0], bx0 - 8, y + bh * 0.64);
+        ctx.fillStyle = (r[0] === 'Grasp' || r[0] === 'Action') && mode === 'vis' ? '#e69f00' : acc;
+        ctx.fillRect(bx0, y + 4, (v / 100) * brw, bh * 0.62);
+        ctx.fillStyle = ink2; ctx.textAlign = 'left'; ctx.fillText(v.toFixed(0) + '%', bx0 + (v / 100) * brw + 5, y + bh * 0.64);
+      });
+      var ov = mode === 'base' ? ['41.7%', '0/20', '16.7%', '40.0%'] : mode === 'lang' ? ['55.6%', '0/20', '41.7%', '12.5%'] : ['83.3%', '17/20', '79.2%', '5.8%'];
+      $('#g2-s10-calc').innerHTML =
+        '<div class="stat-tile"><div class="stat-tile__v">' + ov[0] + '</div><div class="stat-tile__k">YAM overall pass@1</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + ov[1] + '</div><div class="stat-tile__k">YAM trash sorting</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + ov[2] + '</div><div class="stat-tile__k">Counterfactual pairs</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + ov[3] + '</div><div class="stat-tile__k">Blind-repeat errors ↓</div></div>';
+    },
+    rtc: function (stage) {
+      var c = setupCanvas(stage), ctx = c.ctx, W = c.w, H = c.h;
+      var mode = $$('#g2-s12-mode button').filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute('data-v');
+      var del = $('#g2-s12-del').value, spd = parseFloat($('#g2-s12-spd').value);
+      $('#g2-s12-spd-v').textContent = spd.toFixed(2) + '×';
+      var ink = css('--ink'), ink2 = css('--ink-2'), acc = css('--accent'), warn = css('--warn');
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      ctx.fillStyle = ink; ctx.fillText('Cross-Chunk Trajectory & Jerk Handoff (' + del + ' ms latency)', 16, 20);
+      var pL = 24, pR = 24, midY = H * 0.52, pw = W - pL - pR;
+      var seamX = pL + pw * 0.5;
+      ctx.strokeStyle = css('--line-strong'); ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(seamX, 34); ctx.lineTo(seamX, H - 34); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = ink2; ctx.fillText('Chunk k', pL + 10, 44); ctx.fillText('Chunk k+1 handoff', seamX + 8, 44);
+      ctx.strokeStyle = mode === 'async' ? warn : (mode === 'clean' ? '#2f64a8' : acc);
+      ctx.lineWidth = 3; ctx.beginPath();
+      for (var i = 0; i <= 100; i++) {
+        var x = pL + (i / 100) * pw, u = i / 100;
+        var y = midY - Math.sin(u * Math.PI * 2.1) * 58;
+        if (u > 0.5) {
+          if (mode === 'async') y += (del === '320' ? 46 : 30) * Math.exp(-(u - 0.5) * 9);
+          else if (mode === 'clean') y -= (del === '160' ? 14 : 6) * Math.sin((u - 0.5) * Math.PI);
+          else y += 2 * Math.sin((u - 0.5) * Math.PI);
+        }
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      var TBL = {
+        '160_async': ['32.83%', '0.0%', '0.0%'], '160_clean': ['30.67% ↓', '−31.1%', '−80.2%'], '160_noisy': ['34.75% ↑', '−6.5%', '−69.2%'],
+        '320_async': ['15.00%', '0.0%', '0.0%'], '320_clean': ['21.42%', '−87.8%', '−16.3%'], '320_noisy': ['21.42%', '−87.2%', '−22.5%']
+      }[del + '_' + mode];
+      var saltTime = Math.round(184 * (0.45 / spd + 0.55));
+      $('#g2-s12-calc').innerHTML =
+        '<div class="stat-tile"><div class="stat-tile__v">' + TBL[0] + '</div><div class="stat-tile__k">RoboDojo SR (Tab. 27)</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + TBL[1] + '</div><div class="stat-tile__k">Δ p95 Cross-Chunk Jerk</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + TBL[2] + '</div><div class="stat-tile__k">Δ Peak Jerk</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">' + saltTime + ' s</div><div class="stat-tile__k">Retimed Salt Filtering (base 184 s)</div></div>';
+    },
+    arena: function (stage) {
+      var c = setupCanvas(stage), ctx = c.ctx, W = c.w, H = c.h;
+      var p1 = parseFloat($('#g2-s13-p1').value), p2 = parseFloat($('#g2-s13-p2').value), dElo = parseFloat($('#g2-s13-elo').value);
+      $('#g2-s13-p1-v').textContent = Math.round(p1 * 100) + '%';
+      $('#g2-s13-p2-v').textContent = (p2 * 100).toFixed(p2 > 0.99 ? 1 : 0) + '%';
+      $('#g2-s13-elo-v').textContent = '+' + dElo;
+      var winP = 1 / (1 + Math.pow(10, -dElo / 400));
+      var diff = Math.abs(p2 - p1);
+      var nReq = diff < 0.001 ? 99999 : Math.ceil(Math.pow(1.96 * Math.sqrt(2 * ((p1 + p2) / 2) * (1 - (p1 + p2) / 2)) + 0.8416 * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2) / (diff * diff));
+      var ink = css('--ink'), ink2 = css('--ink-2'), acc = css('--accent'), warn = css('--warn'), line = css('--line-strong');
+      ctx.font = '600 11px "IBM Plex Mono", monospace';
+      /* Left: BT logistic curve */
+      var pL = 44, mid = W * 0.48, pT = 36, pB = 38, pw = mid - pL - 18, ph = H - pT - pB;
+      ctx.fillStyle = ink; ctx.fillText('Eqs. 4 & 6 · Bradley-Terry Win Rate', pL, 20);
+      ctx.strokeStyle = line; ctx.strokeRect(pL, pT, pw, ph);
+      ctx.strokeStyle = acc; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (var e = 0; e <= 300; e += 5) {
+        var wp = 1 / (1 + Math.pow(10, -e / 400));
+        var x = pL + (e / 300) * pw, y = pT + (1 - wp) * ph;
+        e === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#d55e00'; ctx.beginPath(); ctx.arc(pL + (dElo / 300) * pw, pT + (1 - winP) * ph, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ink2; ctx.fillText('+0', pL, H - 14); ctx.fillText('+300 Elo', pL + pw - 50, H - 14);
+      /* Right: Trial power bars */
+      var rx = mid + 18, rw = W - rx - 18;
+      ctx.fillStyle = ink; ctx.fillText('§5 · Required Real Trials / Policy (80% power)', rx, 20);
+      var exs = [['70% vs 85%', 121], ['95% vs 99%', 285], ['99% vs 99.9%', 1152], ['Your gap', Math.min(nReq, 2500)]];
+      var bh = ph / exs.length;
+      exs.forEach(function (row, i) {
+        var y = pT + i * bh, wBar = (Math.log10(Math.max(10, row[1])) / 3.5) * (rw - 92);
+        ctx.fillStyle = i === 3 ? (nReq > 200 ? warn : acc) : 'rgba(13,122,114,0.45)';
+        ctx.fillRect(rx + 88, y + 8, Math.max(8, wBar), bh * 0.56);
+        ctx.fillStyle = ink; ctx.textAlign = 'right'; ctx.fillText(row[0], rx + 82, y + bh * 0.58);
+        ctx.textAlign = 'left'; ctx.fillStyle = ink2;
+        ctx.fillText(i === 3 && nReq > 50000 ? '∞' : row[1].toLocaleString(), rx + 94 + Math.max(8, wBar), y + bh * 0.58);
+      });
+      $('#g2-s13-calc').innerHTML =
+        '<div class="stat-tile"><div class="stat-tile__v">' + (winP * 100).toFixed(1) + '%</div><div class="stat-tile__k">Expected A/B win (+' + dElo + ' Elo)</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v' + (nReq > 200 ? ' warn' : '') + '">' + (nReq > 50000 ? '—' : nReq.toLocaleString()) + '</div><div class="stat-tile__k">Trials / policy (α=0.05, 80% pwr)</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v">r = 0.93</div><div class="stat-tile__k">YAM Sim Elo (98% noise ceiling)</div></div>';
+    }
+  };
+
+  /* wire 2D lab controls */
+  function bindSeg(sel) {
+    $$(sel + ' button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$(sel + ' button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        redraw2D();
+      });
+    });
+  }
+  ['#g2-s4-view', '#g2-s9-set', '#g2-s10-mode', '#g2-s12-mode'].forEach(bindSeg);
+  ['#g2-s4-cav', '#g2-s6-tau', '#g2-s6-kp', '#g2-s7-out', '#g2-s7-mg', '#g2-s7-hg', '#g2-s7-eta',
+   '#g2-s8-idx', '#g2-s9-sig', '#g2-s10-arm', '#g2-s12-del', '#g2-s12-spd', '#g2-s13-p1', '#g2-s13-p2', '#g2-s13-elo']
+    .forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', redraw2D); });
+  if ($('#g2-s6-rand')) $('#g2-s6-rand').addEventListener('click', function () {
+    var st = $('[data-scene="dexumi"]');
+    var hue = Math.floor(Math.random() * 360), sat = 10 + Math.floor(Math.random() * 55), lgt = 16 + Math.floor(Math.random() * 44);
+    st._hsvCol = 'hsl(' + hue + ',' + sat + '%,' + lgt + '%)';
+    redraw2D();
+  });
+  if ($('#g2-s8-step')) $('#g2-s8-step').addEventListener('click', function () {
+    var r = $('#g2-s8-idx'); r.value = String((parseInt(r.value, 10) % 8) + 1); redraw2D();
+  });
+
+  function redraw2D() {
+    var stepEl = steps[curStep - 1];
+    if (!stepEl) return;
+    var stage = $('.stage', stepEl);
+    if (!stage) return;
+    var name = stage.getAttribute('data-scene');
+    if (LABS_2D[name]) LABS_2D[name](stage);
+  }
+  window.addEventListener('resize', redraw2D);
+
+  function goStep(n) {
+    curStep = clamp(n, 1, steps.length);
+    if (active3D) { active3D.destroy(); active3D = null; }
+    steps.forEach(function (s, i) { s.hidden = (i + 1 !== curStep); });
+    $$('button[data-go]', rail).forEach(function (b) {
+      b.setAttribute('aria-current', parseInt(b.getAttribute('data-go'), 10) === curStep ? 'step' : 'false');
+    });
+    $('#g2-count').textContent = 'Step ' + curStep + ' of ' + steps.length;
+    $('#g2-prev').disabled = curStep === 1;
+    $('#g2-next').disabled = curStep === steps.length;
+    var stage = $('.stage', steps[curStep - 1]);
+    var name = stage.getAttribute('data-scene');
+    if (SCENES_3D[name]) {
+      active3D = make3D(stage, SCENES_3D[name]);
+    } else if (LABS_2D[name]) {
+      LABS_2D[name](stage);
+    }
+  }
+
+  function loop(now) {
+    var dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    if (playing) simT += dt * speed;
+    if (active3D) active3D.update(simT);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function startTour() {
+    goStep(1);
+    rafId = requestAnimationFrame(loop);
+  }
+  if (doc.readyState === 'complete') startTour();
+  else window.addEventListener('load', startTour);
+})();
+</script>

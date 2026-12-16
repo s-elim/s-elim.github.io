@@ -1,0 +1,423 @@
+  <!-- 11 ----------------------------------------------------------------- -->
+  <section id="tour">
+    <div class="sec-head"><span class="num">11</span><h2>Interactive tour: fourteen mechanisms, live</h2></div>
+    <div class="col">
+      <p>
+        Fourteen steps, each isolating one mechanism of GR00T 2. Drag any 3D scene to orbit it, use + / − / ↺ to zoom or
+        reset, and adjust every lab's sliders to test the whitepaper's equations live. The depth switch changes how much
+        each caption and equation block reveals (<b>Beginner</b>, <b>Practitioner</b>, <b>Expert</b>); arrow keys step
+        when the tour has focus. Launch <a href="#story" id="g2-story-link">Story mode</a> to follow one manipulation
+        skill end to end from human video to real-time execution.
+      </p>
+    </div>
+
+    <div class="tour" id="g2-tour" data-depth="2" tabindex="-1">
+      <div class="tour__bar">
+        <button type="button" class="btn" id="g2-prev" aria-label="Previous step">← Prev</button>
+        <button type="button" class="btn" id="g2-next" aria-label="Next step">Next →</button>
+        <span class="mono" id="g2-count" aria-live="polite">Step 1 of 14</span>
+        <span class="grow"></span>
+        <div class="seg" role="group" aria-label="Caption depth" id="g2-depth">
+          <button type="button" data-depth="1" aria-pressed="false">Beginner</button>
+          <button type="button" data-depth="2" aria-pressed="true">Practitioner</button>
+          <button type="button" data-depth="3" aria-pressed="false">Expert</button>
+        </div>
+        <button type="button" class="btn" id="g2-play" aria-pressed="true">Pause</button>
+        <label class="mono" for="g2-speed" style="font-size:.72rem;display:inline-flex;align-items:center;gap:.35rem;color:var(--ink-2)">Speed <input type="range" id="g2-speed" min="0.25" max="3" step="0.25" value="1"><span class="readout" id="g2-speed-v">1×</span></label>
+      </div>
+      <nav class="rail" id="g2-rail" aria-label="Tour steps"></nav>
+      <div class="legend" aria-label="Modality colour code">
+        <b>Signals</b>
+        <span><i style="background:var(--m-text)"></i> Cosmos-Reason1 text</span>
+        <span><i style="background:var(--m-video)"></i> Wan VAE video latents</span>
+        <span><i style="background:var(--m-state)"></i> proprioception</span>
+        <span><i style="background:var(--m-action)"></i> action / SONIC tokens</span>
+        <span><i style="background:var(--m-agent)"></i> S2 Agent / MCP / marks</span>
+        <span><i class="noisy"></i> flow noise / CPS</span>
+      </div>
+
+      <div id="g2-story-card" hidden></div>
+
+      <!-- step 1 -->
+      <article class="step" data-step="1" hidden>
+        <div class="step__head"><span class="n">01</span><h3>VLA vs. Video Model vs. GR00T 2 WAM</h3><span class="badge"><span class="ev ev--rep">§1–2, Fig. 1</span> <span class="ev ev--sch">3D schematic</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage stage--3d" data-scene="paradigm"></div>
+            <div class="ctlrow">
+              <div class="seg" role="group" aria-label="Model paradigm" id="g2-s1-mode">
+                <button type="button" data-v="vla" aria-pressed="false">Plain VLA</button>
+                <button type="button" data-v="vid" aria-pressed="false">Video Model</button>
+                <button type="button" data-v="wam" aria-pressed="true">GR00T 2 WAM</button>
+              </div>
+              <span class="mini" id="g2-s1-note">Actions attend directly to denoised future video</span>
+            </div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">A plain VLA maps today's picture straight to joint commands — it cannot learn from human videos that lack robot joints. A video model imagines the future but has no arms. GR00T 2 denoises future camera frames and robot actions side by side so the actions can follow the future the model pictures.</p>
+            <p class="cap" data-lv="2">GR00T 2 fits the joint conditional p(o<sub>t+1:t+H</sub>, a<sub>t:t+H</sub> | o<sub>≤t</sub>, s<sub>t</sub>, l) inside a single 2B diffusion transformer (Cosmos-Predict2.5). Video tokens attend across views and time; action tokens attend to all past and future video tokens while both denoise together via flow matching.</p>
+            <p class="cap" data-lv="3">Because future-video flow matching provides supervision even when robot actions are absent, 402,730 hours of Human-1M train the exact same backbone weights that later drive YAM, Sharpa, XHAND, and Unitree G1. What remains unablated (§5): whether future video helps primarily as a pretraining representation or also as test-time imagination.</p>
+            <p class="analogy">A reflex puppeteer vs. a daydreaming projector vs. a film director who storyboards the scene while pulling the strings.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">GR00T 2 = imagine future video + generate robot actions together</div>
+            <div class="formula lv2">p(o<sub>t+1:t+H</sub>, a<sub>t:t+H</sub> | o<sub>≤t</sub>, s<sub>t</sub>, l) · L = λ<sub>v</sub>L<sub>video</sub> + λ<sub>a</sub>L<sub>action</sub></div>
+            <div class="formula lv3">Action queries attend to [V<sub>past</sub>; Ṽ<sub>future</sub>; S<sub>t</sub>]; text enters via frozen Cosmos-Reason1 cross-attention</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 2 -->
+      <article class="step" data-step="2" hidden>
+        <div class="step__head"><span class="n">02</span><h3>Token &amp; latency factory: GR00T 2 vs. Lightning</h3><span class="badge"><span class="ev ev--rep">§2, §4.6</span> <span class="ev ev--app">Tab. 26, Fig. 19</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage stage--3d" data-scene="tokens"></div>
+            <div class="ctlrow">
+              <label>Model <select id="g2-s2-var"><option value="g2">GR00T 2 (Wan 2.1 · 8×)</option><option value="lt">GR00T 2 Lightning (Wan 2.2 · 16×)</option></select></label>
+              <label>Cameras <select id="g2-s2-cam"><option value="3" selected>3 views (Dexter / G1)</option><option value="4">4 views (YAM)</option><option value="1">1 view (Stage 1)</option></select></label>
+              <label>Schedule <select id="g2-s2-sched"><option value="2v4a" selected>2v4a (YAM / G1 base)</option><option value="2v2a">2v2a (Dexter)</option><option value="1v2a">1v2a (G1 optimized)</option></select></label>
+              <label>Hardware <select id="g2-s2-hw"><option value="5090" selected>RTX 5090</option><option value="gb300">DGX GB300</option><option value="thor">Jetson Thor (120W)</option></select></label>
+            </div>
+            <div class="calc" id="g2-s2-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">Video tokens dominate the cost of a world-action model. At 224×320 pixels, GR00T 2 turns each camera frame into 280 tokens. GR00T 2 Lightning swaps in a stronger video compressor (Wan 2.2) that cuts that grid 4× down to 70 tokens — fast enough to run right onboard a walking humanoid.</p>
+            <p class="cap" data-lv="2">Both variants share the 2B DiT width and action horizon (48 steps on YAM/Dexter, 80 SONIC tokens on G1). With TensorRT, CUDA graphs, FP8 joint projections, K/V reuse on action-only passes, and VAE prefetching, latency drops 2.94×–7.15×: 38.4 ms (5090) and 124.0 ms (Jetson Thor) for G1 Lightning, 48.5 ms (GB300) for Dexter.</p>
+            <p class="cap" data-lv="3">The spatial-token cliff is embodiment-dependent (Tab. 1): 4× fewer spatial tokens cost only −6.7 pp SR on parallel-gripper YAM (71.7%→65.0%) and actually beat GR00T 2 on Wire into Breaker (100% vs 95%) and Fixed-Pipe (90% vs 70%), yet collapse 22-DoF Sharpa dexterity from 68.6% to 34.3%.</p>
+            <p class="analogy">High-magnification surgical loupes (280 tok) vs. lightweight wide-angle safety glasses (70 tok).</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">Wan 2.1 = 280 tokens/frame/camera · Wan 2.2 Lightning = 70 tokens (4× smaller)</div>
+            <div class="formula lv2">224×320 ÷ 8 (VAE) ÷ 2 (patch) = 14×20 = 280 tok · Lightning ÷ 16 ÷ 2 = 7×10 = 70 tok</div>
+            <div class="formula lv3">Total video tokens = C<sub>views</sub> × (T′<sub>past</sub> + T′<sub>fut</sub>) × N<sub>spatial</sub>; attention scales O(N²) across views &amp; time</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 3 -->
+      <article class="step" data-step="3" hidden>
+        <div class="step__head"><span class="n">03</span><h3>Joint vs. cached DiT passes &amp; attention routing</h3><span class="badge"><span class="ev ev--app">App. F.1 Fig. 47, I.1</span> <span class="ev ev--sch">3D stack</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage stage--3d" data-scene="dit"></div>
+            <div class="ctlrow">
+              <div class="seg" role="group" aria-label="Denoising event" id="g2-s3-pass">
+                <button type="button" data-v="0" aria-pressed="true">k=0 Joint</button>
+                <button type="button" data-v="1" aria-pressed="false">k=1 Cached</button>
+                <button type="button" data-v="2" aria-pressed="false">k=2 Joint</button>
+                <button type="button" data-v="3" aria-pressed="false">k=3 Cached</button>
+              </div>
+              <label><input type="checkbox" id="g2-s3-cps"> Show CPS action noise</label>
+            </div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">Actions need more refinement steps than video. Instead of running the expensive video grid on every step, GR00T 2 alternates: one full step updates both video and actions, then the next step reuses the saved video memory to refine only the action chunk.</p>
+            <p class="cap" data-lv="2">In a <code>2v4a</code> deployment, events k=0 and k=2 run full joint video+action DiT passes and cache the video and state K/V tensors; events k=1 and k=3 run lightweight action-only passes reading that cached K/V (keeping action precision in BF16/FP16 even when the joint pass uses FP8).</p>
+            <p class="cap" data-lv="3">During GRPO RL post-training (App. F.1, Fig. 47), CPS noise is injected strictly into executed action coordinates (leaving video deterministic), and the clipped surrogate Eq. 15 scores ONLY the joint events k ∈ {0, 2} with carried latents detached so gradients update the shared DiT without backprop through the full chain.</p>
+            <p class="analogy">Sketching a rough storyboard once, then refining two passes of choreography while glancing at the pinned sketch.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">Joint pass (video + action) → cache video K/V → cheap action-only pass</div>
+            <div class="formula lv2">k ∈ {0, 2}: Joint DiT(V, S, A) → cache K<sub>V</sub>, V<sub>V</sub> · k ∈ {1, 3}: Action DiT(A | K<sub>V</sub>, V<sub>V</sub>)</div>
+            <div class="formula lv3">FP8 on joint projections/FFN; BF16/FP16 preserved on norms &amp; action-only engine (App. I.1)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 4 -->
+      <article class="step" data-step="4" hidden>
+        <div class="step__head"><span class="n">04</span><h3>Pretraining mixture &amp; Human-1M scaling law</h3><span class="badge"><span class="ev ev--rep">§4.2, Fig. 10</span> <span class="ev ev--app">App. C, Tabs. 9–10</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage" data-scene="scaling"></div>
+            <div class="ctlrow">
+              <div class="seg" role="group" aria-label="View mode" id="g2-s4-view">
+                <button type="button" data-v="scale" aria-pressed="true">Human-1M scaling (0–100%)</button>
+                <button type="button" data-v="mix" aria-pressed="false">Robot hours vs. sampling share</button>
+              </div>
+              <label><input type="checkbox" id="g2-s4-cav" checked> Highlight 0%→1% confound</label>
+            </div>
+            <div class="calc" id="g2-s4-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">Human video makes up 92% of the 436,422 pretraining hours. Scaling filtered multi-view human video from 0% to 100% (84.4k h) while keeping Dexter robot data fixed more than doubles zero-shot real-robot success on 72 unseen tasks — and the curve is still climbing steeply at 100%.</p>
+            <p class="cap" data-lv="2">Switch to "Robot hours vs. sampling share" to see NVIDIA's deliberate rebalancing in Table 10: Sharpa and Wuji dexterous hands are only 18% of robot hours (4,146 of 23,508 h), yet are upweighted to 34.6% of robot training samples so five-fingered dexterity isn't drowned out by YAM's 18.7k hours.</p>
+            <p class="cap" data-lv="3">Audit check (App. C.1.5): real SR rises 18→27→28→41% (+23.1 pts, CI [13.4, 33.3]) and progress 50→58→61→70%. The 1%→10%→100% slope (~+6 pts robot prog / +9 pts video SR per 10×) is clean, whereas 0%→1% also includes a shared human-video pretraining stage and trials ran in fixed non-blinded order.</p>
+            <p class="analogy">Watching 100× more craftspeople work doubles what a robot's hands can do on its very first try.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">More human video → higher real-robot success, no plateau at 84.4k multi-view hours</div>
+            <div class="formula lv2">0% → 1% (0.87k h) → 10% (8.1k h) → 100% (84.4k h): Real SR 18 → 27 → 28 → 41%</div>
+            <div class="formula lv3">Slope (1%→100%): +6.0 pts real progress &amp; +9.0 pts video SR per 10× human hours (C.1.5)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 5 -->
+      <article class="step" data-step="5" hidden>
+        <div class="step__head"><span class="n">05</span><h3>X-Adaptability: appearance vs. camera geometry</h3><span class="badge"><span class="ev ev--rep">§3.2, Fig. 14</span> <span class="ev ev--app">App. E.3, Tab. 16, Fig. 44</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage stage--3d" data-scene="xadapt"></div>
+            <div class="ctlrow">
+              <label><input type="checkbox" id="g2-s5-co" checked> YAM play co-training (0.6:0.4)</label>
+              <label><input type="checkbox" id="g2-s5-warp" checked> Virtual pinhole warp (74→8 px)</label>
+              <label><input type="checkbox" id="g2-s5-pre" checked> UMI-10K pretraining</label>
+            </div>
+            <div class="calc" id="g2-s5-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">Toggle the three switches to see what actually makes handheld UMI demos transfer to a completely different YAM robot arm. Co-training fixes how the arms look, pretraining connects the bodies — and turning off camera-geometry warping crashes long-horizon success to 0%.</p>
+            <p class="cap" data-lv="2">Gripper UMI uses a 180° OAK fisheye lens sitting 4.9 cm from YAM's 78×63° RealSense D405. Stereographic unwarping still leaves 74–94 px error; fitting a virtual pinhole (f = 202.96 px, pitch −27.1°) on 112 Isaac Sim pairs cuts error to 8–11 px and doubles grasp-zone resolution (6.9 → 12.5 px/cm).</p>
+            <p class="cap" data-lv="3">Exact Table 16 ablations: Default (60% Dumptruck / 50% NIST / 86% Conveyor) → No warp (0% / 0% / 46%) → Random 50/50 warp (0% / 0% / 60%) → No UMI-10K pretraining (20% / 0% / 34%). The same geometry rule holds in DexUMI → Sharpa (~31° wrist reprojection; without it every grasp misses systematically).</p>
+            <p class="analogy">A good translator absorbs any accent (appearance), but cannot navigate with a stretched, off-center map (geometry).</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">Co-training fixes appearance · Virtual pinhole fixes geometry · Pretraining binds both</div>
+            <div class="formula lv2">UMI fisheye (180°, Δ4.9 cm) → virtual pinhole (76.5×61.2°, −27.1°): 74–94 px → 8–11 px error</div>
+            <div class="formula lv3">Action alignment: shift wrist +0.1347 m to grasp site; normalize width by 85.55 mm → [0, 1] (Tab. 15)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 6 -->
+      <article class="step" data-step="6" hidden>
+        <div class="step__head"><span class="n">06</span><h3>DexUMI ACP compliance &amp; WAM-native inpainting</h3><span class="badge"><span class="ev ev--app">App. B.3 Eqs. 1–3, E.6 Eq. 9</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage" data-scene="dexumi"></div>
+            <div class="ctlrow">
+              <label>Predicted joint torque τ <input type="range" id="g2-s6-tau" min="0" max="0.6" step="0.01" value="0.25"><span class="readout" id="g2-s6-tau-v">0.25 N·m</span></label>
+              <label>Base k<sub>p</sub> <input type="range" id="g2-s6-kp" min="0.5" max="3.0" step="0.1" value="1.5"><span class="readout" id="g2-s6-kp-v">1.5</span></label>
+              <button type="button" class="btn" id="g2-s6-rand">Resample HSV inpainting</button>
+            </div>
+            <div class="calc" id="g2-s6-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">Rigid position control shatters fragile objects or slips off a matchstick. DexUMI records fingertip forces and teaches GR00T 2 to soften its fingers as contact force rises — while randomizing the green exoskeleton's color during training so the robot never needs slow offline video inpainting.</p>
+            <p class="cap" data-lv="2">Left panel plots Eqs. 1–3: as predicted torque τ rises from 0.1 to 0.4 N·m, stiffness multiplier s<sub>acp</sub> ramps linearly down from 1.0 to 0.3, softening the joint while shifting the virtual target a<sub>t</sub> = q<sub>t</sub> + clip(K<sub>eff</sub><sup>−1</sup>τ<sub>t</sub>, ±1 rad). Right panel simulates Eq. 9: Gaussian-feathered (σ=6 px) HSV + luminance randomization across the anodized-green mask.</p>
+            <p class="cap" data-lv="3">Note the smart saturation/value range U[0.1, 1.2] and U[0.2, 1.15]: it deliberately spans dark, desaturated tones because the deployed XHAND1 Pro-U hand is matte black. One random draw is shared across every frame and camera of a training sample; masks are dropped completely at inference.</p>
+            <p class="analogy">Loosening your wrist the moment a knife hits the cutting board, and painting a green stunt suit random shades so the camera learns to ignore it.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">More force → softer fingers + shifted target · Green mask → feathered random color</div>
+            <div class="formula lv2">K<sub>eff</sub> = s<sub>acp</sub>k<sub>p</sub> (1.0→0.3 on 0.1–0.4 N·m) · Δq = clip(K<sub>eff</sub><sup>−1</sup>τ, ±1 rad) · x̃ = x + (G<sub>6</sub>*m)⊙(c(x)−x)</div>
+            <div class="formula lv3">τ<sub>t</sub> = B<sup>⊤</sup>∑<sub>i</sub> J<sub>i</sub>(q<sub>t</sub>)<sup>⊤</sup>f<sub>i,t</sub> (30 force channels/hand, 0.1 N EMA cutoff; Eqs. 1–3, 9)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 7 -->
+      <article class="step" data-step="7" hidden>
+        <div class="step__head"><span class="n">07</span><h3>CPS exploration &amp; persistent-EMA GRPO</h3><span class="badge"><span class="ev ev--app">App. F.1 Eqs. 10–15</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage" data-scene="grpo"></div>
+            <div class="ctlrow">
+              <label>Outcome <select id="g2-s7-out"><option value="all0" selected>All 4 fail (0,0,0,0)</option><option value="all1">All 4 succeed (1,1,1,1)</option><option value="mix">Mixed (1,0,1,0)</option><option value="one1">1 of 4 succeeds (1,0,0,0)</option></select></label>
+              <label>History m<sub>g</sub> <input type="range" id="g2-s7-mg" min="0" max="1" step="0.05" value="0.70"><span class="readout" id="g2-s7-mg-v">0.70</span></label>
+              <label>Pseudo-count h<sub>g</sub> <select id="g2-s7-hg"><option value="0">0 (Standard RLOO)</option><option value="2" selected>2 (GR00T 2 EMA)</option></select></label>
+              <label>CPS η <input type="range" id="g2-s7-eta" min="0.05" max="0.9" step="0.05" value="0.35"><span class="readout" id="g2-s7-eta-v">0.35</span></label>
+            </div>
+            <div class="calc" id="g2-s7-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">On a real robot, you might only run 4 tries per scene. If all 4 fail — or all 4 succeed — standard group RL computes zero learning signal and wastes the entire batch! Switch h<sub>g</sub> between 0 and 2 to see how remembering past success m<sub>g</sub> brings the gradient back to life.</p>
+            <p class="cap" data-lv="2">Left panel shows CPS stochastic action denoising (Eqs. 10–11): η trades noise-preserving cos(ηπ/2) against fresh Gaussian std sin(ηπ/2), giving exact Gaussian log-probabilities for executed action coordinates while video stays deterministic. Right panel compares RLOO (h=0) against persistent-EMA GRPO (h=2, α<sub>EMA</sub>=0.25, Eqs. 12–14).</p>
+            <p class="cap" data-lv="3">Under uniform failure R<sub>g,i</sub>=0 with historical mean m<sub>g</sub>, Eq. 12 delivers exact negative advantage −h m<sub>g</sub>/(h + N<sub>g</sub> − 1); Eq. 13 normalizes by episode length T<sub>g,i</sub> and rescales by batch advantage mass so long flailing episodes cannot dominate short crisp ones.</p>
+            <p class="analogy">Keeping a lab notebook of how well you normally do on each drill so a zero-for-four afternoon still teaches you something.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">Advantage = today's score − (past average × 2 + peers) ÷ (2 + peers)</div>
+            <div class="formula lv2">b<sub>g,i</sub> = (h<sub>g</sub>m<sub>g</sub> + ∑<sub>j≠i</sub>R<sub>g,j</sub>)/(h<sub>g</sub> + N<sub>g</sub> − 1) · m<sub>g</sub> ← 0.25 μ<sub>g</sub> + 0.75 m<sub>g</sub></div>
+            <div class="formula lv3">s<sub>k</sub> = clip(σ<sub>k+1</sub> sin(ηπ/2), s<sub>min</sub>, s<sub>max</sub>) · Â<sub>g,i,t</sub> = c A<sub>g,i</sub> / T<sub>g,i</sub> (Eqs. 11–14)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 8 -->
+      <article class="step" data-step="8" hidden>
+        <div class="step__head"><span class="n">08</span><h3>AutoRL 35-day discovery &amp; GRPO self-imitation</h3><span class="badge"><span class="ev ev--app">App. F.2 Fig. 48, F.4 Fig. 5</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage" data-scene="autorl"></div>
+            <div class="ctlrow">
+              <label>AutoRL discovery step <input type="range" id="g2-s8-idx" min="1" max="8" step="1" value="8"><span class="readout" id="g2-s8-idx-v">8 / 8</span></label>
+              <button type="button" class="btn" id="g2-s8-step">Next discovery →</button>
+            </div>
+            <div class="calc" id="g2-s8-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">Instead of humans hand-tuning RL for months, NVIDIA let an autonomous research agent (AutoRL) propose hypotheses, edit code, launch cluster jobs, and promote winners for 35 days — discovering eight concrete fixes worth +10.0 percentage points on RoboCasa365.</p>
+            <p class="cap" data-lv="2">Step through all 8 breakthroughs from Day 1 (L<sub>2</sub> weight anchor +1.6 pp) to Day 35 (persistent EMA table +10.0 pp). On real contact-rich insertion (right chart), re-initializing from SFT and running one round of joint flow-matching self-imitation on winning GRPO trajectories (Eq. 16) lifts Finger Placement from 72% → 98% with zero new robot rollouts.</p>
+            <p class="cap" data-lv="3">Note the exact progression: removing the noisy critic (+3.5 pp) mirrors DeepSeekMath GRPO; grouping by initial scene/seed (+7.5 pp) removes within-group variance; and persistent EMA (+10.0 pp) directly solves sparse binary uniform-group collapse. Undisclosed: which LLM powered AutoRL and total GPU-hours spent over the 35 days.</p>
+            <p class="analogy">An tireless grad student running 29 disciplined ablations over 35 nights, plus a coach who edits highlight reels of only your winning plays.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">AutoRL: 8 autonomous fixes = +10.0 pp · Self-imitation: retrain SFT on winning RL rollouts</div>
+            <div class="formula lv2">L<sub>SI</sub>(θ) = λ<sub>v</sub>L<sub>video</sub>(θ; D<sub>succ</sub>) + λ<sub>a</sub>L<sub>action</sub>(θ; D<sub>succ</sub>), initialized at θ<sub>SFT</sub> (Eq. 16)</div>
+            <div class="formula lv3">Single-robot GRPO iteration: 140–160 min → 62–72 min (~2.2× via async Lance buffer, Tab. 17)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 9 -->
+      <article class="step" data-step="9" hidden>
+        <div class="step__head"><span class="n">09</span><h3>Neural simulation RL inside DreamDojo</h3><span class="badge"><span class="ev ev--rep">§4.5.3</span> <span class="ev ev--app">App. F.5 Eqs. 19–20, Figs. 51–53</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage" data-scene="dreamdojo"></div>
+            <div class="ctlrow">
+              <div class="seg" role="group" aria-label="Dataset" id="g2-s9-set">
+                <button type="button" data-v="robolab" aria-pressed="true">RoboLab (10 tasks)</button>
+                <button type="button" data-v="real" aria-pressed="false">Real YAM (4 tasks)</button>
+              </div>
+              <label>Noise σ (Eq. 20) <select id="g2-s9-sig"><option value="0">0.0 (unhardened)</option><option value="0.048" selected>0.048 (default mode)</option><option value="0.0925">0.0925 (max)</option></select></label>
+            </div>
+            <div class="calc" id="g2-s9-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">When you don't have a hand-built physics simulator, DreamDojo learns one straight from ~300 recorded robot rollouts. GR00T 2 practices RL inside DreamDojo's imagined multi-view video and transfers those gains straight back to real robots (+29.2 pp) and RoboLab (+19.6 pp).</p>
+            <p class="cap" data-lv="2">DreamDojo avoids decode/re-encode blur by carrying its 2-frame latent history forward inside latent space (Eq. 19) while decoding pixels for GR00T 2, substituting the last commanded action as proprioception, and adding conditioning noise (Eq. 20) during world-model training so closed-loop rollouts stay stable.</p>
+            <p class="cap" data-lv="3">Inspect the 10-task RoboLab breakdown: 9 of 10 tasks jump sharply (Yogurt +53.8 pp, Fruits/Onion +38.4 pp, Apple +32.4 pp), yet <b>Pick glasses collapses 29.6% → 9.8% (−19.8 pp)</b> — exposing how unmodeled thin/transparent geometry inside a learned video simulator can mislead RL even under sparse VideoMAE rewards.</p>
+            <p class="analogy">Sparring against a holographic shadow-boxer: it sharpens 9 of your punches dramatically, unless the hologram misjudges a fragile glass rim.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">Policy action → DreamDojo imagines next frames → VideoMAE checks pass/fail → Flow-SDE RL</div>
+            <div class="formula lv2">F<sub>r</sub> ~ p<sub>φ</sub>(·|C<sub>r</sub>, g(A<sub>r</sub>)), &nbsp; C<sub>r+1</sub> = Tail<sub>2</sub>([C<sub>r</sub>, F<sub>r</sub>]) &nbsp;(Eq. 19) · C̃ = (1−σ)C + σε &nbsp;(Eq. 20)</div>
+            <div class="formula lv3">RoboLab batch ablation: (B=1536, G=24) beats (512, 8) at 10/11 budgets (+11.1 pp avg; 71% vs 54% at 67.6k traj)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 10 -->
+      <article class="step" data-step="10" hidden>
+        <div class="step__head"><span class="n">10</span><h3>Visual steering &amp; the System 2 waiting tax</h3><span class="badge"><span class="ev ev--rep">§3.4, Fig. 8</span> <span class="ev ev--app">App. G.2 Tabs. 21–23</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage" data-scene="steering"></div>
+            <div class="ctlrow">
+              <div class="seg" role="group" aria-label="Guidance mode" id="g2-s10-mode">
+                <button type="button" data-v="base" aria-pressed="false">Task prompt only</button>
+                <button type="button" data-v="lang" aria-pressed="false">+ Agent language</button>
+                <button type="button" data-v="vis" aria-pressed="true">+ Visual marks</button>
+              </div>
+              <label>Arm <select id="g2-s10-arm"><option value="L" selected>Left (Magenta)</option><option value="R">Right (Cyan)</option></select></label>
+            </div>
+            <div class="calc" id="g2-s10-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">Language alone struggles in clutter ("pick the second bottle on the left"). When GPT-6 Astra paints a colored dot on the object to grasp and a cross on the bin to drop it in, YAM's what-and-where accuracy shoots from 40% to 92% and trash sorting jumps from 0/20 to 17/20 — though the robot spends 38% of the episode waiting for Astra to think.</p>
+            <p class="cap" data-lv="2">Switch between modes to inspect all 8 YAM reference categories (Tab. 22) and the live episode-time split (Tab. 23). Nominal, Spatial, and Exclusion hit 100%, and counterfactual pairs jump 16.7% → 79.2% (blind-repeat rate falls 40.0% → 5.8%). Meanwhile Action (72.2%) and Grasp (55.6%) reveal the ceiling of 2D pixel marks.</p>
+            <p class="cap" data-lv="3">System 2 latency is the deployment bottleneck: 9 median GPT-6 Astra turns × 7.5 s/turn = ~67.5 s of waiting inside a 186 s YAM episode ($0.26/ep; 38% idle) vs. 0.14–0.6 s per GR00T 2 call. Gripper-release heuristics triggered 418/435 step checks (saving 26–36% of combined API cost over a VLM checker).</p>
+            <p class="analogy">A laser pointer solves "which screw, which bin" instantly, but cannot show you how to twist a wrist or pour slowly.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">Disc = where to grasp · Cross = where to release · Magenta = left, Cyan = right</div>
+            <div class="formula lv2">YAM pass@1: 41.7% → 55.6% → 83.3% · Trash: 0/20 → 0/20 → 17/20 · Wait tax: 32–38%</div>
+            <div class="formula lv3">Auto-extracted from gripper/tactile state; mid-trained 20k steps (AdamW 5×10<sup>−5</sup>, 32–64 GB300s, Tab. 20)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 11 -->
+      <article class="step" data-step="11" hidden>
+        <div class="step__head"><span class="n">11</span><h3>Three-level humanoid stack: Lightning + SONIC</h3><span class="badge"><span class="ev ev--rep">§3.5, Fig. 9</span> <span class="ev ev--app">App. H, Tabs. 24–25</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage stage--3d" data-scene="humanoid"></div>
+            <div class="ctlrow">
+              <div class="seg" role="group" aria-label="G1 task" id="g2-s11-task">
+                <button type="button" data-v="pop" aria-pressed="true">Popcorn (100%)</button>
+                <button type="button" data-v="tbl" aria-pressed="false">Table clean (93%)</button>
+                <button type="button" data-v="spill" aria-pressed="false">Spill foot-wipe (47%)</button>
+                <button type="button" data-v="sim" aria-pressed="false">OOD Sim2Real (63%)</button>
+              </div>
+            </div>
+            <div class="calc" id="g2-s11-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">A humanoid cannot pause mid-step while waiting on a cloud GPU. GR00T 2 Lightning runs right onboard the Unitree G1's Jetson Thor (124 ms), streaming 1.6-second chunks of whole-body motion codes to SONIC, which balances the robot at 50 Hz while joint motors run at 1,000 Hz.</p>
+            <p class="cap" data-lv="2">Across four strict binary real-world tasks (Tab. 24), Lightning + SONIC averages 80.8% vs. 62.5% for GR00T 1.7 and 7.5% for π<sub>0.5</sub>, completing 48/48 popcorn servings (41 s per two cups) and 28/30 six-object table clearings. Gripper widths bypass SONIC directly.</p>
+            <p class="cap" data-lv="3">For OOD generalization (Tab. 25), CMA-ES fits tables and objects around fixed real teleop motions in MuJoCo/Isaac Lab (passing a 30-frame weight pull + 100-frame hold check) to generate 250k synthetic episodes (1,000 h). Co-training lifts OOD SR 6.7%→63.3% (19/30) vs. 40.0% (12/30) for GR00T 1.7 (Fisher exact p ≈ 0.12).</p>
+            <p class="analogy">Coach (S2) → Playmaker (Lightning, 1 Hz) → Cerebellum (SONIC, 50 Hz) → Muscle Spindle (PD, 1,000 Hz).</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">1 Hz Lightning (80 latent tokens / 1.6 s) → 50 Hz SONIC → 1,000 Hz joint PD</div>
+            <div class="formula lv2">Onboard Jetson Thor (120W): 720.4 ms → 124.0 ms (5.81× speedup, 1v2a FP8)</div>
+            <div class="formula lv3">OOD Real+Sim: 19/30 (63.3%) vs. 12/30 (40.0%) → −61% vs −36% failure reduction, Fisher p ≈ 0.12</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 12 -->
+      <article class="step" data-step="12" hidden>
+        <div class="step__head"><span class="n">12</span><h3>Noisy-prefix RTC &amp; phase-conditioned acceleration</h3><span class="badge"><span class="ev ev--rep">§4.6.2–3, Fig. 20</span> <span class="ev ev--app">App. I.2–I.3, Tabs. 27–28</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage" data-scene="rtc"></div>
+            <div class="ctlrow">
+              <div class="seg" role="group" aria-label="Execution mode" id="g2-s12-mode">
+                <button type="button" data-v="async" aria-pressed="false">Naive async</button>
+                <button type="button" data-v="clean" aria-pressed="false">Clean-prefix RTC</button>
+                <button type="button" data-v="noisy" aria-pressed="true">Noisy-prefix RTC (σ=0.1)</button>
+              </div>
+              <label>Delay <select id="g2-s12-del"><option value="160" selected>160 ms (4 cmds)</option><option value="320">320 ms (8 cmds)</option></select></label>
+              <label>Transport speed <input type="range" id="g2-s12-spd" min="1" max="3" step="0.25" value="2.5"><span class="readout" id="g2-s12-spd-v">2.5×</span></label>
+            </div>
+            <div class="calc" id="g2-s12-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">When a new action chunk arrives late, naive execution snaps violently to the new curve. Conditioning on the already-committed prefix smooths the joint — but clean conditioning makes the robot stubbornly ignore new vision! Adding slight noise (σ=0.1) during a 5k-step fine-tune gives both smoothness and higher success.</p>
+            <p class="cap" data-lv="2">Evaluated across 1,200 RoboDojo precision episodes (Tab. 27): at 160 ms delay, clean-prefix RTC drops SR from 32.83% → 30.67%, whereas noisy-prefix RTC lifts it to 34.75% while cutting peak jerk −69.2%. At 320 ms delay, noisy RTC lifts SR 15.00% → 21.42% and cuts p95 cross-chunk jerk −87.2%.</p>
+            <p class="cap" data-lv="3">Slide the transport speed multiplier to see phase-conditioned acceleration (App. I.3, Tab. 28): speeding empty-air transport while keeping contact phases cautious cuts Dexter completion times by 14.7% (Shipping Label 95→81 s), 17.5% (Battery 80→66 s), and 25.5% (Salt Filtering 184→137 s).</p>
+            <p class="analogy">Practicing a relay baton pass with slightly shaky hands so you stay alert to the track, then sprinting the straightaways while slowing down for corners.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">Fine-tune on noisy prefix (σ=0.1) → deploy on clean prefix → retime phases by speed schedule</div>
+            <div class="formula lv2">160 ms: 32.8% → 34.8% SR (−69.2% peak jerk) · 320 ms: 15.0% → 21.4% SR (−87.2% p95 jerk)</div>
+            <div class="formula lv3">5k-step RTC fine-tune on 800 demos (25 Hz, Δt=0.04 s, replan every 8 cmds; Tab. 27)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 13 -->
+      <article class="step" data-step="13" hidden>
+        <div class="step__head"><span class="n">13</span><h3>GearArena Elo, trial power &amp; sim noise ceiling</h3><span class="badge"><span class="ev ev--rep">§4.3, §5</span> <span class="ev ev--app">App. D Eqs. 4–8, J Eq. 21</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage" data-scene="arena"></div>
+            <div class="ctlrow">
+              <label>Policy A p<sub>1</sub> <input type="range" id="g2-s13-p1" min="0.50" max="0.99" step="0.01" value="0.95"><span class="readout" id="g2-s13-p1-v">95%</span></label>
+              <label>Policy B p<sub>2</sub> <input type="range" id="g2-s13-p2" min="0.50" max="0.999" step="0.005" value="0.99"><span class="readout" id="g2-s13-p2-v">99%</span></label>
+              <label>ΔElo <input type="range" id="g2-s13-elo" min="0" max="300" step="10" value="236"><span class="readout" id="g2-s13-elo-v">+236</span></label>
+            </div>
+            <div class="calc" id="g2-s13-calc" aria-live="polite"></div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">How many real-robot trials does it take to prove a model improved from 95% to 99%? Slide p<sub>1</sub> and p<sub>2</sub> to watch the math hit a brick wall: 20 trials can prove GR00T 2 beats π<sub>0.5</sub>, but deployment-grade reliability demands hundreds to thousands of trials — which is why GearArena and calibrated digital twins matter.</p>
+            <p class="cap" data-lv="2">Left panel converts ΔElo into Bradley-Terry win probability (Eqs. 4 &amp; 6: +236 Elo vs π<sub>0.5</sub> = 80% win; +95 Elo vs GR00T 1.7 = 63% win). Right panel computes the exact two-sided two-proportion z-test sample size (α=0.05, 80% power) from §5 footnote 1: 95% vs 99% ≈ 285 trials/policy; 99% vs 99.9% &gt; 1,000 trials/policy!</p>
+            <p class="cap" data-lv="3">Because 5 real trials/task carry huge binomial noise, Eq. 21 simulates the statistical noise ceiling of a perfect simulator via 1,000 binomial replications. NVIDIA's Newton/MuJoCo Warp digital twins reach r=0.92–0.93 across 25 YAM tasks — 95–99% of the theoretical ceiling.</p>
+            <p class="analogy">Measuring the last 1% of reliability with a 20-trial ruler is like weighing a feather on a bathroom scale.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">ΔElo → win rate · Small success gaps need 285 to 1,000+ real trials per policy</div>
+            <div class="formula lv2">P(A&gt;B) = 1 / (1 + 10<sup>−ΔElo/400</sup>) · n = [z<sub>α/2</sub>√(2p̄q̄) + z<sub>β</sub>√(p<sub>1</sub>q<sub>1</sub>+p<sub>2</sub>q<sub>2</sub>)]² / (p<sub>1</sub>−p<sub>2</sub>)²</div>
+            <div class="formula lv3">Per-pair task weight w<sub>m</sub> (Eq. 7) prevents 27-Elo monotonicity breaks; task bootstrap prevents 30% CI shrinkage</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- step 14 -->
+      <article class="step" data-step="14" hidden>
+        <div class="step__head"><span class="n">14</span><h3>The complete GR00T 2 closed-loop stack</h3><span class="badge"><span class="ev ev--rep">§1–§5</span> <span class="ev ev--app">Apps. A–K</span> <span class="ev ev--sch">3D synthesis</span></span></div>
+        <div class="step__grid">
+          <div class="step__scene">
+            <div class="stage stage--3d" data-scene="stack"></div>
+            <div class="ctlrow">
+              <button type="button" class="btn" id="g2-s14-story">Run Story Mode from Step 1</button>
+              <span class="mini">Drag to orbit · every layer connects data → WAM → RL → Agent → Hardware</span>
+            </div>
+          </div>
+          <div class="step__text">
+            <p class="cap" data-lv="1">Zoom out and the entire 136-page paper snaps into one vertical machine: petabyte data &amp; Flora feed a 2B WAM on 1,024 GB300s; X-Adaptability transfers skills without teleop; CPS+GRPO &amp; DreamDojo sharpen contact; an MCP/Visual-Steering agent handles memory &amp; recovery; TensorRT+RTC+SONIC run it live.</p>
+            <p class="cap" data-lv="2">Every layer compensates for the layer below it: pretraining gives breadth (40% Dexter-50 zero-shot), 5-shot LoRA or RL gives contact precision (88–98%), and System 2 supplies episodic memory and error recovery (97–98/100 cluttered assembly) while digital twins &amp; GearArena keep the hill measurable.</p>
+            <p class="cap" data-lv="3">Notice what is STILL missing at the seams — and why it maps straight onto your research agenda: (1) matched video-loss ablation &amp; task-adaptive visual token routing, (2) 6D affordance &amp; trajectory steering above the WAM API, (3) tactile/force inputs and verified contact-state completion, and (4) viewpoint-invariant 3D spatial grounding.</p>
+            <p class="analogy">A complete symphony orchestra: pretraining learns the repertoire, RL tunes the fingers, the agent conducts through mistakes, and LanceDS keeps the sheet music turning in 0.37 ms.</p>
+            <h4>Governing expression</h4>
+            <div class="formula lv1only">Pretrain (breadth) + X-Adapt (no teleop) + RL (precision) + Agent (recovery) + RTC/SONIC (speed)</div>
+            <div class="formula lv2">436.4k h → 1,024 GB300s (0.37 ms wait) → 2B WAM → 38–153 ms deploy → 97–98% hybrid reliability</div>
+            <div class="formula lv3">Open frontier (§5): video utility · structured memory · tactile input · 6D WAM API · physical safety</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>

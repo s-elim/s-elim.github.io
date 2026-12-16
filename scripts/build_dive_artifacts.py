@@ -19,6 +19,7 @@ DIVES = [
     ('atlas-explainer.html', 'Atlas Teardown', 'atlas_teardown.html'),
     ('vjepa-explainer.html', 'V-JEPA Teardown', 'vjepa_teardown.html'),
     ('cosmos3-explainer.html', 'Cosmos 3 Teardown', 'cosmos3_teardown.html'),
+    ('gr00t2-explainer.html', 'GR00T 2 Teardown', 'gr00t2_teardown.html'),
     ('piml-explainer.html', 'Physics Priors Study Guide', 'piml_study_guide.html'),
     ('ler-lecture.html', 'Language Will Eat Robotics', 'language_eats_robotics_lecture.html'),
     ('wm-lecture.html', 'How a Latent World Model Works', 'vjepa_lecture.html'),

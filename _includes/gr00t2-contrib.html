@@ -1,0 +1,226 @@
+  <!-- 01A ---------------------------------------------------------------- -->
+  <section id="s1-contrib">
+    <div class="sec-head"><span class="num">01A</span><h2>Innovations, core contributions &amp; exact delta vs. existing literature</h2></div>
+    <div class="col">
+      <p data-ev="inf">
+        A 136-page flagship systems report mixes genuinely new algorithmic inventions with disciplined synthesis of
+        existing building blocks. Before reading the subsystem details in Sections 02–09, it pays to separate
+        <b>what structural bottlenecks GR00T 2 actually solved</b>, <b>what NVIDIA GEAR genuinely invented vs.
+        recombined</b>, and <b>precisely how it differs from seven established literature lineages</b>.
+        <span class="ev ev--inf">Critical novelty audit</span>
+      </p>
+
+      <h3>1. The six structural bottlenecks GR00T 2 was engineered to break</h3>
+      <p data-ev="inf">
+        Each major subsystem of GR00T 2 is not an arbitrary feature — it is a targeted countermeasure against one
+        specific failure mode that has stalled 2024–2026 robot foundation models:
+      </p>
+    </div>
+
+    <div class="problem-grid" data-ev="inf">
+      <div class="problem-card">
+        <div class="problem-card__num">Bottleneck 01 · The Action-Label Data Wall</div>
+        <h4>Teleoperation cannot reach Internet scale</h4>
+        <div class="problem-row"><b>Prior failure:</b> VLAs (RT-2, OpenVLA, π<sub>0.5</sub>, GR00T 1.7) only learn motor dynamics from paired <span class="eq">(o, a)</span> robot teleoperation. Scaling robot hours by 100× is physically and financially bottlenecked by hardware fleets and human operators.</div>
+        <div class="problem-row problem-row--fix"><b>GR00T 2 break:</b> Joint multi-view video + action denoising turns 402,730 h of <em>actionless</em> egocentric human video (Human-1M) into direct physical-dynamics pretraining — doubling zero-shot Dexter-71 success (18% → 41%) without adding a single robot demo.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-card__num">Bottleneck 02 · The Cross-Embodiment Cliff</div>
+        <h4>New robot hands need tens of hours of fresh teleop</h4>
+        <div class="problem-row"><b>Prior failure:</b> Retargeted human motion or UMI handoffs fail zero-shot because of three compounded shifts: visual embodiment gap (glove vs. robot hand), camera intrinsics/FOV mismatch (74 px stereo error), and rigid position control breaking contact.</div>
+        <div class="problem-row problem-row--fix"><b>GR00T 2 break:</b> X-Adaptability factorizes intent from body schema via 4 paths — combining WAM co-training, virtual-pinhole wrist warping (74 → 8 px, flipping UMI→YAM from 0% to 60%), WAM-native HSV inpainting (Eq. 9), and Joint-Space ACP compliance (Eqs. 1–3).</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-card__num">Bottleneck 03 · The Deterministic Flow-RL Paradox</div>
+        <h4>Flow/diffusion policies resist on-policy RL</h4>
+        <div class="problem-row"><b>Prior failure:</b> Deterministic flow-matching ODEs have zero exploration entropy and intractable likelihoods; naive GRPO on small real-robot batches collapses to zero gradient whenever all rollouts tie (0/4 or 4/4); raw RL policies stay noisy at execution.</div>
+        <div class="problem-row problem-row--fix"><b>GR00T 2 break:</b> Action-only CPS stochastic denoising (Eqs. 10–11) + Persistent Context-EMA GRPO baseline (Eqs. 12–14, <span class="eq">h=2</span>) + weight anchoring + Self-Imitation SFT (Eq. 16) raises contact-rich assembly from 40–66% SFT to 88–98% in &lt;100 real episodes.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-card__num">Bottleneck 04 · Long-Horizon Drift &amp; Text Ambiguity</div>
+        <h4>Flat policies lose track over 20–44 sequential stages</h4>
+        <div class="problem-row"><b>Prior failure:</b> End-to-end policies with 0.8 s visual history suffer Markov blindness across multi-minute assembly and cannot parse ambiguous spatial language ("that bolt beside the red bracket") or recover from missed grasps.</div>
+        <div class="problem-row problem-row--fix"><b>GR00T 2 break:</b> Exposes the WAM as an MCP tool server alongside Code-as-Policies (CaP) + visual-steering pixel marks (grasp/release crosshairs). Cluttered 100-trial assembly jumps from 23–69% SFT to 97–98%; visual steering lifts long-horizon sorting from 1.7% to 53.3%.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-card__num">Bottleneck 05 · The Real-Time Latency vs. Dexterity Wall</div>
+        <h4>Video world models are too slow for walking humanoids</h4>
+        <div class="problem-row"><b>Prior failure:</b> Multi-view video diffusion takes ~225 ms on an RTX 5090 and 720 ms on Jetson Thor — unusable for dynamic whole-body balance and reactive manipulation — while naive chunk stitching creates jerky boundary jumps.</div>
+        <div class="problem-row problem-row--fix"><b>GR00T 2 break:</b> GR00T 2 Lightning (Wan 2.2 16× VAE, 4× fewer visual tokens) + TensorRT + CUDA Graph + FP8 + 1v2a denoising cuts Thor latency 5.8× to 124 ms, feeding 1.6 s SONIC whole-body tokens with Noisy-Prefix RTC smoothing and 1.7× phase-aware retiming.</div>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-card__num">Bottleneck 06 · The Evaluation &amp; Sim-to-Real Wall</div>
+        <h4>Real-world A/B tests are noisy and unscalable</h4>
+        <div class="problem-row"><b>Prior failure:</b> Unpaired rollouts confound policy quality with start-scene difficulty; naive sim benchmarks fail to predict real rankings; distinguishing 95% vs. 99% success requires ~285 real trials per checkpoint.</div>
+        <div class="problem-row problem-row--fix"><b>GR00T 2 break:</b> GearArena paired Bradley–Terry Elo with task-stratified bootstrap (Eqs. 4–8) + SimFoundry dual-collider digital twins achieving <span class="eq">r = 0.93</span> sim-to-real Elo correlation (95–99% of the Eq. 21 binomial noise ceiling).</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>2. Novelty audit: what GR00T 2 genuinely invented vs. synthesized vs. adopted</h3>
+      <p data-ev="inf">
+        A rigorous peer reviewer never conflates a large systems paper's total capability with its novel algorithmic
+        deltas. Below is the honest three-tier decomposition of GR00T 2's contributions:
+      </p>
+    </div>
+
+    <div class="contrib-grid" data-ev="inf">
+      <div class="contrib-card contrib-card--new">
+        <div class="contrib-card__head">
+          <h4>Tier 1 · Genuinely New Innovations</h4>
+          <span class="novelty-pill novelty-pill--new">Novel Contributions</span>
+        </div>
+        <ul>
+          <li><b>Action-Only CPS + Persistent Context-EMA GRPO + Self-Imitation Loop (Eqs. 10–16):</b> Keeping video denoising deterministic while injecting variance-preserving CPS noise strictly on action tokens, eliminating small-batch binary-reward zero-gradient collapse via a scene-keyed EMA baseline (<span class="eq">h=2</span>), and distilling winning RL trajectories back into deterministic SFT.</li>
+          <li><b>Unified X-Adaptability via WAM Co-Training + Virtual-Pinhole Warp + WAM-Native Inpainting (Eq. 9):</b> Proving one 2B video-action backbone absorbs <em>all four</em> zero-teleop transfer paths (sensorized human, Gripper UMI, DexUMI, 1-video H2Sim2Real) without an external video-inpainting model.</li>
+          <li><b>Joint-Space Adaptive Compliance Policy (ACP, Eqs. 1–3):</b> Translating predicted multi-finger fingertip wrenches into compliant joint-position offsets via dynamic stiffness scaling (<span class="eq">1.0 → 0.3</span>), letting a vision-only WAM execute force-sensitive 22-DoF hand tasks.</li>
+          <li><b>Noisy-Prefix Training-Time RTC + Phase-Aware Retiming:</b> Conditioning flow chunks on lightly noised prior-chunk tails for gradient-free smooth replanning, paired with subtask-conditioned speed schedules (3× transport, 1× contact).</li>
+          <li><b>Human-1M Scale Demonstration &amp; Open 100K Subset:</b> First controlled empirical scaling curve showing 402,730 h of egocentric human video monotonically lifts zero-shot 22-DoF dexterous-hand success across 3 orders of magnitude (1% → 10% → 100%).</li>
+          <li><b>Autonomous AutoRL Recipe Discovery (Fig. 48):</b> Using a coding-agent loop over real/sim RL runs to systematically uncover the 6-ingredient RL stack (+10 pp over vanilla GRPO in 30 days).</li>
+        </ul>
+      </div>
+
+      <div class="contrib-card contrib-card--syn">
+        <div class="contrib-card__head">
+          <h4>Tier 2 · High-Impact Systems Synthesis</h4>
+          <span class="novelty-pill novelty-pill--syn">Architectural Integration</span>
+        </div>
+        <ul>
+          <li><b>GR00T 2 Lightning (Wan 2.2 16× Swap):</b> Pinpointing the exact visual-token Pareto cliff — 4× spatial compression barely hurts 2-jaw grippers (−6.7 pp) while enabling 124 ms onboard Thor humanoid control, yet halves 22-DoF hand accuracy (−34.3 pp).</li>
+          <li><b>MCP + CaP + Visual-Steering WAM API:</b> Turning a learned WAM into a callable, verifiable tool inside an agentic observe-reason-act loop with unified grasp/release pixel overlays across distinct embodiments (YAM &amp; Dexter).</li>
+          <li><b>Lightning + SONIC Hierarchical Humanoid Control:</b> Replacing 30+ DoF raw humanoid joint regression with 80-step SONIC motion-latent chunks at 1 Hz over a 50 Hz whole-body RL tracker.</li>
+          <li><b>GearArena + SimFoundry Calibrated Evaluation:</b> Uniting paired Bradley–Terry Elo with dual-collider digital twins and binomial noise-ceiling auditing (Eq. 21) so sim rankings measurably track real hardware (<span class="eq">r=0.93</span>).</li>
+          <li><b>1,024-GB300 + LanceDS + 10k-vCPU Data Engine:</b> Industrializing multimodal 436k-hour video/action streaming without shard-shuffle bottlenecks.</li>
+        </ul>
+      </div>
+
+      <div class="contrib-card contrib-card--ado">
+        <div class="contrib-card__head">
+          <h4>Tier 3 · Adopted Building Blocks</h4>
+          <span class="novelty-pill novelty-pill--ado">Prior Work Reused</span>
+        </div>
+        <ul>
+          <li><b>Base generative backbone &amp; encoders:</b> Cosmos-Predict2.5-2B DiT, frozen Wan 2.1 (8×) &amp; Wan 2.2 (16×) VAEs, frozen Cosmos-Reason1 VLM text encoder.</li>
+          <li><b>Neural simulator &amp; humanoid low-level tracker:</b> DreamDojo (world-model rollout simulator) and SONIC (whole-body humanoid tracking controller), both prior/parallel NVIDIA GEAR foundations.</li>
+          <li><b>Core primitives &amp; hardware heritage:</b> UMI / DexUMI handheld capture lineage, CPS stochastic flow sampling (arXiv 2509.05952), HIL-SERL residual RL, GRPO group advantage, Training-Time RTC (2512.05964), SimFoundry (2606.28276), and Lance columnar storage.</li>
+          <li><b>System 2 frontier VLM:</b> Off-the-shelf GPT-6 Astra (in Sec. G.2) and an undisclosed frontier LLM (in Sec. G.1) — not trained by GR00T 2.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>3. Complete literature positioning across seven robotics paradigms</h3>
+      <p data-ev="inf">
+        How does GR00T 2 actually differ from the canonical papers in each subfield? The table below maps the exact
+        mathematical and operational delta against seven active research paradigms:
+      </p>
+    </div>
+
+    <div class="tablewrap" data-ev="inf">
+      <table>
+        <thead>
+          <tr>
+            <th>Literature Paradigm &amp; Representative Works</th>
+            <th>Core Assumption / Objective</th>
+            <th>Where Existing Work Breaks</th>
+            <th>How GR00T 2 Differs (Exact Delta)</th>
+            <th>What Prior Work Still Does Better</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>1. Direct VLAs</b><br><span class="mono">RT-2, OpenVLA, π<sub>0</sub>, π<sub>0.5</sub>, GR00T 1.7, MolmoAct2</span></td>
+            <td>Direct conditional policy <span class="eq">p(a | o<sub>t</sub>, l)</span> via autoregressive tokens or flow-matching action head on top of a VLM.</td>
+            <td>Cannot train on actionless human video; sparse motor supervision collapses on long-horizon 22-DoF dexterity and zero-teleop embodiment transfer (π<sub>0.5</sub>: 1.8% on YAM V2 Hard, 0% on UMI→YAM).</td>
+            <td>Predicts <em>future multi-view video latents + actions jointly</em> inside a Cosmos-Predict2.5 DiT, unlocking 402.7k h human video pretraining and visual-dynamics transfer.</td>
+            <td>Lower single-step FLOPs than full 280-tok/frame video prediction; stronger broad open-world semantic grounding when inheriting giant 7B–70B VLMs.</td>
+          </tr>
+          <tr>
+            <td><b>2. Pixel World Models &amp; WAMs</b><br><span class="mono">UniSim, Genie 2, Cosmos 3, DreamerV3, FastWAM, DreamDojo</span></td>
+            <td>Predict future pixels <span class="eq">p(o<sub>t+1:H</sub> | o<sub>≤t</sub>, a)</span> either as an offline simulator (Dreamer/UniSim) or a giant 16B–64B multimodal generator (Cosmos 3).</td>
+            <td>Pure world models lack an integrated real-time policy head (require slow inverse-dynamics or MPC); Cosmos 3 (16B–64B, 720p) needs 2× RTX Pro 6000 and lacks RL, X-Adapt, and agentic steering.</td>
+            <td>Deliberately shrinks video to 224×320 low-res inside a 2B DiT tuned <em>for control</em> (38.4 ms RTX 5090 / 124 ms Thor), adds asymmetric 1v2a denoising, and unifies real RL + DreamDojo RL + MCP steering.</td>
+            <td>Cosmos 3 generates photorealistic 720p audio-video + native VLM reasoning; DreamerV3 learns online from scratch without 400k h offline pretraining.</td>
+          </tr>
+          <tr>
+            <td><b>3. Latent / JEPA World Models</b><br><span class="mono">V-JEPA 2-AC, H-JEPA, DINO-WM, TD-MPC2</span></td>
+            <td>Predict future representations <span class="eq">z<sub>t+1</sub> = f<sub>θ</sub>(z<sub>t</sub>, a<sub>t</sub>)</span> in abstract feature space without decoding pixels; act via CEM/MPPI planning.</td>
+            <td>Goal-image conditioning struggles with abstract language; test-time CEM optimization is slow (16 s/action in V-JEPA 2-AC) and has not scaled to 22-DoF bimanual dexterity or 44-stage assembly.</td>
+            <td>Replaces test-time MPC search with amortized joint flow-matching actions trained across multi-view VAE latents, running at 1–26 Hz closed-loop on multi-fingered hands and humanoids.</td>
+            <td>Avoids spending compute predicting background textures/lighting; mathematically cleaner invariance if pixel-prediction proves unnecessary at inference (§5 open question).</td>
+          </tr>
+          <tr>
+            <td><b>4. Cross-Embodiment &amp; Human-to-Robot</b><br><span class="mono">UMI, DexUMI, EgoMimic, HumanPlus, H2O, VideoDex</span></td>
+            <td>Collect human or handheld-gripper demos, retarget kinematics, and train task-specific or inpainted policies per embodiment.</td>
+            <td>Each method solves only one transfer path; standard UMI breaks under camera-intrinsics shift; DexUMI needed an external video-inpainting network and lacked force compliance for delicate insertion.</td>
+            <td>Unifies <em>all four</em> transfer paths in one WAM, replaces external inpainting with native HSV corruption (Eq. 9), solves wrist geometry via virtual-pinhole warp (74→8 px), and adds Joint-Space ACP (Eqs. 1–3).</td>
+            <td>Hardware-matched kinematic retargeters remain simpler when morphology is near-identical; GR00T 2 still relies on calibrated stereo/pinhole warp and never uses tactile sensing.</td>
+          </tr>
+          <tr>
+            <td><b>5. Diffusion / Flow Policy RL</b><br><span class="mono">DPPO, ReinFlow, FPO, DeepSeek-R1 GRPO, HIL-SERL</span></td>
+            <td>Fine-tune diffusion/flow policies via PPO/GRPO over denoising chains or attach a residual SAC actor on top of a frozen base policy.</td>
+            <td>Noising video+action jointly destroys visual grounding; standard GRPO dies from zero-gradient collapse on binary small-batch real rewards; DPPO/ReinFlow were largely sim-only or single-task.</td>
+            <td>Introduces <em>action-only</em> CPS SDE sampling (preserving deterministic video context), Persistent Context-EMA GRPO (<span class="eq">h=2</span>), weight anchoring, and SFT Self-Imitation — validated on both real robots and DreamDojo neural sim.</td>
+            <td>Residual HIL-SERL still gives fast sample-efficient online adaptation when the base policy stays frozen; full-backbone RL still requires careful human/scripted reset engineering.</td>
+          </tr>
+          <tr>
+            <td><b>6. Agentic &amp; Visually Steerable Robotics</b><br><span class="mono">SayCan, Code-as-Policies, VoxPoser, MOKA, PIVOT, Molmo</span></td>
+            <td>Use an LLM/VLM planner to sequence scripted skills, write 3D value maps, or output 2D keypoints/trajectories for an IK controller.</td>
+            <td>Hard-coded motion primitives fail on deformable/contact-rich manipulation; pure keypoint prompting breaks when contact physics cannot be reduced to a straight-line IK waypoint.</td>
+            <td>Pairs MCP + CaP with a <em>contact-capable WAM skill server</em> and trains GR00T 2 natively to obey 2D grasp/release pixel marks across embodiments (YAM &amp; Dexter) without hand-coded IK primitives.</td>
+            <td>VoxPoser/MOKA explicitly reason in 3D SE(3) pose/affordance space; GR00T 2's 2D marks cannot express 6D orientation, pouring angle, or bimanual handovers (Grasp-type only 55.6%).</td>
+          </tr>
+          <tr>
+            <td><b>7. Humanoid Loco-Manipulation</b><br><span class="mono">OmniH2O, ExBody2, HOVER, Figure Helix, SONIC</span></td>
+            <td>Either train end-to-end whole-body RL for narrow tasks or pair a teleop/VLA upper-body controller with a separate lower-body walking policy.</td>
+            <td>Decoupled upper/lower controllers fail coordinated bending, crouching, and whole-body reach; large multi-view WAMs cannot run onboard a humanoid computer in real time.</td>
+            <td>Compresses visual tokens 4× (Lightning, 124 ms on Jetson Thor) and predicts <em>80-step SONIC whole-body latent chunks</em> at 1 Hz, unifying locomotion + bimanual manipulation in one latent interface.</td>
+            <td>Current SONIC interface is position/motion-tracking only (no whole-body force/impedance targets), and sim-to-real WAM vs. VLA advantage on G1 is not yet statistically conclusive (<span class="eq">p ≈ 0.12</span>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <h3>4. The unifying causal architecture: why every layer exists</h3>
+      <p data-ev="inf">
+        Seen from a distance, GR00T 2 looks like six separate projects stapled together. Seen logically, it is a single
+        <strong>error-cancellation stack</strong>: each stage exists specifically to cancel the mathematical failure
+        mode left behind by the stage beneath it:
+      </p>
+    </div>
+
+    <pre class="logic-diagram" data-ev="inf">
+  [LAYER 1: PRETRAINING — 436.4k h Human-1M + UMI + Teleop]
+     Solves: Visual physics &amp; semantic scarcity via joint p(o_future, a | o_&lt;=t, s_t, l)
+     Residual failure ──► Cannot match unseen robot cameras, hands, or millimeter contact tolerances
+            │
+            ▼
+  [LAYER 2: X-ADAPT &amp; FAST-ADAPT — Virtual-Pinhole Warp + Eq. 9 Inpaint + ACP + 5-Shot LoRA]
+     Solves: Embodiment &amp; viewpoint transfer without teleoperation (40% → 95% Dexter-50; 0% → 60% UMI→YAM)
+     Residual failure ──► Imitation cloning plateaus at ~40–66% on tight-tolerance contact (covariate shift)
+            │
+            ▼
+  [LAYER 3: POST-TRAINING RL — Action-Only CPS + Persistent-EMA GRPO + Self-Imitation + DreamDojo]
+     Solves: Compounding contact errors via closed-loop outcome optimization (40–66% → 88–98%)
+     Residual failure ──► 0.8 s Markov window cannot track 44-stage plans, spatial disambiguation, or resets
+            │
+            ▼
+  [LAYER 4: AGENTIC SYSTEM 2 — MCP WAM Server + CaP + Visual Steering Marks]
+     Solves: Long-horizon state tracking, error recovery, &amp; spatial grounding (23–69% → 97–98% assembly)
+     Residual failure ──► 225–720 ms video-diffusion latency &amp; chunk-boundary jerk break dynamic robots
+            │
+            ▼
+  [LAYER 5: REAL-TIME EDGE &amp; HUMANOID — Lightning Wan 2.2 + TRT/FP8 + Noisy RTC + SONIC + Phase Retime]
+     Solves: 124 ms onboard Jetson Thor whole-body control &amp; 1.7× smooth execution throughput
+     Residual failure ──► How do we rank checkpoints without burning 285–1,152 real trials per model?
+            │
+            ▼
+  [LAYER 6: VERIFIED EVALUATION — GearArena Paired BT Elo + SimFoundry Dual-Collider Twins (r = 0.93)]
+     Solves: Confound-free ranking &amp; noise-ceiling-calibrated sim-to-real checkpoint selection</pre>
+  </section>

@@ -1,0 +1,376 @@
+  <!-- 06 ----------------------------------------------------------------- -->
+  <section id="s6">
+    <div class="sec-head"><span class="num">06</span><h2>RL post-training: CPS, persistent-EMA GRPO, AutoRL, and DreamDojo</h2></div>
+    <div class="col">
+      <h3>Why standard RL breaks on flow-matching WAMs — and how GR00T 2 fixes it</h3>
+      <p data-ev="app">
+        Supervised fine-tuning gets GR00T 2 into the ballpark on contact-rich insertion (40–76% SR), where sub-millimeter
+        misalignment turns success into jam. Running PPO or GRPO directly on a flow-matching WAM hits three walls:
+        (1) deterministic ODE denoising has no tractable action log-likelihood <span class="eq">log π<sub>θ</sub>(a|s)</span>;
+        (2) backpropagating through the entire multi-step video–action denoising chain blows up memory; and (3) under
+        sparse binary real-robot rewards, any context where all rollouts pass or all rollouts fail yields
+        <strong>zero advantage</strong> under standard group baselines (RLOO/GRPO). <span class="ev ev--app">App. F.1, pp. 85–88</span>
+      </p>
+
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Analogy · Controlled Tremor, a Memory Notebook for Flat Days, and Re-Practicing Your Cleanest Takes</div>
+        <p>
+          GR00T 2 solves all three walls with a trio of surgical tricks. <strong>CPS exploration</strong> adds a tiny,
+          calibrated tremor <em>only to the executing hand</em> while keeping the camera storyboard steady — turning the
+          deterministic ODE into an exact Gaussian transition whose log-probability you can score. <strong>Persistent
+          context EMA</strong> keeps a lab notebook of each reset scene's historical pass rate (<span class="eq">m<sub>g</sub></span>):
+          even on a flat day when all four attempts fail, the notebook remembers you used to succeed 70% of the time and
+          delivers a sharp negative gradient instead of silence. Finally, <strong>GRPO-induced self-imitation</strong>
+          throws away the noisy exploration weights, rewinds back to the clean SFT checkpoint, and re-trains on only the
+          winning RL takes — jumping Finger Placement from 72% → <b>98%</b> without running a single extra robot episode!
+        </p>
+      </div>
+    </div>
+
+    <div class="formula" data-ev="app">
+      <b>1 · Action-Only CPS Exploration (Eqs. 10–11, pp. 85–86):</b><br>
+      â<sub>data,t</sub><sup>(k)</sup> = a<sub>t</sub><sup>(k)</sup> − σ<sub>k</sub> v<sub>θ,t</sub><sup>(k)</sup>, &nbsp;&nbsp;
+      ε̂<sub>t</sub><sup>(k)</sup> = a<sub>t</sub><sup>(k)</sup> + (1 − σ<sub>k</sub>) v<sub>θ,t</sub><sup>(k)</sup> &nbsp;&nbsp;(Eq. 10)<br>
+      μ<sub>θ,t,k</sub> = (1 − σ<sub>k+1</sub>)â<sub>data,t</sub><sup>(k)</sup> + σ<sub>k+1</sub> cos(ηπ/2) ε̂<sub>t</sub><sup>(k)</sup>, &nbsp;&nbsp;
+      s<sub>k</sub> = clip(σ<sub>k+1</sub> sin(ηπ/2), s<sub>min</sub>, s<sub>max</sub>), &nbsp;&nbsp;
+      a<sub>t,exec</sub><sup>(k+1)</sup> = μ<sub>θ,t,k,exec</sub> + s<sub>k</sub> ξ<sub>t,k</sub> &nbsp;&nbsp;(Eq. 11)<br><br>
+      <b>2 · Persistent Context-Memory LOO Advantage &amp; EMA (Eqs. 12–14, pp. 86–87):</b><br>
+      b<sub>g,i</sub> = (h<sub>g</sub> m<sub>g</sub> + ∑<sub>j≠i</sub> R<sub>g,j</sub>) / (h<sub>g</sub> + N<sub>g</sub> − 1), &nbsp;&nbsp;
+      A<sub>g,i</sub> = R<sub>g,i</sub> − b<sub>g,i</sub> &nbsp;&nbsp;(h<sub>g</sub> = 0 first visit, <b>h<sub>g</sub> = 2</b> thereafter; Eq. 12)<br>
+      Â<sub>g,i,t</sub> = c · A<sub>g,i</sub> / T<sub>g,i</sub>, &nbsp;&nbsp; c = ∑ T<sub>g,i</sub> / ∑ |A<sub>g,i</sub>| &nbsp;&nbsp;(Eq. 13) &nbsp;·&nbsp;
+      m<sub>g</sub> ← α<sub>EMA</sub> μ<sub>g</sub> + (1 − α<sub>EMA</sub>) m<sub>g</sub> &nbsp;&nbsp;(<b>α<sub>EMA</sub> = 0.25</b>; Eq. 14)<br><br>
+      <b>3 · Joint-Pass Surrogate (Eq. 15) &amp; Self-Imitation (Eq. 16, p. 87):</b><br>
+      J(θ) = E<sub>k∈{0,2}</sub>[ min(r<sub>k</sub> Â, clip(r<sub>k</sub>, 1−ε, 1+ε) Â) ] &nbsp;(<span class="dim">scored ONLY on joint passes k=0,2; carried latents detached</span>)<br>
+      L<sub>SI</sub>(θ) = λ<sub>v</sub> L<sub>video</sub>(θ; D<sub>succ</sub>) + λ<sub>a</sub> L<sub>action</sub>(θ; D<sub>succ</sub>) &nbsp;(<span class="dim">re-initialized from SFT checkpoint on winning GRPO rollouts</span>)
+    </div>
+
+    <div class="fig-grid">
+      <figure class="fig-card" data-ev="app">
+        <div class="fig-card__head">
+          <span><b>Figure 47</b> · Alternating Joint vs. Cached DiT passes with CPS</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig47-cps-denoising.webp" data-title="Whitepaper Fig. 47 (p. 86) — Joint Video-Action Denoising with CPS">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig47-cps-denoising.webp" data-title="Whitepaper Fig. 47 (p. 86) — Joint Video-Action Denoising with CPS">
+          <img src="/images/gr00t2/fig47-cps-denoising.webp" alt="Four action denoising events alternating Joint DiT (k=0,2) and K/V-cached DiT (k=1,3) with CPS noise only on executed actions" loading="lazy">
+        </div>
+      </figure>
+      <figure class="fig-card" data-ev="rep">
+        <div class="fig-card__head">
+          <span><b>Figure 5</b> · Real-robot contact-rich RL (50 trials/bar, 95% Wilson CIs)</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig05-real-rl.webp" data-title="Whitepaper Fig. 5 (p. 10) — Real-Robot RL Results">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig05-real-rl.webp" data-title="Whitepaper Fig. 5 (p. 10) — Real-Robot RL Results">
+          <img src="/images/gr00t2/fig05-real-rl.webp" alt="Bar chart comparing SFT, Residual RL, GRPO, and GRPO-induced self-imitation across four precision insertion tasks" loading="lazy">
+        </div>
+      </figure>
+    </div>
+
+    <div class="col">
+      <h3>AutoRL: 35 days of autonomous algorithmic discovery (App. F.2) &amp; Online RL Infra (App. F.3)</h3>
+      <p data-ev="app">
+        Remarkably, the persistent-EMA GRPO recipe was <strong>discovered by an autonomous research agent (AutoRL)</strong>
+        running closed-loop experiments on RoboCasa365 for <strong>~35 days</strong> (29 tracked runs): each round analyzes
+        diagnostics, proposes up to 4 mutually orthogonal hypotheses filtered by a critic, implements branches, trains on
+        cluster, and promotes at most one winner. Eight cumulative discoveries lifted performance by <strong>+10.0 pp</strong>
+        over base PPO: (1) L<sub>2</sub> weight anchor + longer horizon (+1.6 pp); (2) kill noisy critic → group-relative
+        RLOO (+3.5 pp); (3) stage-progress returns in sim (+4.1 pp); (4) match exec horizon 16→8 (+5.0 pp); (5) cut
+        long-task weight 2.5×→1.5× (+6.5 pp); (6) group by initial scene &amp; seed (+7.5 pp); (7) stage-aware
+        within-episode credit (+7.9 pp); (8) persistent per-context EMA memory + adaptive rollout allocation
+        (<strong>+10.0 pp</strong>). <span class="ev ev--app">App. F.2, Fig. 48, pp. 88–90</span>
+      </p>
+      <p data-ev="app">
+        Paired with an asynchronous Lance-backed experience buffer (App. F.3, Table 17), single-robot GRPO per-iteration
+        wall time drops from <strong>140–160 min → 62–72 min (~2.2× faster)</strong> by collapsing upload/conversion from
+        50 min → ~1 min and policy download from 30 min → ~1 min (physical collection stays the 50–60 min floor). On
+        real robots (50 trials/cell, Fig. 5 &amp; App. F.4), GRPO-induced self-imitation reaches <strong>88%</strong>
+        (Fixed-Pipe Fittings, SFT 66%), <strong>98%</strong> (Finger Placement, SFT 58%, GRPO 72%), <strong>94%</strong>
+        (Cable Insertion, SFT 76%), and <strong>96%</strong> (Charger Insertion, SFT 40%). <em>Residual RL</em> (frozen
+        GR00T 2 + HIL-SERL/SAC tanh-Gaussian offset actor, Eqs. 17–18) also helps (76 / 84 / 82 / 70%) but trails direct
+        WAM optimization on every task. <span class="ev ev--app">App. F.1.2, F.3–F.4, Tab. 17, pp. 88–93</span>
+      </p>
+    </div>
+
+    <div class="fig-grid">
+      <figure class="fig-card" data-ev="app">
+        <div class="fig-card__head">
+          <span><b>Figure 48</b> · AutoRL 35-day autonomous discovery climb (+10.0 pp)</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig48-autorl-climb.webp" data-title="Whitepaper Fig. 48 (p. 89) — AutoRL 35-Day Discovery Curve">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig48-autorl-climb.webp" data-title="Whitepaper Fig. 48 (p. 89) — AutoRL 35-Day Discovery Curve">
+          <img src="/images/gr00t2/fig48-autorl-climb.webp" alt="Hill-climbing plot showing 8 autonomous algorithmic breakthroughs discovered by AutoRL over 35 days" loading="lazy">
+        </div>
+      </figure>
+      <figure class="fig-card" data-ev="app">
+        <div class="fig-card__head">
+          <span><b>Figure 53</b> · DreamDojo neural-simulation RL real-world gains</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig53-dreamdojo-real.webp" data-title="Whitepaper Fig. 53 (p. 98) — Real-World RL Inside DreamDojo">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig53-dreamdojo-real.webp" data-title="Whitepaper Fig. 53 (p. 98) — Real-World RL Inside DreamDojo">
+          <img src="/images/gr00t2/fig53-dreamdojo-real.webp" alt="DreamDojo RL raising real-world single-task mean from 42.5% to 71.7% and 9-instruction sorting from 51.2% to 70.4%" loading="lazy">
+        </div>
+      </figure>
+    </div>
+
+    <div class="col">
+      <h3>RL without a physical robot: Neural Simulation with DreamDojo (§4.5.3, App. F.5)</h3>
+      <p data-ev="app">
+        To collect RL rollouts without tying up hardware, GR00T 2 trains inside <strong>DreamDojo</strong> (arXiv
+        2602.06949), a learned video world model mid-trained on <strong>8,310 YAM episodes</strong> (~227 h, 2×2 480×640
+        tiled canvas, 15 Hz video + 30 Hz 14-D actions) and <strong>57,773 DROID episodes</strong> (~273 h, 192×960 tiled
+        canvas), then adapted to ~<strong>300 physical rollouts/task</strong> (both successes and failures). In closed
+        loop, DreamDojo carries conditioning history in latent space to avoid decode/re-encode blur
+        (<span class="eq">C<sub>r+1</sub> = Tail<sub>2</sub>([C<sub>r</sub>, F<sub>r</sub>])</span>, Eq. 19), substitutes
+        the last commanded action for proprioception, and during RoboLab training injects conditioning noise
+        <span class="eq">C̃ = (1−σ)C + σε</span> with <span class="eq">σ ∈ {0, 0.0245, 0.048, 0.0925}</span> (Eq. 20)
+        to harden against autoregressive drift. Sparse binary <strong>VideoMAE</strong> detectors supply rewards (avoiding
+        dense-reward hacking), and policy optimization uses <strong>Flow-SDE</strong>. <span class="ev ev--app">App. F.5, Eqs. 19–20, pp. 93–98</span>
+      </p>
+      <p data-ev="app">
+        Evaluated strictly <em>outside</em> the learned world model: on <strong>10 RoboLab tasks</strong> (5,000 native
+        sim episodes), mean SR climbs <strong>51.32% → 70.88% (+19.56 pp)</strong> — yet <em>Pick glasses</em>
+        <strong>regresses 29.6% → 9.8% (−19.8 pp)</strong>, a stark reminder that neural simulators can silently corrupt
+        delicate geometry even when aggregate averages soar! On <strong>4 real YAM tasks</strong> (60 trials/task), mean SR
+        jumps <strong>42.5% → 71.7% (+29.2 pp)</strong> (Peg 43.3→81.7%, Test-tube 51.7→73.3%, Bun-yellow 63.3→76.7%,
+        Bun-white 11.7→55.0%), and joint 9-instruction hardware sorting rises <strong>51.2% → 70.4% (+19.2 pp)</strong>.
+        <span class="ev ev--app">App. F.5, Figs. 51–53</span> <span class="ev ev--gap">Pick glasses −19.8 pp unexplained; requires ~300 real rollouts/task to adapt world model</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 07 ----------------------------------------------------------------- -->
+  <section id="s7">
+    <div class="sec-head"><span class="num">07</span><h2>Agentic GR00T 2: MCP control, CaP recovery, and visual steering</h2></div>
+    <div class="col">
+      <h3>System 2 (Agent) + System 1 (GR00T 2): Augment, Assist, Guide, Improve</h3>
+      <p data-ev="rep">
+        GR00T 2 only sees 0.8 s of history — it has no episodic memory, cannot verify subtle task completion, and stalls
+        when parts bounce out of distribution. Section 3.4 wraps GR00T 2 inside an <strong>Observe–Reason–Act–Verify</strong>
+        agentic runtime exposed through a single <strong>Model Context Protocol (MCP)</strong> server (Fig. 6):
+        <code>wam_act</code> / <code>stop_wam</code> drive GR00T 2 at 30 Hz, while on-demand tools expose camera frames,
+        robot state, <strong>SAM 3</strong> localization, <strong>cuRobo</strong> motion planning, and <strong>ASPIRE</strong>-discovered
+        Code-as-Policy (CaP) recovery skills (<code>drop_any_object</code>, <code>flip_tractor</code>,
+        <code>pull_battatplane_tail</code>). A single control worker prevents GR00T 2 and CaP from fighting over joints.
+        <span class="ev ev--rep">§3.4, pp. 10–12</span> <span class="ev ev--app">App. G.1, pp. 99–104</span>
+      </p>
+
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Analogy · The Site Foreman With a Laser Pointer Watching the Master Machinist</div>
+        <p>
+          Think of GR00T 2 as a master machinist wearing horse blinders with a 0.8-second short-term memory: hand it a
+          bolt and a drill and its contact-rich dexterity is extraordinary, but drop a wheel behind the table and it
+          keeps drilling thin air. System 2 is the <strong>site foreman</strong> standing above the bench: it doesn't try
+          to script fingertip insertions in Python — instead it monitors progress, flips a dropped chassis upright with a
+          quick CaP script, hands control right back to the machinist, and when clutter makes English ambiguous, uses a
+          <strong>two-color laser pointer</strong> (magenta disc/cross for left arm, cyan for right) to show the machinist
+          exactly which object goes into which bin.
+        </p>
+      </div>
+    </div>
+
+    <div class="fig-grid">
+      <figure class="fig-card" data-ev="rep">
+        <div class="fig-card__head">
+          <span><b>Figure 6</b> · Agentic runtime architecture (MCP + WAM + CaP)</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig06-agentic-runtime.webp" data-title="Whitepaper Fig. 6 (p. 10) — Agentic Runtime Architecture">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig06-agentic-runtime.webp" data-title="Whitepaper Fig. 6 (p. 10) — Agentic Runtime Architecture">
+          <img src="/images/gr00t2/fig06-agentic-runtime.webp" alt="Agentic runtime connecting System 2 agent, MCP server, GR00T 2 WAM server, SAM3/cuRobo CaP providers, and robot" loading="lazy">
+        </div>
+      </figure>
+      <figure class="fig-card" data-ev="rep">
+        <div class="fig-card__head">
+          <span><b>Figure 7</b> · 100-trial cluttered assembly &amp; repeated insertions</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig07-agentic-results.webp" data-title="Whitepaper Fig. 7 (p. 11) — Agentic Assistance on Real Robots">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig07-agentic-results.webp" data-title="Whitepaper Fig. 7 (p. 11) — Agentic Assistance on Real Robots">
+          <img src="/images/gr00t2/fig07-agentic-results.webp" alt="Real-world agentic results reaching 98/100 Toy Plane, 97/100 Tractor, 97/100 Hot Wheels, 19/20 multi-cable, 20/20 multi-charger" loading="lazy">
+        </div>
+      </figure>
+    </div>
+
+    <div class="col">
+      <h3>Real-world stress tests &amp; the honest failure autopsy (Tables 18–19, Fig. 55)</h3>
+      <ul class="checks" data-ev="app">
+        <li><b>300 cluttered assembly trials (5–14 min each, Fig. 7a):</b> Before every trial, a human dumps all parts
+          randomly onto the table (Hot Wheels SFT drops from 85% arranged → 23/100 dumped!). DAgger lifts Plane /
+          Tractor / Hot Wheels to 84 / 71 / 78 of 100; adding the MCP agent lifts them to <strong>98 / 97 / 97 of 100
+          (292/300)</strong>. The exact autopsy of the <strong>8 failures</strong> is gold: 3 incomplete fastenings
+          (partially driven screws visually verified as "done" by <em>both</em> GR00T 2 and S2), 3 late interventions
+          (wrong wheel hub before halt, no CaP reverse skill), and 2 physical limits (screw fell off table / jammed).</li>
+        <li><b>Composing RL skills into long chains (Fig. 7b):</b> Inserting 5 consecutive Ethernet cables into a 12-port
+          switch (CaP localizes/grasps/positions via SAM 3, RL-GR00T 2 inserts, S2 verifies Ethernet link; up to 3 tries)
+          jumps from <strong>12/20 → 19/20</strong>; plugging 5 chargers into human-pointed outlets jumps from
+          <strong>2/20 → 20/20</strong>.</li>
+        <li><b>Simulation leaderboards &amp; S2 intervention reality check (Tabs. 18–19, Fig. 55):</b> SFT + RL + Agent
+          hits <strong>88.0%</strong> on RoboCasa365 (#1, beating HexaShell 1.5 Agent at 85.6%) and <strong>75.8%</strong>
+          on RoboDojo bank 0 (#1, beating Q0-Preview at 68.9%). Yet Table 19 exposes how fragile recovery still is: when S2
+          intervenes in SFT+Agent, recovery succeeds in only <strong>56.0%</strong> (553/988) on RoboCasa365 and
+          <strong>24.3%</strong> (188/773) on RoboDojo — because <strong>38–39%</strong> of all failed episodes require
+          contact-rich recovery too precise for CaP motion planners (Fig. 55)! <span class="ev ev--app">App. G.1, Tabs. 18–19, Fig. 55</span></li>
+      </ul>
+
+      <h3>Visual steering through the WAM API (Fig. 8, App. G.2, Tables 20–23)</h3>
+      <p data-ev="app">
+        Instead of writing CaP code, <strong>visual steering</strong> keeps GR00T 2 as the sole motor controller and
+        mid-trains it (20k steps, AdamW LR 5×10<sup>−5</sup>, 32–64 GB300s) on automatically extracted 2D markers drawn
+        straight onto the scene camera: a <strong>filled disc</strong> at the grasp point and a <strong>plus cross</strong>
+        at the release point, colored <strong>magenta for left arm</strong> and <strong>cyan for right arm</strong>
+        (extracted automatically from gripper openings on YAM and fingertip contact forces on Dexter — zero manual labels!).
+        Zero-shot <strong>GPT-6 Astra</strong> acts as System 2, triggered on gripper release, a fast VLM completion check,
+        or a 45 s timeout. <span class="ev ev--app">App. G.2, Tab. 20, pp. 103–108</span>
+      </p>
+    </div>
+
+    <figure class="fig-card" data-ev="rep">
+      <div class="fig-card__head">
+        <span><b>Figure 8</b> · Visual steering markers &amp; short/long-horizon gains</span>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig08-visual-steering.webp" data-title="Whitepaper Fig. 8 (p. 12) — Visual Steering Results">Zoom ↗</button>
+      </div>
+      <div class="fig-card__media" data-zoom="/images/gr00t2/fig08-visual-steering.webp" data-title="Whitepaper Fig. 8 (p. 12) — Visual Steering Results">
+        <img src="/images/gr00t2/fig08-visual-steering.webp" alt="Magenta and cyan grasp discs and release crosses on YAM and Dexter with short and long horizon success bars" loading="lazy">
+      </div>
+    </figure>
+
+    <div class="tablewrap">
+      <table class="num">
+        <thead><tr><th>Visual Steering Benchmark (Tabs. 21–23, App. G.2)</th><th>GR00T 2 Base</th><th>+Agent (Lang)</th><th>+Agent (Lang + Visual)</th><th>Cost / Latency / Key Diagnostic</th></tr></thead>
+        <tbody>
+          <tr><td>YAM short-horizon overall pass@1 (144 tr.)</td><td>41.7% (60)</td><td>55.6% (80)</td><td class="hi-cell">83.3% (120)</td><td>What-and-where: 40→66→<b>92%</b>; How: 44→39→<b>59%</b></td></tr>
+          <tr><td>YAM pass@1 · Nominal / Spatial / Exclusion (18 each)</td><td>61 / 50 / 28%</td><td>89 / 56 / 56%</td><td class="hi-cell">100 / 100 / 100%</td><td>2D points completely solve object &amp; bin grounding</td></tr>
+          <tr><td>YAM pass@1 · Action / Grasp / Cardinal (18 each)</td><td>56 / 28 / 28%</td><td>44 / 22 / 39%</td><td class="warn-cell">72 / 56 / 67%</td><td><b>Core limit:</b> 2D points cannot encode orientation or grasp style</td></tr>
+          <tr><td>YAM counterfactual pairs (both pass ≥2/3, 24 pairs)</td><td>16.7% (4/24)</td><td>41.7% (10/24)</td><td class="hi-cell">79.2% (19/24)</td><td>Blind-repeat rate plunges 40.0% → 12.5% → <b>5.8%</b></td></tr>
+          <tr><td>Dexter short-horizon pass@1† (64 tr., what-and-where)</td><td>29.7% (19)</td><td>32.8% (21)</td><td class="hi-cell">70.3% (45)</td><td>+50–57 pp on spatial, ordinal, compositional grounding</td></tr>
+          <tr><td>YAM trash sorting (20 eps)</td><td>0/20 (0.20)</td><td>0/20 (0.46)</td><td class="hi-cell">17/20 (0.94)</td><td>9 turns · <b>7.5 s/turn · $0.26/ep · 38% waiting!</b></td></tr>
+          <tr><td>YAM NIST board disassembly stress test (10 eps)</td><td>0/10 (0.12)</td><td>0/10 (0.07)</td><td><b>3/10</b> (0.46)</td><td>Single-arm markers struggle on bimanual fixtures</td></tr>
+          <tr><td>Dexter trash sorting (20 eps)</td><td>0/20 (0.40)</td><td>1/20 (0.46)</td><td><b>9/20</b> (0.77)</td><td>Paired sign test p=0.008; 9 turns · 5.5 s · $0.14 · 32% wait</td></tr>
+          <tr><td>LIBERO-PRO simulation steerability (45 tasks, 448 eps)</td><td>69.6%</td><td>72.5% (unmarked)</td><td class="hi-cell">85.0% (marked)</td><td>Two-bowl spatial variants jump 18/70 → <b>41/70</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src" data-ev="gap">Notice a subtle text vs. project-page discrepancy: project page text cites Dexter trash sorting at 2/20 (10%) from an earlier run, while Whitepaper Table 21 (p. 107) reports 9/20 (0.77 rubric) for the full visual-steering model.</p>
+  </section>
+
+  <!-- 08 ----------------------------------------------------------------- -->
+  <section id="s8">
+    <div class="sec-head"><span class="num">08</span><h2>Humanoid loco-manipulation, real-time inference, and RTC</h2></div>
+    <div class="col">
+      <h3>Three-level humanoid stack: S2 → GR00T 2 Lightning (S1) → SONIC (S0)</h3>
+      <p data-ev="rep">
+        On a bipedal <strong>Unitree G1</strong>, falling is catastrophic and balance demands 50 Hz whole-body control.
+        GR00T 2 splits the loop cleanly across four frequencies (Fig. 9): an optional offboard reasoning model (S2) picks
+        the task; <strong>GR00T 2 Lightning (S1)</strong> runs onboard an <strong>NVIDIA Jetson AGX Thor</strong> at
+        <strong>~1 Hz (124 ms/call)</strong>, predicting 1.6 s chunks of <strong>80 SONIC whole-body latent motion tokens</strong>
+        plus direct gripper widths; <strong>SONIC (S0)</strong> decodes those tokens plus proprioception at <strong>50 Hz</strong>
+        on a Jetson Orin NX into balanced joint targets; and G1's PD controllers close the torque loop at <strong>1,000 Hz</strong>.
+        <span class="ev ev--rep">§3.5, p. 13</span> <span class="ev ev--app">App. H.1–H.2, pp. 110–112</span>
+      </p>
+
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Analogy · Coach → Playmaker → Cerebellum → Muscle Spindle</div>
+        <p>
+          S2 is the <strong>coach</strong> calling the play from the sidelines ("clear the table into the bins"). GR00T 2
+          Lightning is the <strong>playmaker</strong> on the field imagining the next 1.6 seconds of footwork and reach
+          every second. SONIC is the <strong>cerebellum</strong> keeping the body upright at 50 Hz as it kneels, walks,
+          and wipes a spill with a towel under its foot. The 1 kHz PD loop is the <strong>muscle spindle</strong> reflex.
+        </p>
+      </div>
+    </div>
+
+    <figure class="fig-card" data-ev="rep">
+      <div class="fig-card__head">
+        <span><b>Figure 9</b> · Three-level humanoid stack onboard Unitree G1</span>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig09-humanoid-stack.webp" data-title="Whitepaper Fig. 9 (p. 13) — Whole-Body Humanoid Stack">Zoom ↗</button>
+      </div>
+      <div class="fig-card__media" data-zoom="/images/gr00t2/fig09-humanoid-stack.webp" data-title="Whitepaper Fig. 9 (p. 13) — Whole-Body Humanoid Stack">
+        <img src="/images/gr00t2/fig09-humanoid-stack.webp" alt="System diagram: Reasoning model S2, GR00T 2 Lightning S1 on Jetson Thor at 1 Hz, SONIC S0 at 50 Hz, Unitree G1 PD at 1000 Hz" loading="lazy">
+      </div>
+    </figure>
+
+    <div class="tablewrap">
+      <table class="num">
+        <thead><tr><th>Unitree G1 Real-World Benchmark (Tabs. 24 &amp; 25, pp. 112–113)</th><th>Trials</th><th>DP</th><th>π<sub>0.5</sub> (VLA)</th><th>GR00T 1.7 (VLA)</th><th>GR00T 2 Lightning (WAM)</th></tr></thead>
+        <tbody>
+          <tr><td>Popcorn scooping &amp; serving (2 full cups; 41 s vs 48 s)</td><td>48</td><td>27.1%</td><td>0.0%</td><td>83.3%</td><td class="hi-cell">100.0% (48/48)</td></tr>
+          <tr><td>Table clean-up (6 diverse objects into bins, strict binary)</td><td>30</td><td>0.0%</td><td>0.0%</td><td>73.3%</td><td class="hi-cell">93.3% (28/30)</td></tr>
+          <tr><td>Ground pick-up (30 household objects, 25 rigid + 5 soft)</td><td>30</td><td>36.7%</td><td>30.0%</td><td>50.0%</td><td class="hi-cell">83.3% (25/30)</td></tr>
+          <tr><td>Spill clean-up (foot-wipe towel + kneel + discard cup &amp; towel)</td><td>30</td><td>10.0%</td><td>0.0%</td><td>43.3%</td><td class="hi-cell">46.7% (14/30)</td></tr>
+          <tr><td><b>Real-World G1 Average (Table 24)</b></td><td>—</td><td>18.5%</td><td>7.5%</td><td>62.5%</td><td class="hi-cell">80.8%</td></tr>
+          <tr><td colspan="6" style="background:var(--surface-2);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em"><b>Table 25 · Motion-Centric Sim-to-Real (+250k CMA-ES / 1,000 h rendered SONIC episodes; p. 113)</b></td></tr>
+          <tr><td>Tabletop Pick-and-Place · In-Distribution (Real → Real+Sim)</td><td>30</td><td>—</td><td>40.0 → <span class="warn-cell">16.7%</span></td><td>46.7 → 66.7%</td><td class="hi-cell">73.3 → 83.3%</td></tr>
+          <tr><td>Tabletop Pick-and-Place · Out-of-Distribution (Real → Real+Sim)</td><td>30</td><td>—</td><td>0.0 → 13.3%</td><td>6.7 → 40.0%</td><td class="hi-cell">6.7 → 63.3%*</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src" data-ev="gap">*Authors' explicit caveat (App. H.3, p. 113): 19/30 vs. 12/30 OOD successes yields two-sided Fisher exact p ≈ 0.12 — suggestive rather than conclusive. Hypothesis: WAM's video-prediction latent space aligns sim and real dynamics whereas VLAs treat rendered frames as appearance OOD (notice π<sub>0.5</sub> actually degrades 40%→16.7% ID when sim data is added).</p>
+
+    <div class="col">
+      <h3>Real-time inference, Noisy-Prefix RTC, and Phase-Conditioned Acceleration (§4.6, App. I)</h3>
+      <p data-ev="app">
+        Serving a multi-view video–action diffusion transformer at robot speed requires attacking three distinct bottlenecks:
+        <strong>(1) Per-call latency (App. I.1, Table 26):</strong> caching text features and timestep embeddings, reusing
+        video K/V across action-only passes, compiling VAE + DiT to TensorRT with CUDA graphs, applying calibrated
+        <strong>FP8</strong> to joint DiT projections/FFNs (keeping norms and the action-only engine in BF16/FP16),
+        prefetching streaming VAE encodings off the foreground path, and tuning denoising steps (<code>2v4a → 1v2a</code>
+        on G1) cuts median prediction latency by <strong>2.94× to 7.15×</strong>:
+        <span class="ev ev--app">App. I.1, Fig. 19, Tab. 26, pp. 114–116</span>
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table class="num">
+        <thead><tr><th>Embodiment · Model · Hardware (Tab. 26)</th><th>Views / Horizon / Steps</th><th>Eager BF16 (ms)</th><th>Optimized (ms)</th><th>Speedup</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Dexter · GR00T 2 · RTX 5090</td><td>3v / 48a / 2v2a</td><td>449.20</td><td class="hi-cell">152.78</td><td>2.94×</td><td>FP16-mix + BF16 streaming VAE prefetch</td></tr>
+          <tr><td>Dexter · GR00T 2 · DGX GB300</td><td>3v / 48a / 2v2a</td><td>219.02</td><td class="hi-cell">48.47</td><td>4.52×</td><td>VAE prefetched off critical path</td></tr>
+          <tr><td>YAM · GR00T 2 · RTX 5090</td><td>4v / 48a / 2v4a</td><td>550.96</td><td class="hi-cell">179.79</td><td>3.06×</td><td>FP8 joint DiT/VAE + BF16 action</td></tr>
+          <tr><td>YAM · GR00T 2 · DGX GB300</td><td>4v / 48a / 2v4a</td><td>386.06</td><td class="hi-cell">54.00</td><td class="hi-cell">7.15×</td><td>Largest relative speedup</td></tr>
+          <tr><td>G1 · Lightning · RTX 5090</td><td>3v / 80a / 2v4a→1v2a</td><td>224.73</td><td class="hi-cell">38.40</td><td>5.85×</td><td>FP8 mixed; VAE <b>included</b> in latency</td></tr>
+          <tr><td>G1 · Lightning · Jetson Thor (120 W)</td><td>3v / 80a / 2v4a→1v2a</td><td>720.41</td><td class="hi-cell">123.97</td><td>5.81×</td><td>Onboard humanoid; VAE <b>included</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fig-grid">
+      <figure class="fig-card" data-ev="rep">
+        <div class="fig-card__head">
+          <span><b>Figure 19</b> · Lightning latency waterfall (5090 &amp; Jetson Thor)</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig19-latency-waterfall.webp" data-title="Whitepaper Fig. 19 (p. 23) — Latency Optimization Waterfall">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig19-latency-waterfall.webp" data-title="Whitepaper Fig. 19 (p. 23) — Latency Optimization Waterfall">
+          <img src="/images/gr00t2/fig19-latency-waterfall.webp" alt="Waterfall bars reducing Lightning latency from 224.7 to 38.4 ms on RTX 5090 and 720.4 to 124.0 ms on Jetson Thor" loading="lazy">
+        </div>
+      </figure>
+      <figure class="fig-card" data-ev="rep">
+        <div class="fig-card__head">
+          <span><b>Figure 20</b> · Phase-conditioned task throughput acceleration</span>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig20-phase-accel.webp" data-title="Whitepaper Fig. 20 (p. 24) — Phase-Conditioned Acceleration">Zoom ↗</button>
+        </div>
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig20-phase-accel.webp" data-title="Whitepaper Fig. 20 (p. 24) — Phase-Conditioned Acceleration">
+          <img src="/images/gr00t2/fig20-phase-accel.webp" alt="Diagram showing subtask predictor assigning phase-specific speed multipliers (1.5x unscrew, 3x transport, 1.5x insert) to action chunks" loading="lazy">
+        </div>
+      </figure>
+    </div>
+
+    <div class="col">
+      <p data-ev="app">
+        <strong>(2) Noisy-Prefix Real-Time Chunking (App. I.2, Table 27):</strong> Waiting for inference halts the robot;
+        naive asynchronous execution creates violent jerk spikes at chunk boundaries. Standard <em>clean-prefix RTC</em>
+        conditions on the already-committed action prefix, cutting jerk — but causes the policy to over-trust its stale
+        plan and <em>lowers</em> success at 160 ms delay (32.83% → 30.67% on 1,200 RoboDojo precision episodes).
+        <strong>Noisy-prefix RTC</strong> perturbs the committed prefix with Gaussian noise (<span class="eq">σ = 0.1</span>)
+        during a short <strong>5k-step fine-tune</strong> while feeding the clean prefix at inference — like practicing a
+        relay baton handoff with slightly shaky hands so you still watch the track. Result: success climbs to
+        <strong>34.75%</strong> at 160 ms (peak jerk <strong>−69.2%</strong>) and <strong>21.42%</strong> at 320 ms vs.
+        15.00% async (p95 cross-chunk jerk <strong>−87.2%</strong>). <span class="ev ev--app">App. I.2, Tab. 27, pp. 116–117</span>
+      </p>
+      <p data-ev="app">
+        <strong>(3) Phase-Conditioned Throughput Acceleration (App. I.3, Table 28):</strong> Teleoperation demos move
+        cautiously even during free-space transport. An agent searches for a per-phase speed schedule (e.g., 3× during
+        transport, 1.5× during unscrewing/insertion) by running accelerated rollouts and revising on failure; a
+        lightweight observation-conditioned subtask predictor retimes chunks online with cross-chunk jerk smoothing. On
+        Dexter, mean completion time drops <strong>−14.7%</strong> on Shipping Label (95→81 s, SR 60→65%),
+        <strong>−17.5%</strong> on Flashlight Battery (80→66 s, SR 55→60%), and <strong>−25.5%</strong> on Crude Salt
+        Filtering (184→137 s, SR 85→80%). <span class="ev ev--app">App. I.3, Tab. 28, pp. 117–118</span>
+      </p>
+    </div>
+  </section>

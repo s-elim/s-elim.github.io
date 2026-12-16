@@ -60,6 +60,30 @@ groups:
     color: '#10b981'
     blurb: Writing, figure, deadline and paper-tracking tools.
 links:
+  - id: nvidia-gr00t-2-project
+    title: 'NVIDIA GEAR · GR00T 2 Project Page & Whitepaper'
+    url: https://research.nvidia.com/labs/gear/gr00t-2/
+    group: robotics
+    kind: reading
+    site: research.nvidia.com
+    note: 2B World-Action Model for generalization, dexterity, X-Adaptability, RL, agentic steering, and humanoid control (136-pp whitepaper, Dec 2026).
+    added: '2026-12-16'
+  - id: nvidia-human-1m-100k
+    title: 'PhysicalAI-Human-1M-100K (Hugging Face)'
+    url: https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K
+    group: benchmarks
+    kind: dataset
+    site: huggingface.co
+    note: Open 100,000-hour subset of NVIDIA Human-1M egocentric manipulation dataset with SLAM, 3D hand keypoints, and Flora annotations.
+    added: '2026-12-16'
+  - id: nvidia-gear-hardware-prototypes
+    title: 'NVIDIA GEAR Open-Source Hardware (UMI, DexUMI, Neck)'
+    url: https://research.nvidia.com/labs/gear/hardware-prototypes/
+    group: robotics
+    kind: code
+    site: research.nvidia.com
+    note: Open-source compliant-flexure Gripper UMI, RCM DexUMI exoskeleton, and 3-DoF GEAR Neck designs used to train GR00T 2.
+    added: '2026-12-16'
   - id: papers
     title: Papers
     url: https://www.themoonlight.io/en/library
