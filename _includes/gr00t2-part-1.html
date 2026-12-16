@@ -58,33 +58,29 @@
     <div class="col">
       <h3>Why predicting the world beats mapping pixels straight to torques</h3>
       <p data-ev="rep">
-        Vision-language-action (VLA) models such as <span class="eq">π<sub>0.5</sub></span> and GR00T 1.7 treat robot
-        control as conditional behavior cloning: map an image and a sentence directly to a chunk of motor commands,
-        <span class="eq">p(a<sub>t:t+H</sub> | o<sub>t</sub>, l)</span>. That formulation throws away almost all visual
-        data on Earth because human video has no robot joint targets, and even on robot data it forces the model to
-        compress physical dynamics into a low-dimensional motor bottleneck. <span class="ev ev--rep">Whitepaper §1, p. 3</span>
+        Standard VLAs (<span class="eq">π<sub>0.5</sub></span>, GR00T 1.7) map pixels directly to torques,
+        <span class="eq">p(a | o<sub>t</sub>, l)</span> — discarding all actionless human video.
+        <strong>GR00T 2</strong> instead trains one 2B diffusion transformer to jointly denoise future multi-view video
+        <em>and</em> robot actions, <span class="eq">p(o<sub>t+1:t+H</sub>, a<sub>t:t+H</sub> | o<sub>≤t</sub>, s<sub>t</sub>, l)</span>,
+        so human video, handheld UMI, and robot teleoperation supervise the same physical backbone.
+        <span class="ev ev--rep">§1–2, pp. 3–5</span>
       </p>
-      <p data-ev="rep">
-        <strong>GR00T 2</strong> replaces that reflex arc with a <strong>World-Action Model (WAM)</strong>: a single
-        2B-parameter diffusion transformer that jointly predicts future multi-view video frames and future robot actions,
-        <span class="eq">p(o<sub>t+1:t+H</sub>, a<sub>t:t+H</sub> | o<sub>≤t</sub>, s<sub>t</sub>, l)</span>. Because
-        every video — human, handheld gripper, or teleoperated robot — supervises the same future-frame objective,
-        heterogeneous physical experience shares one unified representation space. <span class="ev ev--rep">Whitepaper §1–2, pp. 3–5</span>
-      </p>
-
-      <div class="analogy-box" data-ev="inf">
-        <div class="analogy-box__k">Analogy · The Film Director Who Also Holds the Puppet Strings</div>
-        <p>
-          A standard VLA is a reflex puppeteer: it glances at one freeze-frame of the stage and immediately yanks strings
-          from muscle memory. A pure video model is a daydreaming cinema projector: it can hallucinate gorgeous movies
-          but cannot touch a single string. <strong>GR00T 2 is a film director holding the puppet strings</strong> — at
-          every step it storyboards the next few seconds across the head camera and both wrist cameras, and the motor
-          commands attend directly to those storyboarded frames while they are still being denoised. Because a human
-          cooking dinner and a robot unscrewing a jar obey the same tabletop physics on screen, watching 402,730 hours of
-          human "film" teaches the director how the physical world moves before it ever touches a robot's strings.
-        </p>
-      </div>
     </div>
+
+    <figure class="fig-card" data-ev="inf">
+      <div class="fig-card__head">
+        <span><b>Method Visual 1</b> · World-Action Model (GR00T 2) vs. Direct VLA paradigm</span>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-wam-vs-vla.webp" data-title="Method Visual 1 — GR00T 2 World-Action Model vs. Direct VLA">Zoom ↗</button>
+      </div>
+      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-wam-vs-vla.webp" data-title="Method Visual 1 — GR00T 2 World-Action Model vs. Direct VLA">
+        <img src="/images/gr00t2/diag-wam-vs-vla.webp" alt="Side-by-side schematic comparing a Direct VLA discarding 402.7k h human video against GR00T 2 2B DiT jointly denoising future multi-view video and 48-step actions" loading="lazy">
+      </div>
+      <figcaption class="fig-card__cap">
+        <b>Analogy — Film Director Holding the Puppet Strings:</b> A VLA is a reflex puppeteer glancing at one frame;
+        GR00T 2 storyboards the next 1.6 s across all cameras while steering the hands through bidirectional cross-attention,
+        turning 402,730 hours of actionless human video into a 40× denser physical supervisor.
+      </figcaption>
+    </figure>
 
     <figure class="fig-card" data-ev="rep">
       <div class="fig-card__head">
@@ -168,20 +164,21 @@
       </ul>
     </div>
 
-    <pre class="ascii" data-ev="rep" aria-label="End-to-end architecture and token flow of GR00T 2">
- INPUTS (per control step)         ENCODERS (frozen / per-body)        2B JOINT VIDEO-ACTION DiT (Cosmos-Predict2.5)            OUTPUTS
- ─────────────────────────         ────────────────────────────        ─────────────────────────────────────────────            ───────
- Language instruction     ───────▶ Cosmos-Reason1 VLM (frozen) ──────▶ Cross-Attention K,V (cached while prompt unchanged)
-                                                                                   │
- 3–4 cameras (0.8s @ 5fps) ──────▶ Wan 2.1 VAE (8× → 280 tok/f/cam) ─▶ [ Past Video Tokens (clean context) + View Emb ]  ──┐
-  [224×320: head, L/R wrist]       Lightning: Wan 2.2 (16× → 70 tok)   [ Future Video Latents (noisy → denoised)     ]  ──┼─▶ Predicted multi-view video
-                                                                                   │  Full self-attn across time &amp; views    │   (not decoded at control time)
- Proprioceptive state s_t ───────▶ Embodiment State MLP ─────────────▶ [ Clean State Tokens                          ]  ──┤
- Noisy action chunk a^(0) ───────▶ Embodiment Action MLP ────────────▶ [ Noisy Action Tokens (attend to ALL video!)  ]  ──┴─▶ Embodiment Action Decoder
-                                                                        Schedule: Joint pass (k=0,2) → Cache K/V → Action-only pass (k=1,3)
-                                                                        Deploy: 2v4a (YAM) · 2v2a (Dexter) · 1v2a (G1 Lightning: 124 ms on Thor)
-    </pre>
-    <p class="src" data-ev="rep">Reconstructed from Whitepaper §2 (pp. 5–6), §4.6.1 (p. 23), App. F.1 (Fig. 47, p. 86), and App. I.1 (p. 115).</p>
+    <figure class="fig-card" data-ev="rep">
+      <div class="fig-card__head">
+        <span><b>Method Visual 3</b> · Inside the 2B GR00T 2 DiT: Token Factory &amp; 1v2a Cached Inference</span>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-dit-token-flow.webp" data-title="Method Visual 3 — 2B DiT Token Factory &amp; 1v2a Cached Inference">Zoom ↗</button>
+      </div>
+      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-dit-token-flow.webp" data-title="Method Visual 3 — 2B DiT Token Factory &amp; 1v2a Cached Inference">
+        <img src="/images/gr00t2/diag-dit-token-flow.webp" alt="Architecture diagram of GR00T 2 2B DiT showing Wan 2.1 vs Wan 2.2 VAE tokens, Cosmos-Reason1 cross-attention, Joint Step 1 O(L_v^2), Frozen Video K/V Cache, and Fast Action-Only Steps 2-4 O(L_a * L_v)" loading="lazy">
+      </div>
+      <figcaption class="fig-card__cap">
+        <b>Why asymmetric K/V caching works (§2, §4.6.1, Fig. 47):</b> Video tokens outnumber action tokens 30–100×, so
+        Joint Step 1 dominates cost (<span class="eq">O(L<sub>v</sub>²)</span>). Caching the denoised video K/V lets action-only
+        steps 2–4 run ~50× cheaper (<span class="eq">O(L<sub>a</sub>·L<sub>v</sub>)</span>). Swapping Wan 2.1 → Wan 2.2 (Lightning)
+        shrinks <span class="eq">L<sub>v</sub></span> by 4× and attention FLOPs by <b>16×</b> (38.4 ms RTX 5090 / 124 ms Jetson Thor).
+      </figcaption>
+    </figure>
 
     <div class="col">
       <h3>Three-stage pretraining curriculum</h3>
@@ -546,6 +543,21 @@
         position control: <span class="ev ev--app">App. B.3, E.4–E.6, pp. 50–52, 82–84</span>
       </p>
     </div>
+    <figure class="fig-card" data-ev="inf">
+      <div class="fig-card__head">
+        <span><b>Method Visual 4</b> · X-Adaptability Mechanisms: Virtual-Pinhole Warp, Eq. 9 Inpainting &amp; Joint-Space ACP</span>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-xadapt-geometry.webp" data-title="Method Visual 4 — X-Adaptability Geometry, Inpainting &amp; ACP Compliance">Zoom ↗</button>
+      </div>
+      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-xadapt-geometry.webp" data-title="Method Visual 4 — X-Adaptability Geometry, Inpainting &amp; ACP Compliance">
+        <img src="/images/gr00t2/diag-xadapt-geometry.webp" alt="Three-panel mechanism diagram: (A) Virtual-Pinhole Camera Warp 74 px to 8 px, (B) WAM-Native HSV Inpainting across frames, (C) Joint-Space ACP Compliance converting predicted forces to virtual position offsets" loading="lazy">
+      </div>
+      <figcaption class="fig-card__cap">
+        <b>The three bridges behind zero-teleop transfer:</b> (A) Homography reprojection shrinks optical parallax from ~5.0 cm
+        (wider than a 4 cm gripper) to ~5.4 mm, flipping UMI→YAM from 0% to 60%; (B) temporally shared HSV corruption removes
+        the need for an external video inpainter; (C) ACP disguises an impedance controller inside a position-only action head.
+      </figcaption>
+    </figure>
+
     <div class="formula" data-ev="app">
       <b>Joint-Space Adaptive Compliance Policy (Eqs. 1–3, p. 52):</b><br>
       τ<sub>t</sub> = B<sup>⊤</sup> ∑<sub>i</sub> J<sub>i</sub>(q<sub>t</sub>)<sup>⊤</sup> f<sub>i,t</sub> &nbsp;&nbsp;(Eq. 1) &nbsp;·&nbsp;

@@ -1,247 +1,231 @@
   <!-- 09B ---------------------------------------------------------------- -->
   <section id="s9-math">
-    <div class="sec-head"><span class="num">09B</span><h2>First-principles mathematics, derivations &amp; logical proofs</h2></div>
+    <div class="sec-head"><span class="num">09B</span><h2>First-principles mathematics, visual proofs &amp; logical audit</h2></div>
     <div class="col">
       <p data-ev="inf">
-        Sections 02–09 state <em>what</em> each subsystem computes. This section opens the hood and proves <em>why</em>
-        each mathematical construction works, what exact identity holds it together, and what catastrophically breaks if
-        a single term is dropped. Every proof below is expandable (opened by default for the core RL and WAM proofs) and
-        ends with a falsifiable logical assumption audit.
-        <span class="ev ev--inf">Derivations &amp; first-principles logic</span>
+        Every core equation in GR00T 2 is visual first: scan the diagram below (plus Method Visuals 1–6 above), then
+        <b>click any proof card</b> to expand its step-by-step derivation and limiting-case breakdown.
+        <span class="ev ev--inf">Visual proofs &amp; expandable math</span>
       </p>
     </div>
+
+    <!-- Method Visual 7: Clean, theme-aware 2-panel SVG for Bayes Factorization + Statistical Power Wall -->
+    <figure class="fig-card" data-ev="inf">
+      <div class="fig-card__head">
+        <span><b>Method Visual 7</b> · Why Actionless Human Video Transfers (Bayes) &amp; Why Real Eval Hits a 1/Δ² Wall</span>
+        <span class="mini">Vector SVG · Eqs. 4–8 &amp; 21</span>
+      </div>
+      <div class="fig-card__media" style="background:var(--surface);cursor:default;padding:1rem;">
+        <svg viewBox="0 0 1080 430" width="100%" role="img" aria-label="Two-panel visual: Panel A Bayes factorization of Human-1M visual physics prior and local inverse dynamics; Panel B GearArena 1/Delta^2 statistical trial wall showing 121, 285, and 1,152 required trials per policy">
+          <!-- Panel A Frame -->
+          <rect x="12" y="12" width="516" height="406" rx="12" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <text x="270" y="42" text-anchor="middle" fill="var(--ink)" font-family="var(--display)" font-size="16" font-weight="700">(A) Bayes Factorization: Actionless Human → 22-DoF Robot</text>
+
+          <!-- Equation pill -->
+          <rect x="30" y="58" width="480" height="36" rx="8" fill="var(--surface)" stroke="var(--app-ev)" stroke-width="1.2"/>
+          <text x="270" y="81" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="12.5" font-weight="600">p(o_fut, a | o, s, l)  =  p(o_fut | o, l)  ×  p(a | o, o_fut, s, l)</text>
+
+          <!-- Factor A box -->
+          <rect x="30" y="114" width="212" height="170" rx="10" fill="var(--surface)" stroke="var(--m-video)" stroke-width="2"/>
+          <rect x="30" y="114" width="212" height="28" rx="10" fill="var(--m-video)"/>
+          <text x="136" y="133" text-anchor="middle" fill="#ffffff" font-family="var(--mono)" font-size="11.5" font-weight="600">Factor A · Visual Physics Prior</text>
+          <text x="136" y="164" text-anchor="middle" fill="var(--ink)" font-family="var(--display)" font-size="13.5" font-weight="700">402,730 h Human-1M</text>
+          <text x="136" y="185" text-anchor="middle" fill="var(--ink-2)" font-family="var(--mono)" font-size="11">A_human ∩ A_robot = ∅</text>
+          <text x="136" y="206" text-anchor="middle" fill="var(--ink-2)" font-family="var(--body)" font-size="12">Embodiment-invariant physics</text>
+          <text x="136" y="224" text-anchor="middle" fill="var(--ink-2)" font-family="var(--body)" font-size="12">&amp; open-world task semantics</text>
+          <rect x="46" y="242" width="180" height="28" rx="6" fill="var(--accent-soft)"/>
+          <text x="136" y="260" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="11.5" font-weight="600">Dexter-71: 18% → 41%</text>
+
+          <!-- Arrow A -> B -->
+          <line x1="244" y1="199" x2="292" y2="199" stroke="var(--accent)" stroke-width="2.5"/>
+          <polygon points="292,193 304,199 292,205" fill="var(--accent)"/>
+          <text x="271" y="186" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="10" font-weight="600">o_fut</text>
+
+          <!-- Factor B box -->
+          <rect x="306" y="114" width="204" height="170" rx="10" fill="var(--surface)" stroke="var(--m-action)" stroke-width="2"/>
+          <rect x="306" y="114" width="204" height="28" rx="10" fill="var(--m-action)"/>
+          <text x="408" y="133" text-anchor="middle" fill="#ffffff" font-family="var(--mono)" font-size="11.5" font-weight="600">Factor B · Inverse Dynamics</text>
+          <text x="408" y="164" text-anchor="middle" fill="var(--ink)" font-family="var(--display)" font-size="13.5" font-weight="700">23.5k h Teleop / 5-Shot</text>
+          <text x="408" y="185" text-anchor="middle" fill="var(--ink-2)" font-family="var(--mono)" font-size="11">Local kinematic mapping</text>
+          <text x="408" y="206" text-anchor="middle" fill="var(--ink-2)" font-family="var(--body)" font-size="12">Maps imagined frames +</text>
+          <text x="408" y="224" text-anchor="middle" fill="var(--ink-2)" font-family="var(--body)" font-size="12">state s_t → joint chunk</text>
+          <rect x="322" y="242" width="172" height="28" rx="6" fill="var(--app-ev-soft)"/>
+          <text x="408" y="260" text-anchor="middle" fill="var(--app-ev)" font-family="var(--mono)" font-size="11.5" font-weight="600">Dexter-50: 40% → 95%</text>
+
+          <!-- Crack warning strip -->
+          <rect x="30" y="304" width="480" height="96" rx="9" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 3"/>
+          <text x="46" y="327" fill="var(--warn)" font-family="var(--mono)" font-size="11" font-weight="700">WHEN FACTOR B BREAKS (NON-IDENTIFIABILITY):</text>
+          <text x="46" y="349" fill="var(--ink-2)" font-family="var(--body)" font-size="12.5">1. Camera/hand shift pushes o_robot out of Factor B's support (fix: pinhole warp + Eq. 9).</text>
+          <text x="46" y="369" fill="var(--ink-2)" font-family="var(--body)" font-size="12.5">2. Contact forces (2 N vs 15 N) look identical at 224×320 px (fix: ACP + RL).</text>
+          <text x="46" y="389" fill="var(--ink-2)" font-family="var(--body)" font-size="12.5">3. 4× spatial cut (Lightning) drops 22-DoF fingertip observability (−34.3 pp).</text>
+
+          <!-- Panel B Frame -->
+          <rect x="552" y="12" width="516" height="406" rx="12" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <text x="810" y="42" text-anchor="middle" fill="var(--ink)" font-family="var(--display)" font-size="16" font-weight="700">(B) GearArena 1/Δ² Power Wall &amp; Sim Noise Ceiling</text>
+          <text x="810" y="64" text-anchor="middle" fill="var(--ink-2)" font-family="var(--mono)" font-size="11.5">Real trials needed per policy (two-sided z-test, α = 0.05, 80% power)</text>
+
+          <!-- Bar Chart Axes -->
+          <line x1="610" y1="262" x2="1030" y2="262" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="610" y1="90" x2="610" y2="262" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="610" y1="205" x2="1030" y2="205" stroke="var(--line)" stroke-dasharray="3 4"/>
+          <line x1="610" y1="148" x2="1030" y2="148" stroke="var(--line)" stroke-dasharray="3 4"/>
+          <text x="602" y="266" text-anchor="end" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">0</text>
+          <text x="602" y="209" text-anchor="end" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">400</text>
+          <text x="602" y="152" text-anchor="end" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">800</text>
+          <text x="602" y="96" text-anchor="end" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">1200</text>
+
+          <!-- Bar 1: 121 -->
+          <rect x="652" y="244" width="84" height="18" rx="4" fill="var(--accent)"/>
+          <text x="694" y="236" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="13" font-weight="700">121</text>
+          <text x="694" y="280" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="11.5" font-weight="600">70% vs 85%</text>
+          <text x="694" y="295" text-anchor="middle" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">Δ = 15 pp</text>
+
+          <!-- Bar 2: 285 -->
+          <rect x="782" y="221" width="84" height="41" rx="4" fill="var(--m-rl)"/>
+          <text x="824" y="213" text-anchor="middle" fill="var(--infer)" font-family="var(--mono)" font-size="13" font-weight="700">285</text>
+          <text x="824" y="280" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="11.5" font-weight="600">95% vs 99%</text>
+          <text x="824" y="295" text-anchor="middle" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">Δ = 4 pp</text>
+
+          <!-- Bar 3: 1152 -->
+          <rect x="912" y="97" width="84" height="165" rx="4" fill="var(--warn)"/>
+          <text x="954" y="89" text-anchor="middle" fill="var(--warn)" font-family="var(--mono)" font-size="14" font-weight="700">1,152</text>
+          <text x="954" y="280" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="11.5" font-weight="600">99% vs 99.9%</text>
+          <text x="954" y="295" text-anchor="middle" fill="var(--warn)" font-family="var(--mono)" font-size="10" font-weight="600">Δ = 0.9 pp (O(1/q))</text>
+
+          <!-- Bottom callout -->
+          <rect x="572" y="312" width="476" height="88" rx="9" fill="var(--surface)" stroke="var(--app-ev)" stroke-width="1.3"/>
+          <text x="588" y="335" fill="var(--app-ev)" font-family="var(--mono)" font-size="11" font-weight="700">HOW GEARARENA + SIMFOUNDRY FIGHT THE WALL:</text>
+          <text x="588" y="356" fill="var(--ink-2)" font-family="var(--body)" font-size="12.5">• Paired Bradley–Terry MLE cancels scene variance by factor (1 − ρ_scene).</text>
+          <text x="588" y="375" fill="var(--ink-2)" font-family="var(--body)" font-size="12.5">• Eq. 21 Binomial Noise Ceiling: finite trials cap observable sim-real r ≤ 0.95–0.98.</text>
+          <text x="588" y="393" fill="var(--accent)" font-family="var(--mono)" font-size="11.5" font-weight="600">→ SimFoundry r = 0.93 already hits 95–99% of theoretical ceiling!</text>
+        </svg>
+      </div>
+    </figure>
+
+    <div class="col"><h3>Expandable mathematical proofs (click any card for full step-by-step derivation)</h3></div>
 
     <div class="proof-stack">
 
       <!-- DERIVATION 1 -->
-      <details class="math-proof" open data-ev="inf">
+      <details class="math-proof" data-ev="inf">
         <summary>
-          <span class="math-proof__k">Derivation 01 · Joint Flow-Matching Dynamics &amp; Attention Coupling</span>
-          <span class="math-proof__t">Why joint video–action denoising beats direct VLA cloning (and exact KV-cache complexity)</span>
-          <span class="math-proof__tog">Click to toggle</span>
+          <span class="math-proof__k">Proof 01 · Joint Flow &amp; KV-Cache</span>
+          <span class="math-proof__t">40× denser visual supervision &amp; O(L<sub>v</sub>²) → O(L<sub>a</sub>·L<sub>v</sub>) cached action steps</span>
+          <span class="math-proof__tog">Expand proof ▾</span>
         </summary>
         <div class="math-proof__body">
-          <p>
-            Consider a multi-view future video latent <span class="eq">x<sub>1</sub> ∈ ℝ<sup>L<sub>v</sub>×d<sub>v</sub></sup></span>
-            and an action chunk <span class="eq">a<sub>1</sub> ∈ ℝ<sup>L<sub>a</sub>×d<sub>a</sub></sup></span> conditioned on
-            context <span class="eq">c = (o<sub>≤t</sub>, s<sub>t</sub>, l)</span>. Under linear rectified-flow interpolation
-            <span class="eq">x<sub>τ</sub> = (1−τ)x<sub>0</sub> + τ x<sub>1</sub></span>,
-            <span class="eq">a<sub>τ</sub> = (1−τ)a<sub>0</sub> + τ a<sub>1</sub></span> with Gaussian noise
-            <span class="eq">(x<sub>0</sub>, a<sub>0</sub>) ~ N(0, I)</span>, GR00T 2 optimizes the coupled velocity field:
-          </p>
           <div class="proof-formula">L_WAM(θ) = E_{τ, x₀, a₀} [ λ_v ‖ v_θ^(v)(x_τ, a_τ, τ | c) − (x₁ − x₀) ‖² + λ_a ‖ v_θ^(a)(x_τ, a_τ, τ | c) − (a₁ − a₀) ‖² ]</div>
           <ol class="proof-steps">
-            <li><b>Information-theoretic supervision rank:</b> A direct VLA minimizes <span class="eq">L<sub>VLA</sub> = ‖v<sub>θ</sub><sup>(a)</sup>(a<sub>τ</sub>, τ | c) − (a<sub>1</sub> − a<sub>0</sub>)‖²</span>. Per 1.6 s chunk on YAM (14 DoF × 48 steps = 672 scalars), a VLA receives at most <span class="eq">d<sub>act</sub> = 672</span> scalar regression targets. GR00T 2 additionally supervises <span class="eq">V × T<sub>lat</sub> × 280 × 16 ≈ 3 × 2 × 280 × 16 = 26,880</span> spatio-temporal latent targets per chunk — a <b>40× denser physical gradient signal</b> that enforces rigid-body kinematics, occlusion permanence, and contact geometry across all camera views.</li>
-            <li><b>Bidirectional cross-modal Jacobian coupling:</b> Because action tokens attend to noisy future video tokens <span class="eq">x<sub>τ</sub></span> inside every DiT block, the action velocity depends explicitly on the evolving visual forecast: <span class="eq">∂v<sub>θ</sub><sup>(a)</sup> / ∂x<sub>τ</sub> ≠ 0</span>. By the chain rule, solving the joint ODE simultaneously integrates <span class="eq">dx/dτ = v<sub>θ</sub><sup>(v)</sup></span> and <span class="eq">da/dτ = v<sub>θ</sub><sup>(a)</sup></span> — mathematically equivalent to <b>amortized joint inference</b> over the coupled posterior <span class="eq">p<sub>θ</sub>(x<sub>1</sub>, a<sub>1</sub> | c)</span>, rather than two decoupled networks.</li>
-            <li><b>Exact complexity of Asymmetric (Cached) Inference (1v2a / 1v4a):</b> Let <span class="eq">L<sub>v</sub></span> be total video tokens (context + future: <span class="eq">280 × (5 + F<sub>fut</sub>) × V</span> ≈ 5,040–6,720 on GR00T 2 vs. 1,260–1,680 on Lightning) and <span class="eq">L<sub>a</sub></span> be action tokens (~48–80). Full joint self-attention costs <span class="eq">O((L<sub>v</sub> + L<sub>a</sub>)²) ≈ O(L<sub>v</sub>²)</span> per denoising step because <span class="eq">L<sub>v</sub> ≫ L<sub>a</sub></span> (by 30–100×). Once video tokens run <span class="eq">K<sub>v</sub> = 1</span> step and cache their keys/values, each extra action step only queries cached video K/V, dropping step cost from <span class="eq">O(L<sub>v</sub>²)</span> to <span class="eq">O(L<sub>a</sub>² + L<sub>a</sub>L<sub>v</sub>)</span> — a <b>~40–60× FLOP reduction per extra action step</b>!</li>
-            <li><b>Why Lightning hits a 4× quadratic speedup (not just linear):</b> Swapping Wan 2.1 (8×) → Wan 2.2 (16×) cuts <span class="eq">L<sub>v</sub></span> by 4×, so DiT self-attention FLOPs drop by <b>4² = 16×</b> and FFN FLOPs drop by <b>4×</b>, directly explaining why Jetson Thor latency falls from 720 ms to 124 ms alongside FP8/TRT.</li>
+            <li><b>Supervision rank:</b> YAM action chunk = 672 scalars vs. multi-view video latents = <b>26,880 scalars (40× denser physical gradient)</b>.</li>
+            <li><b>Coupled Jacobian:</b> Action tokens attend to noisy future video <span class="eq">x<sub>τ</sub></span> (<span class="eq">∂v<sub>θ</sub><sup>(a)</sup>/∂x<sub>τ</sub> ≠ 0</span>), giving amortized joint posterior inference <span class="eq">p<sub>θ</sub>(x<sub>1</sub>, a<sub>1</sub>|c)</span>.</li>
+            <li><b>1v2a / Lightning scaling:</b> Caching video K/V cuts extra action-step cost ~50× (<span class="eq">O(L<sub>v</sub>²) → O(L<sub>a</sub>² + L<sub>a</sub>L<sub>v</sub>)</span>). Wan 2.2 cuts <span class="eq">L<sub>v</sub></span> by 4× → <b>16× fewer DiT attention FLOPs</b>.</li>
           </ol>
-          <div class="proof-break"><b>What breaks if removed:</b> Setting <span class="eq">λ<sub>v</sub> = 0</span> reduces GR00T 2 to a pure VLA that can no longer train on Human-1M (where <span class="eq">a<sub>1</sub></span> does not exist). However, as Caveat #3 warns, whether <span class="eq">K<sub>v</sub> ≥ 1</span> future-video denoising at <em>test time</em> is still required once the backbone is trained remains an unablated open hypothesis (§5).</div>
-          <div class="proof-qed"><b>Logical Takeaway:</b> Joint flow matching turns video prediction into a dense physical pretraining supervisor AND lets asymmetric K/V caching buy high-precision multi-step action denoising at nearly zero extra latency.</div>
+          <div class="proof-break"><b>Open crack (§5):</b> Whether <span class="eq">K<sub>v</sub> ≥ 1</span> video denoising at <em>inference</em> beats a video-pretrained backbone with <span class="eq">K<sub>v</sub> = 0</span> at test time is still unablated.</div>
         </div>
       </details>
 
       <!-- DERIVATION 2 -->
       <details class="math-proof" data-ev="inf">
         <summary>
-          <span class="math-proof__k">Derivation 02 · Cross-Embodiment Bayes Factorization</span>
-          <span class="math-proof__t">How 402,730 hours of actionless human video double 22-DoF robot success (and when transfer fails)</span>
-          <span class="math-proof__tog">Click to toggle</span>
+          <span class="math-proof__k">Proof 02 · Bayes Human Transfer</span>
+          <span class="math-proof__t">Why 402.7k h actionless video doubles 22-DoF success (18% → 41%) &amp; non-identifiability limit</span>
+          <span class="math-proof__tog">Expand proof ▾</span>
         </summary>
         <div class="math-proof__body">
-          <p>
-            How can training on human videos with <em>empty robot action space</em> (<span class="eq">A<sub>human</sub> ∩ A<sub>robot</sub> = ∅</span>)
-            double zero-shot 22-DoF Dexter-71 success from 18% to 41% (Fig. 10)? Decompose the joint WAM distribution via
-            the chain rule of probability:
-          </p>
-          <div class="proof-formula">p_θ(o_{t+1:H}, a_{t:H} | o_{≤t}, s_t, l) =  p_θ(o_{t+1:H} | o_{≤t}, l)   ×   p_θ(a_{t:H} | o_{≤t}, o_{t+1:H}, s_t, l)
-                                           \_________________________/       \___________________________________/
-                                           Factor A: Visual Physics Prior     Factor B: Conditional Inverse Dynamics</div>
+          <div class="proof-formula">p_θ(o_{t+1:H}, a_{t:H} | o_{≤t}, s_t, l) = p_θ(o_{t+1:H} | o_{≤t}, l) [Factor A: Human-1M] × p_θ(a_{t:H} | o_{≤t}, o_{t+1:H}, s_t, l) [Factor B: Robot]</div>
           <ol class="proof-steps">
-            <li><b>Embodiment invariance of Factor A:</b> Factor A predicts <em>how objects move when a task instruction is executed</em> (a lid twists open, a carrot slices under a blade, cloth folds along a crease). Because Newtonian object physics and task semantics are identical whether moved by a human hand, a UMI gripper, or a Sharpa 22-DoF hand, Human-1M directly lowers the cross-entropy / flow-matching risk of Factor A across unseen objects and scenes.</li>
-            <li><b>Sample-efficiency asymmetry of Factor B:</b> Factor B only has to map an <em>already-imagined visual trajectory</em> <span class="eq">(o<sub>≤t</sub>, o<sub>t+1:H</sub>)</span> plus current proprioception <span class="eq">s<sub>t</sub></span> to robot joint velocities. Inverse dynamics is a <b>local, low-horizon kinematic problem</b> (far lower intrinsic dimension than open-world scene understanding), so 23.5k h of robot teleop (or even 5 shots of LoRA!) suffices to learn Factor B once Factor A is sharp.</li>
-            <li><b>Mathematical condition for X-Adaptability transfer failure:</b> Transfer succeeds if and only if the visual discrepancy <span class="eq">D<sub>KL</sub>(p<sub>human/UMI</sub>(o) ‖ p<sub>robot</sub>(o))</span> is small enough that Factor B stays in-distribution. Whenever the embodiment appears inside the camera frame with a sharp appearance or geometry shift (e.g., UMI fisheye wrist vs. YAM pinhole wrist, or human glove vs. Sharpa fingers), Factor B receives out-of-distribution visual inputs and outputs garbage actions.</li>
-            <li><b>Why GR00T 2 needed 3 specific geometric/visual bridges:</b> Co-training aligns the shared visual manifold; <em>virtual-pinhole camera warping</em> drives geometric discrepancy from 74 px → 8 px; and <em>WAM-native HSV inpainting (Eq. 9)</em> makes Factor A invariant to hand texture by corrupting the masked hand region consistently across frames and views.</li>
+            <li><b>Factor A (Physics):</b> Object motion under language obeys Newtonian physics regardless of embodiment — Human-1M scales Factor A with zero robot actions.</li>
+            <li><b>Factor B (Inverse Dynamics):</b> Mapping an already-imagined visual trajectory to local joint velocities is low-dimensional — learnable from 23.5k h teleop or 5-shot LoRA.</li>
+            <li><b>Failure boundary:</b> Breaks whenever visual shift <span class="eq">D<sub>KL</sub>(p<sub>human</sub>(o) ‖ p<sub>robot</sub>(o))</span> is large or distinct contact forces look identical in 224×320 RGB.</li>
           </ol>
-          <div class="proof-break"><b>Hidden failure mode:</b> When two distinct motor strategies produce nearly identical low-res 224×320 pixels (e.g., pressing with 2 N vs. 15 N on a snap-fit connector, or micro-slip inside an occluded finger grasp), Factor B becomes <b>non-identifiable</b> from vision alone — explaining why DexUMI needed Joint-Space ACP compliance and why RL was still needed to push SFT from 40–66% to 88–98%.</div>
-          <div class="proof-qed"><b>Logical Takeaway:</b> Human video scales Factor A (world physics &amp; task intent); robot data + geometric alignment + compliance scale Factor B (embodied inverse dynamics). That factorization is why GR00T 2 scales where action-only VLAs hit a wall.</div>
         </div>
       </details>
 
       <!-- DERIVATION 3 -->
       <details class="math-proof" data-ev="inf">
         <summary>
-          <span class="math-proof__k">Derivation 03 · Projective Geometry &amp; Force-Compliance Mechanics (Eqs. 1–3, 9)</span>
-          <span class="math-proof__t">Why 74 px → 8 px camera warping flips UMI→YAM from 0% to 60%, and how ACP injects compliance without force inputs</span>
-          <span class="math-proof__tog">Click to toggle</span>
+          <span class="math-proof__k">Proof 03 · Pinhole Warp &amp; ACP (Eqs. 1–3, 9)</span>
+          <span class="math-proof__t">74 px = 5.0 cm (&gt; 4 cm gripper) → 8 px = 5.4 mm, and impedance disguised as position control</span>
+          <span class="math-proof__tog">Expand proof ▾</span>
         </summary>
         <div class="math-proof__body">
-          <p>
-            Two geometric and mechanical derivations explain why GR00T 2's UMIverse transfer works where naive retargeting
-            fails completely (Tab. 16: 0% → 60%):
-          </p>
-          <div class="proof-formula">1) Virtual-Pinhole Warp:   u_YAM ~ K_YAM · R_align · π⁻¹_fisheye(u_UMI; K_UMI, D_UMI)      [74 px err → 8 px err]
-2) Virtual Work Torque:    τ_t = Bᵀ ∑_i J_i(q_t)ᵀ f_{i,t}                                  [Eq. 1]
-3) Adaptive Stiffness:     K_eff = s_acp · k_p ,   s_acp ∈ [0.3, 1.0]                      [Eq. 2]
-4) Impedance-as-Position:  a_t = q_t + clip(K_eff⁻¹ τ_t, −1 rad, +1 rad)                   [Eq. 3]</div>
+          <div class="proof-formula">ΔX = (74 px / 220 px) × 0.15 m ≈ 5.0 cm (misses 4 cm jaw)  →  (8 / 220) × 0.15 m ≈ 5.4 mm (flips 0% → 60% SR!)
+τ_t = Bᵀ ∑ J_i(q_t)ᵀ f_{i,t}  (Eq. 1)   |   a_t = q_t + clip((s_acp · k_p)⁻¹ τ_t, ±1 rad)  ⇒  τ_cmd = (1/s_acp) τ_t  (Eqs. 2–3)</div>
           <ol class="proof-steps">
-            <li><b>Why 74 px stereo error kills policy transfer:</b> At a typical wrist-to-grasp working distance of <span class="eq">Z ≈ 0.15 m</span> and horizontal focal length <span class="eq">f<sub>x</sub> ≈ 220 px</span> (at 320 px width), a 74 px radial/principal-point distortion corresponds to a metric localization bias of <span class="eq">ΔX = (74 / 220) × 0.15 m ≈ 5.0 cm</span> — larger than the entire 4 cm opening of a parallel-jaw gripper! Warping both the UMI raw fisheye stream and the YAM wrist stream onto a shared virtual pinhole plane drops mean reprojection error to <b>8 px (≈ 5.4 mm)</b>, safely inside the gripper's passive capture funnel.</li>
-            <li><b>Virtual-work derivation of Eq. 1:</b> On a multi-fingered hand with joint coordinates <span class="eq">q</span>, an external fingertip contact wrench <span class="eq">f<sub>i,t</sub></span> applied at point <span class="eq">p<sub>i</sub>(q)</span> performs virtual work <span class="eq">δW = ∑<sub>i</sub> f<sub>i,t</sub><sup>⊤</sup> δp<sub>i</sub> = ∑<sub>i</sub> f<sub>i,t</sub><sup>⊤</sup> J<sub>i</sub>(q) δq</span>. Hence the static-equilibrium joint torque required to sustain those fingertip forces is <span class="eq">τ<sub>joint</sub> = ∑<sub>i</sub> J<sub>i</sub>(q)<sup>⊤</sup> f<sub>i,t</sub></span>, and projecting through the tendon/actuator transmission matrix <span class="eq">B<sup>⊤</sup></span> yields Eq. 1.</li>
-            <li><b>The clever trick in Eqs. 2–3 (Impedance without Force Input):</b> A standard low-level PD joint controller commands motor torque <span class="eq">τ<sub>cmd</sub> = K<sub>p</sub>(q<sub>target</sub> − q<sub>t</sub>) − K<sub>d</sub>q̇<sub>t</sub></span>. Setting <span class="eq">q<sub>target</sub> = a<sub>t</sub> = q<sub>t</sub> + K<sub>eff</sub><sup>−1</sup> τ<sub>t</sub></span> produces steady-state contact torque <span class="eq">τ<sub>cmd</sub> = (K<sub>p</sub> / K<sub>eff</sub>) τ<sub>t</sub> = (1 / s<sub>acp</sub>) τ<sub>t</sub></span>! Lowering <span class="eq">s<sub>acp</sub></span> from 1.0 to 0.3 increases the compliant virtual penetration offset proportionally to required contact force, letting a <em>purely position-commanded</em> robot hand apply controlled, non-crushing squeeze forces using only visually predicted future contact intent.</li>
-            <li><b>Why Eq. 9 requires temporally correlated corruption:</b> If frame-independent random noise were pasted over the hand mask <span class="eq">m</span>, the video denoiser would easily distinguish real physics from i.i.d. flicker and ignore the mask. Applying a <b>shared</b> HSV/luma corruption <span class="eq">c(x)</span> feathered by a Gaussian blur (<span class="eq">σ = 6 px</span>) consistently across all frames and cameras forces the WAM to treat the hand region as a consistent embodiment-agnostic silhouette.</li>
+            <li><b>Virtual-work torque:</b> External fingertip wrench <span class="eq">f<sub>i,t</sub></span> does virtual work <span class="eq">δW = ∑ f<sub>i</sub><sup>⊤</sup> J<sub>i</sub>(q) δq</span>, giving joint torque <span class="eq">τ<sub>t</sub> = B<sup>⊤</sup>∑ J<sub>i</sub><sup>⊤</sup>f<sub>i</sub></span>.</li>
+            <li><b>Impedance trick:</b> Feeding <span class="eq">q<sub>target</sub> = q<sub>t</sub> + K<sub>eff</sub><sup>−1</sup>τ<sub>t</sub></span> into a fixed-gain PD loop (<span class="eq">K<sub>p</sub>(q<sub>target</sub> − q<sub>t</sub>)</span>) produces controlled contact torque <span class="eq">(1/s<sub>acp</sub>)τ<sub>t</sub></span> without force input tokens.</li>
+            <li><b>Eq. 9 temporal coherence:</b> Shared HSV mask across frames + <span class="eq">σ = 6 px</span> feather prevents the video denoiser from filtering out i.i.d. flicker.</li>
           </ol>
-          <div class="proof-break"><b>What breaks if removed:</b> Removing virtual-pinhole warp drops UMI→YAM from 60% to <b>0%</b> (Tab. 16). Removing ACP (<span class="eq">s<sub>acp</sub> = ∞</span>, pure position tracking) causes rigid fingers to either slip off compliant objects (banana/yogurt lid) or fault out on over-current during tight contact.</div>
-          <div class="proof-qed"><b>Logical Takeaway:</b> Geometry alignment solves the 5 cm optical parallax wall; Eqs. 1–3 mathematically disguise an impedance controller inside a position-target action head.</div>
         </div>
       </details>
 
       <!-- DERIVATION 4 -->
-      <details class="math-proof" open data-ev="inf">
+      <details class="math-proof" data-ev="inf">
         <summary>
-          <span class="math-proof__k">Derivation 04 · Resolving the Deterministic Flow-RL Paradox (Eqs. 10–16)</span>
-          <span class="math-proof__t">Exact proofs of CPS variance preservation, GRPO zero-gradient collapse, Persistent-EMA fix &amp; Self-Imitation EM</span>
-          <span class="math-proof__tog">Click to toggle</span>
+          <span class="math-proof__k">Proof 04 · Flow-RL Paradox (Eqs. 10–16)</span>
+          <span class="math-proof__t">CPS cos²+sin²=1 invariance, 52.2% GRPO collapse proof, 64% EMA variance cut &amp; Self-Imitation EM</span>
+          <span class="math-proof__tog">Expand proof ▾</span>
         </summary>
         <div class="math-proof__body">
-          <p>
-            This is arguably GR00T 2's deepest algorithmic contribution. On-policy RL on a pretrained rectified-flow WAM
-            hits <b>three separate mathematical brick walls</b> simultaneously — and GR00T 2 solves all three in sequence:
-          </p>
-          <div class="proof-formula">Wall 1 (CPS Action-Only SDE, Eqs. 10–11):
-  μ_k = (1 − σ_{k+1}) â_data + σ_{k+1} cos(ηπ/2) ε̂ ,    s_k = clip(σ_{k+1} sin(ηπ/2), s_min, s_max)
-  a_{k+1} ~ N(μ_k, s_k² I)  ⇒  Var_noise(a_{k+1}) = σ_{k+1}² [cos²(ηπ/2) + sin²(ηπ/2)] = σ_{k+1}²   (exact!)
-
-Wall 2 (GRPO Zero-Gradient Collapse &amp; Persistent EMA Fix, Eqs. 12–14):
-  P(all N_g binary rollouts tie) = p^{N_g} + (1 − p)^{N_g}    [At N_g=4, p=0.85 → 52.2% dead batches!]
-  b_{g,i} = (h_g m_g + ∑_{j≠i} R_{g,j}) / (h_g + N_g − 1) ,   h_g = 2 ,   m_g ← 0.25 μ_g + 0.75 m_g
-
-Wall 3 (Self-Imitation as EM / I-Projection, Eq. 16):
-  q*(τ) ∝ π_RL(τ) · I[R(τ) = 1]  ⇒  θ_SI = argmin_θ D_KL(q*(τ) ‖ π_θ(τ)) = argmax_θ E_{τ ∈ D_succ}[log π_θ(τ)]</div>
+          <div class="proof-formula">CPS Variance Identity:  Var_noise(a_{k+1}) = σ_{k+1}² [cos²(ηπ/2) + sin²(ηπ/2)] = σ_{k+1}²  (exact Gaussian log-prob on-manifold!)
+Binary GRPO Collapse:   P(zero grad) = p^{N_g} + (1−p)^{N_g}  = 0.85⁴ + 0.15⁴ = 52.2% dead batches at N_g=4!
+Persistent EMA (h=2):   b_{g,i} = (2 m_g + ∑_{j≠i} R_{g,j}) / (N_g + 1)  ⇒  A_i &gt; 0 on 4/4 wins &amp; −64% baseline variance
+Self-Imitation EM:      θ_SI = argmin_θ D_KL(π_RL · I[R=1] ‖ π_θ)  (collapses CPS jitter back to clean SFT mode: +2 to +14 pp)</div>
           <ol class="proof-steps">
-            <li><b>Proof of CPS Marginal-Schedule Preservation (Eqs. 10–11):</b> A deterministic rectified-flow ODE <span class="eq">a<sub>k+1</sub> = (1−σ<sub>k+1</sub>)â<sub>data</sub> + σ<sub>k+1</sub>ε̂</span> defines a Dirac pushforward <span class="eq">π<sub>θ</sub>(a|c) = δ(a − Φ<sub>θ</sub>(a<sub>0</sub>, c))</span>: it has zero exploration entropy and an intractable log-likelihood <span class="eq">log π<sub>θ</sub></span> (computing it requires differentiating through the trace of the DiT Jacobian!). CPS splits the residual noise coefficient <span class="eq">σ<sub>k+1</sub></span> into orthogonal deterministic and stochastic components via angle <span class="eq">φ = ηπ/2</span>: keeping <span class="eq">σ<sub>k+1</sub> cos(φ) ε̂</span> and injecting fresh Gaussian exploration <span class="eq">σ<sub>k+1</sub> sin(φ) ξ</span> (<span class="eq">ξ ~ N(0, I)</span>). Assuming <span class="eq">ε̂</span> and <span class="eq">ξ</span> are orthogonal unit-variance noise vectors, the total noise variance at step <span class="eq">k+1</span> is <b>identically</b> <span class="eq">σ<sub>k+1</sub>²(cos²φ + sin²φ) = σ<sub>k+1</sub>²</span>! Thus CPS stays <em>strictly on the pretrained denoiser's marginal noise manifold</em> while yielding a closed-form isotropic Gaussian log-probability <span class="eq">log p<sub>θ</sub>(a<sub>k+1</sub> | a<sub>k</sub>, c) = −‖a<sub>k+1</sub> − μ<sub>k</sub>‖² / (2s<sub>k</sub>²) − const</span> for PPO/GRPO importance ratios!</li>
-            <li><b>Why Action-Only CPS is mandatory on a WAM:</b> Applying CPS noise to video tokens would corrupt visual predictions and inject huge variance into the policy gradient across 26,880 pixel-latent dimensions. Keeping video steps deterministic while applying CPS <em>strictly to action tokens</em> at joint steps <span class="eq">k ∈ &#123;0, 2&#125;</span> concentrates all exploration variance onto the low-dimensional motor space.</li>
-            <li><b>Exact Proof of Binary-Reward GRPO Collapse (Eqs. 12–14):</b> In LLM GRPO, group sizes are <span class="eq">N<sub>g</sub> = 16–64</span>. On a physical robot cell, collecting more than <span class="eq">N<sub>g</sub> = 4–8</span> rollouts per scene context per update is prohibitively slow. For binary success <span class="eq">R<sub>g,j</sub> ∈ &#123;0, 1&#125;</span> with true success probability <span class="eq">p</span>, standard group-mean GRPO sets <span class="eq">A<sub>i</sub> = R<sub>i</sub> − R̄<sub>g</sub></span>. Whenever all <span class="eq">N<sub>g</sub></span> rollouts succeed (prob <span class="eq">p<sup>N<sub>g</sub></sup></span>) or fail (prob <span class="eq">(1−p)<sup>N<sub>g</sub></sup></span>), every advantage is identically zero! At <span class="eq">N<sub>g</sub> = 4</span> and <span class="eq">p = 0.85</span>, <span class="eq">0.85<sup>4</sup> + 0.15<sup>4</sup> = 0.5225</span> — <b>more than half of all real-robot batches produce zero gradient</b>; at <span class="eq">p = 0.90</span>, <b>65.6% vanish</b>! Adding a persistent scene-keyed EMA baseline <span class="eq">m<sub>g</sub></span> with pseudo-count <span class="eq">h<sub>g</sub> = 2</span> (Eq. 12) guarantees that even a unanimous 4/4 success batch gets positive advantage <span class="eq">A<sub>i</sub> = (2/5)(1 − m<sub>g</sub>) &gt; 0</span> whenever the policy beat its recent history <span class="eq">m<sub>g</sub> &lt; 1</span>, while scaling baseline noise variance down by <span class="eq">((N<sub>g</sub>−1)/(h<sub>g</sub>+N<sub>g</sub>−1))² = (3/5)² = 0.36</span> (a <b>64% variance cut</b>!).</li>
-            <li><b>Why Weight-Space Anchoring beats KL regularization on small real batches:</b> In 50–100 real episodes, empirical KL estimation over 2B parameters under-constrains unvisited scene contexts, allowing the DiT to drift off-manifold ("Updates are a random walk", AutoRL Fig. 48 Day 5). An explicit <span class="eq">L<sub>2</sub></span> trust region <span class="eq">λ<sub>w</sub> ‖θ − θ<sub>SFT</sub>‖²</span> directly bounds parameter-space displacement across <em>all</em> states globally.</li>
-            <li><b>Why Self-Imitation SFT (Eq. 16) adds +2 to +14 pp on top of GRPO:</b> Online CPS+GRPO must retain stochasticity (<span class="eq">η &gt; 0</span>) to explore, and gradient updates on a 2B DiT from sparse binary rewards leave residual multimodal action jitter. Filtering the RL buffer to successful trajectories <span class="eq">D<sub>succ</sub></span> defines the optimal non-parametric posterior <span class="eq">q*(τ) ∝ π<sub>RL</sub>(τ)·I[R(τ)=1]</span>. Re-initializing from <span class="eq">θ<sub>SFT</sub></span> and minimizing <span class="eq">L<sub>SI</sub> = λ<sub>v</sub>L<sub>video</sub> + λ<sub>a</sub>L<sub>action</sub></span> on <span class="eq">D<sub>succ</sub></span> performs the exact <b>M-step of Expectation-Maximization</b> (mode-covering maximum likelihood onto winning trajectories), simultaneously preserving video-action coupling and removing RL optimization noise.</li>
+            <li><b>CPS keeps video deterministic:</b> Applying stochasticity only to action tokens at <span class="eq">k ∈ &#123;0,2&#125;</span> concentrates policy-gradient signal on low-D motor space instead of 26,880 pixel latents.</li>
+            <li><b>Weight anchoring (<span class="eq">λ‖θ−θ<sub>SFT</sub>‖²</span>):</b> Prevents off-manifold parameter random walks across unvisited contexts on 50–100 real episodes (AutoRL Fig. 48).</li>
           </ol>
-          <div class="proof-break"><b>What breaks if removed:</b> AutoRL's 30-day climb (Fig. 48) experimentally confirms every single step of this proof: without weight anchoring updates random-walk; without group-relative context grouping (initial scene + seed), scene difficulty swamps the critic; without Persistent EMA (<span class="eq">h=2</span>), high-success tasks stall on zero gradients; without Self-Imitation, Finger Placement stops at 72% instead of <b>98%</b> (+26 pp!).</div>
-          <div class="proof-qed"><b>Logical Takeaway:</b> CPS solves likelihood tractability via a Pythagorean variance identity; Persistent-EMA GRPO solves small-batch binary starvation; Self-Imitation solves RL variance via EM distillation.</div>
         </div>
       </details>
 
       <!-- DERIVATION 5 -->
       <details class="math-proof" data-ev="inf">
         <summary>
-          <span class="math-proof__k">Derivation 05 · Control Theory of Noisy-Prefix RTC &amp; Phase-Aware Retiming</span>
-          <span class="math-proof__t">Delay margins, boundary jerk elimination without test-time gradients, and contact-energy invariance</span>
-          <span class="math-proof__tog">Click to toggle</span>
+          <span class="math-proof__k">Proof 05 · Noisy-Prefix RTC &amp; Phase Retiming</span>
+          <span class="math-proof__t">Zero-backprop Bayesian C¹ boundary stitching &amp; ½m(αv)² contact-energy invariance</span>
+          <span class="math-proof__tog">Expand proof ▾</span>
         </summary>
         <div class="math-proof__body">
-          <p>
-            Running a 1.6 s action-chunking WAM on a physical arm or walking humanoid exposes two classical control-theory
-            constraints: <b>computation delay <span class="eq">Δt<sub>infer</sub></span></b> and <b>impact impulse <span class="eq">J = mΔv</span></b>.
-          </p>
-          <div class="proof-formula">1) Delay-Induced State Drift:  ‖ q(t + Δt_infer) − q(t) ‖ ≈ ‖ q̇ ‖ · Δt_infer    (at Δt = 124 ms, d = ⌈Δt · f_ctrl⌉ steps)
-2) Noisy-Prefix Conditioning:  ã_{0:d} = (1 − σ_rtc) a_prev,{H−d:H} + σ_rtc ε ,   p_θ(a_{d:H} | ã_{0:d}, o_t)
-3) Phase-Selective Impulse:    E_impact(t) = ½ m (α(t) v_0)²   ⇒   α(contact) = 1.0×  preserves impact energy identically!</div>
+          <div class="proof-formula">Noisy Prefix:  ã_{0:d} = (1 − σ_rtc) a_prev + σ_rtc ε   (smooth C¹ match when nominal; overrides stale plan on slip; 0 extra ms)
+Phase Speedup: S = 1 / (0.45/3 + 0.30/1.5 + 0.25/1) = 1.67× net throughput  |  Uniform 1.7× ⇒ 1.7² = 2.89× impact energy!</div>
           <ol class="proof-steps">
-            <li><b>Why naive open-loop chunk switching creates jerk spikes:</b> If a controller requests a new chunk at time <span class="eq">t</span>, the prediction arrives at <span class="eq">t + Δt<sub>infer</sub></span> (4–6 control steps later at 30–50 Hz). Because the world moved during <span class="eq">Δt<sub>infer</sub></span> and flow sampling is stochastic, the new chunk's starting position/velocity <span class="eq">(a<sub>new,0</sub>, ȧ<sub>new,0</sub>)</span> disagrees with the robot's currently executing trajectory <span class="eq">(a<sub>prev,d</sub>, ȧ<sub>prev,d</sub>)</span>, causing a <span class="eq">C<sup>0</sup>/C<sup>1</sup></span> discontinuity (infinite theoretical jerk, saturating joint torque limits).</li>
-            <li><b>Why Noisy-Prefix Training-Time RTC outperforms test-time gradient RTC:</b> Earlier real-time chunking (RTC) enforced continuity via test-time guidance gradients <span class="eq">∇<sub>a</sub>‖a<sub>0:d</sub> − a<sub>prev</sub>‖²</span> through the denoiser — doubling inference latency and fighting the vector field when a sudden visual disturbance occurs. Training GR00T 2 on a <em>lightly noised</em> prefix <span class="eq">ã<sub>0:d</sub></span> lets Bayes' rule balance two uncertainties automatically: when <span class="eq">σ<sub>rtc</sub></span> is small, the flow matches the previous chunk's velocity smoothly (<span class="eq">C<sup>1</sup></span> continuity); when new camera observations strongly contradict the old trajectory (e.g., an object slipped), the finite noise floor <span class="eq">σ<sub>rtc</sub> &gt; 0</span> gives the denoiser probabilistic slack to override the stale prefix — at <b>zero extra latency</b> (Tab. 27).</li>
-            <li><b>Physical proof of Phase-Aware Retiming optimality:</b> Speeding up an entire trajectory uniformly by factor <span class="eq">α = 1.7×</span> multiplies contact impact velocity by <span class="eq">1.7×</span> and kinetic impact energy <span class="eq">½mv²</span> by <b>1.7² = 2.89×</b> — shattering delicate insertions and knocking parts away. Partitioning execution time into free-space transport (<span class="eq">f<sub>trans</sub></span>), approach/retreat (<span class="eq">f<sub>app</sub></span>), and contact (<span class="eq">f<sub>cont</sub></span>) with speeds <span class="eq">(3×, 1.5×, 1×)</span> yields total speedup <span class="eq">S = 1 / (f<sub>trans</sub>/3 + f<sub>app</sub>/1.5 + f<sub>cont</sub>)</span>. For a typical manipulation episode (<span class="eq">f<sub>trans</sub>=0.45, f<sub>app</sub>=0.30, f<sub>cont</sub>=0.25</span>), <span class="eq">S = 1 / (0.15 + 0.20 + 0.25) = 1.67×</span> while keeping contact impact energy strictly <b>1.00×</b>!</li>
+            <li><b>Why clean-prefix RTC hurt (32.8% → 30.7%):</b> <span class="eq">σ<sub>rtc</sub> = 0</span> causes copycat inertia; training with <span class="eq">σ<sub>rtc</sub> = 0.1</span> gives Bayesian slack, lifting SR to <b>34.75%</b> while cutting jerk −69% to −87% (Tab. 27).</li>
           </ol>
-          <div class="proof-break"><b>What breaks if removed:</b> Setting <span class="eq">σ<sub>rtc</sub> = 0</span> (noiseless hard prefix clamping) locks the policy onto stale trajectories during disturbances ("copycat inertia"); uniform <span class="eq">1.7×</span> speedup fails contact tasks due to the <span class="eq">α²</span> kinetic-energy jump.</div>
-          <div class="proof-qed"><b>Logical Takeaway:</b> Noisy-prefix RTC is zero-cost Bayesian trajectory stitching; phase retiming exploits the quadratic kinetic-energy gap between free space and contact.</div>
         </div>
       </details>
 
       <!-- DERIVATION 6 -->
       <details class="math-proof" data-ev="inf">
         <summary>
-          <span class="math-proof__k">Derivation 06 · Statistical Decision Theory, Bradley–Terry Identifiability &amp; Noise Ceiling (Eqs. 4–8, 21)</span>
-          <span class="math-proof__t">Why 99% vs. 99.9% hits a 1,152-trial wall, why paired BT Elo eliminates scene variance &amp; why r = 0.93 is 98% optimal</span>
-          <span class="math-proof__tog">Click to toggle</span>
+          <span class="math-proof__k">Proof 06 · GearArena BT MLE &amp; Noise Ceiling (Eqs. 4–8, 21)</span>
+          <span class="math-proof__t">1/Δ² power cliff (121 → 285 → 1,152 trials), unique concave MLE &amp; 98% noise-ceiling proof</span>
+          <span class="math-proof__tog">Expand proof ▾</span>
         </summary>
         <div class="math-proof__body">
-          <p>
-            Why does Section 5 call evaluation one of the hardest unsolved walls in robotics? Three statistical proofs
-            explain the exact numbers in GearArena and SimFoundry:
-          </p>
-          <div class="proof-formula">1) Two-Proportion Power Wall (α=0.05, 80% power):
-   n = [ z_{0.975} √(2 p̄(1−p̄)) + z_{0.80} √(p₁(1−p₁) + p₂(1−p₂)) ]² / (p₁ − p₂)²
-   • 70% vs 85% (Δ=0.15): n = 121/policy   • 95% vs 99% (Δ=0.04): n = 285/policy   • 99% vs 99.9% (Δ=0.009): n = 1,152/policy
-
-2) Paired Bradley–Terry MLE Concavity (Eqs. 4–8):
-   ℓ(s) = ∑_{i,j,m} w_m [ y_{ijm} log σ(s_i − s_j) + (1 − y_{ijm}) log σ(s_j − s_i) ] ,   Elo_i = 1500 + (400 / ln 10) s_i
-
-3) Paired Variance Cancellation &amp; Finite-Trial Noise Ceiling (Eq. 21):
-   Var(δ̂_paired) = Var(δ̂_unpaired) · (1 − ρ_scene)     |     r_obs ≤ r_true · √(r_sim-sim · r_real-real)</div>
+          <div class="proof-formula">n = [ z_{0.975}√(2p̄(1−p̄)) + z_{0.80}√(p₁(1−p₁)+p₂(1−p₂)) ]² / (p₁−p₂)²   ⇒   O(1/q) as p → 1
+ℓ(s) = ∑ w_m [ y_{ijm} log σ(s_i−s_j) + (1−y_{ijm}) log σ(s_j−s_i) ]  (strictly concave ⇒ unique global Elo)</div>
           <ol class="proof-steps">
-            <li><b>The 1/Δ² Sample-Size Cliff:</b> As policies approach industrial reliability (<span class="eq">p → 1</span>), the numerator variance <span class="eq">p(1−p) ≈ (1−p)</span> shrinks only <em>linearly</em> with failure rate <span class="eq">q = 1−p</span>, whereas the denominator <span class="eq">Δ² = (q<sub>1</sub> − q<sub>2</sub>)²</span> shrinks <em>quadratically</em>! Thus distinguishing a 10× reduction in failure rate (1% → 0.1% failure) scales as <span class="eq">O(1/q)</span>, demanding <b>1,152 real trials per checkpoint</b> (2,304 total rollouts for one A/B comparison!).</li>
-            <li><b>Why GearArena uses Paired Bradley–Terry MLE:</b> Unpaired evals suffer massive scene-difficulty variance (one bad lighting/object placement shifts SR by ±15 pp). Pairing policies on identical start states introduces positive covariance <span class="eq">ρ<sub>scene</sub> &gt; 0</span> between outcomes, directly shrinking estimator variance by factor <span class="eq">(1 − ρ<sub>scene</sub>)</span>. Moreover, the Bradley–Terry log-likelihood <span class="eq">ℓ(s)</span> is a sum of concave log-sigmoid functions, guaranteeing a <b>unique global optimum</b> (up to shift <span class="eq">∑s<sub>i</sub> = 0</span>) whenever the comparison graph is strongly connected, while per-pair task weights <span class="eq">w<sub>m</sub></span> stop heavily tested tasks from dominating the Elo ladder.</li>
-            <li><b>Interpreting SimFoundry's <span class="eq">r = 0.93</span> via Eq. 21:</b> Even a <em>physically perfect</em> simulator (<span class="eq">r<sub>true</sub> = 1.00</span>) cannot achieve <span class="eq">r<sub>obs</sub> = 1.00</span> against real robot trials when each real task only runs <span class="eq">n<sub>ct</sub> ≈ 10–20</span> Bernoulli rollouts, because finite-sample binomial noise <span class="eq">Bin(n<sub>ct</sub>, p̂<sub>ct</sub>)/n<sub>ct</sub></span> attenuates correlation. Simulating two independent noisy draws from the empirical rates (Eq. 21, 1,000 Monte Carlo reps) gives the theoretical upper bound <span class="eq">r<sub>ceiling</sub> ≈ 0.95–0.98</span> — proving SimFoundry's <span class="eq">r = 0.93</span> already captures <b>95–99% of all measurable signal</b>!</li>
+            <li><b>Paired cancellation:</b> Evaluating A and B on matched initial scenes introduces <span class="eq">ρ<sub>scene</sub> &gt; 0</span>, cutting estimator variance by <span class="eq">(1 − ρ<sub>scene</sub>)</span>.</li>
+            <li><b>Eq. 21 ceiling:</b> Finite real rollouts (<span class="eq">n<sub>ct</sub> ≈ 10–20</span>) cap even a physically perfect simulator at <span class="eq">r ≤ 0.95–0.98</span> — proving SimFoundry's <span class="eq">r = 0.93</span> captures 95–99% of all measurable signal.</li>
           </ol>
-          <div class="proof-break"><b>Statistical blind spot:</b> A high correlation across a wide Elo spread (weak π<sub>0.5</sub> vs. strong GR00T 2) does <em>not</em> guarantee resolving two closely matched top checkpoints separated by only 15–20 Elo points (e.g., 95% vs. 97%) — where residual sim-to-real contact bias still dominates.</div>
-          <div class="proof-qed"><b>Logical Takeaway:</b> Real-world A/B testing hits a mathematical <span class="eq">1/q</span> brick wall past 95% SR; GearArena + SimFoundry don't eliminate that law, they push evaluation right up to its binomial noise ceiling.</div>
         </div>
       </details>
 
     </div>
 
-    <div class="col">
-      <h3>Logical assumption &amp; falsification audit</h3>
-      <p data-ev="inf">
-        Every architectural decision in GR00T 2 rests on an implicit logical axiom. Tracing where each axiom holds — and
-        where the whitepaper's own tables expose its crack — gives the cleanest roadmap for next-generation research:
-      </p>
-    </div>
-
+    <div class="col"><h3>Logical assumption &amp; falsification table</h3></div>
     <div class="tablewrap" data-ev="inf">
       <table>
         <thead>
-          <tr>
-            <th>Implicit Axiom in GR00T 2</th>
-            <th>Formal Logical Dependency</th>
-            <th>Empirical Crack Exposed in Whitepaper</th>
-            <th>First-Principles Next Fix</th>
-          </tr>
+          <tr><th>Implicit Axiom</th><th>Empirical Crack in Whitepaper</th><th>First-Principles Next Fix</th></tr>
         </thead>
         <tbody>
-          <tr>
-            <td><b>A1. Visual Sufficiency of Low-Res Latents</b></td>
-            <td>224×320 RGB at 5 fps suffices to infer contact forces, micro-slip, and 3D depth.</td>
-            <td>Lightning 16× VAE halves Dexter SR (68.6%→34.3%); 3/8 agentic assembly failures were half-driven screws that passed visual check.</td>
-            <td>Foveated / task-adaptive wrist token allocation + multimodal tactile/force-torque input tokens.</td>
-          </tr>
-          <tr>
-            <td><b>A2. Short Markov Horizon (0.8 s)</b></td>
-            <td>5 frames at 5 fps capture all non-Markovian state needed for closed-loop execution.</td>
-            <td>Policy cannot track multi-step counts or assembly stage without an external System 2 agent (SFT 23% vs. Agent 97% on Hot Wheels).</td>
-            <td>Causal-confusion-resistant episodic memory (e.g., keyframe summary tokens or recurrent world-state latents).</td>
-          </tr>
-          <tr>
-            <td><b>A3. Calibrated Viewpoint Stability</b></td>
-            <td>Camera intrinsics and wrist extrinsics stay aligned with training / warped virtual pinhole.</td>
-            <td>UMI→YAM drops 60%→0% without pinhole warp (Tab. 16); MolmoSpaces Pick-v2 RandCam drops to 20.3% (Tab. 32).</td>
-            <td>3D-equivariant / Gaussian-splat spatial tokens (e.g., <em>GaussVLA</em>) and camera-extrinsic-conditioned attention.</td>
-          </tr>
-          <tr>
-            <td><b>A4. 2D Pixel Marks Encode Task Intent</b></td>
-            <td>Pointing at grasp + release coordinates in 2D image space uniquely specifies manipulation.</td>
-            <td>Action-type (72.2%) and Grasp-type (55.6%) lag far behind What+Where (92.0%, Tab. 22); pouring &amp; handovers unexpressible.</td>
-            <td>6D SE(3) affordance fields, approach-axis vectors, and force-profile hints (<em>AFFORD-X</em>).</td>
-          </tr>
-          <tr>
-            <td><b>A5. Synchronous System 2 Latency Tolerance</b></td>
-            <td>Pausing the robot 5.5–7.5 s per VLM call is acceptable for high-level reasoning.</td>
-            <td>Robot sits idle 32–38% of episode wall-clock time at $0.14–$0.35/episode (App. G.2).</td>
-            <td>Asynchronous dual-rate System 2 (speculative prefetching + distilled local edge VLM verifier).</td>
-          </tr>
-          <tr>
-            <td><b>A6. Neural-Sim Rollout Fidelity</b></td>
-            <td>DreamDojo latent carryover (Eqs. 19–20) stays unbiased over full RL episode horizons.</td>
-            <td>Compounding hallucination bias scales as <span class="eq">O(ε<sub>model</sub>·H²)</span>; noise hardening mitigates drift only up to short/medium horizons.</td>
-            <td>Uncertainty-gated hybrid rollouts combining neural-sim imagination with rigid-body SimFoundry physics checks.</td>
-          </tr>
+          <tr><td><b>A1 · Low-res visual sufficiency</b> (224×320, 5 fps)</td><td>Lightning 16× VAE halves Dexter SR (−34.3 pp); 3/8 agentic fails were visually verified half-driven screws.</td><td>Foveated wrist-token routing + tactile/force input tokens.</td></tr>
+          <tr><td><b>A2 · Short 0.8 s Markov window</b></td><td>Fails 44-stage tracking without external S2 agent (23% SFT vs. 97% Agent on Hot Wheels).</td><td>Causal-confusion-resistant episodic / keyframe memory.</td></tr>
+          <tr><td><b>A3 · Calibrated camera stability</b></td><td>UMI→YAM drops 60%→0% without pinhole warp (Tab. 16); MolmoSpaces RandCam drops to 20.3%.</td><td>3D Gaussian spatial tokens (<em>GaussVLA</em>) + extrinsic conditioning.</td></tr>
+          <tr><td><b>A4 · 2D marks encode intent</b></td><td>Action (72.2%) &amp; Grasp (55.6%) lag What+Where (92%); pouring &amp; handovers unexpressible.</td><td>6D SE(3) affordance fields &amp; approach axes (<em>AFFORD-X</em>).</td></tr>
+          <tr><td><b>A5 · Synchronous S2 pauses</b></td><td>5.5–7.5 s/turn eats 32–38% idle episode wall-clock at $0.14–$0.35/episode.</td><td>Async dual-rate S2 prefetching + distilled local edge VLM.</td></tr>
+          <tr><td><b>A6 · Unbiased DreamDojo rollouts</b></td><td>Hallucination bias compounds as <span class="eq">O(ε<sub>model</sub>·H²)</span> beyond medium horizons.</td><td>Uncertainty-gated hybrid neural + rigid-body SimFoundry checks.</td></tr>
         </tbody>
       </table>
     </div>

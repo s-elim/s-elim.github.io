@@ -27,6 +27,21 @@
       </div>
     </div>
 
+    <figure class="fig-card" data-ev="inf">
+      <div class="fig-card__head">
+        <span><b>Method Visual 5</b> · Solving the Flow-RL Paradox: CPS Noise Circle, EMA-GRPO &amp; Self-Imitation EM</span>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-cps-grpo-loop.webp" data-title="Method Visual 5 — CPS Geometry, Persistent-EMA GRPO &amp; Self-Imitation EM">Zoom ↗</button>
+      </div>
+      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-cps-grpo-loop.webp" data-title="Method Visual 5 — CPS Geometry, Persistent-EMA GRPO &amp; Self-Imitation EM">
+        <img src="/images/gr00t2/diag-cps-grpo-loop.webp" alt="Three-panel RL mechanism diagram: (A) Action-only CPS Pythagorean circle preserving sigma_{k+1}, (B) Persistent Context-EMA fixing 52% dead GRPO batches, (C) Self-Imitation EM funnel distilling wins into deterministic SFT" loading="lazy">
+      </div>
+      <figcaption class="fig-card__cap">
+        <b>Why three pieces are all necessary:</b> (A) Action-only CPS keeps video deterministic while preserving exact noise radius
+        <span class="eq">σ<sub>k+1</sub></span> via <span class="eq">cos²+sin²=1</span>; (B) Persistent Context-EMA (<span class="eq">h=2</span>)
+        rescues the 52% of 4-rollout binary batches that tie at 4/4; (C) Self-Imitation filters winning takes back into clean SFT (+2 to +14 pp).
+      </figcaption>
+    </figure>
+
     <div class="formula" data-ev="app">
       <b>1 · Action-Only CPS Exploration (Eqs. 10–11, pp. 85–86):</b><br>
       â<sub>data,t</sub><sup>(k)</sup> = a<sub>t</sub><sup>(k)</sup> − σ<sub>k</sub> v<sub>θ,t</sub><sup>(k)</sup>, &nbsp;&nbsp;
@@ -329,6 +344,21 @@
         </tbody>
       </table>
     </div>
+
+    <figure class="fig-card" data-ev="inf">
+      <div class="fig-card__head">
+        <span><b>Method Visual 6</b> · Real-Time Edge Control: Noisy-Prefix RTC, Phase-Aware Retiming &amp; SONIC Humanoid</span>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-rtc-phase-sonic.webp" data-title="Method Visual 6 — Noisy-Prefix RTC, Phase Retiming &amp; Unitree G1 SONIC Hierarchy">Zoom ↗</button>
+      </div>
+      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-rtc-phase-sonic.webp" data-title="Method Visual 6 — Noisy-Prefix RTC, Phase Retiming &amp; Unitree G1 SONIC Hierarchy">
+        <img src="/images/gr00t2/diag-rtc-phase-sonic.webp" alt="Three-panel control figure: (A) Noisy-Prefix RTC smooth C1 trajectory blend vs jerk spike at 124 ms delay, (B) Phase-Aware Retiming 3x transport / 1.5x approach / 1x contact, (C) Jetson Thor Lightning -> SONIC 50 Hz -> G1 1000 Hz PD stack" loading="lazy">
+      </div>
+      <figcaption class="fig-card__cap">
+        <b>Closing the control loop on edge hardware:</b> (A) Noisy-prefix RTC cuts peak boundary jerk −69% to −87% with zero extra
+        latency; (B) phase retiming accelerates free-space travel 3× while leaving contact impact energy (<span class="eq">½mv²</span>) untouched;
+        (C) 124 ms Lightning chunks drive 50 Hz SONIC whole-body tracking on Jetson Thor.
+      </figcaption>
+    </figure>
 
     <div class="fig-grid">
       <figure class="fig-card" data-ev="rep">
