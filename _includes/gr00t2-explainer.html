@@ -21,6 +21,45 @@
 
 <div class="g2-prog" aria-hidden="true"><div class="g2-prog__bar" id="g2-prog-bar"></div></div>
 
+<div class="g2-shell">
+  <aside class="g2-sidebar" id="g2-nav" aria-label="Chapters">
+    <a class="g2-brand" href="#g2">GR00T 2 Teardown<small>All 136 pages, analogies &amp; 14 live labs</small></a>
+    <div class="g2-ng">Start</div>
+    <a class="g2-nl" href="#s0"><span class="g2-nd" style="background:var(--warn)"></span>00 · Caveats First</a>
+    <a class="g2-nl" href="#s1"><span class="g2-nd" style="background:var(--accent)"></span>01 · WAM Thesis</a>
+    <a class="g2-nl" href="#s1-contrib"><span class="g2-nd" style="background:var(--app-ev)"></span>01A · Innovations &amp; Lit</a>
+    <div class="g2-ng">Model &amp; Data</div>
+    <a class="g2-nl" href="#s2"><span class="g2-nd" style="background:var(--m-video)"></span>02 · 2B DiT &amp; Lightning</a>
+    <a class="g2-nl" href="#s3"><span class="g2-nd" style="background:var(--m-nv)"></span>03 · Human-1M Scaling</a>
+    <a class="g2-nl" href="#s4"><span class="g2-nd" style="background:var(--m-action)"></span>04 · Fast-Adapt &amp; Dexter</a>
+    <div class="g2-ng">Transfer &amp; RL</div>
+    <a class="g2-nl" href="#s5"><span class="g2-nd" style="background:var(--m-text)"></span>05 · X-Adapt &amp; UMIverse</a>
+    <a class="g2-nl" href="#s6"><span class="g2-nd" style="background:var(--m-rl)"></span>06 · RL &amp; DreamDojo</a>
+    <div class="g2-ng">Agency &amp; Edge</div>
+    <a class="g2-nl" href="#s7"><span class="g2-nd" style="background:var(--m-agent)"></span>07 · Agentic &amp; Steering</a>
+    <a class="g2-nl" href="#s8"><span class="g2-nd" style="background:var(--accent)"></span>08 · Humanoid &amp; RTC</a>
+    <a class="g2-nl" href="#s9"><span class="g2-nd" style="background:var(--app-ev)"></span>09 · GearArena &amp; Infra</a>
+    <div class="g2-ng">Deep Theory &amp; Audit</div>
+    <a class="g2-nl" href="#s9-math"><span class="g2-nd" style="background:var(--m-agent)"></span>09B · Math &amp; Proofs</a>
+    <a class="g2-nl" href="#s10"><span class="g2-nd" style="background:var(--m-video)"></span>10 · Audit &amp; Glossary</a>
+    <div class="g2-ng">Interactive &amp; Practice</div>
+    <a class="g2-nl" href="#tour"><span class="g2-nd" style="background:var(--m-action)"></span>11 · 14-Step 3D/2D Tour</a>
+    <a class="g2-nl" href="#s12"><span class="g2-nd" style="background:var(--warn)"></span>12 · Open Problems &amp; Arc</a>
+    <a class="g2-nl" href="#playbook"><span class="g2-nd" style="background:var(--accent)"></span>12A · Builder Playbook</a>
+    <a class="g2-nl" href="#selfcheck"><span class="g2-nd" style="background:var(--m-rl)"></span>12B · Self-Check Quiz</a>
+    <a class="g2-nl" href="#refs"><span class="g2-nd" style="background:var(--m-noise)"></span>13 · 21 Eqs &amp; BibTeX</a>
+  </aside>
+
+  <div class="g2-main">
+    <div class="g2-topbar">
+      <button type="button" class="g2-menu-btn" id="g2-menu-btn" aria-label="Toggle chapter menu" aria-expanded="false">&#9776;</button>
+      <a class="g2-brand-sm" href="#g2">GR00T 2 Teardown</a>
+      <div class="g2-search-wrap">
+        <input type="search" id="g2-search" placeholder="Search sections, analogies, equations, tables (press /)" autocomplete="off" aria-label="Search GR00T 2 teardown">
+        <div class="g2-search-res" id="g2-search-res" hidden></div>
+      </div>
+    </div>
+
 <div class="wrap" id="g2">
 
   <header class="head">
@@ -70,30 +109,10 @@
       <a href="#s1-contrib">Innovations &amp; literature</a>
       <a href="#s9-math">Math proofs &amp; logic</a>
       <a href="#playbook">Builder playbook</a>
+      <a href="#selfcheck">Self-check quiz</a>
       <a href="#s10">Evaluation audit</a>
-      <a href="#s0">Caveats first</a>
-      <a href="#refs">Equations &amp; BibTeX</a>
+      <a href="#refs">21 Eqs &amp; BibTeX</a>
     </div>
-
-    <nav class="toc-strip" aria-label="Sections from start to bottom">
-      <a href="#s0"><b>00</b> Caveats</a>
-      <a href="#s1"><b>01</b> WAM Thesis</a>
-      <a href="#s1-contrib"><b>01A</b> Innovations &amp; Lit</a>
-      <a href="#s2"><b>02</b> Architecture</a>
-      <a href="#s3"><b>03</b> Data &amp; Scaling</a>
-      <a href="#s4"><b>04</b> Fast-Adapt</a>
-      <a href="#s5"><b>05</b> X-Adapt &amp; UMIverse</a>
-      <a href="#s6"><b>06</b> RL &amp; Neural Sim</a>
-      <a href="#s7"><b>07</b> Agentic &amp; Steering</a>
-      <a href="#s8"><b>08</b> Humanoid &amp; Latency</a>
-      <a href="#s9"><b>09</b> Arena, Sim &amp; Infra</a>
-      <a href="#s9-math"><b>09B</b> Math &amp; Proofs</a>
-      <a href="#s10"><b>10</b> Audit &amp; Glossary</a>
-      <a href="#tour"><b>11</b> 14-Step Tour</a>
-      <a href="#s12"><b>12</b> Open Problems &amp; Arc</a>
-      <a href="#playbook"><b>12A</b> Playbook</a>
-      <a href="#refs"><b>13</b> Refs &amp; BibTeX</a>
-    </nav>
 
     <div class="filter" id="g2-filter">
       <span class="filter__label">Provenance</span>
@@ -112,6 +131,8 @@
 {% include gr00t2-tour.html %}
 {% include gr00t2-closing.html %}
 
+</div>
+  </div>
 </div>
 
 <button type="button" class="g2-top-btn" id="g2-top-btn" aria-label="Scroll back to top" hidden>↑ Top</button>

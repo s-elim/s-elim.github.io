@@ -2,6 +2,15 @@
   <section id="s12">
     <div class="sec-head"><span class="num">12</span><h2>Open problems, missing experiments, and Selim's research arc</h2></div>
     <div class="col">
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · Reading the Blank Edges of an Explorer's Map</div>
+        <p>
+          The most valuable part of a great systems whitepaper is not what it conquered, it is where the authors
+          honestly drew "here be dragons". GR00T 2 draws four bright cliffs for the next generation of researchers:
+          zero sense of touch, an 0.8-second memory window, 2D pointing marks blind to 6D orientation, and a 35% waiting
+          tax on cloud System 2 calls.
+        </p>
+      </div>
       <h3>The six open bottlenecks admitted in Section 5</h3>
       <ul class="checks" data-ev="rep">
         <li><b>Model: what future to predict, memory, touch, and hierarchy interfaces:</b> Most tokens predict future
@@ -91,6 +100,14 @@
         Every actionable engineering knob across the 136-page whitepaper and Appendices A-K, condensed into two copy-ready
         reference tables for researchers reproducing or building on GR00T 2. <span class="ev ev--app">Apps. A-K synthesis</span>
       </p>
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · The Chef's Mise en Place Sheet</div>
+        <p>
+          Instead of flipping back and forth through a 136-page cookbook mid-experiment to remember the LoRA rank (32),
+          the RTC prefix noise (<span class="eq">σ = 0.1</span>), or the EMA pseudo-count (<span class="eq">h = 2</span>),
+          every verified recipe, hardware spec, and silent failure trap is laid out right here on one counter.
+        </p>
+      </div>
       <h3>1. Training, adaptation, RL, and serving recipes (what actually works)</h3>
     </div>
 
@@ -168,6 +185,27 @@
           <tr><td><b>GEAR UMI / DexUMI</b></td><td>Handheld compliant flexure gripper / RCM green exoskeleton</td><td>Fisheye stereo/iPhone wrist + width/30-ch force sensors</td><td>Offline capture → pinhole warp (Eq. 9) &amp; ACP targets</td><td>Zero-teleop UMI-10K (10,184 h) &amp; dexterous X-Adapt data collection</td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- 12B ---------------------------------------------------------------- -->
+  <section id="selfcheck">
+    <div class="sec-head"><span class="num">12B</span><h2>Self-check quiz: test your GR00T 2 intuition</h2></div>
+    <div class="col">
+      <div class="proof-tools" style="margin-top:0">
+        <p style="margin:0">Eight quick intuition checks (inspired by the Vizuara Frontier companion). Answer in your head first, then reveal.</p>
+        <button type="button" class="btn" id="g2-sc-toggle" aria-pressed="false">Show all answers</button>
+      </div>
+      <ol class="sc-list">
+        <li><details><summary>Why can GR00T 2 learn physical skills from 402,730 hours of human video that have zero robot action labels?</summary><div class="sc-a">Because its joint objective <span class="eq">p(o_fut, a | o, s, l)</span> factorizes into a visual physics prior <span class="eq">p(o_fut | o, l)</span> and local inverse dynamics <span class="eq">p(a | o, o_fut, s, l)</span>. Actionless human video trains the physics prior directly across 26,880 latent targets per chunk (40× denser than action regression alone), doubling zero-shot Dexter-71 success from 18% to 41%.</div></details></li>
+        <li><details><summary>Why does GR00T 2 Lightning lose only 6.7 pp on parallel grippers (YAM) but lose half of its success (−34.3 pp) on 22-DoF Sharpa hands?</summary><div class="sc-a">Lightning swaps Wan 2.1 (8× spatial compression, 280 tokens/frame) for Wan 2.2 (16× spatial, 70 tokens/frame), cutting attention FLOPs 16× for 124 ms edge control. Gross parallel-jaw grasps survive lower resolution, but sub-centimeter multi-finger contact geometry on 22-DoF hands becomes visually blurred out.</div></details></li>
+        <li><details><summary>Why did UMI → YAM transfer jump from 0% to 60% simply by adding virtual-pinhole wrist warping?</summary><div class="sc-a">At a 15 cm working distance, a 74-pixel fisheye distortion equals ~5.0 cm of metric error, which is wider than the entire 4 cm gripper jaw! Reprojecting onto a shared virtual pinhole cuts error to 8 pixels (~5.4 mm), safely inside the gripper's passive capture funnel.</div></details></li>
+        <li><details><summary>How does DexUMI execute delicate force-sensitive tasks (banana yogurt, striking a match) when GR00T 2 takes zero force sensor inputs?</summary><div class="sc-a">Joint-Space ACP (Eqs. 1-3) trains the WAM to output virtual compliant joint offsets <span class="eq">a_t = q_t + K_eff⁻¹ τ_t</span> derived from recorded fingertip forces. When fed to a standard position PD controller, that offset automatically generates controlled contact torque <span class="eq">(1/s_acp)τ_t</span> without needing tactile inputs.</div></details></li>
+        <li><details><summary>Why does standard binary-reward GRPO stall on small real-robot batches, and what two tricks rescue it?</summary><div class="sc-a">With batch size <span class="eq">N_g = 4</span> and success rate <span class="eq">p = 0.85</span>, all 4 rollouts tie with probability <span class="eq">0.85⁴ + 0.15⁴ = 52.2%</span>, yielding zero gradient more than half the time. Persistent Context-EMA (<span class="eq">h = 2</span>) keeps a scene-keyed baseline <span class="eq">m_g</span> so unanimous wins still produce positive advantage, while Action-Only CPS injects exact Gaussian log-probabilities on-manifold via <span class="eq">cos² + sin² = 1</span>.</div></details></li>
+        <li><details><summary>Why did Self-Imitation SFT (rewinding to SFT weights and retraining on winning RL rollouts) beat raw GRPO by +2 to +26 pp?</summary><div class="sc-a">Online CPS+GRPO retains exploration noise and stochastic variance across 2B parameters. Filtering the RL buffer to successful takes and re-running SFT from the clean SFT initialization performs an EM M-step that collapses noisy exploration back into a sharp, deterministic high-precision mode (jumping Finger Placement from 72% to 98%).</div></details></li>
+        <li><details><summary>Why did clean-prefix RTC (<span class="eq">σ = 0</span>) actually lower task success compared to noisy-prefix RTC (<span class="eq">σ = 0.1</span>)?</summary><div class="sc-a">Hard conditioning on an exact committed action prefix creates "copycat inertia", locking the model onto stale trajectories when an object slips during the 124-160 ms inference delay. Training with light noise (<span class="eq">σ = 0.1</span>) gives the denoiser Bayesian slack to override stale prefixes when cameras disagree, cutting jerk −69% to −87% while lifting success.</div></details></li>
+        <li><details><summary>Why is SimFoundry's <span class="eq">r = 0.93</span> sim-to-real Elo correlation already 95-99% of the theoretical maximum?</summary><div class="sc-a">Because each real-robot task only runs 10-20 finite Bernoulli trials, sampling noise caps even a physically perfect simulator below <span class="eq">r = 1.0</span>. Simulating two independent noisy draws from empirical rates (Eq. 21 binomial noise ceiling) yields <span class="eq">r_ceiling ≈ 0.95-0.98</span>.</div></details></li>
+      </ol>
     </div>
   </section>
 
