@@ -7,40 +7,54 @@
 <style>
 /* ---- GR00T 2 teardown: Okabe-Ito + NVIDIA-sage modality palette ---- */
 :root {
+  --ground: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafb;
+  --line: #e4ebe9;
+  --line-strong: #cdd9d6;
   --m-text: #0072b2;
   --m-video: #009e73;
   --m-state: #56b4e9;
   --m-action: #d55e00;
   --m-nv: #5a9200;
-  --m-nv-soft: rgba(90, 146, 0, .12);
+  --m-nv-soft: rgba(90, 146, 0, .10);
   --m-rl: #e69f00;
   --m-agent: #7b4ea8;
   --m-noise: #8e9591;
-  --app-ev: #2f64a8;
-  --app-ev-soft: rgba(47, 100, 168, .10);
-  --web-ev: #3f7d20;
-  --web-ev-soft: rgba(63, 125, 32, .11);
-  --stage-bg: #e7eae5;
+  --app-ev: #2563eb;
+  --app-ev-soft: rgba(37, 99, 235, .09);
+  --web-ev: #15803d;
+  --web-ev-soft: rgba(21, 128, 61, .09);
+  --stage-bg: #f6f8fa;
+  --grad-hero: linear-gradient(118deg, #0d7a72 0%, #0284c7 48%, #6d28d9 100%);
+  --grad-sub: linear-gradient(95deg, #0d7a72 0%, #2563eb 65%, #7c3aed 100%);
+  --grad-tbl: linear-gradient(90deg, rgba(13, 122, 114, .09) 0%, rgba(2, 132, 199, .09) 52%, rgba(109, 40, 217, .08) 100%);
 }
+/* Default to crisp pure white even on dark-mode OS unless user clicks Theme -> dark */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --m-text: #4ea3de;
-    --m-video: #2fc294;
-    --m-state: #8fd0f2;
-    --m-action: #f07a3a;
-    --m-nv: #92d429;
-    --m-nv-soft: rgba(146, 212, 41, .14);
-    --m-rl: #f2b53a;
-    --m-agent: #c49fe8;
-    --m-noise: #9aa39e;
-    --app-ev: #86b4ee;
-    --app-ev-soft: rgba(134, 180, 238, .14);
-    --web-ev: #8fd660;
-    --web-ev-soft: rgba(143, 214, 96, .14);
-    --stage-bg: #111a18;
+  :root:not([data-theme="dark"]) {
+    --ground: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f8fafb;
+    --ink: #16211f;
+    --ink-2: #445450;
+    --ink-3: #6c7d78;
+    --line: #e4ebe9;
+    --line-strong: #cdd9d6;
+    --accent: #0d7a72;
+    --accent-soft: rgba(13, 122, 114, .09);
+    --infer: #b45309;
+    --infer-soft: rgba(180, 83, 9, .09);
+    --spec: #6d28d9;
+    --spec-soft: rgba(109, 40, 217, .09);
+    --warn: #dc2626;
+    --grid: transparent;
   }
 }
 :root[data-theme="dark"] {
+  --ground: #0e1413;
+  --surface: #131c1a;
+  --surface-2: #182321;
   --m-text: #4ea3de;
   --m-video: #2fc294;
   --m-state: #8fd0f2;
@@ -55,9 +69,18 @@
   --web-ev: #8fd660;
   --web-ev-soft: rgba(143, 214, 96, .14);
   --stage-bg: #111a18;
+  --grad-hero: linear-gradient(118deg, #34d399 0%, #38bdf8 50%, #c084fc 100%);
+  --grad-sub: linear-gradient(95deg, #5eead4 0%, #60a5fa 60%, #c084fc 100%);
+  --grad-tbl: linear-gradient(90deg, rgba(52, 211, 153, .13) 0%, rgba(56, 189, 248, .12) 55%, rgba(192, 132, 252, .12) 100%);
 }
 
-/* provenance pills beyond the shared three */
+/* Pure white open canvas: strip graph-paper grid squares completely */
+body {
+  background: var(--ground) !important;
+  background-image: none !important;
+}
+
+/* Dynamic width with balanced breathing room across 14" laptops and monitors */
 #g2.wrap {
   width: 100%;
   max-width: min(92vw, 1320px);
@@ -71,7 +94,202 @@
   width: 100%;
   max-width: none;
 }
-#g2 .tablewrap table { width: 100%; }
+
+/* Colorful gradient headlines, accents & clean open typography (no heavy box fills) */
+#g2 .plate {
+  font-weight: 600;
+  background: var(--grad-sub);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#g2 .head h1 {
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#g2 .sec-head {
+  padding-bottom: .45rem;
+  border-bottom: 2px solid transparent;
+  border-image: var(--grad-sub) 1;
+}
+#g2 .sec-head .num {
+  font-size: .86rem;
+  font-weight: 700;
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#g2 .sec-head h2 {
+  background: linear-gradient(105deg, var(--ink) 0%, #0f4c5c 62%, #4c1d95 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-theme="dark"] #g2 .sec-head h2 {
+  background: var(--grad-sub);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#g2 h3 {
+  color: var(--app-ev);
+  letter-spacing: -.01em;
+}
+#g2 .filter {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding-inline: 0;
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+}
+#g2 .toc-strip {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: .65rem 0;
+  background: transparent;
+}
+#g2 .jump a.primary {
+  background: var(--grad-hero);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+}
+#g2 .kpi {
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  padding: .35rem .85rem;
+  background: transparent;
+}
+#g2 .kpi:nth-child(2n) { border-left-color: var(--app-ev); }
+#g2 .kpi:nth-child(3n) { border-left-color: var(--m-agent); }
+#g2 .kpi__v {
+  font-size: 1.32rem;
+  font-weight: 700;
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#g2 .fixes li {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: .65rem .4rem .65rem 2.35rem;
+}
+#g2 .analogy-box {
+  border: 0;
+  border-left: 3.5px solid transparent;
+  border-image: var(--grad-hero) 1;
+  border-radius: 0;
+  background: transparent;
+  padding: .45rem 0 .45rem 1.05rem;
+}
+#g2 .analogy-box__k {
+  background: var(--grad-sub);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#g2 .formula,
+#g2 .proof-formula {
+  border: 0;
+  border-left: 3px solid var(--app-ev);
+  border-radius: 0;
+  background: transparent;
+  padding: .5rem 0 .5rem .95rem;
+}
+#g2 .contrib-card,
+#g2 .arc-c,
+#g2 .gcard {
+  border: 0;
+  border-top: 2.5px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  padding: .75rem .25rem .4rem;
+}
+#g2 .contrib-card--syn { border-top-color: var(--app-ev); }
+#g2 .contrib-card--ado { border-top-color: var(--m-agent); }
+#g2 .arc-c:nth-child(2) { border-top-color: var(--app-ev); }
+#g2 .arc-c:nth-child(3) { border-top-color: var(--m-agent); }
+#g2 .arc-c:nth-child(4) { border-top-color: var(--m-action); }
+#g2 .math-proof {
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+}
+#g2 .math-proof > summary {
+  background: transparent;
+  border-bottom: 0;
+  padding: .72rem .2rem;
+}
+#g2 .math-proof > summary:hover .math-proof__t { color: var(--app-ev); }
+#g2 .proof-steps li { background: transparent; border-left: 2px solid var(--line); border-radius: 0; }
+#g2 .proof-break { background: transparent; border: 0; border-left: 3px solid var(--warn); border-radius: 0; padding: .4rem 0 .4rem .85rem; }
+#g2 .fig-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 2px 14px rgba(15, 23, 42, .04);
+}
+#g2 .fig-card__head {
+  background: var(--grad-tbl);
+  border-bottom: 1px solid var(--line);
+}
+#g2 .fig-card__cap { background: var(--surface); }
+
+/* Clean colorful tables on white canvas */
+#g2 .tablewrap {
+  margin: 1rem 0 1.25rem;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+#g2 .tablewrap table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+#g2 .tablewrap thead tr {
+  background: var(--grad-tbl);
+}
+#g2 .tablewrap thead th {
+  padding: .65rem .72rem;
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom: 2px solid color-mix(in srgb, var(--app-ev) 45%, var(--accent));
+}
+#g2 .tablewrap tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--app-ev) 2.5%, transparent);
+}
+#g2 .tablewrap tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+#g2 .tablewrap tbody td {
+  padding: .52rem .72rem;
+  border-bottom: 1px solid var(--line);
+}
+#g2 .hi-cell {
+  font-weight: 700;
+  color: #047857;
+  background: rgba(16, 185, 129, .09);
+  border-radius: 4px;
+}
+#g2 .warn-cell {
+  font-weight: 700;
+  color: #dc2626;
+  background: rgba(239, 68, 68, .08);
+  border-radius: 4px;
+}
+:root[data-theme="dark"] #g2 .hi-cell { color: #34d399; background: rgba(52, 211, 153, .14); }
+:root[data-theme="dark"] #g2 .warn-cell { color: #f87171; background: rgba(248, 113, 113, .14); }
+
 #g2 .fig-card__media img { width: auto; max-width: 100%; }
 #g2 .g2-lb__inner { max-width: 96vw; }
 
