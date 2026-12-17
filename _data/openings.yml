@@ -10,9 +10,9 @@
 #  Update openings: python scripts/manage.py openings run
 # ==========================================================================
 
-last_updated: '2026-12-17T00:50:27.304371+00:00'
+last_updated: '2026-12-17T22:43:11.130076+00:00'
 last_updated_human: 17 December 2026
-total_count: 87
+total_count: 86
 openings:
   - id: ellis-institute-finland-tampere-university-phd-postd
     title: 'PhD & Postdoc Positions in Embodied AI and Robot Learning'
@@ -67,6 +67,55 @@ openings:
     history:
       - date: '2026-12-17'
         event: Discovered from ELLIS Institute Finland / Tampere University
+  - id: university-of-zurich-phd-postdoctoral-fellowships-in
+    title: 'PhD & Postdoctoral Fellowships in Machine Learning and Robotics'
+    position_type: PhD
+    institution: University of Zurich
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Not specified
+    country: Switzerland
+    region: Europe
+    research_topics:
+      - World Models
+      - Robot Learning
+      - Computer Vision
+      - Machine Learning
+      - Foundation Models
+      - Autonomous Systems
+    description: "Open Positions Breadcrumb University of\r\n\t\t\t\t\t\t\tZurich Department of Informatics Robotics and Perception Group Department of Informatics Main navigation Department of Informatics - Institute of Neuroinformatics - Robotics and Perception Group News People Research Publications Software/Datasets Open Positions Student Projects Teaching Media Coverage Awards Gallery Contact We are hiring multiple talented PhD and Postdocs in AI! Be part of where breakthroughs really happen! Are you ready to take your research career to the next level? We are seeking highly motivated PhD students and postdoctoral researchers to join our lab and make a significant impact on real-world challenges! \r\n\t\t\t\t  Our researchers have earned numerous prestigious awards, and our alumni have gone on to lead teams at top-tier companies, become professors, and establish successful startups. \r\n\t\t\t\t  Our work has received global recognition, with coverage in The Guardian, The New York Times,\
+      \ Forbes, The Economist, and BBC, highlighting achievements such as outperforming world champion drone racing pilots and advancing high-speed navigation with event cameras. \r\n\t\t\t\t  If you're passionate about advancing research, technology, and innovation, apply now to join a team that is shaping the future. The mission of the Robotics and Perception Group is to research the fundamental challenges of robotics and computer vision that will benefit all of humanity, \r\n\t\t\t\t  and we want people with diverse perspectives and backgroun"
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Highly Relevant
+    relevance_explanation:
+      matched_topics:
+        - World Models
+        - Robot Learning
+        - Computer Vision
+        - Machine Learning
+        - Foundation Models
+        - Autonomous Systems
+      technical_alignment: Focuses directly on World Models, Robot Learning and physical robot control.
+      research_alignment: Core alignment with Physical Super Intelligence and world model thesis directions.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: University of Zurich (RPG Lab)
+    source_url: 'https://rpg.ifi.uzh.ch/positions.html'
+    application_url: 'https://rpg.ifi.uzh.ch/positions.html'
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from University of Zurich (RPG Lab)
   - id: national-university-of-singapore-nus-phd-postdoc-pos
     title: 'PhD & Postdoc Positions in Embodied Minds and Agents'
     position_type: Postdoc
@@ -158,48 +207,6 @@ openings:
     history:
       - date: '2026-12-17'
         event: Discovered from MBZUAI Vision Lab
-  - id: university-of-southern-california-phd-postdoctoral-p
-    title: 'PhD & Postdoctoral Positions in 3D Computer Vision and Robot Perception'
-    position_type: Postdoc
-    institution: University of Southern California
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Not specified
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-      - Computer Vision
-    description: >-
-      Position – USC Iris Computer Vision Lab Log In Search Skip to content USC Website Toggle search interface Search Search Site Close search interface Menu Toggle extended navigation USC Iris Computer Vision Lab Home Research Publication Toggle "Publication" dropdown 2018 2017 2016 2015 2014 2013 2012 2011 2010 People Position Courses Contact More Menu Toggle extended navigation Home Position Position For PhD Applicants We are currently looking for strong, motivated PhD students. If you are interested, Please feel free to email Prof. Ram Nevatia. Please include your CV, transcripts, and a brief statement of interest. Due to the large volume of applications, we may not respond each applications individually. For Master/Undergraduate students at USC We occasionally involve UG and MS students in our lab but have no openings at this time. We will update the announcement when the situation changes. University of Southern California Privacy Notice Notice of Non-Discrimination Digital Accessibility
-      close menu Search Search Site Home Research Publication Toggle "Publication" submenu 2018 2017 2016 2015 2014 2013 2012 2011 2010 People Position Courses Contact
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-        - Computer Vision
-      technical_alignment: Involves Robot Learning, Computer Vision methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: USC Iris Computer Vision Lab
-    source_url: 'https://sites.usc.edu/iris-cvlab/position'
-    application_url: 'https://sites.usc.edu/iris-cvlab/position/'
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from USC Iris Computer Vision Lab
   - id: epfl-phd-postdoctoral-research-positions-in-robot-le
     title: 'PhD & Postdoctoral Research Positions in Robot Learning'
     position_type: Postdoc
@@ -473,13 +480,8 @@ openings:
       - Computer Vision
       - Machine Learning
       - Foundation Models
-    description: |-
-      Computer Vision and Geometry Group Our Team Research Publications Lectures News Events Opportunities Welcome To Computer Vision and Geometry Group Welcome to the website of the ETH Computer Vision and Geometry group.
-                              The CVG group is part of the Institute for Visual Computing (IVC). Computer Vision & Geometry Group. Welcome to the website of the ETH Computer Vision and Geometry group.
-                           The CVG group is part of the Institute for Visual Computing (IVC).
-                           Our research and education focuses on computer vision with a particular focus on
-                           geometric aspects. Our goal is to study and develop techniques to extract 3D shape, motion,
-                           appearance and calibration information from images. Specifically, our group is working on the problems of structure-from-motion, self-calibration, photometric calibration, camera networks, stereo and rectification, shape-from-silhouettes, multi-view matching, 3D modeling and image-based representations. We aim to develop new theories and algorithms, as well as systems and applications. Our current focus is on mobile computer vision and modeling large-scale scenes and dynamic events. Meet the Team Featured Research Geometry Minimal Solvers Solving polynomial systems that arise in solving the Computer Vision problems Read More 3D Scenes Parameteric Scene Representations Reconstruction of vectorized CAD models and parametric representations from 3D scans. R
+    description: "Computer Vision and Geometry Group Our Team Research Publications Lectures News Events Opportunities Welcome To Computer Vision and Geometry Group Welcome to the website of the ETH Computer Vision and Geometry group.\n                        The CVG group is part of the Institute for Visual Computing (IVC). Computer Vision & Geometry Group. Welcome to the website of the ETH Computer Vision and Geometry group.\n                     The CVG group is part of the Institute for Visual Computing (IVC).\n                     Our research and education focuses on computer vision with a particular focus on\n                     geometric aspects. Our goal is to study and develop techniques to extract 3D shape, motion,\n                     appearance and calibration information from images. Specifically, our group is working on the problems of structure-from-motion, self-calibration, photometric calibration, camera networks, stereo and rectification, shape-from-silhouettes, multi-view\
+      \ matching, 3D modeling and image-based representations. We aim to develop new theories and algorithms, as well as systems and applications. Our current focus is on mobile computer vision and modeling large-scale scenes and dynamic events. Meet the Team Featured Research Geometry Line Features and Hybrid Methods Line features for 3D reconstruction and visual localization. Read More Geometry Minimal Solvers Solving polynomial systems that arise in solving the Computer Vision problems Read More Robotics Robotics "
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -867,202 +869,6 @@ openings:
     history:
       - date: '2026-12-17'
         event: Discovered from Inria
-  - id: savannah-river-national-laboratory-postdoc-research-
-    title: Postdoc Research Associate- Robotics
-    position_type: Postdoc
-    institution: Savannah River National Laboratory
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Aiken
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-    description: >-
-      Postdoc Research Associate- Robotics at Savannah River National Laboratory. Location: Aiken, SC. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Savannah River National Laboratory)
-    source_url: 'https://linkedin.com/jobs/view/postdoc-research-associate-robotics-at-savannah-river-national-laboratory-4502217359'
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from LinkedIn (Savannah River National Laboratory)
-  - id: university-of-mississippi-postdoctoral-research-asso
-    title: Postdoctoral Research Associate - Robotics and AI
-    position_type: Postdoc
-    institution: University of Mississippi
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: University
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-    description: >-
-      Postdoctoral Research Associate - Robotics and AI at University of Mississippi. Location: University, MS. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (University of Mississippi)
-    source_url: 'https://linkedin.com/jobs/view/postdoctoral-research-associate-robotics-and-ai-at-university-of-mississippi-4446115965'
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from LinkedIn (University of Mississippi)
-  - id: johns-hopkins-applied-physics-laboratory-2027-phd-gr
-    title: 2027 PhD Graduate - Postdoctoral Researcher in Robotics and Autonomous Systems
-    position_type: Postdoc
-    institution: Johns Hopkins Applied Physics Laboratory
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Laurel
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-      - Autonomous Systems
-    description: >-
-      2027 PhD Graduate - Postdoctoral Researcher in Robotics and Autonomous Systems at Johns Hopkins Applied Physics Laboratory. Location: Laurel, MD. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: Updated
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-        - Autonomous Systems
-      technical_alignment: Involves Robot Learning, Autonomous Systems methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Johns Hopkins Applied Physics Laboratory)
-    source_url: >-
-      https://linkedin.com/jobs/view/2027-phd-graduate-postdoctoral-researcher-in-robotics-and-autonomous-systems-at-johns-hopkins-applied-physics-laboratory-4459558126
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from LinkedIn (Johns Hopkins Applied Physics Laboratory)
-      - date: '2026-12-17'
-        event: Description updated from source
-  - id: florida-international-university-postdoctoral-resear
-    title: Postdoctoral Researcher - Applied Robotics
-    position_type: Postdoc
-    institution: Florida International University
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Miami
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-    description: >-
-      Postdoctoral Researcher - Applied Robotics at Florida International University. Location: Miami, FL. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Florida International University)
-    source_url: 'https://linkedin.com/jobs/view/postdoctoral-researcher-applied-robotics-at-florida-international-university-4475118058'
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from LinkedIn (Florida International University)
-  - id: north-carolina-agricultural-and-technical-state-univ
-    title: Post Doc Research Associate, Autonomy
-    position_type: Research Associate
-    institution: North Carolina Agricultural and Technical State University
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Greensboro
-    country: USA
-    region: USA
-    research_topics:
-      - Autonomous Systems
-    description: >-
-      Post Doc Research Associate, Autonomy at North Carolina Agricultural and Technical State University. Location: Greensboro, NC. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Potentially Relevant
-    relevance_explanation:
-      matched_topics:
-        - Autonomous Systems
-      technical_alignment: Touches related methods in Autonomous Systems.
-      research_alignment: Adjacent domain in visual intelligence or robotic systems.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (North Carolina Agricultural and Technical State University)
-    source_url: >-
-      https://linkedin.com/jobs/view/post-doc-research-associate-autonomy-at-north-carolina-agricultural-and-technical-state-university-4480501300
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from LinkedIn (North Carolina Agricultural and Technical State University)
   - id: nvidia-senior-cosmos-research-scientist-agentic-ai-f
     title: Senior Cosmos Research Scientist, Agentic AI for 3D and Robotics
     position_type: Research Scientist
@@ -1256,141 +1062,20 @@ openings:
     history:
       - date: '2026-12-17'
         event: Discovered from LinkedIn (Holiday Robotics)
-  - id: waymo-senior-research-scientist-perception-research-
-    title: Senior Research Scientist, Perception
-    position_type: Research Scientist
-    institution: Waymo
+  - id: the-university-of-texas-at-el-paso-research-associat
+    title: Research Associate Professor in Autonomous Systems for Space Technologies
+    position_type: Research Associate
+    institution: The University of Texas at El Paso
     department: Not specified
     lab: Not specified
     principal_investigator: Not specified
-    city: New York
-    country: USA
-    region: USA
-    research_topics:
-      - Computer Vision
-    description: >-
-      Senior Research Scientist, Perception at Waymo. Location: New York, NY. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Potentially Relevant
-    relevance_explanation:
-      matched_topics:
-        - Computer Vision
-      technical_alignment: Touches related methods in Computer Vision.
-      research_alignment: Adjacent domain in visual intelligence or robotic systems.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Waymo)
-    source_url: 'https://linkedin.com/jobs/view/senior-research-scientist-perception-at-waymo-4427266069'
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from LinkedIn (Waymo)
-  - id: nvidia-senior-research-scientist-generative-world-mo
-    title: Senior Research Scientist - Generative World Models for Autonomous Driving and Physical AI
-    position_type: Research Scientist
-    institution: NVIDIA
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Santa Clara
-    country: USA
-    region: USA
-    research_topics:
-      - World Models
-      - Embodied AI
-      - Physical AI
-      - Autonomous Systems
-    description: >-
-      Senior Research Scientist - Generative World Models for Autonomous Driving and Physical AI at NVIDIA. Location: Santa Clara, CA. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Highly Relevant
-    relevance_explanation:
-      matched_topics:
-        - World Models
-        - Embodied AI
-        - Physical AI
-        - Autonomous Systems
-      technical_alignment: Focuses directly on World Models, Embodied AI and physical robot control.
-      research_alignment: Core alignment with Physical Super Intelligence and world model thesis directions.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (NVIDIA)
-    source_url: >-
-      https://linkedin.com/jobs/view/senior-research-scientist-generative-world-models-for-autonomous-driving-and-physical-ai-at-nvidia-4497731236
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from LinkedIn (NVIDIA)
-  - id: horizon-robotics-research-scientist-research-scienti
-    title: Research Scientist
-    position_type: Research Scientist
-    institution: Horizon Robotics
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Cupertino
-    country: USA
-    region: USA
-    research_topics:
-      - Robot Learning
-    description: >-
-      Research Scientist at Horizon Robotics. Location: Cupertino, CA. Public research opening tracked via LinkedIn academic search.
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: LinkedIn (Horizon Robotics)
-    source_url: 'https://linkedin.com/jobs/view/research-scientist-at-horizon-robotics-4475451762'
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from LinkedIn (Horizon Robotics)
-  - id: nissan-motor-corporation-senior-ai-researcher-end-to
-    title: Senior AI Researcher, End-to-End Autonomous Systems
-    position_type: Research Scientist
-    institution: Nissan Motor Corporation
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Santa Clara
+    city: El Paso
     country: USA
     region: USA
     research_topics:
       - Autonomous Systems
     description: >-
-      Senior AI Researcher, End-to-End Autonomous Systems at Nissan Motor Corporation. Location: Santa Clara, CA. Public research opening tracked via LinkedIn academic search.
+      Research Associate Professor in Autonomous Systems for Space Technologies at The University of Texas at El Paso. Location: El Paso, TX. Public research opening tracked via LinkedIn academic search.
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -1407,28 +1092,69 @@ openings:
       research_alignment: Adjacent domain in visual intelligence or robotic systems.
       qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
       potential_gaps: None identified
-    source: LinkedIn (Nissan Motor Corporation)
-    source_url: 'https://linkedin.com/jobs/view/senior-ai-researcher-end-to-end-autonomous-systems-at-nissan-motor-corporation-4483322781'
+    source: LinkedIn (The University of Texas at El Paso)
+    source_url: >-
+      https://linkedin.com/jobs/view/research-associate-professor-in-autonomous-systems-for-space-technologies-at-the-university-of-texas-at-el-paso-4315306983
     first_seen: '2026-12-17'
     last_seen: '2026-12-17'
     last_verified: '2026-12-17'
     history:
       - date: '2026-12-17'
-        event: Discovered from LinkedIn (Nissan Motor Corporation)
-  - id: seer-research-scientist-robotics-research-scientist-
-    title: Research Scientist (Robotics)
-    position_type: Research Scientist
-    institution: Seer
+        event: Discovered from LinkedIn (The University of Texas at El Paso)
+  - id: xpeng-senior-machine-learning-engineer-robotics-rese
+    title: Senior Machine Learning Engineer, Robotics
+    position_type: Research Engineer
+    institution: XPENG
     department: Not specified
     lab: Not specified
     principal_investigator: Not specified
-    city: San Francisco
+    city: Santa Clara
+    country: USA
+    region: USA
+    research_topics:
+      - Robot Learning
+      - Machine Learning
+    description: >-
+      Senior Machine Learning Engineer, Robotics at XPENG. Location: Santa Clara, CA. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+        - Machine Learning
+      technical_alignment: Involves Robot Learning, Machine Learning methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (XPENG)
+    source_url: 'https://linkedin.com/jobs/view/senior-machine-learning-engineer-robotics-at-xpeng-4501528283'
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from LinkedIn (XPENG)
+  - id: dexmate-research-scientist-robotics-ai-research-scie
+    title: 'Research Scientist, Robotics & AI'
+    position_type: Research Scientist
+    institution: Dexmate
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Fremont
     country: USA
     region: USA
     research_topics:
       - Robot Learning
     description: >-
-      Research Scientist (Robotics) at Seer. Location: San Francisco, CA. Public research opening tracked via LinkedIn academic search.
+      Research Scientist, Robotics & AI at Dexmate. Location: Fremont, CA. Public research opening tracked via LinkedIn academic search.
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -1445,30 +1171,70 @@ openings:
       research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
       qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
       potential_gaps: None identified
-    source: LinkedIn (Seer)
-    source_url: 'https://linkedin.com/jobs/view/research-scientist-robotics-at-seer-4492163543'
+    source: LinkedIn (Dexmate)
+    source_url: 'https://linkedin.com/jobs/view/research-scientist-robotics-ai-at-dexmate-4375106746'
     first_seen: '2026-12-17'
     last_seen: '2026-12-17'
     last_verified: '2026-12-17'
     history:
       - date: '2026-12-17'
-        event: Discovered from LinkedIn (Seer)
-  - id: nvidia-senior-machine-learning-engineer-perception-a
-    title: Senior Machine Learning Engineer, Perception - Autonomous Driving
-    position_type: Research Engineer
-    institution: NVIDIA
+        event: Discovered from LinkedIn (Dexmate)
+  - id: multiply-labs-senior-staff-robotics-research-scienti
+    title: 'Senior / Staff Robotics Research Scientist - Dexterous & Mobile Manipulation'
+    position_type: Research Scientist
+    institution: Multiply Labs
     department: Not specified
     lab: Not specified
     principal_investigator: Not specified
-    city: New York
+    city: San Francisco
     country: USA
     region: USA
     research_topics:
-      - Computer Vision
-      - Machine Learning
-      - Autonomous Systems
+      - Robot Learning
+      - Manipulation
     description: >-
-      Senior Machine Learning Engineer, Perception - Autonomous Driving at NVIDIA. Location: New York, United States. Public research opening tracked via LinkedIn academic search.
+      Senior / Staff Robotics Research Scientist - Dexterous & Mobile Manipulation at Multiply Labs. Location: San Francisco, CA. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Highly Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+        - Manipulation
+      technical_alignment: Focuses directly on Robot Learning and physical robot control.
+      research_alignment: Core alignment with Physical Super Intelligence and world model thesis directions.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (Multiply Labs)
+    source_url: >-
+      https://linkedin.com/jobs/view/senior-staff-robotics-research-scientist-dexterous-mobile-manipulation-at-multiply-labs-4427993984
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from LinkedIn (Multiply Labs)
+  - id: primis-senior-machine-learning-engineer-robotics-pla
+    title: Senior Machine Learning Engineer, Robotics (Planning and Scanning)
+    position_type: Research Engineer
+    institution: Primis
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: San Francisco Bay Area
+    country: Not specified
+    region: Europe
+    research_topics:
+      - Robot Learning
+      - Machine Learning
+    description: >-
+      Senior Machine Learning Engineer, Robotics (Planning and Scanning) at Primis. Location: San Francisco Bay Area. Public research opening tracked via LinkedIn academic search.
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -1480,35 +1246,231 @@ openings:
     relevance: Relevant
     relevance_explanation:
       matched_topics:
-        - Computer Vision
+        - Robot Learning
         - Machine Learning
-        - Autonomous Systems
-      technical_alignment: Involves Computer Vision, Machine Learning methodology.
+      technical_alignment: Involves Robot Learning, Machine Learning methodology.
       research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
       qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
       potential_gaps: None identified
-    source: LinkedIn (NVIDIA)
-    source_url: 'https://linkedin.com/jobs/view/senior-machine-learning-engineer-perception-autonomous-driving-at-nvidia-4475147039'
+    source: LinkedIn (Primis)
+    source_url: 'https://linkedin.com/jobs/view/senior-machine-learning-engineer-robotics-planning-and-scanning-at-primis-4501239654'
     first_seen: '2026-12-17'
     last_seen: '2026-12-17'
     last_verified: '2026-12-17'
     history:
       - date: '2026-12-17'
-        event: Discovered from LinkedIn (NVIDIA)
-  - id: meta-research-scientist-computer-vision-phd-phd-2026
-    title: Research Scientist, Computer Vision (PhD)
-    position_type: PhD
-    institution: Meta
+        event: Discovered from LinkedIn (Primis)
+  - id: university-of-mississippi-postdoctoral-research-asso
+    title: Postdoctoral Research Associate - Robotics and AI
+    position_type: Postdoc
+    institution: University of Mississippi
     department: Not specified
     lab: Not specified
     principal_investigator: Not specified
-    city: Burlingame
+    city: University
+    country: USA
+    region: USA
+    research_topics:
+      - Robot Learning
+    description: >-
+      Postdoctoral Research Associate - Robotics and AI at University of Mississippi. Location: University, MS. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+      technical_alignment: Involves Robot Learning methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (University of Mississippi)
+    source_url: 'https://linkedin.com/jobs/view/postdoctoral-research-associate-robotics-and-ai-at-university-of-mississippi-4446115965'
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from LinkedIn (University of Mississippi)
+  - id: savannah-river-national-laboratory-postdoc-research-
+    title: Postdoc Research Associate- Robotics
+    position_type: Postdoc
+    institution: Savannah River National Laboratory
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Aiken
+    country: USA
+    region: USA
+    research_topics:
+      - Robot Learning
+    description: >-
+      Postdoc Research Associate- Robotics at Savannah River National Laboratory. Location: Aiken, SC. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+      technical_alignment: Involves Robot Learning methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (Savannah River National Laboratory)
+    source_url: 'https://linkedin.com/jobs/view/postdoc-research-associate-robotics-at-savannah-river-national-laboratory-4502217359'
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from LinkedIn (Savannah River National Laboratory)
+  - id: florida-atlantic-university-postdoctoral-fellow-appl
+    title: Postdoctoral Fellow Application of Machine Learning and Robotics
+    position_type: Postdoc
+    institution: Florida Atlantic University
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Fort Pierce
+    country: USA
+    region: USA
+    research_topics:
+      - Robot Learning
+      - Machine Learning
+    description: >-
+      Postdoctoral Fellow Application of Machine Learning and Robotics at Florida Atlantic University. Location: Fort Pierce, FL. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+        - Machine Learning
+      technical_alignment: Involves Robot Learning, Machine Learning methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (Florida Atlantic University)
+    source_url: >-
+      https://linkedin.com/jobs/view/postdoctoral-fellow-application-of-machine-learning-and-robotics-at-florida-atlantic-university-4389409007
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from LinkedIn (Florida Atlantic University)
+  - id: toyota-research-institute-postdoctoral-researcher-tr
+    title: Postdoctoral Researcher, Trustworthy Learning under Uncertainty (TLU), Robotics
+    position_type: Postdoc
+    institution: Toyota Research Institute
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Los Altos
+    country: USA
+    region: USA
+    research_topics:
+      - Robot Learning
+    description: >-
+      Postdoctoral Researcher, Trustworthy Learning under Uncertainty (TLU), Robotics at Toyota Research Institute. Location: Los Altos, CA. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+      technical_alignment: Involves Robot Learning methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (Toyota Research Institute)
+    source_url: >-
+      https://linkedin.com/jobs/view/postdoctoral-researcher-trustworthy-learning-under-uncertainty-tlu-robotics-at-toyota-research-institute-4498276368
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from LinkedIn (Toyota Research Institute)
+  - id: johns-hopkins-applied-physics-laboratory-2027-phd-gr
+    title: 2027 PhD Graduate - Post Doctoral in Robotics Researcher
+    position_type: Postdoc
+    institution: Johns Hopkins Applied Physics Laboratory
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Laurel
+    country: USA
+    region: USA
+    research_topics:
+      - Robot Learning
+    description: >-
+      2027 PhD Graduate - Post Doctoral in Robotics Researcher at Johns Hopkins Applied Physics Laboratory. Location: Laurel, MD. Public research opening tracked via LinkedIn academic search.
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: Updated
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+      technical_alignment: Involves Robot Learning methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: LinkedIn (Johns Hopkins Applied Physics Laboratory)
+    source_url: >-
+      https://linkedin.com/jobs/view/2027-phd-graduate-post-doctoral-in-robotics-researcher-at-johns-hopkins-applied-physics-laboratory-4430257219
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from LinkedIn (Johns Hopkins Applied Physics Laboratory)
+      - date: '2026-12-17'
+        event: Description updated from source
+  - id: los-alamos-national-laboratory-postdoctoral-research
+    title: Postdoctoral Research Associate for AI and Computer Vision
+    position_type: Postdoc
+    institution: Los Alamos National Laboratory
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Los Alamos
     country: USA
     region: USA
     research_topics:
       - Computer Vision
     description: >-
-      Research Scientist, Computer Vision (PhD) at Meta. Location: Burlingame, CA. Public research opening tracked via LinkedIn academic search.
+      Postdoctoral Research Associate for AI and Computer Vision at Los Alamos National Laboratory. Location: Los Alamos, NM. Public research opening tracked via LinkedIn academic search.
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -1525,29 +1487,30 @@ openings:
       research_alignment: Adjacent domain in visual intelligence or robotic systems.
       qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
       potential_gaps: None identified
-    source: LinkedIn (Meta)
-    source_url: 'https://linkedin.com/jobs/view/research-scientist-computer-vision-phd-at-meta-4482554877'
+    source: LinkedIn (Los Alamos National Laboratory)
+    source_url: >-
+      https://linkedin.com/jobs/view/postdoctoral-research-associate-for-ai-and-computer-vision-at-los-alamos-national-laboratory-4455542611
     first_seen: '2026-12-17'
     last_seen: '2026-12-17'
     last_verified: '2026-12-17'
     history:
       - date: '2026-12-17'
-        event: Discovered from LinkedIn (Meta)
-  - id: meta-ai-research-scientist-multimodal-perception-res
-    title: AI Research Scientist, Multimodal Perception
-    position_type: Research Scientist
-    institution: Meta
+        event: Discovered from LinkedIn (Los Alamos National Laboratory)
+  - id: nasa-jet-propulsion-laboratory-jpl-postdoctoral-edge
+    title: 'JPL Postdoctoral: Edge Vision Language Models and Foundation Models'
+    position_type: Postdoc
+    institution: NASA Jet Propulsion Laboratory
     department: Not specified
     lab: Not specified
     principal_investigator: Not specified
-    city: Redmond
+    city: Pasadena
     country: USA
     region: USA
     research_topics:
       - Computer Vision
-      - Multimodal Learning
+      - Foundation Models
     description: >-
-      AI Research Scientist, Multimodal Perception at Meta. Location: Redmond, WA. Public research opening tracked via LinkedIn academic search.
+      JPL Postdoctoral: Edge Vision Language Models and Foundation Models at NASA Jet Propulsion Laboratory. Location: Pasadena, CA. Public research opening tracked via LinkedIn academic search.
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -1560,19 +1523,20 @@ openings:
     relevance_explanation:
       matched_topics:
         - Computer Vision
-        - Multimodal Learning
-      technical_alignment: Involves Computer Vision, Multimodal Learning methodology.
+        - Foundation Models
+      technical_alignment: Involves Computer Vision, Foundation Models methodology.
       research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
       qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
       potential_gaps: None identified
-    source: LinkedIn (Meta)
-    source_url: 'https://linkedin.com/jobs/view/ai-research-scientist-multimodal-perception-at-meta-4483917790'
+    source: LinkedIn (NASA Jet Propulsion Laboratory)
+    source_url: >-
+      https://linkedin.com/jobs/view/jpl-postdoctoral-edge-vision-language-models-and-foundation-models-at-nasa-jet-propulsion-laboratory-4473571777
     first_seen: '2026-12-17'
     last_seen: '2026-12-17'
     last_verified: '2026-12-17'
     history:
       - date: '2026-12-17'
-        event: Discovered from LinkedIn (Meta)
+        event: Discovered from LinkedIn (NASA Jet Propulsion Laboratory)
   - id: uk-academic-institution-senior-technician-robotics-f
     title: Senior Technician (Robotics)
     position_type: Faculty
@@ -1684,6 +1648,84 @@ openings:
     source: jobs.ac.uk (UK Academic Institution)
     source_url: 'https://jobs.ac.uk/job/DTZ072/robotics-and-automation-engineer'
     application_url: 'https://www.jobs.ac.uk/job/DTZ072/robotics-and-automation-engineer'
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from jobs.ac.uk (UK Academic Institution)
+  - id: uk-academic-institution-professor-of-robotics-engine
+    title: Professor of Robotics (Engineering)
+    position_type: PhD
+    institution: UK Academic Institution
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Not specified
+    country: UK
+    region: UK
+    research_topics:
+      - Robot Learning
+    description: >-
+      Professor of Robotics (Engineering) Engineering King's College London Location: London Salary: Competitive Date Placed: 17 Dec
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+      technical_alignment: Involves Robot Learning methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: jobs.ac.uk (UK Academic Institution)
+    source_url: 'https://jobs.ac.uk/job/DTZ872/professor-of-robotics-engineering'
+    application_url: 'https://www.jobs.ac.uk/job/DTZ872/professor-of-robotics-engineering'
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from jobs.ac.uk (UK Academic Institution)
+  - id: uk-academic-institution-professor-of-robotics-inform
+    title: Professor of Robotics (Informatics)
+    position_type: PhD
+    institution: UK Academic Institution
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Not specified
+    country: UK
+    region: UK
+    research_topics:
+      - Robot Learning
+    description: >-
+      Professor of Robotics (Informatics) Informatics King's College London Location: London Salary: Competitive Date Placed: 17 Dec
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+      technical_alignment: Involves Robot Learning methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: jobs.ac.uk (UK Academic Institution)
+    source_url: 'https://jobs.ac.uk/job/DTZ869/professor-of-robotics-informatics'
+    application_url: 'https://www.jobs.ac.uk/job/DTZ869/professor-of-robotics-informatics'
     first_seen: '2026-12-17'
     last_seen: '2026-12-17'
     last_verified: '2026-12-17'
@@ -2614,45 +2656,6 @@ openings:
     history:
       - date: '2026-12-17'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
-  - id: uk-academic-institution-postdoctoral-research-associ
-    title: Postdoctoral Research Associate in EdgeAI
-    position_type: Postdoc
-    institution: UK Academic Institution
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Not specified
-    country: UK
-    region: UK
-    research_topics:
-      - Machine Learning
-    description: >-
-      Postdoctoral Research Associate in EdgeAI Faculty of Science and Engineering / School of Computer Science and Informatics / Artificial Intelligence University of Liverpool Location: Liverpool Salary: £40,704 to £46,970 per annum Date Placed: 20 Nov
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Potentially Relevant
-    relevance_explanation:
-      matched_topics:
-        - Machine Learning
-      technical_alignment: Touches related methods in Machine Learning.
-      research_alignment: Adjacent domain in visual intelligence or robotic systems.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: jobs.ac.uk (UK Academic Institution)
-    source_url: 'https://jobs.ac.uk/job/DTS575/postdoctoral-research-associate-in-edgeai'
-    application_url: 'https://www.jobs.ac.uk/job/DTS575/postdoctoral-research-associate-in-edgeai'
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from jobs.ac.uk (UK Academic Institution)
   - id: uk-academic-institution-generative-ai-for-accelerate
     title: Generative AI for accelerated materials discovery and design
     position_type: PhD
@@ -2772,6 +2775,49 @@ openings:
     history:
       - date: '2026-12-17'
         event: Discovered from jobs.ac.uk (UK Academic Institution)
+  - id: dutch-universities-academictransfer-postdoc-in-visio
+    title: Postdoc in vision action models for industrial robotic manipulation
+    position_type: Postdoc
+    institution: Dutch Universities (AcademicTransfer)
+    department: Not specified
+    lab: Not specified
+    principal_investigator: Not specified
+    city: Delft / Amsterdam
+    country: Netherlands
+    region: Europe
+    research_topics:
+      - Robot Learning
+      - Computer Vision
+      - Machine Learning
+    description: >-
+      Postdoc In Vision-Action Models for Industrial Robotic Manipulation Do you want to push the boundaries of visuomotor policy learning? Are you passionate about robot control, machine learning, computer vision, and experimental validation? If so, you might be an excellent candidate for this PostDoc position. Join us to build ne… Deadline 17 Jan ’27 Published today Eindhoven Eindhoven University of Technology (TU/e)
+    requirements: []
+    preferred_qualifications: []
+    salary: Not specified
+    funding: Not specified
+    deadline_human: Rolling / Open until filled
+    start_date: Not specified
+    employment_type: Full-time
+    status: New
+    relevance: Relevant
+    relevance_explanation:
+      matched_topics:
+        - Robot Learning
+        - Computer Vision
+        - Machine Learning
+      technical_alignment: Involves Robot Learning, Computer Vision methodology.
+      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
+      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
+      potential_gaps: None identified
+    source: AcademicTransfer (Netherlands)
+    source_url: 'https://academictransfer.com/en/jobs/366548/postdoc-in-vision-action-models-for-industrial-robotic-manipulation'
+    application_url: 'https://www.academictransfer.com/en/jobs/366548/postdoc-in-vision-action-models-for-industrial-robotic-manipulation/'
+    first_seen: '2026-12-17'
+    last_seen: '2026-12-17'
+    last_verified: '2026-12-17'
+    history:
+      - date: '2026-12-17'
+        event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-phd-position-wor
     title: Phd position world models and control for complex robot embodiments
     position_type: PhD
@@ -3148,7 +3194,7 @@ openings:
     research_topics:
       - Machine Learning
     description: >-
-      Assistant Professor In Ultra-Low Latency Hybrid Neuromorphic Photonics Neuromorphic photonics is emerging as a promising paradigm to overcome bottlenecks in conventional computing, offering ultra-fast and low-energy information processing. Recent advances include both spiking and deep learning schemes implemented on photonic chi… Deadline 8 Jan ’27 Published 6 Nov ’26 Eindhoven Eindhoven University of Technology (TU/e)
+      Assistant Professor In Ultra-Low Latency Hybrid Neuromorphic Photonics Neuromorphic photonics is emerging as a promising paradigm to overcome bottlenecks in conventional computing, offering ultra-fast and low-energy information processing. Recent advances include both spiking and deep learning schemes implemented on photonic chi… Deadline 31 Jan ’27 Published 6 Nov ’26 Eindhoven Eindhoven University of Technology (TU/e)
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -3295,47 +3341,6 @@ openings:
     history:
       - date: '2026-12-17'
         event: Discovered from AcademicTransfer (Netherlands)
-  - id: dutch-universities-academictransfer-master-thesis-au
-    title: Master thesis autonomous synthesis and characterization of thin films
-    position_type: PhD
-    institution: Dutch Universities (AcademicTransfer)
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Delft / Amsterdam
-    country: Netherlands
-    region: Europe
-    research_topics:
-      - Robot Learning
-      - Autonomous Systems
-    description: >-
-      Master thesis: Autonomous synthesis and characterization of thin films Work Activities Automated thin-film fabrication, particularly spin coating systems integrated with robotic handling and high throughput characterization now enable the synthesis of hundreds of samples per day, exceeding 500 samples in HELIOS setup built at AM… Deadline 6 Jun ’27 Published 8 Dec ’26 Amsterdam AMOLF
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Relevant
-    relevance_explanation:
-      matched_topics:
-        - Robot Learning
-        - Autonomous Systems
-      technical_alignment: Involves Robot Learning, Autonomous Systems methodology.
-      research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: AcademicTransfer (Netherlands)
-    source_url: 'https://academictransfer.com/en/jobs/366247/master-thesis-autonomous-synthesis-and-characterization-of-thin-films'
-    application_url: 'https://www.academictransfer.com/en/jobs/366247/master-thesis-autonomous-synthesis-and-characterization-of-thin-films/'
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from AcademicTransfer (Netherlands)
   - id: dutch-universities-academictransfer-assistant-associ
     title: Assistant associate professor in digital system and circuit design
     position_type: Faculty
@@ -3377,58 +3382,21 @@ openings:
     history:
       - date: '2026-12-17'
         event: Discovered from AcademicTransfer (Netherlands)
-  - id: university-research-institute-postdoc-in-artificial-
-    title: Postdoc in Artificial Intelligence-Assisted Molecular Simulations
-    position_type: Postdoc
-    institution: University / Research Institute
+  - id: dutch-universities-academictransfer-master-thesis-au
+    title: Master thesis autonomous synthesis and characterization of thin films
+    position_type: PhD
+    institution: Dutch Universities (AcademicTransfer)
     department: Not specified
     lab: Not specified
     principal_investigator: Not specified
-    city: Not specified
-    country: Not specified
-    region: Europe
-    research_topics:
-      - Machine Learning
-    description: >-
-      The advent of modern artificial intelligence (AI) tools is accelerating scientific progress by streamlining research procedures across disciplines. Molecular simulations have the potential to greatly benefit from the use of LLM agents for their…
-    requirements: []
-    preferred_qualifications: []
-    salary: Not specified
-    funding: Not specified
-    deadline_human: Rolling / Open until filled
-    start_date: Not specified
-    employment_type: Full-time
-    status: New
-    relevance: Potentially Relevant
-    relevance_explanation:
-      matched_topics:
-        - Machine Learning
-      technical_alignment: Touches related methods in Machine Learning.
-      research_alignment: Adjacent domain in visual intelligence or robotic systems.
-      qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
-      potential_gaps: None identified
-    source: EURAXESS Jobs (Latest)
-    source_url: 'https://euraxess.ec.europa.eu/jobs/484318'
-    first_seen: '2026-12-17'
-    last_seen: '2026-12-17'
-    last_verified: '2026-12-17'
-    history:
-      - date: '2026-12-17'
-        event: Discovered from EURAXESS Jobs (Latest)
-  - id: university-research-institute-assistant-professor-of
-    title: 'Assistant Professor of Digital Design & Construction'
-    position_type: Faculty
-    institution: University / Research Institute
-    department: Not specified
-    lab: Not specified
-    principal_investigator: Not specified
-    city: Not specified
-    country: Not specified
+    city: Delft / Amsterdam
+    country: Netherlands
     region: Europe
     research_topics:
       - Robot Learning
+      - Autonomous Systems
     description: >-
-      Challenge: Harnessing the potential of emerging digital technologies in design and construction. Change: Developing next-generation digital methods and workflows from design to robotic fabrication. Impact: Delivering smarter, faster, and cleaner…
+      Master thesis: Autonomous synthesis and characterization of thin films Work Activities Automated thin-film fabrication, particularly spin coating systems integrated with robotic handling and high throughput characterization now enable the synthesis of hundreds of samples per day, exceeding 500 samples in HELIOS setup built at AM… Deadline 6 Jun ’27 Published 8 Dec ’26 Amsterdam AMOLF
     requirements: []
     preferred_qualifications: []
     salary: Not specified
@@ -3441,18 +3409,20 @@ openings:
     relevance_explanation:
       matched_topics:
         - Robot Learning
-      technical_alignment: Involves Robot Learning methodology.
+        - Autonomous Systems
+      technical_alignment: Involves Robot Learning, Autonomous Systems methodology.
       research_alignment: Substantial overlap with embodied perception and robotic manipulation priorities.
       qualification_alignment: 'Candidate background in M.Sc. EE (AI & CV) with PyTorch and robotics experience meets baseline requirements.'
       potential_gaps: None identified
-    source: EURAXESS Jobs (Latest)
-    source_url: 'https://euraxess.ec.europa.eu/jobs/484319'
+    source: AcademicTransfer (Netherlands)
+    source_url: 'https://academictransfer.com/en/jobs/366247/master-thesis-autonomous-synthesis-and-characterization-of-thin-films'
+    application_url: 'https://www.academictransfer.com/en/jobs/366247/master-thesis-autonomous-synthesis-and-characterization-of-thin-films/'
     first_seen: '2026-12-17'
     last_seen: '2026-12-17'
     last_verified: '2026-12-17'
     history:
       - date: '2026-12-17'
-        event: Discovered from EURAXESS Jobs (Latest)
+        event: Discovered from AcademicTransfer (Netherlands)
   - id: university-research-institute-mid-level-embedded-sys
     title: 'Mid-level Embedded Systems & Robotics Engineer (C++/Linux) @ TracFtech, São Paulo, Brazil (on-site)'
     position_type: Research Engineer
