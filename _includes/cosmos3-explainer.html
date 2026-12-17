@@ -21,6 +21,11 @@
 <style>
 /* ---- Cosmos 3 teardown: modality palette (Okabe-Ito, colour-blind safe) ---- */
 :root {
+  --ground: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafb;
+  --line: #e4ebe9;
+  --line-strong: #cdd9d6;
   --m-text: #0072b2;
   --m-vit: #56b4e9;
   --m-vae: #009e73;
@@ -28,25 +33,38 @@
   --m-action: #d55e00;
   --m-noise: #8e9591;
   --m-special: #cc79a7;
-  --card-ev: #2f64a8;
-  --card-ev-soft: rgba(47, 100, 168, .1);
-  --stage-bg: #e7eae5;
+  --card-ev: #2563eb;
+  --card-ev-soft: rgba(37, 99, 235, .09);
+  --stage-bg: #f6f8fa;
+  --grad-hero: linear-gradient(118deg, #0d7a72 0%, #0284c7 48%, #6d28d9 100%);
+  --grad-sub: linear-gradient(95deg, #0d7a72 0%, #2563eb 65%, #7c3aed 100%);
+  --grad-tbl: linear-gradient(90deg, rgba(13, 122, 114, .09) 0%, rgba(2, 132, 199, .09) 52%, rgba(109, 40, 217, .08) 100%);
 }
+/* Default to pure crisp white even on dark-mode OS unless user clicks Theme -> dark */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --m-text: #4ea3de;
-    --m-vit: #8fd0f2;
-    --m-vae: #2fc294;
-    --m-audio: #f2b53a;
-    --m-action: #f07a3a;
-    --m-noise: #9aa39e;
-    --m-special: #de9cc2;
-    --card-ev: #86b4ee;
-    --card-ev-soft: rgba(134, 180, 238, .14);
-    --stage-bg: #111a18;
+  :root:not([data-theme="dark"]) {
+    --ground: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f8fafb;
+    --ink: #16211f;
+    --ink-2: #445450;
+    --ink-3: #6c7d78;
+    --line: #e4ebe9;
+    --line-strong: #cdd9d6;
+    --accent: #0d7a72;
+    --accent-soft: rgba(13, 122, 114, .09);
+    --infer: #b45309;
+    --infer-soft: rgba(180, 83, 9, .09);
+    --spec: #6d28d9;
+    --spec-soft: rgba(109, 40, 217, .09);
+    --warn: #dc2626;
+    --grid: transparent;
   }
 }
 :root[data-theme="dark"] {
+  --ground: #0e1413;
+  --surface: #131c1a;
+  --surface-2: #182321;
   --m-text: #4ea3de;
   --m-vit: #8fd0f2;
   --m-vae: #2fc294;
@@ -57,6 +75,160 @@
   --card-ev: #86b4ee;
   --card-ev-soft: rgba(134, 180, 238, .14);
   --stage-bg: #111a18;
+  --grad-hero: linear-gradient(118deg, #34d399 0%, #38bdf8 50%, #c084fc 100%);
+  --grad-sub: linear-gradient(95deg, #5eead4 0%, #60a5fa 60%, #c084fc 100%);
+  --grad-tbl: linear-gradient(90deg, rgba(52, 211, 153, .13) 0%, rgba(56, 189, 248, .12) 55%, rgba(192, 132, 252, .12) 100%);
+}
+
+/* Pure white open canvas: strip graph-paper grid squares completely */
+body {
+  background: var(--ground) !important;
+  background-image: none !important;
+}
+:root[data-theme="dark"] .backbar { background: var(--surface); border-bottom-color: var(--line); }
+
+/* Vizuara-style reading shell: sticky 248px sidebar + sticky search bar + fluid canvas */
+.c3-prog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; pointer-events: none; }
+.c3-prog__bar { height: 100%; width: 0%; background: var(--grad-hero); transition: width .08s linear; }
+.c3-shell { display: flex; min-height: 100vh; width: 100%; background: var(--ground); }
+.c3-sidebar {
+  width: 248px; flex: 0 0 248px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  padding: 18px 12px 32px; background: var(--surface); border-right: 1px solid var(--line);
+}
+.c3-brand {
+  display: block; padding: 4px 10px 12px; font-family: var(--display); font-weight: 800;
+  font-size: 1.08rem; line-height: 1.25; text-decoration: none;
+  background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.c3-brand small {
+  display: block; margin-top: 3px; font-family: var(--mono); font-size: .67rem; font-weight: 500;
+  color: var(--ink-3); -webkit-text-fill-color: var(--ink-3);
+}
+.c3-ng {
+  font-family: var(--mono); font-size: .64rem; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--ink-3); padding: 12px 10px 5px;
+}
+.c3-nl {
+  display: flex; align-items: center; gap: 8px; padding: 5.5px 10px; border-radius: 8px;
+  font-family: var(--display); font-size: .84rem; font-weight: 500; color: var(--ink-2);
+  text-decoration: none; transition: background .14s ease, color .14s ease;
+}
+.c3-nl:hover { background: color-mix(in srgb, var(--card-ev) 7%, transparent); color: var(--ink); text-decoration: none; }
+.c3-nl.is-active { background: var(--grad-hero); color: #ffffff; font-weight: 600; }
+.c3-nl.is-active .c3-nd { background: #ffffff !important; }
+.c3-nd { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+.c3-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.c3-topbar {
+  position: sticky; top: 0; z-index: 45; display: flex; align-items: center; gap: 12px;
+  padding: 10px clamp(16px, 3vw, 40px);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.c3-menu-btn {
+  display: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  border-radius: 8px; font-size: 17px; padding: 4px 10px; cursor: pointer;
+}
+.c3-brand-sm {
+  display: none; font-family: var(--display); font-weight: 800; font-size: .96rem; text-decoration: none;
+  background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.c3-search-wrap { flex: 1; position: relative; max-width: 720px; }
+#c3-search {
+  width: 100%; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--ink); font-family: var(--body); font-size: .9rem; outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#c3-search:focus { border-color: var(--card-ev); box-shadow: 0 0 0 3px var(--card-ev-soft); }
+.c3-search-res {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; max-height: 62vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, .14); z-index: 90; padding: 6px;
+}
+.c3-sr-item { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+.c3-sr-item:hover { background: var(--grad-tbl); text-decoration: none; }
+.c3-sr-k { font-family: var(--mono); font-size: .64rem; text-transform: uppercase; letter-spacing: .06em; color: var(--card-ev); font-weight: 700; }
+.c3-sr-t { font-family: var(--display); font-size: .88rem; font-weight: 700; color: var(--ink); }
+.c3-sr-p { font-size: .8rem; color: var(--ink-2); line-height: 1.4; margin-top: 2px; }
+.c3-sr-p mark { background: #fef08a; color: #16211f; padding: 0 2px; border-radius: 3px; }
+.c3-flash { animation: c3Flash 1.5s ease; }
+@keyframes c3Flash { 0% { box-shadow: 0 0 0 4px var(--card-ev-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.c3-top-btn {
+  position: fixed; right: 20px; bottom: 22px; z-index: 100;
+  padding: .45rem .88rem; border: 0; border-radius: 999px; background: var(--grad-hero); color: #ffffff;
+  font-family: var(--mono); font-size: .72rem; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .18); cursor: pointer;
+}
+.c3-top-btn:hover { transform: translateY(-2px); }
+
+/* Balanced dynamic reading column + open-canvas colorful editorial typography */
+#c3.wrap { width: 100%; max-width: min(100%, 1160px); margin: 0 auto; padding-inline: clamp(18px, 3vw, 44px); padding-bottom: 4.5rem; }
+#c3 .col, #c3 .lede { width: 100%; max-width: none; }
+#c3 .head { padding-block: 1.8rem 1.4rem; }
+#c3 .plate { font-weight: 600; background: var(--grad-sub); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#c3 .head h1 { background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#c3 .sec-head { padding-bottom: .45rem; border-bottom: 2px solid transparent; border-image: var(--grad-sub) 1; }
+#c3 .sec-head .num { font-size: .86rem; font-weight: 700; background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#c3 .sec-head h2 { background: linear-gradient(105deg, var(--ink) 0%, #0f4c5c 62%, #4c1d95 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-theme="dark"] #c3 .sec-head h2 { background: var(--grad-sub); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#c3 h3 { color: var(--card-ev); letter-spacing: -.01em; }
+#c3 .jump a.primary { background: var(--grad-hero); border-color: transparent; color: #ffffff; font-weight: 600; }
+#c3 .filter { position: static; margin-top: 1.1rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; background: transparent; }
+
+/* KPI strip & 60-second executive strip (open canvas, colored left accent) */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: .75rem; margin-top: 1.2rem; }
+.kpi { padding: .35rem .85rem; border: 0; border-left: 3px solid var(--accent); background: transparent; }
+.kpi:nth-child(2n) { border-left-color: var(--card-ev); }
+.kpi:nth-child(3n) { border-left-color: #7c3aed; }
+.kpi__v { font-family: var(--mono); font-size: 1.26rem; font-weight: 700; background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.kpi__k { font-family: var(--mono); font-size: .65rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin-top: .15rem; }
+.kpi__s { font-size: .78rem; color: var(--ink-2); margin-top: .2rem; line-height: 1.35; }
+.exec-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem 1.4rem; margin-top: 1.15rem; padding: .9rem 0 .25rem; border-top: 1px solid var(--line); }
+.exec-col { padding-left: .85rem; border-left: 3px solid var(--accent); }
+.exec-col--bet { border-left-color: var(--card-ev); }
+.exec-col--win { border-left-color: #059669; }
+.exec-col--gap { border-left-color: var(--warn); }
+.exec-col__k { font-family: var(--mono); font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .28rem; }
+.exec-col--bet .exec-col__k { color: var(--card-ev); }
+.exec-col--win .exec-col__k { color: #047857; }
+.exec-col--gap .exec-col__k { color: var(--warn); }
+:root[data-theme="dark"] .exec-col--win .exec-col__k { color: #34d399; }
+.exec-col p { margin: 0; font-size: .88rem; line-height: 1.52; color: var(--ink-2); }
+
+/* Everyday analogy callout (no gray box fill, gradient left rule) */
+.analogy-box { margin: 1.05rem 0; padding: .45rem 0 .45rem 1.05rem; border: 0; border-left: 3.5px solid transparent; border-image: var(--grad-hero) 1; background: transparent; }
+.analogy-box__k { font-family: var(--mono); font-size: .67rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin-bottom: .25rem; background: var(--grad-sub); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.analogy-box p { margin: 0; font-size: .96rem; line-height: 1.62; color: var(--ink); }
+
+/* Open-canvas components & colorful tables */
+#c3 .fixes li { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: .62rem .4rem .62rem 2.35rem; }
+#c3 .note { border: 0; border-left: 3px solid var(--infer); border-radius: 0; background: transparent; padding: .45rem 0 .45rem .95rem; }
+#c3 .formula { border: 0; border-left: 3px solid var(--card-ev); border-radius: 0; background: transparent; padding: .5rem 0 .5rem .95rem; }
+#c3 pre.ascii { background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+#c3 .gcard { border: 0; border-top: 2.5px solid var(--accent); border-radius: 0; background: transparent; padding: .75rem .25rem .4rem; }
+#c3 .taxo { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: .9rem 0; }
+#c3 .tour__bar { background: var(--grad-tbl); }
+#c3 .story { background: var(--grad-tbl); border-color: var(--card-ev); }
+#c3 .tablewrap { margin: 1rem 0 1.25rem; border-radius: 10px; overflow-x: auto; }
+#c3 .tablewrap table { width: 100%; border-collapse: collapse; background: var(--surface); }
+#c3 .tablewrap thead tr { background: var(--grad-tbl); }
+#c3 .tablewrap thead th { padding: .62rem .72rem; color: var(--ink); font-weight: 700; border-bottom: 2px solid color-mix(in srgb, var(--card-ev) 45%, var(--accent)); }
+#c3 .tablewrap tbody tr:nth-child(even) { background: color-mix(in srgb, var(--card-ev) 2.5%, transparent); }
+#c3 .tablewrap tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+#c3 .tablewrap tbody td { padding: .5rem .72rem; border-bottom: 1px solid var(--line); }
+#c3 .tablewrap tbody tr.best td { background: rgba(16, 185, 129, .09); color: #047857; font-weight: 600; }
+:root[data-theme="dark"] #c3 .tablewrap tbody tr.best td { color: #34d399; background: rgba(52, 211, 153, .14); }
+.sc-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.sc-list { padding-left: 1.35rem; display: grid; gap: .65rem; margin: .7rem 0 0; }
+.sc-list li details { border-bottom: 1px solid var(--line); padding-bottom: .55rem; }
+.sc-list li summary { cursor: pointer; font-weight: 600; color: var(--ink); font-size: .95rem; }
+.sc-list li summary:hover { color: var(--card-ev); }
+.sc-a { margin-top: .45rem; padding: .35rem 0 .35rem .9rem; border-left: 3px solid var(--accent); color: var(--ink-2); font-size: .9rem; line-height: 1.55; }
+
+@media (max-width: 960px) {
+  .c3-sidebar { position: fixed; left: 0; top: 0; z-index: 85; transform: translateX(-105%); transition: transform .2s ease; box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .c3-sidebar.is-open { transform: translateX(0); }
+  .c3-menu-btn, .c3-brand-sm { display: inline-block; }
+  #c3.wrap { max-width: 100%; }
 }
 
 /* provenance tags beyond the shared three */
@@ -289,6 +461,39 @@ pre.ascii {
 }
 </style>
 
+<div class="c3-prog" aria-hidden="true"><div class="c3-prog__bar" id="c3-prog-bar"></div></div>
+
+<div class="c3-shell">
+  <aside class="c3-sidebar" id="c3-nav" aria-label="Chapters">
+    <a class="c3-brand" href="#c3">Cosmos 3 Teardown<small>Omnimodal WFM, audit &amp; 14-step 3D tour</small></a>
+    <div class="c3-ng">Start</div>
+    <a class="c3-nl" href="#s0"><span class="c3-nd" style="background:var(--warn)"></span>00 · Corrections First</a>
+    <a class="c3-nl" href="#s1"><span class="c3-nd" style="background:var(--accent)"></span>01 · Strategic Position</a>
+    <div class="c3-ng">Architecture &amp; Tokens</div>
+    <a class="c3-nl" href="#s2"><span class="c3-nd" style="background:var(--card-ev)"></span>02 · MoT Architecture</a>
+    <a class="c3-nl" href="#s3"><span class="c3-nd" style="background:var(--m-action)"></span>03 · Unified Actions</a>
+    <a class="c3-nl" href="#s4"><span class="c3-nd" style="background:var(--m-vae)"></span>04 · Input-to-Output Flow</a>
+    <div class="c3-ng">Data, Audit &amp; Robotics</div>
+    <a class="c3-nl" href="#s5"><span class="c3-nd" style="background:var(--m-audio)"></span>05 · Data &amp; Eval Audit</a>
+    <a class="c3-nl" href="#s6"><span class="c3-nd" style="background:var(--m-special)"></span>06 · Robotics &amp; Limits</a>
+    <a class="c3-nl" href="#s7"><span class="c3-nd" style="background:var(--m-vit)"></span>07 · Concept Guide</a>
+    <div class="c3-ng">Interactive Lab</div>
+    <a class="c3-nl" href="#tour"><span class="c3-nd" style="background:var(--accent)"></span>08 · 14-Step 3D Tour</a>
+    <a class="c3-nl" href="#story"><span class="c3-nd" style="background:var(--m-action)"></span>09 · Story Mode (Mug)</a>
+    <a class="c3-nl" href="#s10"><span class="c3-nd" style="background:var(--m-noise)"></span>10 · Faithful vs. Schematic</a>
+    <a class="c3-nl" href="#selfcheck"><span class="c3-nd" style="background:var(--card-ev)"></span>11 · Self-Check Quiz</a>
+  </aside>
+
+  <div class="c3-main">
+    <div class="c3-topbar">
+      <button type="button" class="c3-menu-btn" id="c3-menu-btn" aria-label="Toggle chapter menu" aria-expanded="false">&#9776;</button>
+      <a class="c3-brand-sm" href="#c3">Cosmos 3 Teardown</a>
+      <div class="c3-search-wrap">
+        <input type="search" id="c3-search" placeholder="Search sections, analogies, equations, tables (press /)" autocomplete="off" aria-label="Search Cosmos 3 teardown">
+        <div class="c3-search-res" id="c3-search-res" hidden></div>
+      </div>
+    </div>
+
 <div class="wrap" id="c3">
 
   <header class="head">
@@ -297,19 +502,45 @@ pre.ascii {
     <p class="lede">
       NVIDIA's Cosmos 3 puts a vision-language model, a video and audio generator, a forward and inverse
       dynamics model and a robot policy into one set of weights. This page walks the mechanism token by
-      token, audits every headline number against its protocol, and ends in a fourteen-step 3D tour you can
-      take apart yourself.
+      token, pairs every section with an everyday analogy, audits every headline number against its protocol,
+      and ends in a fourteen-step 3D tour you can take apart yourself.
     </p>
     <div class="byline">
       <span>Primary source: arXiv 2606.02800v4, 23 Jun 2026</span>
       <span>Weights released 31 May 2026 under OpenMDW-1.1</span>
       <span>Reading: 35 min, tour: 15 min</span>
     </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi__v">16B / 64B</div><div class="kpi__k">Nano &amp; Super MoT</div><div class="kpi__s">Two copied Qwen3-VL towers (AR + DM); plus 4B Edge</div></div>
+      <div class="kpi"><div class="kpi__v">5 Modes</div><div class="kpi__k">One Checkpoint</div><div class="kpi__s">VLM, T2V/I2V+Audio, Control Transfer, Dynamics, Policy</div></div>
+      <div class="kpi"><div class="kpi__v">9D-57D</div><div class="kpi__k">Unified Action Space</div><div class="kpi__s">Relative SE(3) SVD 6D rot + grasp; DROID uses 32 joints</div></div>
+      <div class="kpi"><div class="kpi__v">767M / 348M</div><div class="kpi__k">Pretraining Scale</div><div class="kpi__s">Images / video clips + 61.3K h mid-train action episodes</div></div>
+      <div class="kpi"><div class="kpi__v">114.9 s</div><div class="kpi__k">Nano 720p Latency</div><div class="kpi__s">189 frames (7.9 s clip) on B200; Super takes 407.5 s</div></div>
+      <div class="kpi"><div class="kpi__v">OpenMDW</div><div class="kpi__k">Open Weights + Data</div><div class="kpi__s">Checkpoints, 5 synthetic sets &amp; Cosmos-HUE released</div></div>
+    </div>
+
+    <div class="exec-strip" aria-label="60-second executive summary">
+      <div class="exec-col exec-col--bet">
+        <div class="exec-col__k">Core Bet (1 Sentence)</div>
+        <p>Collapse Cosmos-Reason, Cosmos-Predict, and Cosmos-Transfer into one Mixture-of-Transformers where sequence layout chooses whether the model reasons, imagines video+audio, or outputs robot actions.</p>
+      </div>
+      <div class="exec-col exec-col--win">
+        <div class="exec-col__k">What Actually Works</div>
+        <p>Strong open-weight generalist policy backbone (#1 on RoboLab, RoboArena, MolmoSpaces at submission), clean ControlNet-free transfer, 26.04 dB DROID dynamics, and cached AR reasoner keys.</p>
+      </div>
+      <div class="exec-col exec-col--gap">
+        <div class="exec-col__k">What Still Cracks</div>
+        <p>No video-loss-off policy ablation, 114.9-407.5 s 720p generation blocks real-time closed-loop simulation, no sim-vs-real policy rank correlation, and synthetic sets lowered Human domain scores.</p>
+      </div>
+    </div>
+
     <div class="jump">
       <a class="primary" href="#tour">Open the interactive tour</a>
       <a href="#story">Story mode</a>
       <a href="#s5">Evaluation audit</a>
       <a href="#s6">Missing experiments</a>
+      <a href="#selfcheck">Self-check quiz</a>
     </div>
 
     <div class="filter" id="c3-filter">
@@ -331,6 +562,15 @@ pre.ascii {
         The brief that prompted this page carried several premises that the report contradicts or does not
         support. Each is corrected here once and then used in its corrected form everywhere below.
       </p>
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · Checking the Blueprint Before Buying the House</div>
+        <p>
+          Before debating what a building can hold, a good engineer checks the actual blueprint instead of the sales
+          brochure. These ten quick checks clear up the biggest myths about Cosmos 3 (staged training, SVD rotations,
+          32-step DROID joints instead of 9D poses, and two copied towers instead of one dense model) so every section
+          below rests on exact facts.
+        </p>
+      </div>
     </div>
     <ol class="fixes">
       <li data-ev="rep"><b>The two towers are trained in stages, not jointly.</b> The reasoner is pre-trained and fine-tuned
@@ -374,6 +614,15 @@ pre.ascii {
     <div class="sec-head"><span class="num">01</span><h2>Strategic position and problem formulation</h2></div>
     <div class="col">
       <h3>What NVIDIA means by a world foundation model and by physical AI</h3>
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · Putting the Critic, the Cameraman, and the Puppeteer in One Room</div>
+        <p>
+          A standalone VLM is a movie critic who can say "the mug will fall" but cannot touch it. A pure video generator
+          is a cameraman who films what usually happens but cannot answer "what if I push left?". A direct VLA is a
+          puppeteer who pulls strings without picturing the aftermath. Cosmos 3 puts all three roles inside one shared
+          brain so it can reason in words, imagine video and sound, and output actions.
+        </p>
+      </div>
       <p data-ev="rep">
         The Cosmos line defined a world foundation model in its first paper as a general-purpose world model that is
         fine-tuned into customised world models downstream, where a world model predicts future observations from
@@ -455,6 +704,15 @@ pre.ascii {
     <div class="sec-head"><span class="num">02</span><h2>Architecture and mechanism</h2></div>
     <div class="col">
       <h3>The Mixture-of-Transformers layer</h3>
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · Two Chefs Sharing a One-Way Kitchen Pass-Through Window</div>
+        <p>
+          Picture two chefs working side by side. The <strong>Reasoner chef (AR tower)</strong> reads your order once,
+          writes crisp prep notes, and pins them onto a one-way pass-through window (cached keys and values). The
+          <strong>Generator chef (DM tower)</strong> reads those pinned notes while spending 50 denoising steps plating
+          video, audio, and actions, never interrupting the Reasoner chef once.
+        </p>
+      </div>
       <p data-ev="rep">
         Every decoder layer holds two complete parameter sets, one per tower: its own layer norms, its own attention
         projection matrices and its own feed-forward network. Tokens in the autoregressive (AR) subsequence, meaning
@@ -634,6 +892,15 @@ pre.ascii {
     <div class="sec-head"><span class="num">03</span><h2>Action as a first-class modality</h2></div>
     <div class="col">
       <h3>One interface for six embodiments</h3>
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · One Universal Driving Grammar From Dashcams to Humanoids</div>
+        <p>
+          Whether you steer a camera drone, a self-driving car, a Franka arm, or a walking humanoid, Cosmos 3 translates
+          every body into the same three grammar blocks: where the body moved (9D ego step), where each hand moved (9D
+          effector step), and how tight the fingers closed (grasp state). Each robot only needs a thin adapter plug to
+          speak that shared language.
+        </p>
+      </div>
       <p data-ev="rep">
         An action is built from at most three parts: an ego pose for the agent's main observation frame, effector poses,
         and grasp states. Ego and effector poses are pseudo-actions, the relative transform between consecutive SE(3)
@@ -753,6 +1020,16 @@ pre.ascii {
   <!-- 4 ------------------------------------------------------------------ -->
   <section id="s4">
     <div class="sec-head"><span class="num">04</span><h2>The complete input-to-output flow</h2></div>
+    <div class="col">
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · One Swiss Army Knife Selected by Which Blade You Pull Out</div>
+        <p>
+          Cosmos 3 never swaps checkpoints to switch jobs. Simply deciding which tokens enter clean (already known) and
+          which enter noisy (to be denoised) selects the mode: text-only wakes up the VLM, noisy video frames wake up
+          the video generator, clean edge/depth frames replace ControlNet, and noisy action slots wake up the robot policy.
+        </p>
+      </div>
+    </div>
     <pre class="ascii" data-ev="rep" aria-label="End-to-end data path of Cosmos 3">
  inputs                     encoders                        one packed sequence                    MoT backbone (L layers)            outputs
  ──────                     ────────                        ───────────────────                    ───────────────────────            ───────
@@ -838,6 +1115,14 @@ pre.ascii {
   <section id="s5">
     <div class="sec-head"><span class="num">05</span><h2>Data, curriculum and an evaluation audit</h2></div>
     <div class="col">
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · Checking Both the Trophy Shelf and the Judge's Scorecard</div>
+        <p>
+          767 million images and 347.7 million clips make an impressive trophy shelf, but good science reads the judge's
+          scorecard underneath. The audit table below checks every single benchmark against the same ruler: did baselines
+          run the same protocol, how many seeds ran, and did synthetic data actually improve real performance?
+        </p>
+      </div>
       <h3>What each tower was trained on</h3>
     </div>
     <div class="tablewrap">
@@ -905,6 +1190,14 @@ pre.ascii {
   <section id="s6">
     <div class="sec-head"><span class="num">06</span><h2>Robotics use and the limits of the closed loop</h2></div>
     <div class="col">
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · A Pixar Render Farm vs. a 60 FPS Video Game Engine</div>
+        <p>
+          Cosmos 3 shines as a policy backbone and short 16-frame visual forecaster, like a movie studio rendering a
+          gorgeous 8-second shot in 115 seconds. Turning it into a live closed-loop game engine for RL hits two hard walls:
+          bidirectional diffusion cannot stream causally, and chaining chunks together lets tiny physics errors snowball.
+        </p>
+      </div>
       <h3>Three roles, three levels of evidence</h3>
       <p data-ev="inf"><b>Synthetic data engine.</b> Supported for visual quality and for control adherence in transfer; not
         supported for the property that matters, whether a policy trained on the output performs better. No such experiment
@@ -978,7 +1271,16 @@ pre.ascii {
   <!-- 7 ------------------------------------------------------------------ -->
   <section id="s7">
     <div class="sec-head"><span class="num">07</span><h2>Concept guide</h2></div>
-    <div class="col"><p>Each card gives a mechanical picture and, where it helps, one line of mathematics. Click a card for the analogy.</p></div>
+    <div class="col">
+      <p>Each card gives a mechanical picture and, where it helps, one line of mathematics. Click a card for the analogy.</p>
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · Pocket Flashcards for Every Moving Gear</div>
+        <p>
+          Treat these cards like pocket study cards on a workbench: the front gives the crisp engineering definition and
+          tensor shape, and tapping any card flips it straight to a plain-English mental picture.
+        </p>
+      </div>
+    </div>
     <div class="gloss" id="c3-gloss"></div>
   </section>
 
@@ -1373,6 +1675,14 @@ pre.ascii {
   <section id="story">
     <div class="sec-head"><span class="num">09</span><h2>Story mode: a mug on a shelf</h2></div>
     <div class="col">
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · Following One Package Through the Entire Post Office</div>
+        <p>
+          Instead of examining each sorting machine in isolation, Story Mode tapes a tracker onto one everyday command
+          ("put the mug on the shelf") and lets you watch it ride through tokenization, reasoner caching, flow matching,
+          and joint decoding from start to finish.
+        </p>
+      </div>
       <p>
         One continuous run through the tour with a single example. The robot sees its workspace and is told to put the mug on
         the shelf. Each stop pauses on the step that explains it; open that step in detail, then come back to the story.
@@ -1385,6 +1695,14 @@ pre.ascii {
   <section id="s10">
     <div class="sec-head"><span class="num">10</span><h2>What is data-faithful and what is schematic</h2></div>
     <div class="col">
+      <div class="analogy-box" data-ev="inf">
+        <div class="analogy-box__k">Everyday Analogy · Separating Photographs From Subway Maps</div>
+        <p>
+          A subway map keeps every station connection and transfer exact while simplifying tunnel curves so you can read
+          it in two seconds. This transparency note labels which interactive elements are exact paper/code numbers and
+          which 3D scenes are stylized maps built for visual intuition.
+        </p>
+      </div>
       <p data-ev="inf">
         Data-faithful to the report or code: the token calculator and every shape readout (steps 2, 3, 5, 8), the attention
         mask structure (6), the mode layouts and position rules (4, 9), the flow-matching objective, shift and exact toy field
@@ -1394,6 +1712,25 @@ pre.ascii {
         (14).
       </p>
       <p id="c3-verify" class="mono" style="font-size:.78rem;color:var(--ink-2)">Checked on 22 Sep 2026 in headless Chromium with software WebGL, at 1440×900, in dark mode, with reduced motion and at 390×844: all fifteen panels render; every button, slider, select, checkbox, segment control and camera button on every step was exercised; story mode ran all twelve stops; no page errors and no horizontal scroll. Tooltips and orbit were checked with a mouse pointer only; touch orbit was not tested on a physical phone.</p>
+    </div>
+  </section>
+
+  <!-- 11 ----------------------------------------------------------------- -->
+  <section id="selfcheck">
+    <div class="sec-head"><span class="num">11</span><h2>Self-check quiz: test your Cosmos 3 intuition</h2></div>
+    <div class="col">
+      <div class="sc-head">
+        <p style="margin:0">Six quick intuition checks. Answer in your head first, then open each card to verify.</p>
+        <button type="button" class="btn" id="c3-sc-toggle" aria-pressed="false">Show all answers</button>
+      </div>
+      <ol class="sc-list">
+        <li><details><summary>Why can Cosmos 3 cache the Reasoner tower's keys and values across all 50 denoising steps?</summary><div class="sc-a">Because of the block attention mask (Eqs. 7-8): AR rows have zero attention to DM columns, so the Reasoner tower never sees noisy diffusion tokens and only runs once per prompt.</div></details></li>
+        <li><details><summary>Is the Mixture-of-Transformers (MoT) in Cosmos 3 a learned Mixture-of-Experts router?</summary><div class="sc-a">No. Routing is purely positional by modality: AR tokens (text + ViT) always go to the reasoner tower, and DM tokens (VAE video, audio, actions) always go to the generator tower. There is no gating network.</div></details></li>
+        <li><details><summary>How does Cosmos 3 replace ControlNet for edge, depth, and segmentation video transfer?</summary><div class="sc-a">It encodes the control video through the exact same frozen Wan 2.2 VAE and places those clean latent tokens straight into the DM sequence beside the noisy target video tokens, using dual guidance weights (text 3, control 1.5) instead of a separate ControlNet branch.</div></details></li>
+        <li><details><summary>Does Cosmos3-Nano-Policy-DROID use the unified 9D SE(3) relative pose interface?</summary><div class="sc-a">No. The 9D-57D unified interface is used for mid-training and dynamics. The released DROID policy swaps in a freshly initialized head predicting 32 future absolute joint positions at 15 Hz with proprioception added.</div></details></li>
+        <li><details><summary>Why is Cosmos 3 not yet a real-time closed-loop simulator for RL training?</summary><div class="sc-a">First, measured latency on a B200 is 114.9 s (Nano) to 407.5 s (Super) for a 7.9 s 720p clip (only 256p runs faster than real time). Second, bidirectional clip attention prevents causal KV streaming, so multi-chunk rollouts inherit compounding errors with no published rank correlation against real robots.</div></details></li>
+        <li><details><summary>What is the single biggest unablated question about Cosmos 3 as a robot policy?</summary><div class="sc-a">Cosmos3-Nano-Policy-DROID is trained with an auxiliary video-prediction loss, then discards the video tokens at inference, yet no matched-compute ablation tests whether removing the video loss hurts RoboLab/DROID success.</div></details></li>
+      </ol>
     </div>
   </section>
 
@@ -1411,6 +1748,10 @@ pre.ascii {
     </div>
   </footer>
 </div>
+  </div>
+</div>
+
+<button type="button" class="c3-top-btn" id="c3-top-btn" aria-label="Scroll back to top" hidden>↑ Top</button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1443,6 +1784,167 @@ pre.ascii {
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   C3.u = { $: $, $$: $$, css: css, fmt: fmt, h: h, clamp: clamp, esc: esc };
+
+  /* ---- theme toggle in wrapper backbar ------------------------------- */
+  var themeBtn = $('#c3-theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var cur = doc.documentElement.getAttribute('data-theme');
+      var next = (cur === 'dark') ? 'light' : 'dark';
+      doc.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
+
+  /* ---- reading progress bar & back-to-top pill ----------------------- */
+  var progBar = $('#c3-prog-bar');
+  var topBtn = $('#c3-top-btn');
+  function onScroll() {
+    var scrollY = window.scrollY || doc.documentElement.scrollTop || 0;
+    var maxY = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight);
+    if (progBar) progBar.style.width = clamp((scrollY / maxY) * 100, 0, 100).toFixed(2) + '%';
+    if (topBtn) topBtn.hidden = scrollY < 600;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+  if (topBtn) {
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---- self-check show/hide all answers ------------------------------ */
+  var scToggle = $('#c3-sc-toggle');
+  if (scToggle) {
+    scToggle.addEventListener('click', function () {
+      var cards = $$('#selfcheck details');
+      var openAll = scToggle.getAttribute('aria-pressed') !== 'true';
+      cards.forEach(function (d) { d.open = openAll; });
+      scToggle.setAttribute('aria-pressed', String(openAll));
+      scToggle.textContent = openAll ? 'Hide all answers' : 'Show all answers';
+    });
+  }
+
+  /* ---- Vizuara-style sidebar drawer & live scroll-spy ---------------- */
+  var navEl = $('#c3-nav');
+  var menuBtn = $('#c3-menu-btn');
+  if (menuBtn && navEl) {
+    menuBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var open = !navEl.classList.contains('is-open');
+      navEl.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    doc.addEventListener('click', function (ev) {
+      if (navEl.classList.contains('is-open') && !navEl.contains(ev.target) && ev.target !== menuBtn) {
+        navEl.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    $$('.c3-nl', navEl).forEach(function (a) {
+      a.addEventListener('click', function () {
+        navEl.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+  if (navEl && 'IntersectionObserver' in window) {
+    var navLinks = $$('.c3-nl', navEl);
+    var linkById = {};
+    navLinks.forEach(function (a) { linkById[(a.getAttribute('href') || '').replace(/^#/, '')] = a; });
+    var secEls = $$('section[id]', root);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        if (ent.isIntersecting && linkById[ent.target.id]) {
+          navLinks.forEach(function (x) { x.classList.remove('is-active'); });
+          linkById[ent.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
+    secEls.forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---- instant client-side search (press / to focus) ----------------- */
+  var searchIn = $('#c3-search');
+  var searchRes = $('#c3-search-res');
+  if (searchIn && searchRes) {
+    var sIdx = null;
+    function getIndex() {
+      if (sIdx) return sIdx;
+      sIdx = [];
+      $$('section[id]', root).forEach(function (sec) {
+        var h2 = $('h2', sec);
+        var secTitle = h2 ? h2.textContent.trim() : sec.id;
+        sIdx.push({ kind: 'Section', title: secTitle, text: sec.textContent.replace(/\s+/g, ' ').trim(), el: sec });
+        $$('.analogy-box', sec).forEach(function (ab) {
+          var k = $('.analogy-box__k', ab);
+          sIdx.push({ kind: 'Analogy', title: k ? k.textContent.trim() : secTitle, text: ab.textContent.replace(/\s+/g, ' ').trim(), el: ab });
+        });
+        $$('.gcard', sec).forEach(function (gc) {
+          var gh = $('h4', gc);
+          sIdx.push({ kind: 'Concept', title: gh ? gh.textContent.trim() : secTitle, text: gc.textContent.replace(/\s+/g, ' ').trim(), el: gc });
+        });
+      });
+      return sIdx;
+    }
+    function runSearch() {
+      var q = searchIn.value.trim();
+      if (q.length < 2) { searchRes.hidden = true; searchRes.innerHTML = ''; return; }
+      var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+      var hits = [];
+      getIndex().forEach(function (it) {
+        var hay = (it.title + ' ' + it.text).toLowerCase();
+        if (!terms.every(function (t) { return hay.indexOf(t) !== -1; })) return;
+        var sc = 0;
+        terms.forEach(function (t) { if (it.title.toLowerCase().indexOf(t) !== -1) sc += 5; sc += 1; });
+        if (it.kind === 'Analogy' || it.kind === 'Concept') sc += 2;
+        hits.push({ sc: sc, it: it });
+      });
+      hits.sort(function (a, b) { return b.sc - a.sc; });
+      hits = hits.slice(0, 12);
+      if (!hits.length) {
+        searchRes.innerHTML = '<div class="c3-sr-item"><div class="c3-sr-p">No matches for "' + esc(q) + '".</div></div>';
+        searchRes.hidden = false;
+        return;
+      }
+      searchRes.innerHTML = hits.map(function (row, idx) {
+        var it = row.it, low = it.text.toLowerCase(), pos = low.indexOf(terms[0]);
+        var st = Math.max(0, pos - 55);
+        var snip = (st > 0 ? '...' : '') + it.text.slice(st, st + 165) + (it.text.length > st + 165 ? '...' : '');
+        var safeSnip = esc(snip);
+        terms.forEach(function (t) {
+          if (t.length > 1) safeSnip = safeSnip.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '<mark>$&</mark>');
+        });
+        return '<a href="#" class="c3-sr-item" data-sidx="' + idx + '"><div class="c3-sr-k">' + esc(it.kind) + '</div><div class="c3-sr-t">' + esc(it.title) + '</div><div class="c3-sr-p">' + safeSnip + '</div></a>';
+      }).join('');
+      searchRes.hidden = false;
+      $$('.c3-sr-item[data-sidx]', searchRes).forEach(function (a) {
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var hit = hits[parseInt(a.getAttribute('data-sidx'), 10)];
+          searchRes.hidden = true;
+          if (!hit) return;
+          var target = hit.it.el;
+          target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+          target.classList.remove('c3-flash');
+          void target.offsetWidth;
+          target.classList.add('c3-flash');
+        });
+      });
+    }
+    var sTimer;
+    searchIn.addEventListener('input', function () { clearTimeout(sTimer); sTimer = setTimeout(runSearch, 140); });
+    searchIn.addEventListener('focus', function () { if (searchIn.value.trim().length >= 2) runSearch(); });
+    doc.addEventListener('click', function (ev) { if (!searchRes.contains(ev.target) && ev.target !== searchIn) searchRes.hidden = true; });
+    doc.addEventListener('keydown', function (ev) {
+      if (ev.key === '/' && !/input|textarea|select/i.test((ev.target && ev.target.tagName) || '')) {
+        ev.preventDefault(); searchIn.focus();
+      } else if (ev.key === 'Escape') {
+        searchRes.hidden = true;
+      }
+    });
+  }
 
   /* ---- provenance filter --------------------------------------------- */
   var evBoxes = $$('#c3-filter input[data-evf]');
