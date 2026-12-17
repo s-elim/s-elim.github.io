@@ -31,9 +31,7 @@
       ochre: g('--ochre'), sage: g('--sage'), plum: g('--plum'), plot: g('--plot'), s2: g('--surface-2'), paper: g('--paper'), mono: g('--mono'), sans: g('--sans') };
   }
   function isDark() {
-    var t = doc.documentElement.getAttribute('data-theme');
-    if (t === 'dark' || t === 'light') return t === 'dark';
-    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    return doc.documentElement.getAttribute('data-theme') === 'dark';
   }
   function alpha(hex, a) {
     var m = /^#?([0-9a-f]{6})$/i.exec(hex);
@@ -77,20 +75,21 @@
   setDepth(clamp(Number(store('ler-depth')) || 2, 1, 3));
 
   byId('lr-theme').addEventListener('click', function () {
-    var cur = doc.documentElement.getAttribute('data-theme');
-    if (cur !== 'dark' && cur !== 'light') cur = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    var cur = doc.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     var next = cur === 'dark' ? 'light' : 'dark';
     doc.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  var bar = byId('lr-progress');
+  var bar = byId('lr-progress'), fab = byId('lr-fab');
   function onScroll() {
     var h = doc.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = (h > 0 ? clamp(window.scrollY / h, 0, 1) * 100 : 0) + '%';
+    if (fab) fab.hidden = window.scrollY < 420;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  if (fab) fab.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
 
   var railLinks = $$('#rail-list a');
   if ('IntersectionObserver' in window) {
@@ -1097,6 +1096,479 @@
       b.addEventListener('click', function () { flipped = !flipped; b.innerHTML = '<b>' + esc(g[0]) + '</b><span>' + esc(flipped ? 'Example: ' + g[2] : g[1]) + '</span>'; });
       box.appendChild(b);
     });
+  })();
+
+  /* ---- Self-check expandable review toggle --------------------------------- */
+  (function selfCheck() {
+    var btn = byId('sc-toggle'), list = byId('sc-list');
+    if (!btn || !list) return;
+    var items = $$('details.sc-item', list);
+    function sync() {
+      var openAll = items.length > 0 && items.every(function (d) { return d.open; });
+      btn.setAttribute('aria-expanded', String(openAll));
+      btn.textContent = openAll ? 'Hide all answers' : 'Show all answers';
+    }
+    btn.addEventListener('click', function () {
+      var next = !(items.length > 0 && items.every(function (d) { return d.open; }));
+      items.forEach(function (d) { d.open = next; });
+      sync();
+    });
+    items.forEach(function (d) { d.addEventListener('toggle', sync); });
+    sync();
+  })();
+
+  /* ---- Instant client-side `/` search -------------------------------------- */
+  (function liveSearch() {
+    var input = byId('lr-search-in'), dd = byId('lr-search-dd'), wrap = byId('lr-search');
+    if (!input || !dd) return;
+    var pool = null, hits = [], active = -1;
+    function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+    function escRe(s) { return s.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&'); }
+    function buildPool() {
+      if (pool) return pool;
+      pool = [];
+      $$('.part', root).forEach(function (sec) {
+        var num = $('.part__num', sec), h2 = $('h2', sec);
+        var kind = sec.id === 'lab-3d' ? '3D Lab' : sec.id === 'selfcheck' ? 'Review' : 'Section';
+        pool.push({
+          el: sec, kind: kind, tagCls: sec.id === 'lab-3d' ? 'lr-sitem__tag--lab' : '',
+          title: clean((num ? num.textContent + ' · ' : '') + (h2 ? h2.textContent : sec.id)),
+          text: clean(sec.textContent)
+        });
+      });
+      $$('.analogy-box', root).forEach(function (ab) {
+        var b = $('b', ab);
+        pool.push({
+          el: ab, kind: 'Analogy', tagCls: 'lr-sitem__tag--an',
+          title: clean(b ? b.textContent : 'Everyday Analogy'),
+          text: clean(ab.textContent)
+        });
+      });
+      $$('.lab', root).forEach(function (lb) {
+        if (lb.closest('#lab-3d')) return;
+        var t = $('.lab__tag', lb), h3 = $('h3', lb);
+        pool.push({
+          el: lb, kind: 'Lab', tagCls: 'lr-sitem__tag--lab',
+          title: clean((t ? t.textContent + ' · ' : '') + (h3 ? h3.textContent : lb.id)),
+          text: clean(lb.textContent)
+        });
+      });
+      $$('.take', root).forEach(function (tk, i) {
+        var h4 = $('h4', tk);
+        pool.push({
+          el: tk, kind: 'Hot Take #' + (i + 1), tagCls: '',
+          title: clean(h4 ? h4.textContent : 'Hot Take'),
+          text: clean(tk.textContent)
+        });
+      });
+      return pool;
+    }
+    function hi(str, terms) {
+      var safe = esc(str);
+      if (!terms.length) return safe;
+      var pat = new RegExp('(' + terms.map(function (t) { return escRe(esc(t)); }).join('|') + ')', 'ig');
+      return safe.replace(pat, '<mark>$1</mark>');
+    }
+    function snip(txt, terms) {
+      var low = txt.toLowerCase(), pos = -1;
+      terms.forEach(function (t) { var p = low.indexOf(t); if (p >= 0 && (pos < 0 || p < pos)) pos = p; });
+      var s0 = pos > 44 ? pos - 40 : 0;
+      var sub = (s0 > 0 ? '...' : '') + txt.slice(s0, s0 + 145) + (s0 + 145 < txt.length ? '...' : '');
+      return hi(sub, terms);
+    }
+    function close() { dd.hidden = true; active = -1; }
+    function jump(it) {
+      if (!it || !it.el) return;
+      close();
+      var dp = it.el.closest('[data-depth]');
+      if (dp) {
+        var need = Number(dp.getAttribute('data-depth')) || 1;
+        var cur = Number(doc.body.getAttribute('data-depth')) || 2;
+        if (need > cur) setDepth(need);
+      }
+      if (it.el.tagName === 'DETAILS') it.el.open = true;
+      it.el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      it.el.classList.remove('lr-flash');
+      void it.el.offsetWidth;
+      it.el.classList.add('lr-flash');
+    }
+    function paintAct() {
+      $$('.lr-sitem', dd).forEach(function (b, idx) {
+        b.classList.toggle('is-act', idx === active);
+        if (idx === active) b.scrollIntoView({ block: 'nearest' });
+      });
+    }
+    function query() {
+      var q = clean(input.value).toLowerCase();
+      if (!q) { close(); return; }
+      var terms = q.split(/\s+/).filter(Boolean), scored = [];
+      buildPool().forEach(function (it) {
+        var tl = it.title.toLowerCase(), tx = it.text.toLowerCase(), sc = 0;
+        for (var i = 0; i < terms.length; i++) {
+          var tm = terms[i], a = tl.indexOf(tm) >= 0, b = tx.indexOf(tm) >= 0;
+          if (!a && !b) return;
+          sc += (a ? 12 : 0) + (b ? 3 : 0);
+        }
+        if (tl.indexOf(q) >= 0) sc += 14;
+        scored.push({ it: it, sc: sc });
+      });
+      scored.sort(function (a, b) { return b.sc - a.sc; });
+      hits = scored.slice(0, 8).map(function (x) { return x.it; });
+      active = hits.length ? 0 : -1;
+      if (!hits.length) {
+        dd.innerHTML = '<div class="lr-sempty">No matches for "' + esc(input.value) + '". Try "Astra", "pass@k", "FAST", "RoboICL", or "3D".</div>';
+      } else {
+        dd.innerHTML = hits.map(function (h, i) {
+          return '<button type="button" role="option" class="lr-sitem' + (i === 0 ? ' is-act' : '') + '" data-i="' + i + '">' +
+            '<div class="lr-sitem__top"><span class="lr-sitem__tag ' + h.tagCls + '">' + esc(h.kind) + '</span><span class="lr-sitem__ttl">' + hi(h.title, terms) + '</span></div>' +
+            '<div class="lr-sitem__snip">' + snip(h.text, terms) + '</div></button>';
+        }).join('');
+        $$('.lr-sitem', dd).forEach(function (b) {
+          b.addEventListener('click', function () { jump(hits[Number(b.getAttribute('data-i'))]); });
+        });
+      }
+      dd.hidden = false;
+    }
+    input.addEventListener('input', query);
+    input.addEventListener('focus', function () { if (clean(input.value)) query(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(); input.blur(); return; }
+      if (dd.hidden || !hits.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % hits.length; paintAct(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + hits.length) % hits.length; paintAct(); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); jump(hits[active]); }
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var ae = doc.activeElement, tag = ae ? ae.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ae && ae.isContentEditable)) return;
+      e.preventDefault();
+      input.focus();
+      input.select();
+    });
+    doc.addEventListener('click', function (e) { if (wrap && !wrap.contains(e.target)) close(); });
+  })();
+
+  /* ---- 3D Stage: Agentic pass@k Retry Tree & Real2Sim Contact Surface ------ */
+  (function arena3D() {
+    var mount = byId('l3d-mount');
+    if (!mount) return;
+    var mode = 'tree';
+    var autoSpin = !reduced;
+    var yaw = 0.58, pitch = 0.44, dist = 8.2;
+    var dragging = false, lx = 0, ly = 0;
+    var seed = 31;
+
+    var hasThree = typeof window.THREE !== 'undefined';
+    var renderer = null, scene = null, camera = null;
+    var treeGroup = null, contactGroup = null;
+    var fbCv = null;
+    var lastTree = [], lastContact = null;
+
+    if (hasThree) {
+      try {
+        var THREE = window.THREE;
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        mount.insertBefore(renderer.domElement, mount.firstChild);
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(39, 1.6, 0.1, 100);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+        var dl1 = new THREE.DirectionalLight(0xffffff, 0.65);
+        dl1.position.set(6, 9, 7);
+        scene.add(dl1);
+        var dl2 = new THREE.DirectionalLight(0x38bdf8, 0.28);
+        dl2.position.set(-5, 4, -6);
+        scene.add(dl2);
+
+        var grid = new THREE.GridHelper(6.6, 12, 0x94a3b8, 0xcbd5e1);
+        grid.position.y = -1.55;
+        grid.material.transparent = true;
+        grid.material.opacity = 0.32;
+        scene.add(grid);
+
+        treeGroup = new THREE.Group();
+        contactGroup = new THREE.Group();
+        contactGroup.visible = false;
+        scene.add(treeGroup);
+        scene.add(contactGroup);
+      } catch (err) {
+        hasThree = false;
+      }
+    }
+    if (!hasThree) {
+      fbCv = doc.createElement('canvas');
+      fbCv.width = 820; fbCv.height = 430;
+      mount.insertBefore(fbCv, mount.firstChild);
+    }
+
+    function buildTree() {
+      var p = val('l3-p'), rProb = val('l3-r'), fProb = val('l3-f');
+      setText('l3-p-o', p.toFixed(2));
+      setText('l3-r-o', rProb.toFixed(2));
+      setText('l3-f-o', fProb.toFixed(2));
+
+      var rand = rng(seed);
+      var N = 26, stages = 3, kMax = 6;
+      var firstOk = 0, trueOk = 0, repOk = 0;
+      lastTree = [];
+
+      for (var i = 0; i < N; i++) {
+        var ang = (i / N) * Math.PI * 2;
+        var cur = [0, -1.35, 0];
+        var usedRetry = false, failed = false, falsePassed = false;
+        for (var st = 1; st <= stages; st++) {
+          var tries = 0, stageDone = false, stageFalse = false, dead = false;
+          while (tries < kMax && !stageDone && !dead) {
+            tries++;
+            if (tries > 1) usedRetry = true;
+            if (rand() < p) {
+              stageDone = true;
+            } else if (rand() < fProb) {
+              stageDone = true;
+              stageFalse = true;
+              falsePassed = true;
+            } else if (rand() >= rProb || tries === kMax) {
+              dead = true;
+              failed = true;
+            } else {
+              /* Draw a local 3D retry loop arc */
+              var loopR = 0.72 * st + 0.14 * tries;
+              var lp = [Math.cos(ang + tries * 0.16) * loopR, -1.35 + (st - 0.55) * 0.88 - 0.12 * tries, Math.sin(ang + tries * 0.16) * loopR];
+              lastTree.push({ a: cur, b: lp, kind: 'retry' });
+              cur = lp;
+            }
+          }
+          var rad = (0.75 + 0.68 * st) * (dead ? 1.08 : 0.92);
+          var ny = dead ? (-1.48 + 0.32 * st) : (-1.35 + st * 0.9);
+          var nxt = [Math.cos(ang) * rad, ny, Math.sin(ang) * rad];
+          var kind = dead ? 'dead' : stageFalse ? 'false' : (tries > 1 ? 'retryOk' : 'ok');
+          lastTree.push({ a: cur, b: nxt, kind: kind, end: dead || st === stages });
+          cur = nxt;
+          if (dead) break;
+        }
+        if (!failed && !falsePassed && !usedRetry) firstOk++;
+        if (!failed && !falsePassed) trueOk++;
+        if (!failed) repOk++;
+      }
+
+      if (mode === 'tree') {
+        setText('l3-k1', 'pass@1 (first try)');
+        setText('l3-r1', Math.round(100 * Math.pow(p, 3)) + '%');
+        setText('l3-k2', 'true pass@6');
+        setText('l3-r2', Math.round(100 * trueOk / N) + '%');
+        setText('l3-k3', 'verifier reports');
+        setText('l3-r3', Math.round(100 * repOk / N) + '%');
+        setText('l3-status', 'Out of ' + N + ' 3-stage rollouts: ' + trueOk + ' truly succeeded, ' + (repOk - trueOk) + ' slipped past a leaky verifier (amber), and ' + (N - repOk) + ' hit dead-end states (crimson).');
+      }
+
+      if (!hasThree || !treeGroup) return;
+      var THREE = window.THREE;
+      while (treeGroup.children.length) treeGroup.remove(treeGroup.children[0]);
+
+      var hub = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 18), new THREE.MeshPhongMaterial({ color: 0x0d7a72 }));
+      hub.position.set(0, -1.35, 0);
+      treeGroup.add(hub);
+
+      var colMap = { ok: 0x059669, retryOk: 0x0284c7, retry: 0x38bdf8, dead: 0xe11d48, false: 0xd97706 };
+      lastTree.forEach(function (seg) {
+        var hex = colMap[seg.kind] || 0x0284c7;
+        var pA = new THREE.Vector3(seg.a[0], seg.a[1], seg.a[2]);
+        var pB = new THREE.Vector3(seg.b[0], seg.b[1], seg.b[2]);
+        var mid = new THREE.Vector3((seg.a[0] + seg.b[0]) * 0.5, Math.max(seg.a[1], seg.b[1]) + 0.14, (seg.a[2] + seg.b[2]) * 0.5);
+        var curve = new THREE.QuadraticBezierCurve3(pA, mid, pB);
+        var lg = new THREE.BufferGeometry().setFromPoints(curve.getPoints(12));
+        treeGroup.add(new THREE.Line(lg, new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: seg.kind === 'retry' ? 0.55 : 0.9 })));
+        if (seg.end) {
+          var sp = new THREE.Mesh(
+            seg.kind === 'false' ? new THREE.OctahedronGeometry(0.11, 0) : new THREE.SphereGeometry(0.085, 14, 14),
+            new THREE.MeshPhongMaterial({ color: hex, emissive: hex, emissiveIntensity: 0.28 })
+          );
+          sp.position.copy(pB);
+          treeGroup.add(sp);
+        }
+      });
+    }
+
+    function contactLoss(muOff, cOff, H, cGap) {
+      /* Smooth bowl scaling with rollout horizon H + sharp contact-wall cliff */
+      var hGain = 0.08 + 1.35 * (H / 80);
+      var bowl = hGain * (0.85 * muOff * muOff + 0.65 * cOff * cOff);
+      var cliff = cGap * 0.92 * Math.exp(-((cOff - 0.55) * (cOff - 0.55)) / 0.08) * (0.5 + 0.5 * Math.cos(muOff * 2.2));
+      return bowl + cliff - 1.05;
+    }
+
+    function buildContact() {
+      var H = val('l3-h'), cGap = val('l3-c');
+      setText('l3-h-o', String(H));
+      setText('l3-c-o', cGap.toFixed(2));
+      lastContact = { H: H, cGap: cGap };
+
+      if (mode === 'contact') {
+        var ident = Math.min(99, Math.round(12 + 86 * (H / 80)));
+        setText('l3-k1', 'free-flight ID');
+        setText('l3-r1', ident + '% sharp');
+        setText('l3-k2', 'contact spike');
+        setText('l3-r2', (cGap * 14.5).toFixed(1) + ' mm');
+        setText('l3-k3', 'horizon H');
+        setText('l3-r3', (H * 5) + ' ms');
+        setText('l3-status', H < 8 ? 'Short horizon (H < 8): free-flight loss surface is nearly flat under sensor noise, so mass/friction drift anywhere.' : 'Multi-step horizon curves free-flight parameters into a clean bowl, leaving the unmodeled crimson contact ridge as the last sim-to-real gap.');
+      }
+
+      if (!hasThree || !contactGroup) return;
+      var THREE = window.THREE;
+      while (contactGroup.children.length) contactGroup.remove(contactGroup.children[0]);
+
+      var GN = 40;
+      var geo = new THREE.BufferGeometry();
+      var pos = [], cols = [], idx = [];
+      for (var i = 0; i <= GN; i++) {
+        var u = -1.6 + 3.2 * i / GN;
+        for (var j = 0; j <= GN; j++) {
+          var v = -1.6 + 3.2 * j / GN;
+          var y = contactLoss(u, v, H, cGap);
+          pos.push(u * 1.4, y, v * 1.4);
+          var spike = clamp((y + 0.8) / 2.2, 0, 1);
+          cols.push(0.06 + 0.82 * spike, 0.56 - 0.38 * spike, 0.66 - 0.42 * spike);
+        }
+      }
+      for (var a = 0; a < GN; a++) {
+        for (var b = 0; b < GN; b++) {
+          var p0 = a * (GN + 1) + b, p1 = p0 + 1, p2 = p0 + (GN + 1), p3 = p2 + 1;
+          idx.push(p0, p2, p1, p1, p2, p3);
+        }
+      }
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
+      contactGroup.add(new THREE.Mesh(geo, new THREE.MeshPhongMaterial({
+        vertexColors: true, side: THREE.DoubleSide, transparent: true, opacity: 0.7, shininess: 32
+      })));
+      contactGroup.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+        color: 0x0284c7, wireframe: true, transparent: true, opacity: 0.14
+      })));
+
+      /* Fitted optimum marker */
+      var opt = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), new THREE.MeshPhongMaterial({ color: 0x059669, emissive: 0x059669, emissiveIntensity: 0.35 }));
+      opt.position.set(0, contactLoss(0, 0, H, cGap) + 0.1, 0);
+      contactGroup.add(opt);
+    }
+
+    function set3DMode(m) {
+      mode = m;
+      $$('[data-l3d]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l3d') === mode)); });
+      byId('l3d-ctl-tree').hidden = mode !== 'tree';
+      byId('l3d-ctl-contact').hidden = mode !== 'contact';
+      if (treeGroup) treeGroup.visible = mode === 'tree';
+      if (contactGroup) contactGroup.visible = mode === 'contact';
+      if (mode === 'tree') {
+        setText('l3d-pill-l', '3D Agentic pass@k Retry Tree');
+        byId('l3d-legend').innerHTML =
+          '<span><i style="background:#059669"></i>True subtask success</span>' +
+          '<span><i style="background:#0284c7"></i>Recoverable retry branch</span>' +
+          '<span><i style="background:#e11d48"></i>Irreversible dead-end failure</span>' +
+          '<span><i style="background:#d97706"></i>Verifier false-pass mirage</span>';
+        buildTree();
+      } else {
+        setText('l3d-pill-l', '3D Real2Sim Multi-Step Bowl & Contact Cliff');
+        byId('l3d-legend').innerHTML =
+          '<span><i style="background:#0284c7"></i>Multi-step free-flight identification bowl</span>' +
+          '<span><i style="background:#e11d48"></i>Unmodeled rigid-contact impulse cliff</span>' +
+          '<span><i style="background:#059669"></i>Identified true physical parameters</span>';
+        buildContact();
+      }
+    }
+
+    $$('[data-l3d]').forEach(function (b) { b.addEventListener('click', function () { set3DMode(b.getAttribute('data-l3d')); }); });
+    bind(['l3-p', 'l3-r', 'l3-f'], buildTree);
+    bind(['l3-h', 'l3-c'], buildContact);
+    byId('l3-seed').addEventListener('click', function () { seed += 11; buildTree(); buildContact(); });
+    byId('l3-spin').addEventListener('click', function () {
+      autoSpin = !autoSpin;
+      this.setAttribute('aria-pressed', String(autoSpin));
+    });
+    byId('l3-reset').addEventListener('click', function () { yaw = 0.58; pitch = 0.44; dist = 8.2; });
+
+    function resizeMount() {
+      var w = Math.max(260, mount.clientWidth || 720), h = 430;
+      if (hasThree && renderer && camera) {
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      } else if (fbCv) {
+        fbCv.width = w; fbCv.height = h;
+      }
+    }
+
+    function drawFb() {
+      if (!fbCv) return;
+      var c = fbCv.getContext('2d'), W = fbCv.width, H = fbCv.height;
+      c.clearRect(0, 0, W, H);
+      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var sc = Math.min(W, H) * (1.1 / dist);
+      function P(x, y, z) {
+        var rx = x * cy - z * sy, rz = x * sy + z * cy, ry = y * cp - rz * sp;
+        return [W * 0.5 + rx * sc, H * 0.54 - ry * sc];
+      }
+      if (mode === 'tree') {
+        var cmap = { ok: '#059669', retryOk: '#0284c7', retry: '#38bdf8', dead: '#e11d48', false: '#d97706' };
+        lastTree.forEach(function (seg) {
+          var a = P(seg.a[0], seg.a[1], seg.a[2]), b = P(seg.b[0], seg.b[1], seg.b[2]);
+          c.strokeStyle = cmap[seg.kind] || '#0284c7'; c.lineWidth = 1.8;
+          c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+        });
+      } else if (lastContact) {
+        c.strokeStyle = '#0284c7'; c.lineWidth = 1.4;
+        for (var u = -1.5; u <= 1.51; u += 0.3) {
+          c.beginPath();
+          for (var v = -1.5; v <= 1.51; v += 0.15) {
+            var p2 = P(u * 1.4, contactLoss(u, v, lastContact.H, lastContact.cGap), v * 1.4);
+            if (v === -1.5) c.moveTo(p2[0], p2[1]); else c.lineTo(p2[0], p2[1]);
+          }
+          c.stroke();
+        }
+      }
+    }
+
+    mount.addEventListener('pointerdown', function (e) {
+      dragging = true; lx = e.clientX; ly = e.clientY;
+      try { mount.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    mount.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      yaw -= (e.clientX - lx) * 0.0075;
+      pitch = clamp(pitch + (e.clientY - ly) * 0.006, 0.08, 1.35);
+      lx = e.clientX; ly = e.clientY;
+    });
+    mount.addEventListener('pointerup', function () { dragging = false; });
+    mount.addEventListener('pointercancel', function () { dragging = false; });
+    mount.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      dist = clamp(dist + (e.deltaY > 0 ? 0.6 : -0.6), 4.2, 14);
+    }, { passive: false });
+
+    resizeMount();
+    buildTree();
+    buildContact();
+    reg(resizeMount);
+
+    function loop() {
+      if (autoSpin && !dragging) yaw += 0.0032;
+      if (hasThree && renderer && camera) {
+        camera.position.set(
+          dist * Math.cos(pitch) * Math.sin(yaw),
+          dist * Math.sin(pitch),
+          dist * Math.cos(pitch) * Math.cos(yaw)
+        );
+        camera.lookAt(0, -0.1, 0);
+        renderer.render(scene, camera);
+      } else {
+        drawFb();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   })();
 })();
 </script>

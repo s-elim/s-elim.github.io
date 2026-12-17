@@ -1,8 +1,8 @@
 {%- comment -%}
   "How a latent world model works" - an interactive lecture on V-JEPA, V-JEPA 2,
-  V-JEPA 2-AC and H-JEPA, at /notes/v-jepa/ (rev. 2026-10-12). Same lecture
-  design as /notes/language-eats-robotics/. The previous teardown with its 3D
-  tour lives at /notes/v-jepa/teardown/ (vjepa-explainer.html).
+  V-JEPA 2-AC and H-JEPA, at /notes/v-jepa/ (rev. 2026-10-12).
+  Upgraded with pure-white open-canvas gradient design, live `/` search,
+  everyday analogies in every section, Three.js 3D lab, and self-check quiz.
 
   Sources, read in full and checked on 12 Oct 2026: V-JEPA 2 (arXiv 2506.09985v1)
   and facebookresearch/vjepa2 @ 204698b; H-JEPA (arXiv 2610.06805v1) and
@@ -20,6 +20,11 @@
   <a class="lr-top__back" href="/research-ideas/" aria-label="Back to Research resources"><span aria-hidden="true">&larr;</span><span class="txt"> Research resources</span></a>
   <span class="lr-top__title">How a latent world model works</span>
   <span class="lr-top__sp"></span>
+  <div class="wm-search" id="wm-search">
+    <input type="search" class="wm-search__in" id="wm-search-in" placeholder="Search sections, labs, analogies..." autocomplete="off" spellcheck="false" aria-label="Search lecture (press slash)">
+    <span class="wm-search__kbd" aria-hidden="true">/</span>
+    <div class="wm-search__drop" id="wm-search-drop" role="listbox" aria-label="Search results" hidden></div>
+  </div>
   <div class="seg" role="group" aria-label="Depth">
     <button type="button" data-depth-set="1" aria-pressed="false" title="Ideas and labs only">Overview</button>
     <button type="button" data-depth-set="2" aria-pressed="true" title="The full lecture">Lecture</button>
@@ -40,16 +45,17 @@
     <p class="hero__lede">
       V-JEPA 2 learns to see by predicting hidden video in a feature space it invents. V-JEPA 2-AC turns that encoder into a
       world model a robot can plan with. H-JEPA stacks such models at several timescales. This lecture takes each one apart,
-      from the input tensor to the output action, with the mathematics, the code that implements it, and sixteen labs in which
-      you train, break and plan with small versions of the same machinery.
+      from the input tensor to the output action, with everyday analogies, the mathematics, the released code, a 3D Three.js
+      stage, and sixteen 2D labs in which you train, break and plan with small versions of the same machinery.
     </p>
     <div class="hero__meta">
       <div><b>Papers</b>V-JEPA 2 (2025), H-JEPA (Oct 2026), and their family</div>
       <div><b>Code</b>facebookresearch/vjepa2, kevinghst/H-JEPA</div>
-      <div><b>Format</b>16 parts, 16 labs, 90 min</div>
+      <div><b>Format</b>16 parts, 3D + 16 2D labs, self-check quiz</div>
     </div>
     <div class="hero__cta">
       <a class="btn btn--ink" href="#wm-what">Start the lecture <span aria-hidden="true">&darr;</span></a>
+      <a class="btn" href="#wm-3d">3D tube &amp; energy lab</a>
       <a class="btn" href="#lab-world">Train and plan with a world model</a>
       <a class="btn" href="/notes/v-jepa/teardown/">The 3D teardown</a>
     </div>
@@ -58,33 +64,57 @@
       learned, not in pixels.
       <cite>The idea this lecture unpacks</cite>
     </blockquote>
+    <div class="analogy-box">
+      <div class="analogy-box__k">Everyday Analogy &middot; Big Picture</div>
+      <p><b>Mental Chess vs Painting the Chessboard:</b> A grandmaster calculating ten moves ahead never imagines the wood grain on the bishop or the dust motes in the hall; they track abstract piece relationships. Latent world models teach robots to plan on that mental board instead of rendering every pixel of the room.</p>
+    </div>
   </div>
   <figure class="hero__fig hero__fig--wm" aria-label="Animation: candidate action sequences fan out in a learned space and the planner narrows them toward the goal">
     <canvas id="hero-cv" width="1000" height="800"></canvas>
     <figcaption class="hero__cap"><span>Imagined futures, scored against a goal</span><span>CEM, live</span></figcaption>
   </figure>
+
+  <div class="verdict-strip" aria-label="60-second executive verdict">
+    <article class="verdict-card verdict-card--bet">
+      <div class="verdict-card__k">60-Second Verdict &middot; Core Bet</div>
+      <h3>Predict in a learned representation space, never in pixels</h3>
+      <p>Leaves, sensor flicker, and specular glare dominate pixel squared error while carrying zero control signal. Encoding video into abstract tokens lets a predictor spend its capacity only on dynamics a planner can steer.</p>
+    </article>
+    <article class="verdict-card verdict-card--works">
+      <div class="verdict-card__k">What Actually Works</div>
+      <h3>Frozen 1B video features plus multi-timescale hierarchies</h3>
+      <p>V-JEPA 2 reaches 75.3% frozen SSv2 motion accuracy; V-JEPA 2-AC executes zero-shot Franka pick-and-place at 80% with human sub-goals; and hierarchical subgoals lift single-goal planning from 0% to 70% (HWM) and 18.0% to 73.3% (H-JEPA AntMaze).</p>
+    </article>
+    <article class="verdict-card verdict-card--cracks">
+      <div class="verdict-card__k">What Still Cracks</div>
+      <h3>Flat single-goal traps, camera-locked actions, and slow-feature collapse</h3>
+      <p>Flat V-JEPA 2-AC scores 0/50 on single-goal pick-and-place without human sub-goals, rotates its inferred actions when the camera moves, spends ~16 s per CEM action on ~1 fps DROID strides, and end-to-end encoders collapse onto static backgrounds without inverse dynamics.</p>
+    </article>
+  </div>
 </section>
 
 <div class="shell">
   <nav class="rail" aria-label="Syllabus">
     <p class="rail__h">Syllabus</p>
     <ol id="rail-list">
-      <li><a href="#wm-what"><span>01</span>What a world model is</a></li>
-      <li><a href="#wm-family"><span>02</span>The family</a></li>
-      <li><a href="#wm-tokens"><span>03</span>Pixels to tokens</a></li>
-      <li><a href="#wm-attn"><span>04</span>Attention and RoPE</a></li>
-      <li><a href="#wm-objective"><span>05</span>The JEPA objective</a></li>
-      <li><a href="#wm-collapse"><span>06</span>Why it does not collapse</a></li>
-      <li><a href="#wm-vjepa2"><span>07</span>V-JEPA 2, end to end</a></li>
-      <li><a href="#wm-acdata"><span>08</span>2-AC: frames, states, actions</a></li>
-      <li><a href="#wm-acpred"><span>09</span>2-AC: predictor, training</a></li>
-      <li><a href="#wm-plan"><span>10</span>Planning: energy, CEM</a></li>
-      <li><a href="#wm-evidence"><span>11</span>What 2-AC achieved</a></li>
-      <li><a href="#wm-hjepa"><span>12</span>H-JEPA: the hierarchy</a></li>
-      <li><a href="#wm-sigreg"><span>13</span>SIGReg and collapse</a></li>
-      <li><a href="#wm-hplan"><span>14</span>Planning top-down</a></li>
-      <li><a href="#wm-eval"><span>15</span>Evaluating world models</a></li>
-      <li><a href="#wm-next"><span>16</span>Directions and sources</a></li>
+      <li><a href="#wm-what" data-cat="found"><span>01</span>What a world model is</a></li>
+      <li><a href="#wm-family" data-cat="found"><span>02</span>The family</a></li>
+      <li><a href="#wm-tokens" data-cat="vj2"><span>03</span>Pixels to tokens</a></li>
+      <li><a href="#wm-attn" data-cat="vj2"><span>04</span>Attention and RoPE</a></li>
+      <li><a href="#wm-objective" data-cat="vj2"><span>05</span>The JEPA objective</a></li>
+      <li><a href="#wm-collapse" data-cat="vj2"><span>06</span>Why it does not collapse</a></li>
+      <li><a href="#wm-vjepa2" data-cat="vj2"><span>07</span>V-JEPA 2, end to end</a></li>
+      <li><a href="#wm-acdata" data-cat="ac"><span>08</span>2-AC: frames, states, actions</a></li>
+      <li><a href="#wm-acpred" data-cat="ac"><span>09</span>2-AC: predictor, training</a></li>
+      <li><a href="#wm-plan" data-cat="ac"><span>10</span>Planning: energy, CEM</a></li>
+      <li><a href="#wm-evidence" data-cat="ac"><span>11</span>What 2-AC achieved</a></li>
+      <li><a href="#wm-hjepa" data-cat="hj"><span>12</span>H-JEPA: the hierarchy</a></li>
+      <li><a href="#wm-sigreg" data-cat="hj"><span>13</span>SIGReg and collapse</a></li>
+      <li><a href="#wm-hplan" data-cat="hj"><span>14</span>Planning top-down</a></li>
+      <li><a href="#wm-3d" data-cat="hj"><span>3D</span>3D tube &amp; energy lab</a></li>
+      <li><a href="#wm-eval" data-cat="eval"><span>15</span>Evaluating world models</a></li>
+      <li><a href="#wm-next" data-cat="eval"><span>16</span>Directions and sources</a></li>
+      <li><a href="#selfcheck" data-cat="eval"><span>QZ</span>Self-check quiz</a></li>
     </ol>
     <p class="rail__foot" id="rail-foot">Depth: Lecture</p>
   </nav>
@@ -96,6 +126,8 @@
   </main>
 </div>
 </div>
+<button type="button" class="wm-top-btn" id="wm-top-btn" aria-label="Back to top" hidden>&uarr; Top</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 {% include wm-core.html %}
 {% include wm-labs.html %}
 {% include wm-labs2.html %}

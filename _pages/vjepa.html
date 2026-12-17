@@ -10,7 +10,7 @@ permalink: /notes/v-jepa/
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>How a Latent World Model Works: V-JEPA 2, V-JEPA 2-AC and H-JEPA · Md Selim Sarowar</title>
-  <meta name="description" content="An interactive lecture on latent world models: how V-JEPA 2 learns features by masked prediction, how V-JEPA 2-AC turns them into an action-conditioned predictor that plans with the cross-entropy method, and how H-JEPA stacks such models across timescales, from input tensor to output action, with sixteen labs that run in the page.">
+  <meta name="description" content="An interactive lecture on latent world models: how V-JEPA 2 learns features by masked prediction, how V-JEPA 2-AC turns them into an action-conditioned predictor that plans with the cross-entropy method, and how H-JEPA stacks such models across timescales, with everyday analogies, a Three.js 3D lab, sixteen 2D labs, and a self-check quiz.">
   <link rel="canonical" href="{{ '/notes/v-jepa/' | absolute_url }}">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How a Latent World Model Works">
@@ -20,8 +20,10 @@ permalink: /notes/v-jepa/
   <script>
     try {
       var t = localStorage.getItem("theme");
-      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-    } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
   </script>
 </head>
 <body data-depth="2">

@@ -67,13 +67,18 @@
   setDepth(clamp(Number(store('wm-depth')) || 2, 1, 3));
   byId('lr-theme').addEventListener('click', function () {
     var cur = doc.documentElement.getAttribute('data-theme');
-    if (cur !== 'dark' && cur !== 'light') cur = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    if (cur !== 'dark' && cur !== 'light') cur = 'light';
     var next = cur === 'dark' ? 'light' : 'dark'; doc.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
-  var bar = byId('lr-progress');
-  function onScroll() { var hh = doc.documentElement.scrollHeight - window.innerHeight; bar.style.width = (hh > 0 ? clamp(window.scrollY / hh, 0, 1) * 100 : 0) + '%'; }
+  var bar = byId('lr-progress'), topBtn = byId('wm-top-btn');
+  function onScroll() {
+    var hh = doc.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (hh > 0 ? clamp(window.scrollY / hh, 0, 1) * 100 : 0) + '%';
+    if (topBtn) topBtn.hidden = window.scrollY < 420;
+  }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   var railLinks = $$('#rail-list a');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -207,7 +212,8 @@
     var host = byId('wm-hwm'); if (!host) return;
     var rows = [['Octo', 0, 0, '43%'], ['π0-FAST-DROID', 26, 9, 'n/a'], ['π0.5-DROID', 34, 18, 'n/a'], ['V-JEPA 2-AC, flat', 0, 0, '30%'], ['V-JEPA 2-AC with HWM\'s hierarchy', 35, 30, '70%']];
     host.innerHTML = '<table class="tbl"><thead><tr><th>Method</th><th>Pick-and-place, cup</th><th>Pick-and-place, box</th><th>Drawer</th></tr></thead><tbody>' + rows.map(function (r, i) {
-      return '<tr' + (i === 4 ? ' class="hl"' : '') + '><td>' + r[0] + '</td><td style="white-space:normal">' + ciCell(r[1], 50) + '</td><td style="white-space:normal">' + ciCell(r[2], 50) + '</td><td>' + r[3] + '</td></tr>';
+      var cls = i === 4 ? ' class="hl"' : i === 3 ? ' class="hl-bad"' : '';
+      return '<tr' + cls + '><td>' + r[0] + '</td><td style="white-space:normal">' + ciCell(r[1], 50) + '</td><td style="white-space:normal">' + ciCell(r[2], 50) + '</td><td>' + r[3] + '</td></tr>';
     }).join('') + '</tbody></table>';
   })();
 
@@ -290,6 +296,151 @@
       ['An energy that weights what matters', 'A uniform L1 over 256 × 1408 numbers lets the background dominate small objects. Weighting patches by their predicted sensitivity to the action should raise grasp success.', 'Compute per-patch action sensitivity from the predictor; plan with a sensitivity-weighted energy; Grasp and pick-and-place, 50 trials each.', 'Success within the uniform energy\'s interval.', 'no training; ≈ 2 robot-days']
     ];
     host.innerHTML = D.map(function (d, i) { return '<article class="wm-dir"><div class="wm-k">Direction ' + (i + 1) + '</div><h4>' + esc(d[0]) + '</h4><p><b>Hypothesis.</b> ' + esc(d[1]) + '</p><p><b>Experiment.</b> ' + esc(d[2]) + '</p><p><b>Falsified if.</b> ' + esc(d[3]) + '</p><div class="cost">Cost: ' + esc(d[4]) + '</div></article>'; }).join('');
+  })();
+
+  /* ---- self-check quiz toggle ---------------------------------------------- */
+  (function quiz() {
+    var btn = byId('quiz-toggle'), box = byId('selfcheck'); if (!btn || !box) return;
+    var items = $$('details.wm-q', box);
+    function sync() {
+      var allOpen = items.length > 0 && items.every(function (d) { return d.open; });
+      btn.setAttribute('aria-expanded', String(allOpen));
+      btn.textContent = allOpen ? 'Hide all answers' : 'Show all answers';
+    }
+    btn.addEventListener('click', function () {
+      var next = !(items.length > 0 && items.every(function (d) { return d.open; }));
+      items.forEach(function (d) { d.open = next; });
+      sync();
+    });
+    items.forEach(function (d) { d.addEventListener('toggle', sync); });
+    sync();
+  })();
+
+  /* ---- instant client-side `/` search -------------------------------------- */
+  (function search() {
+    var input = byId('wm-search-in'), drop = byId('wm-search-drop'), wrap = byId('wm-search');
+    if (!input || !drop) return;
+    var idx = null, active = -1, hits = [];
+    function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+    function buildIndex() {
+      if (idx) return idx;
+      idx = [];
+      $$('.part', root).forEach(function (sec) {
+        var num = $('.part__num', sec), h2 = $('h2', sec);
+        var title = clean((num ? num.textContent + ' · ' : '') + (h2 ? h2.textContent : sec.id));
+        var kind = sec.id === 'wm-3d' ? '3D Lab' : sec.id === 'selfcheck' ? 'Quiz' : 'Section';
+        idx.push({ el: sec, kind: kind, title: title, text: clean(sec.textContent) });
+      });
+      $$('.analogy-box', root).forEach(function (ab) {
+        var sec = ab.closest('.part'), h2 = sec ? $('h2', sec) : null;
+        var b = $('b', ab);
+        idx.push({ el: ab, kind: 'Analogy', title: clean(b ? b.textContent : (h2 ? h2.textContent : 'Everyday Analogy')), text: clean(ab.textContent) });
+      });
+      $$('.lab', root).forEach(function (lb) {
+        if (lb.closest('#wm-3d')) return;
+        var tag = $('.lab__tag', lb), h3 = $('h3', lb);
+        idx.push({ el: lb, kind: 'Lab', title: clean((tag ? tag.textContent + ' · ' : '') + (h3 ? h3.textContent : lb.id)), text: clean(lb.textContent) });
+      });
+      $$('details.wm-q', root).forEach(function (qd) {
+        var sum = $('summary', qd);
+        idx.push({ el: qd, kind: 'Quiz', title: clean(sum ? sum.textContent : 'Self-check question'), text: clean(qd.textContent) });
+      });
+      return idx;
+    }
+    function escRe(s) { return s.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&'); }
+    function highlight(snippet, terms) {
+      var safe = esc(snippet);
+      if (!terms.length) return safe;
+      var pat = new RegExp('(' + terms.map(function (t) { return escRe(esc(t)); }).join('|') + ')', 'ig');
+      return safe.replace(pat, '<mark>$1</mark>');
+    }
+    function makeSnippet(text, terms) {
+      var low = text.toLowerCase(), pos = -1;
+      for (var i = 0; i < terms.length; i++) {
+        var p = low.indexOf(terms[i]);
+        if (p >= 0 && (pos < 0 || p < pos)) pos = p;
+      }
+      var start = pos > 48 ? pos - 42 : 0;
+      var raw = (start > 0 ? '...' : '') + text.slice(start, start + 150) + (start + 150 < text.length ? '...' : '');
+      return highlight(raw, terms);
+    }
+    function close() { drop.hidden = true; active = -1; }
+    function go(item) {
+      if (!item || !item.el) return;
+      close();
+      var dpEl = item.el.closest('[data-depth]');
+      if (dpEl) {
+        var need = Number(dpEl.getAttribute('data-depth')) || 1;
+        var curD = Number(doc.body.getAttribute('data-depth')) || 2;
+        if (need > curD) setDepth(need);
+      }
+      if (item.el.tagName === 'DETAILS') item.el.open = true;
+      var det = item.el.closest('details');
+      if (det) det.open = true;
+      item.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      item.el.classList.remove('wm-flash');
+      void item.el.offsetWidth;
+      item.el.classList.add('wm-flash');
+    }
+    function paintAct() {
+      $$('.wm-search__item', drop).forEach(function (b, i) {
+        b.classList.toggle('is-act', i === active);
+        if (i === active) b.scrollIntoView({ block: 'nearest' });
+      });
+    }
+    function run() {
+      var q = clean(input.value).toLowerCase();
+      if (!q) { close(); return; }
+      var terms = q.split(/\s+/).filter(Boolean);
+      var pool = buildIndex(), scored = [];
+      pool.forEach(function (it) {
+        var tl = it.title.toLowerCase(), tx = it.text.toLowerCase(), sc = 0;
+        for (var i = 0; i < terms.length; i++) {
+          var tm = terms[i], inT = tl.indexOf(tm) >= 0, inB = tx.indexOf(tm) >= 0;
+          if (!inT && !inB) return;
+          sc += (inT ? 12 : 0) + (inB ? 3 : 0);
+        }
+        if (tl.indexOf(q) >= 0) sc += 15;
+        if (it.kind === 'Analogy' || it.kind === '3D Lab' || it.kind === 'Lab') sc += 2;
+        scored.push({ it: it, sc: sc });
+      });
+      scored.sort(function (a, b) { return b.sc - a.sc; });
+      hits = scored.slice(0, 8).map(function (x) { return x.it; });
+      active = hits.length ? 0 : -1;
+      if (!hits.length) {
+        drop.innerHTML = '<div class="wm-search__empty">No matches for "' + esc(input.value) + '". Try "SIGReg", "RoPE", "analogy", "CEM", or "3D".</div>';
+      } else {
+        drop.innerHTML = hits.map(function (h, i) {
+          return '<button type="button" role="option" class="wm-search__item' + (i === 0 ? ' is-act' : '') + '" data-i="' + i + '">' +
+            '<div class="wm-search__meta"><span class="wm-search__tag">' + esc(h.kind) + '</span><span class="wm-search__ttl">' + highlight(h.title, terms) + '</span></div>' +
+            '<div class="wm-search__snip">' + makeSnippet(h.text, terms) + '</div></button>';
+        }).join('');
+        $$('.wm-search__item', drop).forEach(function (b) {
+          b.addEventListener('click', function () { go(hits[Number(b.getAttribute('data-i'))]); });
+        });
+      }
+      drop.hidden = false;
+    }
+    input.addEventListener('input', run);
+    input.addEventListener('focus', function () { if (clean(input.value)) run(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(); input.blur(); return; }
+      if (drop.hidden || !hits.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % hits.length; paintAct(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + hits.length) % hits.length; paintAct(); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); go(hits[active]); }
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var ae = doc.activeElement, tag = ae ? ae.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ae && ae.isContentEditable)) return;
+      e.preventDefault();
+      input.focus();
+      input.select();
+    });
+    doc.addEventListener('click', function (e) {
+      if (wrap && !wrap.contains(e.target)) close();
+    });
   })();
 })();
 </script>

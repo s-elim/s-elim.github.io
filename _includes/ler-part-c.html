@@ -8,6 +8,10 @@
   <p>The best public evidence comes from language, not robots. DeepSeek-R1 (arXiv 2501.12948) trained the same Qwen-32B
     base two ways: large-scale RL directly, and distillation from the full R1 model. Distillation won on every benchmark in
     Table 6. <span class="g g--m">Measured</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 11</div>
+    <p><b>Studying a Grandmaster's Annotated Games vs Rediscovering Chess Alone in a Cave:</b> Letting a small 32B model do trial-and-error RL from scratch wastes months re-inventing basic tactics; teaching it from a giant frontier model's solved traces transfers the shortcuts directly, leaving fast reflexes on the robot's onboard chip and heavy simulator authoring in the cloud.</p>
+  </div>
   <div class="panel"><div class="bars" id="r1-bars"></div>
     <p style="margin:.7rem 0 0;font-size:.82rem;color:var(--ink-3)" class="mono">Pass@1 (%). Red: distilled from R1. Grey: RL on the small model.</p></div>
   <p>The paper's own caveat matches the talk's order of operations: going beyond this may still need stronger base models
@@ -38,6 +42,10 @@
     <small>Talk, closing slide <span class="g g--t">Talk</span></small></p>
   <p>The slide's plot carries no data. It restates two older positions: Hyung Won Chung's argument (Stanford CS25, 2024)
     that the right amount of inductive bias depends on the compute available, and Rich Sutton's bitter lesson.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 12</div>
+    <p><b>Training Wheels Win the Driveway Sprint, Lose the Velodrome:</b> Bolting rigid training wheels onto a bicycle gets a toddler rolling on day one (low compute), yet welding them onto the frame caps your lean angle forever once you enter a velodrome (high compute). The art is knowing which side of the compute crossover robotics actually sits on this year.</p>
+  </div>
   <div class="pull"><q>The biggest lesson that can be read from 70 years of AI research is that general methods that
     leverage computation are ultimately the most effective, and by a large margin.</q>
     <cite>Rich Sutton, The Bitter Lesson, 2019</cite></div>
@@ -85,6 +93,10 @@
   <p class="lead">Every hot take has a measurable version, and none is settled. The table pairs each with the strongest
     counter-evidence available today and the experiment that would settle it. The first two columns follow the write-up's
     own audit; the reviewer notes below them are mine.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 13</div>
+    <p><b>Stress-Testing a Bridge With Loaded Trucks Instead of Brochure Photos:</b> Highlight reels show only the cars that crossed safely on sunny mornings. A reviewer asks how many trucks fell in the river unrecorded, whether every bridge was actually built from the same steel (GPT-6 Astra vs GPT-5.5), and who tested the guardrails before opening traffic.</p>
+  </div>
   <div class="tbl-wrap"><table class="tbl" id="weak-tbl">
     <thead><tr><th>#</th><th>Take</th><th>Strongest counter-evidence</th><th>Test that would settle it</th></tr></thead>
     <tbody></tbody>
@@ -119,12 +131,84 @@
   </table></div>
 </section>
 
+<!-- 3D ===================================================================== -->
+<section class="part" id="lab-3d">
+  <div class="part__num">3D Arena</div>
+  <h2>Interactive 3D retry tree &amp; real2sim contact gap arena</h2>
+  <p class="claim">Inspect the talk's two most consequential physical mechanisms in 3D: how an agentic <code>pass@k</code>
+    retry tree inflates modest single-try reliability (and breaks on dead-end states or leaky verifiers), and why
+    multi-step <code>H</code>-horizon real2sim curve fitting nails free-flight friction yet spikes at contact impact.
+    <small>Interactive Three.js r128 stage <span class="g g--r">3D Model</span></small></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; 3D Stage</div>
+    <p><b>Pinball Extra-Ball Branches &amp; Pucks Hitting a Steel Bumper:</b> In Mode A, orbit a 3D tree of subtask attempts to see green success trunks, cyan recovery arcs, crimson unrecoverable gutters, and gold false-pass mirages. In Mode B, tilt the 3D simulator error surface over time and contact offset to watch the smooth free-sliding valley erupt into a jagged cliff the instant the gripper hits rigid metal.</p>
+  </div>
+
+  <div class="lab lab--wide" id="lab-ler3d">
+    <div class="lab__head">
+      <span class="lab__tag">Lab 3D</span>
+      <h3>Orbit the 3D agentic retry tree and the 3D contact-mismatch surface</h3>
+      <p>Drag to orbit in 3D, scroll to zoom, toggle between the ENPIRE-style retry tree and the real2sim contact surface, and sweep recovery, verifier false-pass, or rollout horizon live.</p>
+    </div>
+    <div class="lab__body">
+      <div class="lab__stage">
+        <div class="l3d-mount" id="l3d-mount" aria-label="Interactive 3D robotics stage">
+          <div class="l3d-hud">
+            <span class="l3d-pill" id="l3d-pill-l">3D Agentic pass@k Retry Tree</span>
+            <span class="l3d-pill">Drag to orbit &middot; Wheel to zoom</span>
+          </div>
+        </div>
+        <div class="l3d-legend" id="l3d-legend">
+          <span><i style="background:#059669"></i>True subtask success</span>
+          <span><i style="background:#0284c7"></i>Recoverable retry branch</span>
+          <span><i style="background:#e11d48"></i>Irreversible dead-end failure</span>
+          <span><i style="background:#d97706"></i>Verifier false-pass mirage</span>
+        </div>
+      </div>
+      <div class="lab__side">
+        <div class="chips" role="group" aria-label="3D Arena Mode">
+          <button type="button" class="chip" data-l3d="tree" aria-pressed="true">Mode A &middot; 3D pass@k Tree</button>
+          <button type="button" class="chip" data-l3d="contact" aria-pressed="false">Mode B &middot; 3D Contact Surface</button>
+        </div>
+
+        <div id="l3d-ctl-tree">
+          <div class="ctl"><label for="l3-p">First-try step p <output id="l3-p-o">0.58</output></label><input type="range" id="l3-p" min="0.2" max="0.9" step="0.02" value="0.58"></div>
+          <div class="ctl"><label for="l3-r">Recovery probability r <output id="l3-r-o">0.88</output></label><input type="range" id="l3-r" min="0" max="1" step="0.02" value="0.88"></div>
+          <div class="ctl"><label for="l3-f">Verifier false-pass f <output id="l3-f-o">0.08</output></label><input type="range" id="l3-f" min="0" max="0.3" step="0.02" value="0.08"></div>
+        </div>
+
+        <div id="l3d-ctl-contact" hidden>
+          <div class="ctl"><label for="l3-h">Fitting rollout horizon H <output id="l3-h-o">45</output></label><input type="range" id="l3-h" min="1" max="80" step="1" value="45"></div>
+          <div class="ctl"><label for="l3-c">Unmodeled contact stiffness gap <output id="l3-c-o">1.20</output></label><input type="range" id="l3-c" min="0" max="2" step="0.05" value="1.2"></div>
+        </div>
+
+        <div class="btns">
+          <button type="button" class="btn btn--sm" id="l3-seed">Resample rollouts</button>
+          <button type="button" class="btn btn--sm" id="l3-spin" aria-pressed="true">Auto-orbit</button>
+          <button type="button" class="btn btn--sm" id="l3-reset">Reset view</button>
+        </div>
+
+        <div class="reads">
+          <div class="read"><b id="l3-r1">-</b><span id="l3-k1">pass@1</span></div>
+          <div class="read"><b id="l3-r2">-</b><span id="l3-k2">true pass@6</span></div>
+          <div class="read"><b id="l3-r3">-</b><span id="l3-k3">verifier says</span></div>
+        </div>
+        <p class="status" id="l3-status">24 parallel 3-stage rollouts branching in 3D: notice how amber false-passes inflate the headline score above true physical completion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 14 ===================================================================== -->
 <section class="part" id="mine">
   <div class="part__num">Part 14</div>
   <h2>What this changes for my research</h2>
   <p class="lead">My work sits on three of the talk's fault lines: world models, agentic policies and the representation a
     manipulation policy needs. Here is where the argument moves my plans and where I think it is wrong.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 14</div>
+    <p><b>Keeping the Autopilot's Map Upgrade While Refusing to Remove the Wheel Sensors:</b> Adopt agentic context grammars (RoboICL) and multi-step rollout checks immediately, keep a grounded fast layer for millimetre contact, and publish all four retry numbers so nobody has to guess how many tries your 99% took.</p>
+  </div>
   <h4>World models: a fitted simulator is one</h4>
   <p>The talk's real2sim objective is the training loss of an action-conditioned world model, with a physics engine as
     the function class. For the latent world models I build for mobile robots and for latent lookahead in manipulation,
@@ -161,6 +245,10 @@
   <h2>Your verdict</h2>
   <p class="lead">Your credences from Part 02, your answers to the talk's three open questions, and eight questions to
     check the lecture landed. Everything stays in this browser.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 15</div>
+    <p><b>Signing Your Own Lab Notebook Forecast for 2030:</b> Export your credence bars and stance picks now; revisiting a written forecast in twelve months teaches more than reading ten new hype threads.</p>
+  </div>
   <h3>Your credences</h3>
   <div class="panel"><div class="bars" id="cred-bars"></div>
     <p class="status" id="cred-sum" style="margin-top:.8rem"></p></div>
@@ -181,6 +269,10 @@
 <section class="part" id="refs">
   <div class="part__num">Part 16</div>
   <h2>Sources and glossary</h2>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 16</div>
+    <p><b>Primary Blueprints Behind the Keynote Slides:</b> Every benchmark claim traces back to an exact arXiv table, GitHub repository, or rate-limit spec below so you can audit the numbers firsthand.</p>
+  </div>
   <h3>Glossary</h3>
   <p style="font-size:.88rem;color:var(--ink-3)">Click a term for the example from this lecture.</p>
   <div class="gloss" id="gloss"></div>
@@ -236,4 +328,44 @@
     ENPIRE, RoboJEPA, AgentSTAR, Attention Residuals, the VLN-CE report, Onshape's limits page). Numbers graded Write-up
     come from the article and were not re-checked. Labs are illustrations with stated assumptions, not reproductions.
   </p>
+</section>
+
+<!-- SELF-CHECK ============================================================= -->
+<section class="part" id="selfcheck">
+  <div class="part__num">Self-Check Review</div>
+  <div class="sc-head">
+    <h2 style="margin:0">Six deep synthesis checks</h2>
+    <button type="button" class="btn btn--sm" id="sc-toggle" aria-expanded="false">Show all answers</button>
+  </div>
+  <p class="lead">Beyond the multiple-choice facts in Part 15, verify you can defend or critique each core mechanism in a research seminar.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Review</div>
+    <p><b>Reviewer #2 Rehearsal Before Submission:</b> Unfold each card after framing your own two-sentence answer to see the exact benchmark contrast that decides the argument.</p>
+  </div>
+  <div class="sc-list" id="sc-list">
+    <details class="sc-item">
+      <summary><span class="sc-num">Q1</span>Why does GPT-5.5 scoring 0.88% on RoboDojo falsify the claim that "action-conversion wrappers do all the work" for GPT-6 Astra?</summary>
+      <div class="sc-ans">Both GPT-5.5 and GPT-6 Astra ran through the <b>identical action conversion harness and post-processing</b> over 50 episodes across all 42 RoboDojo tasks (2,100 trials each). Jumping from 0.88% to 22.48% (#1 of 43 entries) isolates base-model spatial/embodied capability rather than wrapper engineering, while simultaneously warning that the result does not generalize to weaker LLMs as a class.</div>
+    </details>
+    <details class="sc-item">
+      <summary><span class="sc-num">Q2</span>Why did one-shot demonstrations hurt Astra in the RoboDojo paper (41.1% down to 23.2%) yet boost real-robot progress from 14.45 to 78.89 in RoboICL?</summary>
+      <div class="sc-ans">Context <b>grammar and execution receipts</b> decide whether in-context learning transfers or confuses. Naive raw image-and-pose dumps cause cross-layout interference, whereas RoboICL unifies demos and live rollouts into a strict schema (observation, action chunk, deterministic IK execution receipt, resulting observation, anchored early memory, and explicit <code>&lt;TRAJECTORY_GAP&gt;</code> tokens).</div>
+    </details>
+    <details class="sc-item">
+      <summary><span class="sc-num">Q3</span>What four numbers are required to audit a "99% agentic self-improvement" headline like ENPIRE's honestly?</summary>
+      <div class="sc-ans">(1) First-try reliability (<code>pass@1</code>), (2) cumulative retry success (<code>pass@k</code>) alongside wall-clock time per success, (3) empirical <b>recovery rate</b> <i>r</i> (share of failed attempts that leave a retryable physical state rather than an irreversible spill or jam), and (4) the <b>verifier false-pass rate</b> <i>f</i> measured by human audit of trajectories the VLM/detector judge marked successful.</div>
+    </details>
+    <details class="sc-item">
+      <summary><span class="sc-num">Q4</span>Why does FAST's DCT + BPE action tokenizer outperform naive per-dimension 256-bin quantization on dexterous tasks, and where can lossy smoothing backfire?</summary>
+      <div class="sc-ans">At high control frequencies (50 Hz+), adjacent timesteps are strongly correlated; per-step binning spends hundreds of tokens faithfully encoding high-frequency human tremor, stalling autoregressive learning. Transforming chunks via DCT concentrates smooth reaching intent into 30 to 60 low-frequency tokens (5x faster training in pi0-FAST). The counter-case is tight-tolerance peg insertion (where Astra scores 4.0%), where high-frequency force/kinematic micro-adjustments are signal rather than redundant noise.</div>
+    </details>
+    <details class="sc-item">
+      <summary><span class="sc-num">Q5</span>In real2sim parameter fitting, why does a 1-step rollout loss fail to identify mass and friction while a 60-step loss still leaves a residual spike at impact?</summary>
+      <div class="sc-ans">Over a single 5 ms step, acceleration differences from wrong mass or friction sit below ~1.5 mm sensor noise, leaving the loss landscape nearly flat. Unrolling over <i>H = 60</i> steps integrates velocity drift quadratically so free-motion parameters become sharply identifiable; however, rigid-body contact impulses occur over sub-millisecond compliance regimes that simple Coulomb/offset parameters mismodel, concentrating remaining world-model error at contact transitions.</div>
+    </details>
+    <details class="sc-item">
+      <summary><span class="sc-num">Q6</span>How does Figure's Helix reframe the "System 1 + System 2 vs End-to-End" debate?</summary>
+      <div class="sc-ans">Helix separates clock rates (a 7 to 9 Hz VLM planner feeding a 200 Hz continuous visuomotor controller) while training both modules <b>end-to-end across a learned continuous latent interface</b>. Thus the real scalability bottleneck is not multi-rate modularity itself, which hardware latency budgets demand, but whether the bottleneck between high-level reasoning and low-level control is hand-scripted text/primitives or end-to-end differentiable.</div>
+    </details>
+  </div>
 </section>

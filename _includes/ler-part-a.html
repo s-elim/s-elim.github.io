@@ -12,6 +12,10 @@
     slogan away and the talk makes four reductions and two meta-claims. Click a bottleneck to see what it used to cost and
     what the talk says replaces it.
   </p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 01</div>
+    <p><b>Hiring a Master Mechanic Who Can Also Build Their Own Shop Tools:</b> Old robot stacks hand-carved separate jigs for grip, noise filtering, physics calibration, and servo control. Zhang's claim is that once your shop lead can read blueprints, write Python, and inspect camera feeds, those four jigs stop being PhD theses and become afternoon scripts.</p>
+  </div>
 
   <div class="cards4" id="bn-cards" role="group" aria-label="The four bottlenecks">
     <button type="button" class="flip" data-bn="0"><small>Bottleneck 1</small><b>Dexterity</b><span>becomes a reward problem</span></button>
@@ -71,6 +75,10 @@
     the grade of its best evidence, and a slider for your own credence that it holds by 2030. Open a card for the
     strongest counter-evidence and the experiment that would settle it. Your answers stay in this browser and come back
     in Part 15.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 02</div>
+    <p><b>Placing Prediction-Market Bets With the Inspection Report Open:</b> Instead of nodding along to twelve bold keynote slides or dismissing all twelve out of hand, price each bet between 0% and 100% right next to the single lab test that would make you pay out or collect.</p>
+  </div>
   <div class="btns">
     <button type="button" class="btn btn--sm" id="takes-reset">Reset my credences</button>
     <button type="button" class="btn btn--sm" id="takes-open">Open all cards</button>
@@ -91,6 +99,10 @@
     schematic routed into a manufacturable PCB. <span class="g g--w">Write-up</span> The robot evidence came from other
     groups within weeks, and the most careful of it is the RoboDojo early evaluation: three language models run as the
     policy on all 42 tasks, with Astra and GPT-5.5 at the official 50 episodes per task (2,100 trials each).</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 03</div>
+    <p><b>A Brilliant Architect Trying to Thread a Needle Wearing Oven Mitts:</b> Astra instantly understands messy open-ended room instructions that stump specialist robot policies (31% vs 4.4%), yet ask it to slide a tight peg into a millimetre slot and it scores 4%, or damages real hardware when nobody guards the torque limits.</p>
+  </div>
 
   <div class="lab lab--wide" id="lab-board">
     <div class="lab__head"><span class="lab__tag">Explorer</span><h3>The RoboDojo board, all 43 rows</h3>
@@ -168,6 +180,10 @@
   <p>If a reliable reward exists, dexterity stops being the fundamental obstacle: reinforcement learning, search or plain
     retrying can climb toward it. The new step is who writes the reward. A coding agent can turn demonstrations, sensor
     streams or camera views into a binary or scalar verifier, which is what ENPIRE does.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 04</div>
+    <p><b>Arcade Claw Machine With Eight Coins vs a Sniper's First Shot:</b> Scoring 99% when you get eight retries per stage on a resettable table (<code>pass@8</code>) proves you can recover from slips, yet a 60%-per-step claw player still misses nearly four out of five single-coin tries (21.6% <code>pass@1</code>) and collapses completely if one drop knocks the prize out of reach.</p>
+  </div>
 
   <h3>ENPIRE: the loop, concretely</h3>
   <p>ENPIRE (Xiao, Xie, Zhang et al., arXiv 2606.19980, CoRL 2026) is the speaker's own framework, from NVIDIA, CMU and UC
@@ -248,6 +264,10 @@
     succeeding in 54 of 59 consecutive real trials. <span class="g g--m">Measured</span> Its own limitations section still
     concludes that scaling the recipe to general loco-manipulation "is likely out of reach for the near future", and names
     four gaps. Click each.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 05</div>
+    <p><b>Tuning a Guitar by Playing a Full Chord Progression Instead of One Microsecond Pluck:</b> Comparing a simulated push against reality one millisecond at a time drowns in sensor buzz. Letting the block slide for 60 steps reveals mass and friction as a crisp bowl, right up until the block slams into the wall where rigid-contact math still lies.</p>
+  </div>
   <div class="cards4" id="gap-cards" role="group" aria-label="VIRAL's four gaps">
     <button type="button" class="flip" data-gap="0"><small>Gap 1</small><b>Physics coverage</b><span>every material needs tuning</span></button>
     <button type="button" class="flip" data-gap="1"><small>Gap 2</small><b>Task coverage</b><span>scenes people must author</span></button>

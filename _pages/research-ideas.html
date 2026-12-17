@@ -17,6 +17,16 @@ description: "Running log of Physical Super Intelligence research ideas tracked 
 {% assign lib = site.data.link_library %}
 {% assign links = lib.links %}
 {% assign n_links = links | size %}
+{% assign n_dives = site.data.deep_dives.dives | size %}
+{% assign n_ideas_top = site.data.research_ideas.ideas | size %}
+
+<nav class="ri-jumpbar reveal" aria-label="Jump to section">
+  <a class="ri-jump ri-jump--primary" href="#dives"><i class="fas fa-microscope" aria-hidden="true"></i> Deep Dives &amp; Courses <span>{{ n_dives }}</span></a>
+  <a class="ri-jump" href="#ideas"><i class="fas fa-lightbulb" aria-hidden="true"></i> Research Idea Board <span>{{ n_ideas_top }}</span></a>
+  <a class="ri-jump ri-jump--3d" href="#ideas" data-open-view="3d"><i class="fas fa-cube" aria-hidden="true"></i> 3D Idea Constellation</a>
+  <a class="ri-jump" href="#ideas" data-open-view="map"><i class="fas fa-share-alt" aria-hidden="true"></i> 2D Mind Map</a>
+  <a class="ri-jump" href="#links"><i class="fas fa-layer-group" aria-hidden="true"></i> Resources Library <span>{{ n_links }}</span></a>
+</nav>
 
 <section class="linklib linklib--box reveal" id="links" aria-label="Resources library">
   <header class="linklib__head">
@@ -229,9 +239,14 @@ description: "Running log of Physical Super Intelligence research ideas tracked 
       </div>
 
       <div class="dl-segment dl-segment--view" role="group" aria-label="Change layout">
-        <button type="button" class="dl-seg is-active" data-iview="cards" aria-label="Card view"><i class="fas fa-th-large" aria-hidden="true"></i></button>
-        <button type="button" class="dl-seg" data-iview="map" aria-label="Mind map view"><i class="fas fa-share-alt" aria-hidden="true"></i></button>
+        <button type="button" class="dl-seg is-active" data-iview="cards" aria-label="Card view" title="Cards"><i class="fas fa-th-large" aria-hidden="true"></i></button>
+        <button type="button" class="dl-seg" data-iview="map" aria-label="2D mind map view" title="2D Mind Map"><i class="fas fa-share-alt" aria-hidden="true"></i></button>
+        <button type="button" class="dl-seg" data-iview="3d" aria-label="3D constellation view" title="3D Constellation"><i class="fas fa-cube" aria-hidden="true"></i> 3D</button>
       </div>
+
+      <button type="button" class="dl-toggle" id="ideas-expand-all" aria-pressed="false">
+        <i class="fas fa-expand-alt" aria-hidden="true"></i> Expand all
+      </button>
     </div>
   </div>
 
@@ -239,7 +254,7 @@ description: "Running log of Physical Super Intelligence research ideas tracked 
   <div class="ideas__grid" id="ideas-grid">
     {% for idea in ideas %}
     {% assign th = themes | where: "id", idea.theme | first %}
-    {% capture hay %}{{ idea.title }} {{ idea.summary }} {{ idea.why }} {{ idea.angle }} {{ idea.venue }} {{ idea.status }} {{ th.label }} {{ idea.tags | join: " " }} {{ idea.connects | join: " " }} {{ idea.source.author }} {{ idea.source.label }}{% endcapture %}
+    {% capture hay %}{{ idea.title }} {{ idea.summary }} {{ idea.analogy }} {{ idea.hypothesis }} {{ idea.why }} {{ idea.angle }} {{ idea.venue }} {{ idea.status }} {{ th.label }} {{ idea.tags | join: " " }} {{ idea.connects | join: " " }} {{ idea.source.author }} {{ idea.source.label }}{% endcapture %}
     <article class="idea-card idea-card--{{ idea.status }}"
              id="idea-{{ idea.id }}"
              style="--idea-color: {{ th.color | default: '#2563eb' }}"
@@ -260,6 +275,13 @@ description: "Running log of Physical Super Intelligence research ideas tracked 
 
       <h3 class="idea-card__title">{{ idea.title }}</h3>
       <p class="idea-card__summary">{{ idea.summary }}</p>
+
+      {% if idea.analogy %}
+      <div class="idea-card__analogy">
+        <span class="idea-card__analogy-k"><i class="fas fa-lightbulb" aria-hidden="true"></i> Everyday analogy</span>
+        <p>{{ idea.analogy }}</p>
+      </div>
+      {% endif %}
 
       <div class="idea-card__row">
         {% if idea.source %}
@@ -291,13 +313,25 @@ description: "Running log of Physical Super Intelligence research ideas tracked 
       </div>
 
       <footer class="idea-card__foot">
-        <button type="button" class="idea-card__focus js-idea-focus" data-focus="{{ idea.id }}" title="Show this idea in the mind map">
-          <i class="fas fa-share-alt" aria-hidden="true"></i> In map
-        </button>
+        <div class="idea-card__foot-left">
+          <button type="button" class="idea-card__focus js-idea-focus3d" data-focus3d="{{ idea.id }}" title="Inspect this idea in the 3D constellation">
+            <i class="fas fa-cube" aria-hidden="true"></i> In 3D
+          </button>
+          <button type="button" class="idea-card__focus js-idea-focus" data-focus="{{ idea.id }}" title="Show this idea in the 2D mind map">
+            <i class="fas fa-share-alt" aria-hidden="true"></i> 2D map
+          </button>
+        </div>
         <button type="button" class="idea-card__more js-idea-more" aria-expanded="false" aria-controls="idea-{{ idea.id }}-details">Details <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
       </footer>
 
       <div class="idea-card__details" id="idea-{{ idea.id }}-details" hidden>
+        {% if idea.hypothesis %}
+        <div class="idea-block idea-block--hypo">
+          <h4 class="idea-block__title"><i class="fas fa-square-root-alt" aria-hidden="true"></i> Formal hypothesis &amp; decision rule</h4>
+          <p class="idea-hypo">{{ idea.hypothesis }}</p>
+        </div>
+        {% endif %}
+
         {% if idea.why %}
         <div class="idea-block">
           <h4 class="idea-block__title"><i class="fas fa-question-circle" aria-hidden="true"></i> Why it matters</h4>
@@ -388,6 +422,34 @@ description: "Running log of Physical Super Intelligence research ideas tracked 
       <aside class="im-panel" id="idea-map-panel" hidden aria-live="polite">
         <button type="button" class="im-panel__close" aria-label="Close idea panel"><i class="fas fa-times" aria-hidden="true"></i></button>
         <div class="im-panel__body"></div>
+      </aside>
+    </div>
+
+    <div class="im-legend">
+      {% for t in themes %}
+      <span class="im-legend__item" style="--idea-color: {{ t.color }}" title="{{ t.blurb | escape }}"><i class="im-legend__dot"></i> {{ t.label }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  {%- comment -%} ---- Interactive 3D Constellation view ---- {%- endcomment -%}
+  <div class="ideas__map ideas__3d" id="idea-3d" hidden>
+    <div class="im-stage im-stage--3d">
+      <div class="im-canvas im-canvas--3d" id="idea-3d-canvas" aria-label="Interactive 3D constellation of research themes and ideas"></div>
+      <div class="i3d-tip" id="idea-3d-tip" hidden></div>
+
+      <div class="im-controls" role="group" aria-label="3D constellation controls">
+        <button type="button" class="im-btn" data-i3d="in" aria-label="Zoom in" title="Zoom in"><i class="fas fa-plus" aria-hidden="true"></i></button>
+        <button type="button" class="im-btn" data-i3d="out" aria-label="Zoom out" title="Zoom out"><i class="fas fa-minus" aria-hidden="true"></i></button>
+        <button type="button" class="im-btn" data-i3d="spin" aria-label="Toggle auto-orbit" title="Pause or resume orbit"><i class="fas fa-sync-alt" aria-hidden="true"></i></button>
+        <button type="button" class="im-btn" data-i3d="fit" aria-label="Reset camera" title="Reset 3D camera"><i class="fas fa-compress" aria-hidden="true"></i></button>
+      </div>
+
+      <p class="im-hint"><i class="fas fa-cube" aria-hidden="true"></i> Drag to orbit in 3D, scroll to zoom, click any glowing crystal or theme hub to inspect.</p>
+
+      <aside class="im-panel" id="idea-3d-panel" hidden aria-live="polite">
+        <button type="button" class="im-panel__close" data-i3d-close aria-label="Close 3D idea panel"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <div class="im-panel__body" id="idea-3d-panel-body"></div>
       </aside>
     </div>
 

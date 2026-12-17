@@ -574,5 +574,358 @@
     }
     bind(['fr-f', 'fr-s', 'fr-n'], draw); reg(draw);
   })();
+
+  /* ---- 3D Stage: Spatiotemporal Tubelet Crystal & Latent Energy Funnel ---------- */
+  (function lab3d() {
+    var wrap = byId('wm3d-wrap');
+    if (!wrap) return;
+    var mode = 'tubes';
+    var autoSpin = !U.reduced;
+    var yaw = 0.64, pitch = 0.48, dist = 8.4;
+    var dragging = false, lx = 0, ly = 0;
+    var seed = 17, pulse = 0;
+
+    chips(byId('wm3d-mode'), [
+      ['tubes', '1 · 3D Video Tubelet Masking'],
+      ['energy', '2 · 3D CEM Trap vs H-JEPA Funnel']
+    ], mode, function (m) {
+      mode = m;
+      byId('wm3d-ctls-tubes').hidden = mode !== 'tubes';
+      byId('wm3d-ctls-energy').hidden = mode !== 'energy';
+      if (tubeGroup) tubeGroup.visible = mode === 'tubes';
+      if (energyGroup) energyGroup.visible = mode === 'energy';
+      if (mode === 'tubes') {
+        byId('wm3d-leg').innerHTML =
+          '<span><i class="wm-3d-dot" style="background:#0284c7"></i>Visible context E_theta(x_C)</span>' +
+          '<span><i class="wm-3d-dot" style="background:#7c3aed"></i>Masked target tubes P_phi</span>' +
+          '<span><i class="wm-3d-dot" style="background:#94a3b8"></i>Batch-truncated tokens</span>';
+        buildTubes();
+      } else {
+        byId('wm3d-leg').innerHTML =
+          '<span><i class="wm-3d-dot" style="background:#e11d48"></i>Flat H=1 CEM samples (ridge-trapped)</span>' +
+          '<span><i class="wm-3d-dot" style="background:#059669"></i>H-JEPA top-down subgoals &amp; path</span>' +
+          '<span><i class="wm-3d-dot" style="background:#f59e0b"></i>Goal latent z_g</span>';
+        buildEnergy();
+      }
+    });
+
+    var hasThree = typeof window.THREE !== 'undefined';
+    var renderer = null, scene = null, camera = null;
+    var tubeGroup = null, energyGroup = null;
+    var tubeCubes = [];
+    var fbCv = null;
+    var lastTubes = [], lastEnergy = null;
+
+    if (hasThree) {
+      try {
+        var THREE = window.THREE;
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        wrap.insertBefore(renderer.domElement, wrap.firstChild);
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(38, 1.6, 0.1, 100);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+        var dl1 = new THREE.DirectionalLight(0xffffff, 0.65);
+        dl1.position.set(6, 10, 7);
+        scene.add(dl1);
+        var dl2 = new THREE.DirectionalLight(0x38bdf8, 0.3);
+        dl2.position.set(-6, 4, -6);
+        scene.add(dl2);
+
+        tubeGroup = new THREE.Group();
+        energyGroup = new THREE.Group();
+        energyGroup.visible = false;
+        scene.add(tubeGroup);
+        scene.add(energyGroup);
+      } catch (err) {
+        hasThree = false;
+      }
+    }
+    if (!hasThree) {
+      fbCv = document.createElement('canvas');
+      fbCv.width = 860; fbCv.height = 450;
+      wrap.insertBefore(fbCv, wrap.firstChild);
+    }
+
+    function buildTubes() {
+      var maskPct = val('w3-mask'), exp = val('w3-exp');
+      setText('w3-mask-o', maskPct + '%');
+      setText('w3-exp-o', exp.toFixed(2) + 'x');
+      var r = rng(seed);
+      var NT = 5, NH = 7, NW = 7;
+      /* Multiblock spatial mask shared across ALL NT tubelet slices (full-time tube) */
+      var gridMask = [];
+      for (var s = 0; s < NH * NW; s++) gridMask[s] = 0;
+      var targetMasked = Math.round((maskPct / 100) * NH * NW);
+      var guard = 0;
+      while (gridMask.reduce(function (a, b) { return a + (b > 0 ? 1 : 0); }, 0) < targetMasked && guard++ < 80) {
+        var bh = 2 + Math.floor(r() * 3), bw = 2 + Math.floor(r() * 3);
+        var r0 = Math.floor(r() * Math.max(1, NH - bh + 1));
+        var c0 = Math.floor(r() * Math.max(1, NW - bw + 1));
+        for (var rr = r0; rr < Math.min(NH, r0 + bh); rr++) {
+          for (var cc = c0; cc < Math.min(NW, c0 + bw); cc++) gridMask[rr * NW + cc] = 1;
+        }
+      }
+      /* Mark ~8% batch-truncated tokens */
+      for (var idx = 0; idx < NH * NW; idx++) {
+        if (gridMask[idx] === 0 && r() < 0.14) gridMask[idx] = 2;
+      }
+
+      var nCtx = 0, nPred = 0;
+      lastTubes = [];
+      for (var t = 0; t < NT; t++) {
+        for (var row = 0; row < NH; row++) {
+          for (var cl = 0; cl < NW; cl++) {
+            var st = gridMask[row * NW + cl];
+            if (st === 0) nCtx++; else if (st === 1) nPred++;
+            lastTubes.push({
+              x: (cl - (NW - 1) / 2) * 0.56,
+              y: ((NH - 1) / 2 - row) * 0.56,
+              z: (t - (NT - 1) / 2) * 0.72 * exp,
+              st: st,
+              t: t
+            });
+          }
+        }
+      }
+      setText('w3-r1', String(nCtx)); setText('w3-l1', 'visible tokens');
+      setText('w3-r2', String(nPred)); setText('w3-l2', 'masked tube tokens');
+      setText('w3-r3', 'blocked'); setText('w3-l3', 't±1 copy shortcut');
+      setText('w3-status', 'Every violet block extends across all ' + NT + ' tubelet time slices: no masked patch has an unmasked neighbour at t-1 or t+1.');
+
+      if (!hasThree || !tubeGroup) return;
+      var THREE = window.THREE;
+      while (tubeGroup.children.length) tubeGroup.remove(tubeGroup.children[0]);
+      tubeCubes = [];
+      var boxGeo = new THREE.BoxGeometry(0.44, 0.44, 0.46);
+      var edgeGeo = new THREE.EdgesGeometry(boxGeo);
+      var matCtx = new THREE.MeshPhongMaterial({ color: 0x0284c7, shininess: 45, transparent: true, opacity: 0.9 });
+      var matMask = new THREE.MeshPhongMaterial({ color: 0x7c3aed, shininess: 30, transparent: true, opacity: 0.24 });
+      var edgeMask = new THREE.LineBasicMaterial({ color: 0x7c3aed, transparent: true, opacity: 0.68 });
+      var edgeDrop = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.28 });
+
+      lastTubes.forEach(function (tb) {
+        if (tb.st === 0) {
+          var m = new THREE.Mesh(boxGeo, matCtx);
+          m.position.set(tb.x, tb.y, tb.z);
+          tubeGroup.add(m);
+          tubeCubes.push({ mesh: m, baseY: tb.y, t: tb.t, st: 0 });
+        } else if (tb.st === 1) {
+          var g = new THREE.Group();
+          g.add(new THREE.Mesh(boxGeo, matMask));
+          g.add(new THREE.LineSegments(edgeGeo, edgeMask));
+          g.position.set(tb.x, tb.y, tb.z);
+          tubeGroup.add(g);
+          tubeCubes.push({ mesh: g, baseY: tb.y, t: tb.t, st: 1 });
+        } else {
+          var ls = new THREE.LineSegments(edgeGeo, edgeDrop);
+          ls.position.set(tb.x, tb.y, tb.z);
+          tubeGroup.add(ls);
+        }
+      });
+    }
+
+    function energyVal(x, z, ridge) {
+      /* Goal at (1.55, -1.35), Start at (-1.55, 1.35), non-greedy barrier ridge in between */
+      var dg = Math.hypot(x - 1.55, z + 1.35);
+      var base = 0.36 * dg;
+      /* Barrier wall across diagonal except pass at (-0.95, -0.85) */
+      var diag = x - z;
+      var passDist = Math.hypot(x + 1.05, z + 0.85);
+      var wall = ridge * Math.exp(-(diag * diag) / 0.32) * (1 - 0.88 * Math.exp(-(passDist * passDist) / 0.65));
+      return base + wall - 0.85;
+    }
+
+    function buildEnergy() {
+      var ridge = val('w3-ridge'), nSub = val('w3-sub');
+      setText('w3-ridge-o', ridge.toFixed(2));
+      setText('w3-sub-o', String(nSub));
+
+      var r = rng(seed + 101);
+      var sx = -1.55, sz = 1.35, gx = 1.55, gz = -1.35;
+      /* Flat H=1 CEM candidates around start */
+      var cemPts = [];
+      var bestFlat = [sx, sz], bestE = 1e9;
+      for (var i = 0; i < 42; i++) {
+        var cx = clamp(sx + (r() - 0.25) * 1.1, -2.2, 2.2);
+        var cz = clamp(sz + (r() - 0.75) * 1.1, -2.2, 2.2);
+        var ce = energyVal(cx, cz, ridge);
+        cemPts.push([cx, ce + 0.06, cz]);
+        if (ce < bestE) { bestE = ce; bestFlat = [cx, cz]; }
+      }
+      var trapped = ridge > 0.65 && Math.hypot(bestFlat[0] - gx, bestFlat[1] - gz) > 2.1;
+
+      /* H-JEPA geodesic waypoints routing through pass (-1.05, -0.85) */
+      var anchors = [[sx, sz], [-1.35, 0.25], [-1.05, -0.88], [0.15, -1.22], [gx, gz]];
+      var hierCurve = [];
+      for (var k = 0; k <= 48; k++) {
+        var u = k / 48 * (anchors.length - 1);
+        var i0 = Math.min(anchors.length - 2, Math.floor(u)), f = u - i0;
+        var px = anchors[i0][0] * (1 - f) + anchors[i0 + 1][0] * f;
+        var pz = anchors[i0][1] * (1 - f) + anchors[i0 + 1][1] * f;
+        hierCurve.push([px, energyVal(px, pz, ridge) + 0.08, pz]);
+      }
+      var subPins = [];
+      for (var sp = 1; sp <= nSub; sp++) {
+        var idx = Math.min(48, Math.round(sp / (nSub + 1) * 48));
+        subPins.push(hierCurve[idx]);
+      }
+      lastEnergy = { ridge: ridge, cemPts: cemPts, hierCurve: hierCurve, subPins: subPins, goal: [gx, energyVal(gx, gz, ridge) + 0.12, gz], start: [sx, energyVal(sx, sz, ridge) + 0.1, sz] };
+
+      setText('w3-r1', trapped ? 'trapped' : 'reaches'); setText('w3-l1', 'flat H=1 CEM');
+      setText('w3-r2', nSub + ' pins'); setText('w3-l2', 'H-JEPA subgoals');
+      setText('w3-r3', trapped ? '0% -> 70%' : 'both ok'); setText('w3-l3', 'single-goal regime');
+      setText('w3-status', trapped ? 'High pick-and-place energy ridge traps greedy H=1 CEM darts near start; H-JEPA upper-level subgoals route cleanly around the pass.' : 'With a low ridge, greedy local energy suffices without intermediate subgoals.');
+
+      if (!hasThree || !energyGroup) return;
+      var THREE = window.THREE;
+      while (energyGroup.children.length) energyGroup.remove(energyGroup.children[0]);
+
+      var GN = 40;
+      var geo = new THREE.BufferGeometry();
+      var pos = [], cols = [], indices = [];
+      for (var gi = 0; gi <= GN; gi++) {
+        var xx = -2.3 + 4.6 * gi / GN;
+        for (var gj = 0; gj <= GN; gj++) {
+          var zz = -2.3 + 4.6 * gj / GN;
+          var yy = energyVal(xx, zz, ridge);
+          pos.push(xx, yy, zz);
+          var tn = clamp((yy + 0.9) / 2.2, 0, 1);
+          cols.push(0.06 + 0.55 * tn, 0.52 - 0.18 * tn, 0.65 - 0.22 * tn);
+        }
+      }
+      for (var a = 0; a < GN; a++) {
+        for (var b = 0; b < GN; b++) {
+          var p0 = a * (GN + 1) + b, p1 = p0 + 1, p2 = p0 + (GN + 1), p3 = p2 + 1;
+          indices.push(p0, p2, p1, p1, p2, p3);
+        }
+      }
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      energyGroup.add(new THREE.Mesh(geo, new THREE.MeshPhongMaterial({
+        vertexColors: true, side: THREE.DoubleSide, transparent: true, opacity: 0.66, shininess: 30
+      })));
+      energyGroup.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+        color: 0x0284c7, wireframe: true, transparent: true, opacity: 0.12
+      })));
+
+      /* Flat CEM darts */
+      var sPt = lastEnergy.start;
+      cemPts.forEach(function (cp) {
+        var lg = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(sPt[0], sPt[1], sPt[2]),
+          new THREE.Vector3(cp[0], cp[1], cp[2])
+        ]);
+        energyGroup.add(new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0xe11d48, transparent: true, opacity: 0.65 })));
+      });
+
+      /* H-JEPA trajectory + subgoal beacons */
+      var hVecs = hierCurve.map(function (pt) { return new THREE.Vector3(pt[0], pt[1], pt[2]); });
+      energyGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(hVecs), new THREE.LineBasicMaterial({ color: 0x059669, linewidth: 2 })));
+      subPins.forEach(function (pin) {
+        var mPin = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 0), new THREE.MeshPhongMaterial({ color: 0x059669, emissive: 0x059669, emissiveIntensity: 0.3 }));
+        mPin.position.set(pin[0], pin[1] + 0.08, pin[2]);
+        energyGroup.add(mPin);
+      });
+      var mGoal = new THREE.Mesh(new THREE.OctahedronGeometry(0.19, 0), new THREE.MeshPhongMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.4 }));
+      mGoal.position.set(lastEnergy.goal[0], lastEnergy.goal[1] + 0.1, lastEnergy.goal[2]);
+      energyGroup.add(mGoal);
+    }
+
+    function resize3d() {
+      var w = Math.max(260, wrap.clientWidth || 720), hh = 450;
+      if (hasThree && renderer && camera) {
+        renderer.setSize(w, hh, false);
+        camera.aspect = w / hh;
+        camera.updateProjectionMatrix();
+      } else if (fbCv) {
+        fbCv.width = w; fbCv.height = hh;
+      }
+    }
+
+    function drawFallback() {
+      if (!fbCv) return;
+      var c = fbCv.getContext('2d'), C = col(), W = fbCv.width, H = fbCv.height;
+      c.clearRect(0, 0, W, H);
+      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var sc = Math.min(W, H) * (1.15 / dist);
+      function P(x, y, z) {
+        var rx = x * cy - z * sy, rz = x * sy + z * cy, ry = y * cp - rz * sp;
+        return [W * 0.5 + rx * sc, H * 0.52 - ry * sc];
+      }
+      if (mode === 'tubes') {
+        lastTubes.forEach(function (tb) {
+          var p = P(tb.x, tb.y, tb.z);
+          c.fillStyle = tb.st === 0 ? '#0284c7' : tb.st === 1 ? 'rgba(124,58,237,0.35)' : 'rgba(148,163,184,0.2)';
+          c.fillRect(p[0] - 5, p[1] - 5, 10, 10);
+        });
+      } else if (lastEnergy) {
+        c.strokeStyle = '#059669'; c.lineWidth = 2.5; c.beginPath();
+        lastEnergy.hierCurve.forEach(function (pt, idx) { var p = P(pt[0], pt[1], pt[2]); if (idx) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); });
+        c.stroke();
+        c.fillStyle = C.ink3; font(c, 11, true); c.fillText('2D fallback projection', 14, 22);
+      }
+    }
+
+    bind(['w3-mask', 'w3-exp'], buildTubes);
+    bind(['w3-ridge', 'w3-sub'], buildEnergy);
+    byId('w3-resamp').addEventListener('click', function () { seed += 7; buildTubes(); });
+    byId('w3-recem').addEventListener('click', function () { seed += 13; buildEnergy(); });
+    function toggleSpin() {
+      autoSpin = !autoSpin;
+      ['w3-spin', 'w3-spin2'].forEach(function (id) { var b = byId(id); if (b) b.setAttribute('aria-pressed', String(autoSpin)); });
+    }
+    byId('w3-spin').addEventListener('click', toggleSpin);
+    byId('w3-spin2').addEventListener('click', toggleSpin);
+    byId('w3-reset').addEventListener('click', function () { yaw = 0.64; pitch = 0.48; dist = 8.4; });
+
+    wrap.addEventListener('pointerdown', function (e) {
+      dragging = true; lx = e.clientX; ly = e.clientY;
+      try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    wrap.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      yaw -= (e.clientX - lx) * 0.0075;
+      pitch = clamp(pitch + (e.clientY - ly) * 0.006, 0.08, 1.35);
+      lx = e.clientX; ly = e.clientY;
+    });
+    wrap.addEventListener('pointerup', function () { dragging = false; });
+    wrap.addEventListener('pointercancel', function () { dragging = false; });
+    wrap.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      dist = clamp(dist + (e.deltaY > 0 ? 0.6 : -0.6), 4.2, 14.5);
+    }, { passive: false });
+
+    resize3d();
+    buildTubes();
+    buildEnergy();
+    reg(resize3d);
+
+    function loop() {
+      if (autoSpin && !dragging) yaw += 0.003;
+      pulse += 0.04;
+      if (hasThree && renderer && camera) {
+        camera.position.set(
+          dist * Math.cos(pitch) * Math.sin(yaw),
+          dist * Math.sin(pitch),
+          dist * Math.cos(pitch) * Math.cos(yaw)
+        );
+        camera.lookAt(0, 0, 0);
+        if (mode === 'tubes') {
+          for (var i = 0; i < tubeCubes.length; i++) {
+            var tc = tubeCubes[i];
+            if (tc.st === 1) tc.mesh.position.y = tc.baseY + Math.sin(pulse + tc.t * 0.8) * 0.035;
+          }
+        }
+        renderer.render(scene, camera);
+      } else {
+        drawFallback();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
 })();
 </script>

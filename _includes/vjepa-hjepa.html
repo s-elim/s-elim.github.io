@@ -16,6 +16,10 @@
         the full state that matches it. Its answer is a stack of JEPAs, each predicting farther ahead in a latent space of its
         own, trained jointly from pixels. <span class="ev ev--hj">H-JEPA §1</span>
       </p>
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Highway Atlas Above Street Turn-by-Turn</div>
+        <p>Planning a 500-kilometre road trip one steering-wheel twitch at a time guarantees you stall in the first cul-de-sac. H-JEPA builds an interstate atlas on top of local street maps: the upper map drops fast clutter like lane markings and passing cyclists so it only sees which city corridor you are in, while an inverse-dynamics check makes sure the map still tracks your car rather than memorising the wallpaper on the dashboard.</p>
+      </div>
     </div>
 
     <div class="panel">
@@ -141,6 +145,10 @@
     <div class="sec-head"><span class="num">07</span><h2>H-JEPA: planning top-down, results and ablations</h2></div>
     <div class="col">
       <h3>The planner</h3>
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Relay Checkpoints Down a Mountain</div>
+        <p>Instead of asking an ankle-level controller to see a cabin three ridges away through dense fog, the top planner places bright flags on the ridge crests first. Each lower planner only has to ski cleanly to the next visible flag, check its footing every ten steps, and re-aim if snow conditions shift.</p>
+      </div>
       <p data-ev="hj">
         Encode the current and goal observations at every level, giving z<sup>(ℓ)</sup><sub>0</sub> and g<sup>(ℓ)</sup>. The top level
         optimises macro-actions so that its final predicted state lands on its own goal latent:
@@ -170,7 +178,7 @@
             Z = Roll_l(z[l], A)                                   <i># context c = 1: latest state only</i>
             cost = ‖Z[-1] − target‖² <b>if</b> l == L                  <i># level 1 scores its last two states</i>
                    <b>else</b> subgoal cost of Eq. 6 after lifting Z through E_(l+1)
-            A ← A − η ∇<sub>A</sub> cost;  clip upper-level A to the 2nd–98th percentile box
+            A ← A − η ∇<sub>A</sub> cost;  clip upper-level A to the 2nd-98th percentile box
         best = argmin cost;  target = Roll_l(z[l], best)[1]          <i># first predicted state → subgoal below</i>
     <b>return</b> best level-1 actions
 

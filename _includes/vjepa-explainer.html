@@ -29,6 +29,11 @@
 <style>
 /* ---- V-JEPA teardown: token colour code (Okabe-Ito, colour-blind safe) ---- */
 :root {
+  --ground: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafb;
+  --line: #e4ebe9;
+  --line-strong: #cdd9d6;
   --k-ctx: #0072b2;
   --k-mask: #8e9591;
   --k-pred: #e69f00;
@@ -36,29 +41,52 @@
   --k-act: #d55e00;
   --k-state: #cc79a7;
   --k-goal: #56b4e9;
-  --code-ev: #2f64a8;
-  --code-ev-soft: rgba(47, 100, 168, .1);
+  --code-ev: #2563eb;
+  --code-ev-soft: rgba(37, 99, 235, .09);
   --ctx-ev: #5d6b78;
   --ctx-ev-soft: rgba(93, 107, 120, .12);
-  --stage-bg: #e7eae5;
+  --stage-bg: #f6f8fa;
+  --grad-hero: linear-gradient(118deg, #0d7a72 0%, #0284c7 48%, #6d28d9 100%);
+  --grad-sub: linear-gradient(95deg, #0d7a72 0%, #2563eb 65%, #7c3aed 100%);
+  --grad-tbl: linear-gradient(90deg, rgba(13, 122, 114, .09) 0%, rgba(2, 132, 199, .09) 52%, rgba(109, 40, 217, .08) 100%);
 }
+/* Default to pure crisp white even on dark-mode OS unless user clicks Theme -> dark */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --k-ctx: #4ea3de;
-    --k-mask: #9aa39e;
-    --k-pred: #f2b53a;
-    --k-ema: #2fc294;
-    --k-act: #f07a3a;
-    --k-state: #de9cc2;
-    --k-goal: #8fd0f2;
-    --code-ev: #86b4ee;
-    --code-ev-soft: rgba(134, 180, 238, .14);
-    --ctx-ev: #a9b6c2;
-    --ctx-ev-soft: rgba(169, 182, 194, .14);
-    --stage-bg: #111a18;
+  :root:not([data-theme="dark"]) {
+    --ground: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f8fafb;
+    --ink: #16211f;
+    --ink-2: #445450;
+    --ink-3: #6c7d78;
+    --line: #e4ebe9;
+    --line-strong: #cdd9d6;
+    --accent: #0d7a72;
+    --accent-soft: rgba(13, 122, 114, .09);
+    --infer: #b45309;
+    --infer-soft: rgba(180, 83, 9, .09);
+    --spec: #6d28d9;
+    --spec-soft: rgba(109, 40, 217, .09);
+    --warn: #dc2626;
+    --grid: transparent;
+    --k-ctx: #0072b2;
+    --k-mask: #8e9591;
+    --k-pred: #e69f00;
+    --k-ema: #009e73;
+    --k-act: #d55e00;
+    --k-state: #cc79a7;
+    --k-goal: #56b4e9;
+    --code-ev: #2563eb;
+    --code-ev-soft: rgba(37, 99, 235, .09);
+    --ctx-ev: #5d6b78;
+    --ctx-ev-soft: rgba(93, 107, 120, .12);
+    --stage-bg: #f6f8fa;
   }
 }
 :root[data-theme="dark"] {
+  --ground: #0e1413;
+  --surface: #131c1a;
+  --surface-2: #182321;
   --k-ctx: #4ea3de;
   --k-mask: #9aa39e;
   --k-pred: #f2b53a;
@@ -71,7 +99,125 @@
   --ctx-ev: #a9b6c2;
   --ctx-ev-soft: rgba(169, 182, 194, .14);
   --stage-bg: #111a18;
+  --grad-hero: linear-gradient(118deg, #34d399 0%, #38bdf8 50%, #c084fc 100%);
+  --grad-sub: linear-gradient(95deg, #5eead4 0%, #60a5fa 60%, #c084fc 100%);
+  --grad-tbl: linear-gradient(90deg, rgba(52, 211, 153, .13) 0%, rgba(56, 189, 248, .12) 55%, rgba(192, 132, 252, .12) 100%);
 }
+
+/* Pure white open canvas: strip graph-paper grid squares completely */
+body {
+  background: var(--ground) !important;
+  background-image: none !important;
+}
+:root[data-theme="dark"] .backbar { background: var(--surface); border-bottom-color: var(--line); }
+
+/* Vizuara-style reading shell: sticky 248px sidebar + sticky search bar + fluid canvas */
+.vj-prog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; pointer-events: none; }
+.vj-prog__bar { height: 100%; width: 0%; background: var(--grad-hero); transition: width .08s linear; }
+.vj-shell { display: flex; min-height: 100vh; width: 100%; background: var(--ground); }
+.vj-sidebar {
+  width: 248px; flex: 0 0 248px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  padding: 18px 12px 32px; background: var(--surface); border-right: 1px solid var(--line);
+}
+.vj-brand {
+  display: block; padding: 4px 10px 12px; font-family: var(--display); font-weight: 800;
+  font-size: 1.08rem; line-height: 1.25; text-decoration: none;
+  background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.vj-brand small {
+  display: block; margin-top: 3px; font-family: var(--mono); font-size: .67rem; font-weight: 500;
+  color: var(--ink-3); -webkit-text-fill-color: var(--ink-3);
+}
+.vj-ng {
+  font-family: var(--mono); font-size: .64rem; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--ink-3); padding: 12px 10px 5px;
+}
+.vj-nl {
+  display: flex; align-items: center; gap: 8px; padding: 5.5px 10px; border-radius: 8px;
+  font-family: var(--display); font-size: .84rem; font-weight: 500; color: var(--ink-2);
+  text-decoration: none; transition: background .14s ease, color .14s ease;
+}
+.vj-nl:hover { background: color-mix(in srgb, var(--code-ev) 7%, transparent); color: var(--ink); text-decoration: none; }
+.vj-nl.is-active { background: var(--grad-hero); color: #ffffff; font-weight: 600; }
+.vj-nl.is-active .vj-nd { background: #ffffff !important; }
+.vj-nd { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+.vj-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.vj-topbar {
+  position: sticky; top: 0; z-index: 45; display: flex; align-items: center; gap: 12px;
+  padding: 10px clamp(16px, 3vw, 40px);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.vj-menu-btn {
+  display: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  border-radius: 8px; font-size: 17px; padding: 4px 10px; cursor: pointer;
+}
+.vj-brand-sm {
+  display: none; font-family: var(--display); font-weight: 800; font-size: .96rem; text-decoration: none;
+  background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.vj-search-wrap { flex: 1; position: relative; max-width: 720px; }
+#vj-search {
+  width: 100%; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--ink); font-family: var(--body); font-size: .9rem; outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#vj-search:focus { border-color: var(--code-ev); box-shadow: 0 0 0 3px var(--code-ev-soft); }
+.vj-search-res {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; max-height: 62vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, .14); z-index: 90; padding: 6px;
+}
+.vj-sr-item { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+.vj-sr-item:hover { background: var(--grad-tbl); text-decoration: none; }
+.vj-sr-k { font-family: var(--mono); font-size: .64rem; text-transform: uppercase; letter-spacing: .06em; color: var(--code-ev); font-weight: 700; }
+.vj-sr-t { font-family: var(--display); font-size: .88rem; font-weight: 700; color: var(--ink); }
+.vj-sr-p { font-size: .8rem; color: var(--ink-2); line-height: 1.4; margin-top: 2px; }
+.vj-sr-p mark { background: #fef08a; color: #16211f; padding: 0 2px; border-radius: 3px; }
+.vj-flash { animation: vjFlash 1.5s ease; }
+@keyframes vjFlash { 0% { box-shadow: 0 0 0 4px var(--code-ev-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.vj-top-btn {
+  position: fixed; right: 20px; bottom: 22px; z-index: 100;
+  padding: .45rem .88rem; border: 0; border-radius: 999px; background: var(--grad-hero); color: #ffffff;
+  font-family: var(--mono); font-size: .72rem; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .18); cursor: pointer;
+}
+.vj-top-btn:hover { transform: translateY(-2px); }
+.vj-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, .28); z-index: 80;
+}
+
+/* KPI strip & 60-second executive strip (open canvas, colored left accent) */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: .75rem; margin-top: 1.2rem; }
+.kpi { padding: .35rem .85rem; border: 0; border-left: 3px solid var(--accent); background: transparent; }
+.kpi:nth-child(2n) { border-left-color: var(--code-ev); }
+.kpi:nth-child(3n) { border-left-color: #7c3aed; }
+.kpi__v { font-family: var(--mono); font-size: 1.22rem; font-weight: 700; background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.kpi__k { font-family: var(--mono); font-size: .65rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin-top: .15rem; }
+.kpi__s { font-size: .78rem; color: var(--ink-2); margin-top: .2rem; line-height: 1.35; }
+.exec-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem 1.4rem; margin-top: 1.15rem; padding: .9rem 0 .25rem; border-top: 1px solid var(--line); }
+.exec-col { padding-left: .85rem; border-left: 3px solid var(--accent); }
+.exec-col--bet { border-left-color: var(--code-ev); }
+.exec-col--win { border-left-color: #059669; }
+.exec-col--gap { border-left-color: var(--warn); }
+.exec-col__k { font-family: var(--mono); font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .28rem; }
+.exec-col--bet .exec-col__k { color: var(--code-ev); }
+.exec-col--win .exec-col__k { color: #047857; }
+.exec-col--gap .exec-col__k { color: var(--warn); }
+:root[data-theme="dark"] .exec-col--win .exec-col__k { color: #34d399; }
+.exec-col p { margin: 0; font-size: .88rem; line-height: 1.52; color: var(--ink-2); }
+
+/* Everyday analogy callout (no gray box fill, gradient left rule) */
+.analogy-box { margin: 1.05rem 0; padding: .45rem 0 .45rem 1.05rem; border: 0; border-left: 3.5px solid transparent; border-image: var(--grad-hero) 1; background: transparent; }
+.analogy-box__k { font-family: var(--mono); font-size: .67rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin-bottom: .25rem; background: var(--grad-sub); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.analogy-box p { margin: 0; font-size: .96rem; line-height: 1.62; color: var(--ink); }
+
+.sc-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.sc-list { padding-left: 1.35rem; display: grid; gap: .65rem; margin: .7rem 0 0; }
+.sc-list li details { border-bottom: 1px solid var(--line); padding-bottom: .55rem; }
+.sc-list li summary { cursor: pointer; font-weight: 600; color: var(--ink); font-size: .95rem; }
+.sc-list li summary:hover { color: var(--code-ev); }
+.sc-a { margin-top: .45rem; padding: .35rem 0 .35rem .9rem; border-left: 3px solid var(--accent); color: var(--ink-2); font-size: .9rem; line-height: 1.55; }
 
 /* provenance tags beyond the shared three */
 .sw--pap .sw__dot { background: var(--accent); }
@@ -327,12 +473,108 @@ th.app { color: var(--k-pred); }
 .sev1 { fill: var(--infer); }
 .sev2 { fill: var(--warn); }
 
+/* Balanced dynamic reading column + open-canvas colorful editorial typography */
+#vj.wrap { width: 100%; max-width: min(100%, 1160px); margin: 0 auto; padding-inline: clamp(18px, 3vw, 44px); padding-bottom: 4.5rem; }
+#vj .col, #vj .lede { width: 100%; max-width: none; }
+#vj .head { padding-block: 1.8rem 1.4rem; }
+#vj .plate { font-weight: 600; background: var(--grad-sub); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#vj .head h1 { background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#vj .sec-head { padding-bottom: .45rem; border-bottom: 2px solid transparent; border-image: var(--grad-sub) 1; }
+#vj .sec-head .num { font-size: .86rem; font-weight: 700; background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#vj .sec-head h2 { background: linear-gradient(105deg, var(--ink) 0%, #0f4c5c 62%, #4c1d95 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-theme="dark"] #vj .sec-head h2 { background: var(--grad-sub); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#vj h3 { color: var(--code-ev); letter-spacing: -.01em; }
+#vj .jump a.primary { background: var(--grad-hero); border-color: transparent; color: #ffffff; font-weight: 600; }
+#vj .filter { position: static; margin-top: 1.1rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; background: transparent; }
+
+/* Open-canvas components (zero gray box fills) & colorful gradient-header tables */
+#vj .fixes li { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: .62rem .4rem .62rem 2.35rem; }
+#vj .checks li { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+#vj .note { border: 0; border-left: 3px solid var(--infer); border-radius: 0; background: transparent; padding: .45rem 0 .45rem .95rem; }
+#vj .note--warn { border-left-color: var(--warn); }
+#vj .note--wl { border-left-color: var(--spec); }
+#vj .formula { border: 0; border-left: 3px solid var(--code-ev); border-radius: 0; background: transparent; padding: .5rem 0 .5rem .95rem; }
+#vj pre.code { background: transparent; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0; padding: .75rem 1rem; }
+#vj .gcard { border: 0; border-top: 2.5px solid var(--accent); border-radius: 0; background: transparent; padding: .75rem .25rem .4rem; }
+#vj .gcard:nth-child(2n) { border-top-color: var(--code-ev); }
+#vj .gcard:nth-child(3n) { border-top-color: #7c3aed; }
+#vj .dir { border: 0; border-top: 2.5px solid var(--code-ev); border-radius: 0; background: transparent; padding: .85rem .3rem .5rem; }
+#vj .dir:nth-child(2n) { border-top-color: var(--accent); }
+#vj .dir:nth-child(3n) { border-top-color: #7c3aed; }
+#vj .stat-tile { border: 0; border-left: 2.5px solid var(--accent); border-radius: 0; background: transparent; padding: .35rem .6rem; }
+#vj .panel { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+#vj .panel__head { background: var(--grad-tbl); border-bottom: 1px solid var(--line); }
+#vj .panel__foot { background: transparent; border-top: 1px solid var(--line); }
+#vj .acc { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+#vj .acc__head, #vj .acc__body { background: transparent; }
+#vj .taxo { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: .9rem 0; }
+#vj .tour__bar { background: var(--grad-tbl); }
+#vj .story { background: var(--grad-tbl); border-color: var(--code-ev); }
+#vj .tablewrap { margin: .75rem 0 1rem; border-radius: 10px; overflow-x: auto; }
+#vj .tablewrap table { width: 100%; border-collapse: collapse; background: var(--surface); }
+#vj .tablewrap thead tr { background: var(--grad-tbl); }
+#vj .tablewrap thead th { padding: .62rem .72rem; color: var(--ink); font-weight: 700; border-bottom: 2px solid color-mix(in srgb, var(--code-ev) 45%, var(--accent)); }
+#vj .tablewrap tbody tr:nth-child(even) { background: color-mix(in srgb, var(--code-ev) 2.5%, transparent); }
+#vj .tablewrap tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+#vj .tablewrap tbody td { padding: .5rem .72rem; border-bottom: 1px solid var(--line); }
+#vj .tablewrap tbody tr.best td { background: rgba(16, 185, 129, .09); color: #047857; font-weight: 600; }
+:root[data-theme="dark"] #vj .tablewrap tbody tr.best td { color: #34d399; background: rgba(52, 211, 153, .14); }
+
+@media (max-width: 960px) {
+  .vj-sidebar { position: fixed; left: 0; top: 0; z-index: 85; transform: translateX(-105%); transition: transform .2s ease; box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .vj-sidebar.is-open { transform: translateX(0); }
+  .vj-menu-btn, .vj-brand-sm { display: inline-block; }
+  #vj.wrap { max-width: 100%; }
+}
+
 @media (max-width: 720px) {
   .stage { height: clamp(290px, 82vw, 430px); }
   .tour__bar { gap: .4rem; }
   .hudbox { font-size: .6rem; }
 }
 </style>
+
+<div class="vj-prog" aria-hidden="true"><div class="vj-prog__bar" id="vj-prog-bar"></div></div>
+<div class="vj-backdrop" id="vj-backdrop" hidden></div>
+
+<div class="vj-shell">
+  <aside class="vj-sidebar" id="vj-nav" aria-label="Section navigation">
+    <a class="vj-brand" href="#vj">V-JEPA &amp; H-JEPA<small>3D World Model Teardown</small></a>
+    <div class="vj-ng">Foundations</div>
+    <a class="vj-nl" href="#s0"><span class="vj-nd" style="background:#dc2626"></span>00 · 21 Corrections</a>
+    <a class="vj-nl" href="#s1"><span class="vj-nd" style="background:#0d7a72"></span>01 · Latent Energy View</a>
+    <a class="vj-nl" href="#lineage"><span class="vj-nd" style="background:#0072b2"></span>02 · The JEPA Family</a>
+    <div class="vj-ng">V-JEPA 2 &amp; 2-AC</div>
+    <a class="vj-nl" href="#s2"><span class="vj-nd" style="background:#009e73"></span>03 · Architecture &amp; Masking</a>
+    <a class="vj-nl" href="#s3"><span class="vj-nd" style="background:#56b4e9"></span>04 · Frozen Encoder Probes</a>
+    <a class="vj-nl" href="#s4"><span class="vj-nd" style="background:#d55e00"></span>05 · V-JEPA 2-AC &amp; DROID</a>
+    <div class="vj-ng">H-JEPA Hierarchy</div>
+    <a class="vj-nl" href="#hjepa"><span class="vj-nd" style="background:#b0306a"></span>06 · Multi-Level JEPAs</a>
+    <a class="vj-nl" href="#hjplan"><span class="vj-nd" style="background:#cc79a7"></span>07 · Top-Down Planning</a>
+    <div class="vj-ng">Audit &amp; Synthesis</div>
+    <a class="vj-nl" href="#s5"><span class="vj-nd" style="background:#e69f00"></span>08 · Evaluation Audit</a>
+    <a class="vj-nl" href="#s6"><span class="vj-nd" style="background:#2563eb"></span>09 · Positioning &amp; Cost</a>
+    <a class="vj-nl" href="#s7"><span class="vj-nd" style="background:#0d7a72"></span>10 · Concept Guide</a>
+    <div class="vj-ng">3D Lab &amp; Agenda</div>
+    <a class="vj-nl" href="#tour"><span class="vj-nd" style="background:#6d28d9"></span>11 · 16-Step 3D Tour</a>
+    <a class="vj-nl" href="#story"><span class="vj-nd" style="background:#0284c7"></span>12 · Story Mode</a>
+    <a class="vj-nl" href="#future"><span class="vj-nd" style="background:#7c3aed"></span>13 · PSI Directions</a>
+    <div class="vj-ng">Verdict &amp; Review</div>
+    <a class="vj-nl" href="#ledger"><span class="vj-nd" style="background:#059669"></span>14 · Claim Ledger</a>
+    <a class="vj-nl" href="#s11"><span class="vj-nd" style="background:#5d6b78"></span>15 · Faithful vs Schematic</a>
+    <a class="vj-nl" href="#s12"><span class="vj-nd" style="background:#2563eb"></span>16 · Code &amp; Sources</a>
+    <a class="vj-nl" href="#selfcheck"><span class="vj-nd" style="background:#0d7a72"></span>17 · Self-Check Quiz</a>
+  </aside>
+
+  <div class="vj-main">
+    <div class="vj-topbar">
+      <button type="button" class="vj-menu-btn" id="vj-menu-btn" aria-label="Toggle section navigation" aria-expanded="false" aria-controls="vj-nav">☰</button>
+      <a class="vj-brand-sm" href="#vj">V-JEPA &amp; H-JEPA</a>
+      <div class="vj-search-wrap">
+        <input type="search" id="vj-search" placeholder="Search sections, equations, DROID clock, SIGReg, CEM, tables... (press /)" autocomplete="off" aria-label="Search this teardown">
+        <div class="vj-search-res" id="vj-search-res" hidden></div>
+      </div>
+    </div>
 
 <div class="wrap" id="vj">
 
@@ -363,6 +605,55 @@ th.app { color: var(--k-pred); }
       <a href="#ledger">Established or not</a>
       <a href="#future">Physical Super Intelligence directions</a>
       <a href="#story">Story mode</a>
+      <a href="#selfcheck">Self-check quiz</a>
+    </div>
+
+    <div class="kpis" aria-label="Key figures">
+      <div class="kpi">
+        <div class="kpi__v">1B + 300M</div>
+        <div class="kpi__k">ViT-g + AC Predictor</div>
+        <div class="kpi__s">40-layer encoder pretrained on 1M+ h video, frozen; 24-layer action predictor on 23k DROID logs.</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__v">77.3% / 75.3%</div>
+        <div class="kpi__k">Frozen SSv2 Top-1</div>
+        <div class="kpi__s">384 px 64-frame headline vs 256 px shared protocol (+19.9 pts over the best image encoder).</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__v">16 s vs 4 min</div>
+        <div class="kpi__k">CEM Planning Cost</div>
+        <div class="kpi__s">800 samples x 10 iterations at horizon 1 on one RTX 4090 (15x faster than Cosmos 7B).</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__v">~1.0 s / step</div>
+        <div class="kpi__k">True DROID Action Clock</div>
+        <div class="kpi__s">60 fps MP4 headers on 15 Hz captures make "4 fps" stride 15 frames (~13 cm per move).</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__v">0% → 70%</div>
+        <div class="kpi__k">Single-Goal Pick &amp; Place</div>
+        <div class="kpi__s">Flat V-JEPA 2-AC scores 0/50 without human sub-goals; 2-level HWM reaches 35/50 on cup.</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__v">18.0% → 73.3%</div>
+        <div class="kpi__k">H-JEPA 3-Level AntMaze</div>
+        <div class="kpi__s">End-to-end multi-timescale JEPAs with SIGReg (+ IDM on DROID) over flat 15M LeWM.</div>
+      </div>
+    </div>
+
+    <div class="exec-strip" aria-label="60-second executive verdict">
+      <div class="exec-col exec-col--bet">
+        <div class="exec-col__k">Core Bet</div>
+        <p>Learn visual physics once from over a million hours of unlabelled internet video by predicting masked feature tubes, freeze that 1B encoder forever, and attach a 300M action-conditioned predictor using a modest pool of uncurated robot trajectories.</p>
+      </div>
+      <div class="exec-col exec-col--win">
+        <div class="exec-col__k">What Actually Works</div>
+        <p>Frozen motion representations crush image-text encoders on Something-Something v2 (+20 pts), latent CEM plans 15x faster than pixel-diffusion world models on an RTX 4090, and stacking learned upper-level JEPAs rescues non-greedy planning without human sub-goal photos.</p>
+      </div>
+      <div class="exec-col exec-col--gap">
+        <div class="exec-col__k">What Still Cracks</div>
+        <p>Real-robot tables rest on n = 10 trials per lab with hand-tuned cameras and human sub-goal images, DROID container headers silently stretch "4 fps" into 1 Hz macro-steps, deterministic L1/L2 predictors average away contact slips, and H-JEPA has zero closed-loop robot executions yet.</p>
+      </div>
     </div>
 
     <div class="filter" id="vj-filter">
@@ -389,6 +680,10 @@ th.app { color: var(--k-pred); }
         its code, <span class="ev ev--ctx">Context</span> another primary source, <span class="ev ev--inf">Inference</span> and
         <span class="ev ev--spec">Speculation</span> my own reasoning.
       </p>
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Reading the Carfax Before the Test Drive</div>
+        <p>Buying a used sports car from brochure rumours alone is how you end up surprised that the odometer counts kilometres instead of miles and the lap time needed a tow truck on the hills. Checking the primary code and raw DROID video headers upfront is like running the Carfax and measuring the wheelbase yourself before turning the key.</p>
+      </div>
     </div>
     <ol class="fixes">
       <li data-ev="pap"><b>The name is V-JEPA 2-AC.</b> "V-JEPA-AC" does not appear in the paper or the code. <span class="ev ev--pap">Paper §3</span></li>
@@ -406,7 +701,7 @@ th.app { color: var(--k-pred); }
       <li data-ev="code"><b>The released code is not the paper's configuration.</b> The DROID config trains on 8-frame clips (7 teacher-forced steps), not 16-frame clips with T = 15. The released pretraining config mixes three datasets (K710, SSv2, HowTo100M), not VideoMix22M. The released planner samples 400 actions over a horizon of 2 with rotation frozen at zero, not 800 over a horizon of 1. <span class="ev ev--code">configs/train/vitg16/*.yaml, notebooks/utils/world_model_wrapper.py</span></li>
       <li data-ev="ctx"><b>A successor exists.</b> V-JEPA 2.1 (arXiv 2603.14482v3, 11 Jun 2026) adds a dense loss on visible tokens, deep self-supervision at intermediate layers, modality-specific tokenizers and a 2B ViT-G. With the same 300M action-conditioned predictor it reports Grasp rising from 60% to 70% at identical planner settings, and to 80% with an 8-step horizon. This page keeps V-JEPA 2 and 2-AC as the subject and flags 2.1 where it changes a conclusion. <span class="ev ev--ctx">V-JEPA 2.1 §3.3, Table 6</span></li>
       <li data-ev="code"><b>V-JEPA 2-AC's "4 fps" is the video file's clock; the robot moved about a second between frames.</b> DROID's MP4s are timestamped at 60 fps although the cameras capture at 15 Hz. Two episodes measured here: 220 frames in a file that claims 3.67 s, against 221 robot steps whose camera timestamps span 15.6 s; and 251 frames, 4.18 s, against 252 steps over 17.8 s. The released loader strides by ⌈container fps / 4⌉ = 15 frames, so consecutive frames are about 1 s apart, a 16-frame clip spans 16 s and each action is about 1 s of teleoperated motion. The previous version of this page said 3.75 Hz and 0.27 s. H-JEPA reports the same mismatch independently. <span class="ev ev--code">droid.py, measured on DROID raw 1.0.1</span> <span class="ev ev--hj">H-JEPA App. J.1</span> <a class="goto" href="#vj-clock">calculator →</a></li>
-      <li data-ev="inf"><b>"Under 62 hours" is most likely file time too.</b> The paper describes DROID videos as "typically 3–4 seconds long", which is their file duration; real episodes run about four times longer. Discarding "videos shorter than 4 seconds" by file time keeps roughly 62 hours of file time, which is about four times as much robot operation, plausibly near 250 hours. DROID's own total is 350 hours. <span class="ev ev--pap">§3.1, App. B.1</span> <span class="ev ev--inf">Inference</span></li>
+      <li data-ev="inf"><b>"Under 62 hours" is most likely file time too.</b> The paper describes DROID videos as "typically 3 to 4 seconds long", which is their file duration; real episodes run about four times longer. Discarding "videos shorter than 4 seconds" by file time keeps roughly 62 hours of file time, which is about four times as much robot operation, plausibly near 250 hours. DROID's own total is 350 hours. <span class="ev ev--pap">§3.1, App. B.1</span> <span class="ev ev--inf">Inference</span></li>
       <li data-ev="hj"><b>"H-JEPA" names three different things.</b> LeCun's 2022 proposal of stacked JEPAs (no experiments); an unrelated January 2026 wireless-control paper and several unrelated repositories; and the October 2026 method by Zhang, Terver, Rabbat, LeCun and Balestriero that this page covers. <span class="ev ev--ctx">arXiv 2306.02572, 2602.07000</span> <span class="ev ev--hj">arXiv 2610.06805</span> <a class="goto" href="#lineage">disambiguation →</a></li>
       <li data-ev="ctx"><b>From a single goal image, flat V-JEPA 2-AC scores zero on pick-and-place.</b> In HWM's Franka evaluation, with the same architecture and data as HWM's low level, the flat planner succeeds 0 times in 50 for the cup and 0 in 50 for the box; the two-level planner reaches 35 and 30. Table 2's 80% relies on human sub-goal images. <span class="ev ev--ctx">HWM Table 1</span></li>
       <li data-ev="hj"><b>H-JEPA's "18% to 73%" is a simulated maze against a 15M-parameter baseline.</b> Visual AntMaze, three levels, 50 tasks, three seeds; the flat baseline is LeWM, not V-JEPA 2-AC. Its real-robot results are offline path fidelity on 16 selected DROID clips; no plan was executed. <span class="ev ev--hj">Table 1, §4.3, §6</span></li>
@@ -418,6 +713,10 @@ th.app { color: var(--k-pred); }
   <section id="s1">
     <div class="sec-head"><span class="num">01</span><h2>Why predict in a space you chose</h2></div>
     <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Catching a Frisbee in a Windy Park</div>
+        <p>When you track a frisbee flying across a park, your brain predicts its arc, speed, and tilt without trying to forecast how every blade of grass and oak leaf behind it will flutter in the breeze. Pixel generators pay a penalty for every misguessed leaf; a JEPA lets its encoder throw away the leaves and only grades itself on the frisbee.</p>
+      </div>
       <h3>The energy view</h3>
       <p data-ev="ctx">
         LeCun's 2022 position paper recasts prediction as an energy-based model: a scalar compatibility
@@ -492,6 +791,12 @@ th.app { color: var(--k-pred); }
   <!-- 3 ------------------------------------------------------------------ -->
   <section id="s2">
     <div class="sec-head"><span class="num">03</span><h2>V-JEPA 2: architecture and pretraining</h2></div>
+    <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Drilling Core Samples Out of a Flipbook</div>
+        <p>Imagine clamping a sixteen-page flipbook shut and punching a few rectangular holes straight through every page at once. Because the hole sits in the exact same spot on page four, page five, and page six, a student cannot cheat by peeking at the adjacent page; they have to understand how the actor walked across the room to fill in the missing core. Meanwhile, a veteran teacher whose grading rubric updates by a tiny fraction each day keeps the student from grading every page with a blank rubber stamp.</p>
+      </div>
+    </div>
     <div class="panel">
       <div class="panel__head">Encoders and predictor</div>
       <div class="panel__body tablewrap">
@@ -655,6 +960,10 @@ Conv3d k=s=(2,16,16) → (B, 1408, 8, 16, 16) → flatten → (B, 2048, 1408)
   <section id="s3">
     <div class="sec-head"><span class="num">04</span><h2>What the frozen encoder is good for</h2></div>
     <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · A Sealed Archive with a Smart Research Assistant</div>
+        <p>Freezing the encoder is like locking a vast library of visual notes behind glass so nobody can rewrite the books. An attentive probe is a nimble research assistant allowed to walk the aisles with a single clipboard question, cross-referencing pages from start to finish to spot motions like "pushing something from left to right" that a single snapshot could never reveal.</p>
+      </div>
       <h3>The attentive probe, and what it measures</h3>
       <p data-ev="pap">
         Four transformer blocks with 16 heads sit on the frozen encoder's tokens; the last block replaces self-attention with
@@ -748,6 +1057,12 @@ Conv3d k=s=(2,16,16) → (B, 1408, 8, 16, 16) → flatten → (B, 2048, 1408)
   <!-- 4 ------------------------------------------------------------------ -->
   <section id="s4">
     <div class="sec-head"><span class="num">05</span><h2>V-JEPA 2-AC: the action-conditioned world model</h2></div>
+    <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Playing Darts in Your Head One Throw at a Time</div>
+        <p>V-JEPA 2-AC keeps its eyes frozen and learns a mental physics engine from dashcam-style robot logs that happen to tick once per real-world second rather than four times a second. When asked to reach a goal photo, the robot closes its eyes, imagines 800 slightly different arm moves, keeps the 10 moves that land closest to the goal photo, aims a tighter cluster around them ten times, takes that single step, opens its eyes, and repeats.</p>
+      </div>
+    </div>
     <div class="panel">
       <div class="panel__head">Post-training setup</div>
       <div class="panel__body">
@@ -789,7 +1104,7 @@ Conv3d k=s=(2,16,16) → (B, 1408, 8, 16, 16) → flatten → (B, 2048, 1408)
       <p data-ev="inf">
         <b>What changes.</b> One step of the world model is about a second of teleoperated motion, not a quarter of one. That
         fits the numbers that looked odd before: the repository's example step moves 12.9 cm, and the planner's box allows up to
-        13 cm per step, ordinary for a second of motion and fast for 0.27 s. The paper's "videos typically 3–4 seconds long"
+        13 cm per step, ordinary for a second of motion and fast for 0.27 s. The paper's "videos typically 3 to 4 seconds long"
         are their file durations; real DROID episodes run about four times longer. Any comparison that treats V-JEPA 2-AC as a
         4 Hz model is off by a factor of four, and models trained at true 5 fps, as in H-JEPA, see a different action
         granularity. Whether Meta's internal training pipeline read the same tag cannot be checked from outside; the released
@@ -932,7 +1247,7 @@ z<sub>g</sub> = LN(E(goal image))
       </p>
       <p data-ev="pap">
         <b>Camera sensitivity, measured.</b> For camera positions from about 35° to 85° around the table, the robot makes 201
-        random x–y moves; for each, the planner infers the one-step action that best explains the next frame. A 2 × 2
+        random x-y moves; for each, the planner infers the one-step action that best explains the next frame. A 2 × 2
         least-squares map from inferred to executed actions has condition number ≈ 1.5, so it is close to a rotation; the
         rotation error grows almost linearly with camera angle, and the mean absolute error is about 1.6 cm on 5 cm moves.
         Rotating the planner's actions by that map would calibrate it without supervision; the experiments do not.
@@ -971,6 +1286,10 @@ z<sub>g</sub> = LN(E(goal image))
   <section id="s5">
     <div class="sec-head"><span class="num">08</span><h2>Evaluation audit and limitations</h2></div>
     <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Flipping a Coin Ten Times vs Running a Clinical Trial</div>
+        <p>If one archer hits seven bullseyes in ten shots on a calm morning after choosing where to stand, you know they can shoot, yet you cannot tell whether their true average is fifty percent or eighty-five percent. Adding confidence intervals and checking whether every competitor stood at the same line separates genuine breakthroughs from small-sample luck and helpful human waypoints.</p>
+      </div>
       <h3>The robot numbers, with the intervals the paper leaves out</h3>
       <p data-ev="inf">
         Every cell in Tables 2 and 3 is k successes in n = 10. The table below adds 95% Wilson intervals, computed by this page.
@@ -1073,6 +1392,12 @@ z<sub>g</sub> = LN(E(goal image))
   <!-- 6 ------------------------------------------------------------------ -->
   <section id="s6">
     <div class="sec-head"><span class="num">09</span><h2>Positioning, cost, and the missing experiments</h2></div>
+    <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Movie Studios, Chess Engines, and Muscle Memory</div>
+        <p>Modern physical AI splits into three jobs: pixel renderers like Genie 3 paint photorealistic movie frames, policies like pi0 fire instant muscle-memory reflexes without imagining outcomes, and latent simulators like V-JEPA 2-AC act like a chess player thinking on an abstract mental board without painting the wooden pieces. Knowing the GPU bill and inference delay tells you which tool fits inside a real control loop.</p>
+      </div>
+    </div>
     <div class="panel">
       <div class="panel__head">What each system predicts and how it acts</div>
       <div class="panel__body tablewrap">
@@ -1148,7 +1473,13 @@ z<sub>g</sub> = LN(E(goal image))
   <!-- 7 ------------------------------------------------------------------ -->
   <section id="s7">
     <div class="sec-head"><span class="num">10</span><h2>Concept guide</h2></div>
-    <div class="col"><p>Twenty-one prerequisites, each with a mechanical picture and one line of maths; the last seven belong to H-JEPA. Click a card for the picture.</p></div>
+    <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · A Mechanic's Wall of Labelled Cutaway Parts</div>
+        <p>Before watching a wristwatch run at full speed, it helps to pick up the escapement, the mainspring, and the balance wheel one by one on a workbench. Each card below isolates one mathematical gear of V-JEPA 2-AC and H-JEPA, shows the single equation that drives it, and flips over to reveal an intuitive mental picture.</p>
+      </div>
+      <p>Twenty-one prerequisites, each with a mechanical picture and one line of maths; the last seven belong to H-JEPA. Click a card for the picture.</p>
+    </div>
     <div class="gloss" id="vj-gloss"></div>
   </section>
 
@@ -1618,6 +1949,10 @@ z<sub>g</sub> = LN(E(goal image))
   <section id="story">
     <div class="sec-head"><span class="num">12</span><h2>Story mode: a cup onto a plate</h2></div>
     <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Riding Along in the Cockpit Jump Seat</div>
+        <p>Blueprints explain how an aircraft works in pieces, whereas sitting in the cockpit jump seat from pre-flight check to touchdown shows how every gauge hands off to the next in real time. Story mode follows one cup from internet-video pretraining all the way onto an unseen lab's plate, pausing right where greedy planning needs human sub-goal photos to avoid flying empty-handed.</p>
+      </div>
       <p>
         One continuous run through the tour with a single example. A Franka arm in a lab it has never seen must pick up a cup and
         put it on a plate, given a photo of the result. Each stop pauses on the step that explains it; open that step in detail,
@@ -1631,6 +1966,10 @@ z<sub>g</sub> = LN(E(goal image))
   <section id="future">
     <div class="sec-head"><span class="num">13</span><h2>Research directions for physical super intelligence</h2></div>
     <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Taking a Harbour Autopilot Out Into Open Surf</div>
+        <p>An autopilot tuned for a barge in a calm canal with a fixed lighthouse camera breaks the moment you bolt it onto a kayak in choppy surf where the camera rides on the paddler's helmet and balance corrections happen fifty times a second. Mapping every hidden tabletop assumption against five robot bodies reveals the exact engineering upgrades needed for dexterous hands and humanoids.</p>
+      </div>
       <p data-ev="inf">
         V-JEPA 2-AC works inside eight assumptions, most stated in the paper and a few implicit in its setup. They hold well enough
         for a tabletop arm and fail, one after another, as the body gets more hands, more joints, a moving head or a mobile base.
@@ -1677,6 +2016,10 @@ z<sub>g</sub> = LN(E(goal image))
   <section id="s11">
     <div class="sec-head"><span class="num">15</span><h2>What is data-faithful and what is schematic</h2></div>
     <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Wind-Tunnel Gauges vs Chalkboard Sketches</div>
+        <p>A good engineering museum labels which exhibits are genuine flight-tested hardware and which are simplified wooden wind-tunnel models built to make airflow visible. Every benchmark table, token count, mask sampler, and DROID timestamp here comes straight from the papers and repositories, while the 3D cartoons clearly mark where geometry is simplified for clarity.</p>
+      </div>
       <p data-ev="inf">
         Data-faithful to the papers or the code: every number in sections 00 to 09 and 14, including the lineage cards, the
         DROID clock and its measured episodes, the hierarchy builder's recurrence (checked against H-JEPA Table 3), the results
@@ -1697,6 +2040,12 @@ z<sub>g</sub> = LN(E(goal image))
   <!-- 12 ----------------------------------------------------------------- -->
   <section id="s12">
     <div class="sec-head"><span class="num">16</span><h2>The code, and the sources</h2></div>
+    <div class="col">
+      <div class="analogy-box">
+        <div class="analogy-box__k">Everyday Analogy · Opening the Kitchen Recipes and Supplier Invoices</div>
+        <p>Tasting a dish tells you the chef succeeded, whereas reading the exact commit hashes, configuration files, and raw dataset headers lets you cook it in your own kitchen and spot where the menu simplified the recipe. Every repository and paper below links directly to the primary source.</p>
+      </div>
+    </div>
     <div class="repos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem">
       <a class="repo gcard" style="text-decoration:none;color:var(--ink)" href="https://github.com/facebookresearch/vjepa2" target="_blank" rel="noopener"><h4>V-JEPA 2, 2-AC and 2.1</h4><p class="mono">github.com/facebookresearch/vjepa2</p></a>
       <a class="repo gcard" style="text-decoration:none;color:var(--ink)" href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener"><h4>V-JEPA 2 paper</h4><p class="mono">arXiv:2506.09985</p></a>
@@ -1710,6 +2059,55 @@ z<sub>g</sub> = LN(E(goal image))
       <a class="repo gcard" style="text-decoration:none;color:var(--ink)" href="https://github.com/facebookresearch/ijepa" target="_blank" rel="noopener"><h4>I-JEPA</h4><p class="mono">github.com/facebookresearch/ijepa · arXiv:2301.08243</p></a>
       <a class="repo gcard" style="text-decoration:none;color:var(--ink)" href="https://arxiv.org/abs/2512.24497" target="_blank" rel="noopener"><h4>JEPA-WMs</h4><p class="mono">arXiv:2512.24497 · TMLR 2026</p></a>
       <a class="repo gcard" style="text-decoration:none;color:var(--ink)" href="https://arxiv.org/abs/2511.08544" target="_blank" rel="noopener"><h4>LeJEPA and SIGReg</h4><p class="mono">arXiv:2511.08544</p></a>
+    </div>
+  </section>
+
+  <!-- 17 ----------------------------------------------------------------- -->
+  <section id="selfcheck">
+    <div class="sec-head"><span class="num">17</span><h2>Self-check: six questions to test your mental model</h2></div>
+    <div class="col">
+      <div class="sc-head">
+        <p style="margin:0">Try answering each question in your own words before clicking to expand the reference answer.</p>
+        <button type="button" class="btn" id="vj-sc-toggle">Show all answers</button>
+      </div>
+      <ol class="sc-list">
+        <li>
+          <details>
+            <summary>Why does V-JEPA 2 mask full-duration spatiotemporal tubes instead of random 3D tokens, and why does its encoder avoid collapsing to a constant vector?</summary>
+            <div class="sc-a">Adjacent video frames are nearly identical, so a randomly masked token with a visible neighbour at t − 1 or t + 1 can be interpolated trivially rather than inferred semantically; hiding rectangular tubes through all frames drives direct temporal copying to zero. Collapse is avoided without negative pairs by combining a stop-gradient on the target branch, an EMA teacher fixed at m = 0.99925 (~1,333-step window), LayerNorm on target features, and an asymmetric 22M-parameter predictor.</div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>How many frames does the frozen V-JEPA 2 ViT-g encoder see at once inside V-JEPA 2-AC, and how does the robot action enter the predictor?</summary>
+            <div class="sc-a">Only one frame at a time. Each RGB frame is duplicated to fill a 2-frame tubelet (16 × 16 × 1408 = 256 tokens), leaving all temporal reasoning to the 300M-parameter predictor. At step t, the predictor interleaves [a<sub>t</sub>, s<sub>t</sub>, 256 patches] (258 tokens) under a block-causal attention mask where patches at step t read a<sub>t</sub> and all steps 0..t, outputting the predicted latent patches for frame t + 1.</div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Why does V-JEPA 2-AC's "4 fps" DROID data loader actually step at roughly 1 Hz of real-world robot motion?</summary>
+            <div class="sc-a">DROID cameras capture at 15 Hz, yet the published MP4 container headers report 60 fps (playing 4× fast). Because droid.py strides by ⌈container_fps / 4⌉ = ⌈60 / 4⌉ = 15 frames, consecutive frames sit 15 / 15 Hz = 1.0 s apart in wall-clock time. That explains why a 16-frame clip spans ~16 s of teleoperation and why one action step covers up to ~13 cm.</div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Why does flat V-JEPA 2-AC reach 80% on cup pick-and-place in Table 2 yet score 0/50 in HWM's single-goal Franka evaluation?</summary>
+            <div class="sc-a">Deployed V-JEPA 2-AC plans greedily at horizon H = 1 using terminal L1 distance to a goal embedding. Given only the final photo of the cup on the plate, moving the empty gripper directly toward the plate lowers L1 distance across gripper patches immediately, whereas detouring to grasp the cup temporarily raises energy. Table 2 supplies two human sub-goal photos (cup grasped, cup near plate); removing them yields 0% flat success until a learned upper level (HWM or H-JEPA) proposes sub-goals automatically.</div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Why does SIGReg alone fail to prevent collapse when training H-JEPA end to end on diverse scenes like DROID, and how does the inverse-dynamics (IDM) loss rescue it?</summary>
+            <div class="sc-a">SIGReg only tests whether the marginal embedding distribution across a batch looks like an isotropic Gaussian. When scenes, lighting, and cameras change every episode, an encoder can achieve zero prediction error and zero SIGReg penalty simultaneously by encoding only the static background identity and ignoring the moving arm (slow-feature collapse). Adding an inverse-dynamics head I(z<sub>t</sub>, z<sub>t+1</sub>) → a<sub>t</sub> forces consecutive latents to preserve whatever changed under the action, imposing an Ω(1) penalty if the arm is dropped.</div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>What changes when you attach 95% Wilson confidence intervals to V-JEPA 2-AC's robot tables, and what gap remains in H-JEPA's real-robot evidence?</summary>
+            <div class="sc-a">At n = 10 trials per lab cell, a 60% rate spans [31%, 83%] at 95% confidence, so 60% vs 80% is not statistically separable; pooling both labs (n = 20) separates V-JEPA 2-AC from Octo at 95% on 5 of 7 tasks (overlapping on Reach and Reach-with-box). Meanwhile, all of H-JEPA's closed-loop success rates come from four simulators; its DROID evaluation is strictly offline open-loop Fréchet path fidelity on 16 curated clips with zero physical robot executions.</div>
+          </details>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1732,6 +2130,9 @@ z<sub>g</sub> = LN(E(goal image))
     </div>
   </footer>
 </div>
+  </div>
+</div>
+<button type="button" class="vj-top-btn" id="vj-top-btn" hidden aria-label="Scroll back to top">↑ Top</button>
 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -3342,7 +3743,7 @@ z<sub>g</sub> = LN(E(goal image))
         u.tile(fmt(s.drop), 'dropped by batch-min truncation', s.drop > 0) +
         u.tile(pc(s.copy, s.masked), 'masked with a visible copy at t ± 1', s.copy / Math.max(1, s.masked) > 0.05) +
         u.tile(pc(s.nb, s.masked), 'masked with a visible in-frame neighbour') +
-        u.tile(s.kind === 'block' ? s.bs[1] + ' × ' + s.bs[2] + ' × ' + S.blocks : '–', 'block h × w × count');
+        u.tile(s.kind === 'block' ? s.bs[1] + ' × ' + s.bs[2] + ' × ' + S.blocks : 'n/a', 'block h × w × count');
     }
     var inB = byId('vj-mk-blocks'), inS = byId('vj-mk-scale'), inR = byId('vj-mk-ratio'), inTr = byId('vj-mk-trunc'), inView = byId('vj-mk-view');
     function syncLabels() {
@@ -4164,7 +4565,7 @@ z<sub>g</sub> = LN(E(goal image))
       var b = VJ.cemBest || { x: 0, y: 0, e: 0 }, dist = Math.hypot(mx - b.x, my - b.y) * 100;
       byId('vj-cem-calc').innerHTML =
         u.tile(cem.it + ' / ' + S.I, 'iteration') +
-        u.tile(cem.best < 9 ? cem.best.toFixed(4) : '–', 'best energy found') +
+        u.tile(cem.best < 9 ? cem.best.toFixed(4) : 'n/a', 'best energy found') +
         u.tile('(' + (100 * mx).toFixed(1) + ', ' + (100 * my).toFixed(1) + ') cm', 'mean action μ') +
         u.tile(dist.toFixed(1) + ' cm', 'μ to surface minimum', cem.it >= S.I && dist > 1.5) +
         u.tile(fmt(S.N * S.I * S.H), 'predictor calls per action') +
@@ -4268,7 +4669,7 @@ z<sub>g</sub> = LN(E(goal image))
         u.tile(Math.min(ep.k + (ep.done ? 0 : 1), 18) + ' / 18', 'planning step') +
         u.tile(mmss(so), 'planning time so far') +
         u.tile(mmss(tot), 'episode total at ' + per + ' s/step', tot > 3600) +
-        u.tile(ep.E.length ? ep.E[ep.E.length - 1].toFixed(3) : '–', 'energy after last step') +
+        u.tile(ep.E.length ? ep.E[ep.E.length - 1].toFixed(3) : 'n/a', 'energy after last step') +
         u.tile(outcome, 'outcome', outcome.indexOf('failure') === 0);
     }
     onSeg(step, '[data-ctl="mpc-plan"]', function (v) { S.plan = v; calc(); });

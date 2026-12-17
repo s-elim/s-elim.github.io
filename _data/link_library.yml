@@ -121,7 +121,7 @@ links:
     site: manipulation-net.org
     added: '2026-01-14'
   - id: libero-datasets-libero
-    title: LIBERO Datasets – LIBERO
+    title: LIBERO Datasets - LIBERO
     url: https://libero-project.github.io/datasets
     group: robotics
     kind: dataset
@@ -158,7 +158,7 @@ links:
     note: Mathematics for Robotics
     added: '2026-01-22'
   - id: mujoco-advanced-physics-simulation
-    title: MuJoCo — Advanced Physics Simulation
+    title: MuJoCo - Advanced Physics Simulation
     url: https://mujoco.org/
     group: robotics
     kind: lab
@@ -235,7 +235,7 @@ links:
     group: robotics
     kind: code
     site: github.com
-    note: LIBERO-PRO is the official repository of the LIBERO-PRO — an evaluation extension of
+    note: LIBERO-PRO is the official repository of the LIBERO-PRO - an evaluation extension of
       the original LIBERO benchmark
     added: '2026-01-25'
   - id: ros-2-tutorials-husarion
@@ -459,7 +459,7 @@ links:
     site: softrobotics.snu.ac.kr
     added: '2026-01-20'
   - id: join-healthcare-robotics-lab-snu
-    title: Join — Healthcare Robotics Lab @SNU
+    title: Join - Healthcare Robotics Lab @SNU
     url: https://hero.snu.ac.kr/join
     group: robotics
     kind: lab
@@ -473,7 +473,7 @@ links:
     site: dyros.snu.ac.kr
     added: '2026-01-20'
   - id: lab-for-autonomous-robotics-research-aerospa
-    title: Lab for Autonomous Robotics Research – Aerospace Engineering, Seoul National University,
+    title: Lab for Autonomous Robotics Research - Aerospace Engineering, Seoul National University,
       South…
     url: https://larr.snu.ac.kr/
     group: robotics
@@ -502,7 +502,7 @@ links:
     site: alinlab.kaist.ac.kr
     added: '2026-01-24'
   - id: urban-robotics-lab-kaist-ee
-    title: Urban Robotics Lab – KAIST EE
+    title: Urban Robotics Lab - KAIST EE
     url: https://urobot.kaist.ac.kr/
     group: robotics
     kind: lab
@@ -641,7 +641,7 @@ links:
     site: dreamzero0.github.io
     added: '2026-03-10'
   - id: agenticros-agentic-robotics
-    title: AgenticROS — Agentic Robotics
+    title: AgenticROS - Agentic Robotics
     url: https://agenticros.com/#quick-start
     group: robotics
     kind: lab
@@ -655,7 +655,7 @@ links:
     site: udemy.com
     added: '2026-03-14'
   - id: what-does-pi0-5-see-attention-visualized
-    title: What Does Pi0.5 See? — Attention Visualized
+    title: What Does Pi0.5 See? - Attention Visualized
     url: https://pi05-attention-visualizer.vercel.app/
     group: robotics
     kind: lab
@@ -782,7 +782,7 @@ links:
     site: github.com
     added: '2026-04-01'
   - id: moritz-reuss-robotics-vla-research
-    title: 'Moritz Reuss — Robotics & VLA Research'
+    title: 'Moritz Reuss - Robotics & VLA Research'
     url: https://mbreuss.github.io/index.html
     group: robotics
     kind: lab
@@ -836,7 +836,7 @@ links:
     note: Run OpenClaw more securely inside NVIDIA OpenShell with managed inference
     added: '2026-04-09'
   - id: world-model-arena-leaderboard
-    title: World Model Arena — Leaderboard
+    title: World Model Arena - Leaderboard
     url: https://world-model-arena.vercel.app/
     group: robotics
     kind: dataset
@@ -980,7 +980,7 @@ links:
     site: staff.aist.go.jp
     added: '2026-05-13'
   - id: lecture-notes-modern-robot-learning-v2-bootc
-    title: Lecture Notes — Modern Robot Learning V2 Bootcamp
+    title: Lecture Notes - Modern Robot Learning V2 Bootcamp
     url: https://modern-robot-learning-v2-notes.vizuara.ai/
     group: robotics
     kind: course
@@ -1087,7 +1087,7 @@ links:
     site: agenticsystemslab.org
     added: '2026-07-16'
   - id: gemini-robotics-2-brings-whole-body-intellig
-    title: Gemini Robotics 2 brings whole body intelligence to robots — Google DeepMind
+    title: Gemini Robotics 2 brings whole body intelligence to robots - Google DeepMind
     url: https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/
     group: robotics
     kind: reading
@@ -1130,7 +1130,7 @@ links:
     group: benchmarks
     kind: code
     site: github.com
-    note: LIBERO-PRO is the official repository of the LIBERO-PRO — an evaluation extension of
+    note: LIBERO-PRO is the official repository of the LIBERO-PRO - an evaluation extension of
       the original LIBERO benchmark
     added: '2026-04-23'
   - id: mees-calvin
@@ -1177,7 +1177,7 @@ links:
       in simulation under common setups (e.g., Google Robot, WidowX+Brid…
     added: '2026-04-23'
   - id: tektonian-robocasapre-robocasa365-generalist
-    title: Tektonian/RobocasaPre — RoboCasa365 Generalist Robot Benchmark | Tektonian
+    title: Tektonian/RobocasaPre - RoboCasa365 Generalist Robot Benchmark | Tektonian
     url: https://tektonian.com/profile/Tektonian/RobocasaPre
     group: benchmarks
     kind: dataset
@@ -1256,7 +1256,7 @@ links:
     site: jobs.ac.uk
     added: '2026-02-12'
   - id: phd-scholarships-2-in-cyber-security-and-cyb
-    title: PhD Scholarships (2) in Cyber-Security and Cyber-Deception – DTU Compute - DTU Career
+    title: PhD Scholarships (2) in Cyber-Security and Cyber-Deception - DTU Compute - DTU Career
       Site Care…
     url: https://efzu.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2909
     group: vision
@@ -1320,7 +1320,7 @@ links:
     site: biic.ee.nthu.edu.tw
     added: '2026-02-12'
   - id: department-of-computer-science-department-of
-    title: Department of Computer Science – Department of Co…
+    title: Department of Computer Science - Department of Co…
     url: https://inf.ethz.ch/
     group: vision
     kind: lab
@@ -1334,7 +1334,7 @@ links:
     site: epfl.ch
     added: '2026-02-12'
   - id: homepage-cvl-computer-vision-lab-eth-zurich
-    title: Homepage - CVL – Computer Vision Lab | ETH Zurich
+    title: Homepage - CVL - Computer Vision Lab | ETH Zurich
     url: https://vision.ee.ethz.ch/
     group: vision
     kind: lab
@@ -1432,14 +1432,14 @@ links:
     site: vacancyedu.com
     added: '2026-02-12'
   - id: usc-iris-computer-vision-lab-usc-institute-o
-    title: USC Iris Computer Vision Lab – USC Institute of Robotics and Intelligent Systems
+    title: USC Iris Computer Vision Lab - USC Institute of Robotics and Intelligent Systems
     url: https://sites.usc.edu/iris-cvlab/
     group: vision
     kind: lab
     site: sites.usc.edu
     added: '2026-02-12'
   - id: phd-fellowship-google-research
-    title: PhD Fellowship – Google Research
+    title: PhD Fellowship - Google Research
     url: https://research.google/outreach/phd-fellowship/
     group: vision
     kind: position
@@ -1767,7 +1767,7 @@ links:
     site: lily-x.github.io
     added: '2026-02-12'
   - id: position-usc-iris-computer-vision-lab
-    title: Position – USC Iris Computer Vision Lab
+    title: Position - USC Iris Computer Vision Lab
     url: https://sites.usc.edu/iris-cvlab/position/
     group: vision
     kind: position
@@ -1978,7 +1978,7 @@ links:
     site: higheredjobs.com
     added: '2026-02-12'
   - id: join-us-tu-e-automl-lab
-    title: Join us! – TU/e AutoML Lab
+    title: Join us! - TU/e AutoML Lab
     url: https://openml-labs.github.io/website/join/join.html
     group: vision
     kind: lab
@@ -2097,7 +2097,7 @@ links:
     site: karolhausman.github.io
     added: '2026-02-12'
   - id: people-sketchx-cvssp
-    title: People – SketchX @ CVSSP
+    title: People - SketchX @ CVSSP
     url: https://sketchx.eecs.qmul.ac.uk/people/
     group: vision
     kind: lab
@@ -2386,14 +2386,14 @@ links:
     site: lvrlab.github.io
     added: '2026-02-12'
   - id: homepage-robotic-systems-lab-eth-zurich
-    title: Homepage – Robotic Systems Lab | ETH Zurich
+    title: Homepage - Robotic Systems Lab | ETH Zurich
     url: https://rsl.ethz.ch/
     group: vision
     kind: lab
     site: rsl.ethz.ch
     added: '2026-02-12'
   - id: homepage-autonomous-systems-lab-eth-zurich
-    title: Homepage – Autonomous Systems Lab | ETH Zurich
+    title: Homepage - Autonomous Systems Lab | ETH Zurich
     url: https://asl.ethz.ch/
     group: vision
     kind: lab
@@ -2696,7 +2696,7 @@ links:
     site: smsajal.github.io
     added: '2026-02-12'
   - id: timothy-zhu-department-of-computer-science-a
-    title: Timothy Zhu – Department of Computer Science and Engineering
+    title: Timothy Zhu - Department of Computer Science and Engineering
     url: https://sites.psu.edu/timothyz/
     group: people
     kind: people
@@ -2890,7 +2890,7 @@ links:
     site: kird.re.kr
     added: '2026-05-02'
   - id: ai-ml-conference-deadlines-2026-2027-countdo
-    title: 'AI & ML Conference Deadlines 2026–2027 — Countdowns & Calendar | Bibby AI'
+    title: 'AI & ML Conference Deadlines 2026-2027 - Countdowns & Calendar | Bibby AI'
     url: https://trybibby.com/conference-deadlines
     group: tools
     kind: tool
@@ -2926,7 +2926,7 @@ links:
     note: Live tracker of verified PhD and Postdoc openings in Physical AI, World Models, and Robotics.
     added: '2026-10-02'
   - id: cspaper-the-verification-layer-of-research-c
-    title: CSPaper — The Verification Layer of Research — CSPaper
+    title: CSPaper - The Verification Layer of Research - CSPaper
     url: https://cspaper.org/
     group: tools
     kind: tool

@@ -5,6 +5,10 @@
   <p class="claim">One step takes a batch of 16-frame clips, hides most of each, and updates three networks: the encoder, the
     predictor and the mask token. The teacher is updated by averaging, not by gradients.
     <small>Pretraining <span class="g g--m">Paper §2</span> <span class="g g--d">app/vjepa/train.py</span></small></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 07</div>
+    <p><b>Apprentice Sketching From Fragments While the Master Sees the Full Canvas:</b> In every training step, the student encoder receives only a handful of puzzle pieces, the predictor fills in the blank slots, and the slow-moving master teacher views the unmasked clip to grade the student's work before freezing into a universal motion lens.</p>
+  </div>
 
   <div class="lab lab--wide" id="lab-pipe">
     <div class="lab__head"><span class="lab__tag">Lab 6</span><h3>Follow one clip through the network</h3>
@@ -73,6 +77,10 @@
   <p>The data is 23k trajectories from DROID, a Franka Panda arm with a two-finger gripper teleoperated in many labs,
     successes and failures alike, seen from the left exterior camera at 256 × 256. Each frame carries a 7-D end-effector state
     s = (x, y, z, three Euler angles, gripper opening) in the robot's base frame. The action between two frames is</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 08</div>
+    <p><b>Reading Wrist Moves From Security Tape Plus a Mislabelled Wall Clock:</b> V-JEPA 2-AC needs no trophy labels or reward scores, just raw camera snapshots paired with how far the robot's wrist shifted between snapshots. Watch the file clock, though: tagging 15 Hz footage at 60 fps stretches "4 fps" into full one-second, 13-centimetre lunges.</p>
+  </div>
   <div class="eq">
     <math display="block"><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><msub><mi>s</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>⊖</mo><msub><mi>s</mi><mi>k</mi></msub><mo>=</mo><mo>(</mo><mspace width="0.2em"/><msub><mi>p</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>p</mi><mi>k</mi></msub><mo>,</mo><mspace width="0.4em"/><mi>euler</mi><mo stretchy="false">(</mo><msub><mi>R</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><msubsup><mi>R</mi><mi>k</mi><mo>⊤</mo></msubsup><mo stretchy="false">)</mo><mo>,</mo><mspace width="0.4em"/><msub><mi>g</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>g</mi><mi>k</mi></msub><mspace width="0.2em"/><mo>)</mo></math>
     <span class="eq__cap">Position difference, the rotation that takes one orientation to the next (as extrinsic xyz Euler angles), gripper difference. From droid.py, poses_to_diffs.</span>
@@ -118,7 +126,7 @@
   </div>
   <div class="panel"><div id="wm-clock"></div></div>
   <p data-depth="2">Consequences: one step of the world model is about a second of teleoperated motion, which fits the
-    repository's 12.9 cm example step and the planner's 13 cm limit per step. The paper's "videos typically 3–4 seconds long" is
+    repository's 12.9 cm example step and the planner's 13 cm limit per step. The paper's "videos typically 3 to 4 seconds long" is
     their file duration; real episodes run about four times longer, so "under 62 hours" is most likely file time as well. H-JEPA
     reports the same 60 fps tagging and evaluates the public V-JEPA 2-AC checkpoint "at its native 1 fps".
     <span class="g g--t">Derived</span> <span class="g g--m">H-JEPA App. J.1</span></p>
@@ -136,6 +144,10 @@
     7-D state with two separate linear maps, and lays each time step out as a block of 258 tokens: [a<sub>t</sub>, s<sub>t</sub>,
     256 patches]. Twenty-four transformer blocks (width 1024, 16 heads) run with a <b>block-causal</b> mask, the two conditioning
     tokens are dropped, and the patch outputs of block t are read as the prediction of frame t + 1.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 09</div>
+    <p><b>Flipping Chapter by Chapter With No Peeking Ahead:</b> Each step bundles 256 visual tiles together with the current wrist pose and the move you are about to make. The block-causal mask lets every tile inside chapter <i>t</i> read that move at once while locking chapters <i>t + 1</i> onward, and the two-step rollout loss teaches the model not to panic at its own minor typos.</p>
+  </div>
   <div class="wm-code">z        (B, T·256, 1408) → linear → (B, T, 256, 1024)
 a, s     (B, T, 7) → two linears → (B, T, 1, 1024) each
 <b>interleave</b> [a<sub>t</sub>, s<sub>t</sub>, z<sub>t</sub>] per step → (B, T·258, 1024)          <i># T = 16 → 4,128 tokens</i>
@@ -228,6 +240,10 @@ drop a, s tokens → (B, T·256, 1024) → LN → linear → (B, T·256, 1408) �
     settings: S = 800, K = 10, 10 iterations, horizon H = 1, each translation axis clipped to ±7.5 cm. The released planner
     smooths the refit with momentum, μ ← 0.85·μ<sub>elite</sub> + 0.15·μ (likewise σ), and samples 400 over a horizon of 2.
     <span class="g g--m">Paper App. B.2</span> <span class="g g--d">mpc_utils.py, world_model_wrapper.py</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 10</div>
+    <p><b>Throwing Eight Hundred Paper Airplanes in Your Head Before Stepping Forward:</b> Before moving a muscle, CEM tosses 800 imaginary action darts, keeps the 10 that land closest to the goal snapshot, tightens its aim around those 10 ten times in a row, takes just the first winning step, and opens its eyes to re-aim.</p>
+  </div>
 
   <div class="lab lab--wide" id="lab-world">
     <div class="lab__head"><span class="lab__tag">Lab 11</span><h3>Build a latent world model, then plan with it</h3>
@@ -296,6 +312,10 @@ z<sub>g</sub> = LN(E(goal image))
   <p class="claim">Zero-shot pick-and-place on Franka arms in two labs absent from DROID, with the same weights and code. Each
     cell is 10 trials, the multi-stage task needs sub-goal images from a person, and the camera was placed by hand.
     <small>Paper Tables 2 and 3, §4 <span class="g g--m">Paper</span></small></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 11</div>
+    <p><b>Hiking in the Dark With Someone Flashing Lanterns at Every Trail Bend:</b> V-JEPA 2-AC walks cleanly into an unfamiliar lab and picks up cups 80% of the time, provided a human holds up waypoint photos at the grasp and lift bends and parks the tripod near the training angle. Take away the intermediate lanterns and the one-step hiker stalls at 0 out of 50.</p>
+  </div>
   <div class="panel">
     <div class="tbl-wrap" id="wm-ci" style="margin:0;border:0"></div>
     <p class="wm-mini" style="margin:.6rem 0 0">Both labs pooled, n = 20 per task for V-JEPA 2-AC and Octo; Cosmos ran in Lab 2 only (n = 10). Intervals: 95% Wilson, computed here. <span class="g g--t">Derived</span></p>

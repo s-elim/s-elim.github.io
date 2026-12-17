@@ -2,565 +2,1181 @@
   Atlas Teardown - the interactive explainer.
 
   One source, two hosts: _pages/atlas.html wraps this in a standalone document
-  for the portfolio, and the same body is published as a Claude artifact. Keep
-  it self-contained: no site CSS, no site JS, no Liquid outside this comment,
-  and no <title> (each host supplies its own).
+  at /notes/atlas/, and the identical body is published as a Claude artifact by
+  scripts/build_dive_artifacts.py. Shared look comes from dive-styles.html; only
+  this page's own pieces are styled below. No Liquid outside this comment and
+  the one include, and no <title> (each host supplies its own). Three.js r128 is
+  the only external script, loaded from cdnjs with a 2D canvas fallback.
 
   Every claim carries its provenance: data-ev="wl" for what World Labs stated,
-  "inf" for inference, "spec" for speculation. The filter in the masthead reads
-  those attributes, so a new paragraph only needs the right value to join in.
+  "inf" for inference, "spec" for speculation.
 {%- endcomment -%}
 {% include dive-styles.html %}
 
 <style>
-/* ---- Atlas teardown: its own interactive pieces ---- */
-/* ---- taxonomy ---------------------------------------------------------- */
+/* ---- Atlas teardown: pure white open canvas, gradients & editorial palette ---- */
+:root {
+  --ground: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafb;
+  --line: #e4ebe9;
+  --line-strong: #cdd9d6;
+  --card-ev: #2563eb;
+  --card-ev-soft: rgba(37, 99, 235, .09);
+  --stage-bg: #f6f8fa;
+  --grad-hero: linear-gradient(118deg, #0d7a72 0%, #0284c7 48%, #6d28d9 100%);
+  --grad-sub: linear-gradient(95deg, #0d7a72 0%, #2563eb 65%, #7c3aed 100%);
+  --grad-tbl: linear-gradient(90deg, rgba(13, 122, 114, .09) 0%, rgba(2, 132, 199, .09) 52%, rgba(109, 40, 217, .08) 100%);
+}
+/* Default to pure crisp white even on dark-mode OS unless user clicks Theme -> dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="dark"]) {
+    --ground: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f8fafb;
+    --ink: #16211f;
+    --ink-2: #445450;
+    --ink-3: #6c7d78;
+    --line: #e4ebe9;
+    --line-strong: #cdd9d6;
+    --accent: #0d7a72;
+    --accent-soft: rgba(13, 122, 114, .09);
+    --infer: #b45309;
+    --infer-soft: rgba(180, 83, 9, .09);
+    --spec: #6d28d9;
+    --spec-soft: rgba(109, 40, 217, .09);
+    --warn: #dc2626;
+    --grid: transparent;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0e1413;
+  --surface: #131c1a;
+  --surface-2: #182321;
+  --ink: #e7efed;
+  --ink-2: #b5c4bf;
+  --ink-3: #7f928c;
+  --line: #22302d;
+  --line-strong: #314440;
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, .13);
+  --infer: #f59e0b;
+  --infer-soft: rgba(245, 158, 11, .14);
+  --spec: #c084fc;
+  --spec-soft: rgba(192, 132, 252, .14);
+  --warn: #f87171;
+  --card-ev: #86b4ee;
+  --card-ev-soft: rgba(134, 180, 238, .14);
+  --stage-bg: #111a18;
+  --grad-hero: linear-gradient(118deg, #34d399 0%, #38bdf8 50%, #c084fc 100%);
+  --grad-sub: linear-gradient(95deg, #5eead4 0%, #60a5fa 60%, #c084fc 100%);
+  --grad-tbl: linear-gradient(90deg, rgba(52, 211, 153, .13) 0%, rgba(56, 189, 248, .12) 55%, rgba(192, 132, 252, .12) 100%);
+}
+
+/* Pure white open canvas: strip graph-paper grid squares completely */
+body {
+  background: var(--ground) !important;
+  background-image: none !important;
+}
+:root[data-theme="dark"] .backbar {
+  background: var(--surface);
+  border-bottom-color: var(--line);
+}
+
+/* ---- Vizuara-style reading shell: sticky 248px sidebar + sticky search + canvas ---- */
+.at-prog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; pointer-events: none; }
+.at-prog__bar { height: 100%; width: 0%; background: var(--grad-hero); transition: width .08s linear; }
+.at-shell { display: flex; min-height: 100vh; width: 100%; background: var(--ground); }
+.at-sidebar {
+  width: 248px; flex: 0 0 248px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  padding: 18px 12px 32px; background: var(--surface); border-right: 1px solid var(--line);
+  box-sizing: border-box;
+}
+.at-brand {
+  display: block; padding: 4px 10px 12px; font-family: var(--display); font-weight: 800;
+  font-size: 1.08rem; line-height: 1.25; text-decoration: none;
+  background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.at-brand small {
+  display: block; margin-top: 3px; font-family: var(--mono); font-size: .67rem; font-weight: 500;
+  color: var(--ink-3); -webkit-text-fill-color: var(--ink-3);
+}
+.at-ng {
+  font-family: var(--mono); font-size: .64rem; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--ink-3); padding: 12px 10px 5px;
+}
+.at-nl {
+  display: flex; align-items: center; gap: 8px; padding: 5.5px 10px; border-radius: 8px;
+  font-family: var(--display); font-size: .84rem; font-weight: 500; color: var(--ink-2);
+  text-decoration: none; transition: background .14s ease, color .14s ease;
+}
+.at-nl:hover { background: color-mix(in srgb, var(--card-ev) 7%, transparent); color: var(--ink); text-decoration: none; }
+.at-nl.is-active { background: var(--grad-hero); color: #ffffff; font-weight: 600; }
+.at-nl.is-active .at-nd { background: #ffffff !important; }
+.at-nd { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+.at-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.at-topbar {
+  position: sticky; top: 0; z-index: 45; display: flex; align-items: center; gap: 12px;
+  padding: 10px clamp(16px, 3vw, 40px);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.at-menu-btn {
+  display: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  border-radius: 8px; font-size: 17px; padding: 4px 10px; cursor: pointer;
+}
+.at-brand-sm {
+  display: none; font-family: var(--display); font-weight: 800; font-size: .96rem; text-decoration: none;
+  background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.at-search-wrap { flex: 1; position: relative; max-width: 720px; }
+#at-search {
+  width: 100%; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--ink); font-family: var(--body); font-size: .9rem; outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease; box-sizing: border-box;
+}
+#at-search:focus { border-color: var(--card-ev); box-shadow: 0 0 0 3px var(--card-ev-soft); }
+.at-search-res {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; max-height: 62vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, .14); z-index: 90; padding: 6px;
+}
+.at-sr-item { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+.at-sr-item:hover { background: var(--grad-tbl); text-decoration: none; }
+.at-sr-k { font-family: var(--mono); font-size: .64rem; text-transform: uppercase; letter-spacing: .06em; color: var(--card-ev); font-weight: 700; }
+.at-sr-t { font-family: var(--display); font-size: .88rem; font-weight: 700; color: var(--ink); }
+.at-sr-p { font-size: .8rem; color: var(--ink-2); line-height: 1.4; margin-top: 2px; }
+.at-sr-p mark { background: #fef08a; color: #16211f; padding: 0 2px; border-radius: 3px; }
+.at-flash { animation: atFlash 1.5s ease; }
+@keyframes atFlash { 0% { box-shadow: 0 0 0 4px var(--card-ev-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.at-top-btn {
+  position: fixed; right: 20px; bottom: 22px; z-index: 100;
+  padding: .45rem .88rem; border: 0; border-radius: 999px; background: var(--grad-hero); color: #ffffff;
+  font-family: var(--mono); font-size: .72rem; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .18); cursor: pointer;
+}
+.at-top-btn:hover { transform: translateY(-2px); }
+.at-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, .35); z-index: 80;
+}
+
+/* ---- Balanced reading column + open-canvas colorful editorial typography ---- */
+#at.wrap { width: 100%; max-width: min(100%, 1160px); margin: 0 auto; padding-inline: clamp(18px, 3vw, 44px); padding-bottom: 4.5rem; box-sizing: border-box; }
+#at .col, #at .lede { width: 100%; max-width: none; }
+#at .head { padding-block: 1.8rem 1.4rem; }
+#at .plate { font-weight: 600; background: var(--grad-sub); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#at .head h1 { background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#at .sec-head { padding-bottom: .45rem; border-bottom: 2px solid transparent; border-image: var(--grad-sub) 1; }
+#at .sec-head .num { font-size: .86rem; font-weight: 700; background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#at .sec-head h2 { background: linear-gradient(105deg, var(--ink) 0%, #0f4c5c 62%, #4c1d95 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-theme="dark"] #at .sec-head h2 { background: var(--grad-sub); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#at h3 { color: var(--card-ev); letter-spacing: -.01em; margin-top: 1.4rem; }
+#at .ev { white-space: normal; overflow-wrap: anywhere; }
+#at .filter { position: static; margin-top: 1.1rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; background: transparent; }
+
+.jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.jump a {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .38rem .85rem; border: 1px solid var(--line-strong); border-radius: 999px;
+  font-family: var(--mono); font-size: .74rem; text-decoration: none; color: var(--ink-2); background: var(--surface);
+}
+.jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.jump a.primary { background: var(--grad-hero); border-color: transparent; color: #ffffff; font-weight: 600; }
+.jump a.primary:hover { color: #ffffff; opacity: .94; }
+
+/* ---- KPI strip & 60-second executive verdict strip ---- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: .75rem; margin-top: 1.25rem; }
+.kpi { padding: .35rem .85rem; border: 0; border-left: 3px solid var(--accent); background: transparent; }
+.kpi:nth-child(2n) { border-left-color: var(--card-ev); }
+.kpi:nth-child(3n) { border-left-color: #7c3aed; }
+.kpi__v { font-family: var(--mono); font-size: 1.24rem; font-weight: 700; background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.kpi__k { font-family: var(--mono); font-size: .65rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin-top: .15rem; }
+.kpi__s { font-size: .78rem; color: var(--ink-2); margin-top: .2rem; line-height: 1.35; }
+.exec-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem 1.4rem; margin-top: 1.15rem; padding: .95rem 0 .25rem; border-top: 1px solid var(--line); }
+.exec-col { padding-left: .85rem; border-left: 3px solid var(--accent); }
+.exec-col--bet { border-left-color: var(--card-ev); }
+.exec-col--win { border-left-color: #059669; }
+.exec-col--gap { border-left-color: var(--warn); }
+.exec-col__k { font-family: var(--mono); font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .28rem; }
+.exec-col--bet .exec-col__k { color: var(--card-ev); }
+.exec-col--win .exec-col__k { color: #047857; }
+.exec-col--gap .exec-col__k { color: var(--warn); }
+:root[data-theme="dark"] .exec-col--win .exec-col__k { color: #34d399; }
+.exec-col p { margin: 0; font-size: .88rem; line-height: 1.52; color: var(--ink-2); }
+
+/* ---- Everyday analogy callout (pure open canvas, gradient left rule) ---- */
+.analogy-box { margin: 1.05rem 0; padding: .45rem 0 .45rem 1.05rem; border: 0; border-left: 3.5px solid transparent; border-image: var(--grad-hero) 1; background: transparent; }
+.analogy-box__k { font-family: var(--mono); font-size: .67rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin-bottom: .25rem; background: var(--grad-sub); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.analogy-box p { margin: 0; font-size: .95rem; line-height: 1.62; color: var(--ink); }
+
+/* ---- Open-canvas overrides: strip gray fills from notes, formulas, cards, panels ---- */
+#at .note { border: 0; border-left: 3px solid var(--infer); border-radius: 0; background: transparent; padding: .45rem 0 .45rem .95rem; }
+#at .note--warn { border-left-color: var(--warn); }
+#at .note--wl { border-left-color: var(--accent); }
+#at .formula { border: 0; border-left: 3px solid var(--card-ev); border-radius: 0; background: transparent; padding: .5rem 0 .5rem .95rem; }
+#at .panel { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; margin-block: 1.1rem; }
+#at .panel__head { background: var(--grad-tbl); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; padding: .58rem .85rem; }
+#at .panel__body { background: transparent; padding: .9rem .15rem; }
+#at .panel__foot { background: transparent; border-top: 1px dashed var(--line); padding: .55rem .15rem .35rem; }
+#at .acc { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+#at .acc__head { background: transparent; padding-inline: .25rem; }
+#at .acc__body { background: transparent; padding-inline: .25rem; }
+#at .gcard { border: 0; border-top: 2.5px solid var(--accent); border-radius: 0; background: transparent; padding: .75rem .25rem .4rem; }
+#at .gcard:nth-child(2n) { border-top-color: var(--card-ev); }
+#at .gcard:nth-child(3n) { border-top-color: #7c3aed; }
+#at .gcard__flip { background: transparent; border-top: 1px dashed var(--line); margin-top: .55rem; padding-top: .5rem; }
+#at .checks li { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding-block: .48rem; }
+#at .btn--primary { background: var(--grad-hero); color: #ffffff; border-color: transparent; font-weight: 600; }
+#at .btn--primary:hover { opacity: .93; color: #ffffff; }
+
+/* ---- Colorful gradient-header tables ---- */
+#at .tablewrap { margin: .6rem 0 .85rem; border-radius: 10px; overflow-x: auto; }
+#at .tablewrap table { width: 100%; border-collapse: collapse; background: var(--surface); font-variant-numeric: tabular-nums; }
+#at .tablewrap thead tr { background: var(--grad-tbl); }
+#at .tablewrap thead th {
+  padding: .62rem .72rem; color: var(--ink); font-weight: 700; text-align: left;
+  border-bottom: 2px solid color-mix(in srgb, var(--card-ev) 45%, var(--accent));
+  white-space: nowrap;
+}
+#at #bench thead th { cursor: pointer; user-select: none; }
+#at #bench thead th:hover { color: var(--card-ev); }
+#at #bench thead th[aria-sort="ascending"]::after { content: " ↑"; font-size: .72em; color: var(--card-ev); }
+#at #bench thead th[aria-sort="descending"]::after { content: " ↓"; font-size: .72em; color: var(--card-ev); }
+#at .tablewrap tbody tr:nth-child(even) { background: color-mix(in srgb, var(--card-ev) 2.5%, transparent); }
+#at .tablewrap tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+#at .tablewrap tbody td { padding: .52rem .72rem; border-bottom: 1px solid var(--line); }
+#at .tablewrap tbody td.lead { font-weight: 700; color: var(--accent); }
+#at .tablewrap tbody tr.best td { background: rgba(16, 185, 129, .09); color: #047857; font-weight: 600; }
+:root[data-theme="dark"] #at .tablewrap tbody tr.best td { color: #34d399; background: rgba(52, 211, 153, .14); }
+
+/* ---- Taxonomy, pipeline, flow canvas & attention grid ---- */
 .tax { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; }
 .tax button {
-  display: block; width: 100%; text-align: left;
-  padding: .8rem .9rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
+  display: block; width: 100%; text-align: left; padding: .8rem .9rem;
+  border: 1px solid var(--line-strong); border-radius: 10px;
+  background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
 }
 .tax button:hover { border-color: var(--accent); }
-.tax button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.tax__name { font-family: var(--display); font-weight: 600; display: block; }
+.tax button[aria-pressed="true"] { border-color: transparent; background: var(--grad-tbl); box-shadow: inset 3px 0 0 var(--accent); }
+.tax__name { font-family: var(--display); font-weight: 700; display: block; }
 .tax__out { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); }
-.tax__detail { margin-top: .9rem; padding: .9rem 1rem; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; }
+.tax__detail { margin-top: .9rem; padding: .45rem 0 .45rem 1rem; border: 0; border-left: 3px solid var(--accent); background: transparent; }
 .tax__detail p:last-child { margin-bottom: 0; }
 
-/* ---- pipeline ---------------------------------------------------------- */
 .pipe__rail { display: flex; flex-wrap: wrap; gap: .35rem; }
 .pipe__step {
-  flex: 1 1 88px;
-  padding: .5rem .4rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink-2);
-  font-family: var(--mono); font-size: .68rem; line-height: 1.3;
-  text-align: center;
-  cursor: pointer;
+  flex: 1 1 88px; padding: .5rem .4rem; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--surface); color: var(--ink-2); font-family: var(--mono); font-size: .68rem;
+  line-height: 1.3; text-align: center; cursor: pointer;
 }
-.pipe__step b { display: block; font-size: .78rem; color: var(--accent); font-weight: 600; }
-.pipe__step[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.pipe__step b { display: block; font-size: .78rem; color: var(--accent); font-weight: 700; }
+.pipe__step[aria-pressed="true"] { border-color: var(--card-ev); background: var(--grad-tbl); color: var(--ink); font-weight: 600; }
 .pipe__stage { margin-top: 1rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
-.pipe__art { border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); padding: .6rem; }
+.pipe__art { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--surface-2); padding: .6rem; }
 .pipe__art svg { display: block; width: 100%; height: auto; }
-.pipe__txt h4 { font-size: 1rem; margin-bottom: .4rem; }
+.pipe__txt h4 { font-size: 1rem; margin-bottom: .4rem; color: var(--card-ev); }
 .pipe__txt p { font-size: .95rem; }
 .pipe__nav { display: flex; gap: .4rem; margin-top: .8rem; }
 
-/* ---- flow canvas ------------------------------------------------------- */
-.flow__canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: var(--surface-2); }
-/* ---- attention grid ---------------------------------------------------- */
-.att { display: grid; gap: 2px; font-family: var(--mono); font-size: .62rem; }
-.att__cell { aspect-ratio: 1; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); }
+.flow__canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: var(--stage-bg); border: 1px solid var(--line); }
+.att { display: grid; gap: 3px; font-family: var(--mono); font-size: .64rem; max-width: 540px; }
+.att__cell { aspect-ratio: 1; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); }
 .att__cell.on { background: var(--accent); border-color: var(--accent); }
-.att__cell.self { background: var(--infer); border-color: var(--infer); }
-.att__row-label, .att__col-label { color: var(--ink-3); display: flex; align-items: center; justify-content: center; text-align: center; }
+.att__cell.self { background: var(--card-ev); border-color: var(--card-ev); }
+.att__row-label, .att__col-label { color: var(--ink-3); display: flex; align-items: center; justify-content: center; text-align: center; padding: 2px; }
 
+/* ---- Interactive 3D Three.js Gaussian Splat Lab (#s-3d) ---- */
+.lab3d { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); margin-top: 1rem; }
+.lab3d__bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+  padding: .65rem .8rem; background: var(--grad-tbl); border-bottom: 1px solid var(--line);
+}
+.lab3d__mode {
+  padding: .36rem .78rem; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface); color: var(--ink-2); font-family: var(--mono); font-size: .71rem;
+  font-weight: 500; cursor: pointer; transition: transform .12s ease, border-color .14s ease;
+}
+.lab3d__mode:hover { border-color: var(--card-ev); color: var(--ink); }
+.lab3d__mode[aria-pressed="true"] {
+  background: var(--grad-hero); color: #ffffff; border-color: transparent; font-weight: 600;
+}
+.lab3d__stage {
+  position: relative; width: 100%; height: clamp(330px, 50vw, 490px);
+  background: var(--stage-bg); overflow: hidden; cursor: grab; touch-action: pan-y;
+}
+.lab3d__stage.is-dragging { cursor: grabbing; }
+.lab3d__stage canvas { display: block; width: 100%; height: 100%; }
+.lab3d__hud {
+  position: absolute; left: .65rem; top: .65rem; right: .65rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem;
+  pointer-events: none;
+}
+.lab3d__pill {
+  padding: .24rem .62rem; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(6px);
+  font-family: var(--mono); font-size: .67rem; color: var(--ink); pointer-events: auto;
+}
+.lab3d__legend {
+  position: absolute; left: .65rem; bottom: .6rem; display: flex; flex-wrap: wrap; gap: .55rem;
+  padding: .26rem .62rem; border-radius: 8px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(6px);
+  font-family: var(--mono); font-size: .65rem; color: var(--ink-2); pointer-events: none;
+}
+.lab3d__legend span { display: inline-flex; align-items: center; gap: .3rem; }
+.lab3d__legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.lab3d__cam {
+  position: absolute; right: .65rem; bottom: .6rem; display: flex; gap: .32rem;
+}
+.iconbtn {
+  min-width: 30px; height: 30px; padding: 0 .48rem; display: inline-grid; place-items: center;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface);
+  color: var(--ink-2); font-family: var(--mono); font-size: .73rem; cursor: pointer;
+}
+.iconbtn:hover { border-color: var(--accent); color: var(--accent); }
+.lab3d__ctrl {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem;
+  padding: .7rem .9rem; border-top: 1px solid var(--line); background: var(--surface);
+  font-family: var(--mono); font-size: .73rem; color: var(--ink-2);
+}
+.lab3d__ctrl label { display: inline-flex; align-items: center; gap: .45rem; }
+.lab3d__stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .7rem; padding: .8rem .9rem; border-top: 1px solid var(--line); background: var(--surface);
+}
+.stat-tile { padding: .25rem .75rem; border-left: 3px solid var(--accent); }
+.stat-tile:nth-child(2) { border-left-color: var(--card-ev); }
+.stat-tile:nth-child(3) { border-left-color: #7c3aed; }
+.stat-tile:nth-child(4) { border-left-color: #059669; }
+.stat-tile__k { font-family: var(--mono); font-size: .63rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.stat-tile__v { font-family: var(--mono); font-size: 1.04rem; font-weight: 700; color: var(--ink); margin-top: .12rem; font-variant-numeric: tabular-nums; }
+.stat-tile__v.is-warn { color: var(--warn); }
+.stat-tile__v.is-good { color: #059669; }
+:root[data-theme="dark"] .stat-tile__v.is-good { color: #34d399; }
+.stat-tile__s { font-size: .76rem; color: var(--ink-2); margin-top: .1rem; line-height: 1.35; }
+.lab3d__caption {
+  padding: .65rem .9rem .8rem; border-top: 1px dashed var(--line);
+  font-size: .88rem; line-height: 1.55; color: var(--ink-2);
+}
 
+/* ---- Self-Check Quiz (#selfcheck) ---- */
+.sc-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.sc-list { padding-left: 1.35rem; display: grid; gap: .7rem; margin: .7rem 0 0; }
+.sc-list li details { border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
+.sc-list li summary { cursor: pointer; font-weight: 600; color: var(--ink); font-size: .96rem; line-height: 1.45; }
+.sc-list li summary:hover { color: var(--card-ev); }
+.sc-a { margin-top: .48rem; padding: .35rem 0 .35rem .95rem; border-left: 3px solid var(--accent); color: var(--ink-2); font-size: .91rem; line-height: 1.58; }
+
+@media (max-width: 960px) {
+  .at-sidebar {
+    position: fixed; left: 0; top: 0; z-index: 85;
+    transform: translateX(-105%); transition: transform .2s ease;
+    box-shadow: 0 0 40px rgba(0, 0, 0, .18);
+  }
+  .at-sidebar.is-open { transform: translateX(0); }
+  .at-backdrop.is-open { display: block; }
+  .at-menu-btn, .at-brand-sm { display: inline-block; }
+  #at.wrap { max-width: 100%; }
+}
 @media (max-width: 720px) {
   .pipe__stage { grid-template-columns: 1fr; }
+  .lab3d__legend { display: none; }
 }
 </style>
 
+<div class="at-prog" aria-hidden="true"><div class="at-prog__bar" id="at-prog-bar"></div></div>
+<div class="at-backdrop" id="at-backdrop" aria-hidden="true"></div>
 
-<div class="wrap">
+<div class="at-shell">
+  <aside class="at-sidebar" id="at-nav" aria-label="Section navigation">
+    <a class="at-brand" href="#at-top">Atlas Teardown<small>World Labs · Spatial World Model</small></a>
 
-  <header class="head">
-    <div class="plate">Teardown · World model · 2026-09-21</div>
-    <h1>Atlas, taken apart</h1>
-    <p class="lede">
-      World Labs released Atlas as a blog post: no paper, no code, no evaluation artifacts.
-      This page walks the whole machine anyway, from what a world model is supposed to do to
-      where this one stops, and it marks every claim with where the claim came from.
-    </p>
-    <div class="byline">
-      <span>Source: <a href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">World Labs, Atlas (2026-09-01)</a></span>
-      <span>Reading: 15 min</span>
-      <span>Notes by Md Selim Sarowar</span>
+    <div class="at-ng">Framing &amp; Verdict</div>
+    <a class="at-nl is-active" href="#at-top"><span class="at-nd" style="background:#0d7a72"></span>Executive Verdict</a>
+    <a class="at-nl" href="#s1"><span class="at-nd" style="background:#0d7a72"></span>01 · World Model Role</a>
+    <a class="at-nl" href="#s2"><span class="at-nd" style="background:#0284c7"></span>02 · Why LLMs &amp; Video Drift</a>
+
+    <div class="at-ng">Architecture &amp; Flow</div>
+    <a class="at-nl" href="#s3"><span class="at-nd" style="background:#2563eb"></span>03 · Four Words, One Machine</a>
+    <a class="at-nl" href="#s4"><span class="at-nd" style="background:#6d28d9"></span>04 · Rectified Flow Sampler</a>
+    <a class="at-nl" href="#s5"><span class="at-nd" style="background:#7c3aed"></span>05 · Spatial Context &amp; Budget</a>
+
+    <div class="at-ng">Interactive 3D &amp; Pipeline</div>
+    <a class="at-nl" href="#s-3d"><span class="at-nd" style="background:#059669"></span>3D Lab · Splat vs. Drift</a>
+    <a class="at-nl" href="#s6"><span class="at-nd" style="background:#0284c7"></span>06 · End-to-End Pipeline</a>
+
+    <div class="at-ng">Audit, Robotics &amp; Quiz</div>
+    <a class="at-nl" href="#s7"><span class="at-nd" style="background:#d97706"></span>07 · Evidence &amp; Benchmarks</a>
+    <a class="at-nl" href="#s8"><span class="at-nd" style="background:#dc2626"></span>08 · Robotics Claim Measured</a>
+    <a class="at-nl" href="#s9"><span class="at-nd" style="background:#0d7a72"></span>09 · Vocabulary &amp; Analogies</a>
+    <a class="at-nl" href="#s10"><span class="at-nd" style="background:#6d28d9"></span>10 · What Needs to Come Next</a>
+    <a class="at-nl" href="#selfcheck"><span class="at-nd" style="background:#2563eb"></span>Self-Check Quiz</a>
+  </aside>
+
+  <div class="at-main">
+    <div class="at-topbar">
+      <button type="button" class="at-menu-btn" id="at-menu-btn" aria-label="Toggle section navigation" aria-expanded="false" aria-controls="at-nav">☰</button>
+      <a class="at-brand-sm" href="#at-top">Atlas Teardown</a>
+      <div class="at-search-wrap">
+        <input type="search" id="at-search" placeholder="Search sections, equations, benchmarks, analogies... (press /)" autocomplete="off" aria-label="Search this teardown">
+        <div class="at-search-res" id="at-search-res" hidden></div>
+      </div>
     </div>
 
-    <div class="filter" id="filter">
-      <span class="filter__label">Provenance</span>
-      <label class="sw sw--wl"><input type="checkbox" id="ev-wl" checked><span class="sw__dot"></span> Stated by World Labs</label>
-      <label class="sw sw--inf"><input type="checkbox" id="ev-inf" checked><span class="sw__dot"></span> Inference</label>
-      <label class="sw sw--spec"><input type="checkbox" id="ev-spec" checked><span class="sw__dot"></span> Speculation</label>
-      <span class="filter__note" id="filter-note">All three shown</span>
-    </div>
-  </header>
-
-  <!-- 1 ------------------------------------------------------------------ -->
-  <section id="s1">
-    <div class="sec-head"><span class="num">01</span><h2>What a world model is asked to do</h2></div>
-    <div class="col">
-      <p data-ev="wl">
-        Fei-Fei Li's framing sets three requirements: a world model should be <b>generative</b>, producing
-        worlds that are perceptually, geometrically and physically consistent; <b>multimodal</b>, taking
-        images, text, gestures and actions; and <b>interactive</b>, outputting "the next states based on
-        input actions". <span class="ev ev--wl">WL</span>
-      </p>
-      <p data-ev="wl">
-        World Labs' own taxonomy sorts models by what they emit inside the agent loop. Pick a class to see
-        what it produces and who sits there.
-      </p>
-    </div>
-
-    <div class="panel">
-      <div class="panel__head">Functional taxonomy · agent → action → state → observation</div>
-      <div class="panel__body">
-        <div class="tax" id="tax">
-          <button type="button" data-tax="renderer" aria-pressed="false">
-            <span class="tax__name">Renderer</span>
-            <span class="tax__out">outputs observations</span>
-          </button>
-          <button type="button" data-tax="simulator" aria-pressed="true">
-            <span class="tax__name">Simulator</span>
-            <span class="tax__out">outputs state</span>
-          </button>
-          <button type="button" data-tax="planner" aria-pressed="false">
-            <span class="tax__name">Planner</span>
-            <span class="tax__out">outputs actions</span>
-          </button>
+    <div class="wrap" id="at">
+      <header class="head" id="at-top">
+        <div class="plate">Teardown · Spatial World Model · 2026-09-21</div>
+        <h1>Atlas, taken apart</h1>
+        <p class="lede">
+          World Labs released Atlas as a blog post: no paper, no code, no evaluation artifacts.
+          This teardown walks the whole machine anyway, from what a world model is asked to do to
+          how an element-wise autoregressive rectified-flow transformer builds 3D Gaussian splats,
+          and audits every benchmark and robotics claim by its exact provenance.
+        </p>
+        <div class="byline">
+          <span>Source: <a href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">World Labs, Atlas (2026-09-01)</a></span>
+          <span>Reading: 18 min</span>
+          <span>Notes by Md Selim Sarowar</span>
         </div>
-        <div class="tax__detail" id="tax-detail"></div>
-      </div>
-      <div class="panel__foot">World Labs calls the simulator "the linchpin".</div>
-    </div>
 
-    <div class="col">
-      <div class="note" data-ev="inf">
-        <p><b>Where Atlas actually sits.</b> Its published inputs are text, images, camera poses and depth
-        maps. There is no action input and no force input, so a camera pose moves a disembodied viewpoint
-        rather than acting on the world. As disclosed, Atlas is a geometry-grounded renderer plus a state
-        estimator, not a dynamics simulator, and on the interactive axis it sits behind action-conditioned
-        models such as Genie 3. <span class="ev ev--inf">inf</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 ------------------------------------------------------------------ -->
-  <section id="s2">
-    <div class="sec-head"><span class="num">02</span><h2>Why the two obvious approaches fall short</h2></div>
-    <div class="col">
-      <p>
-        The honest version of this argument is not that language models and video models fail. It is that
-        neither carries a structural guarantee of physical fidelity: nothing in either objective is
-        violated by a scene that cannot exist.
-      </p>
-    </div>
-
-    <div class="two">
-      <div class="panel">
-        <div class="panel__head">Language models</div>
-        <div class="panel__body" data-ev="inf">
-          <p>State is a one-dimensional token sequence with no SE(3) structure and no metric grounding, so
-          spatial relations have to be rebuilt out of linguistic regularity. Li cites near-chance distance
-          estimation. This is an inductive-bias mismatch, not a scale problem. <span class="ev ev--inf">inf</span></p>
+        <div class="jump">
+          <a href="#s-3d" class="primary">Launch 3D Splat vs. Drift Lab →</a>
+          <a href="#s4">Rectified Flow Sampler</a>
+          <a href="#s7">3D Benchmark Audit</a>
+          <a href="#selfcheck">5-Question Self-Check</a>
         </div>
-      </div>
-      <div class="panel">
-        <div class="panel__head">Video diffusion</div>
-        <div class="panel__body" data-ev="inf">
-          <p>The model learns <span class="mono">p(x<sub>1:T</sub> | c)</span> with an unobserved camera, so
-          ego-motion and scene content stay entangled. There is no global frame, and memory is a bounded
-          temporal window: a place revisited after it leaves the window is regenerated rather than recalled.
-          Geometry is emergent, and dynamics learned from passive video leave
-          <span class="mono">p(s<sub>t+1</sub> | s<sub>t</sub>, a<sub>t</sub>)</span> unidentifiable without
-          action labels. <span class="ev ev--inf">inf</span></p>
+
+        <div class="kpis" aria-label="Key quantitative anchors">
+          <div class="kpi" data-ev="wl">
+            <div class="kpi__v">100+ views</div>
+            <div class="kpi__k">Spatial Context</div>
+            <div class="kpi__s">Posed images indexed in memory by 3D location rather than recency.</div>
+          </div>
+          <div class="kpi" data-ev="inf">
+            <div class="kpi__v">5.18M tok</div>
+            <div class="kpi__k">1-Min 1440p Budget</div>
+            <div class="kpi__s">At 24 fps (360 latent frames), forcing chunked spatial retrieval.</div>
+          </div>
+          <div class="kpi" data-ev="inf">
+            <div class="kpi__v">14,400 tok</div>
+            <div class="kpi__k">Per Latent Frame</div>
+            <div class="kpi__s">2560 × 1440 with 8× spatial VAE, 2×2 patch, and 4× temporal stride.</div>
+          </div>
+          <div class="kpi" data-ev="wl">
+            <div class="kpi__v">25.3 × 10⁻³</div>
+            <div class="kpi__k">Pointmap AbsRel</div>
+            <div class="kpi__s">7-dataset mean error (~2.5% depth error) vs. 28.7 for posed Pi3X.</div>
+          </div>
+          <div class="kpi" data-ev="wl">
+            <div class="kpi__v">75% to 94%</div>
+            <div class="kpi__k">Pose Win Rate</div>
+            <div class="kpi__s">Human preference for native SE(3) paths over text-prompted baselines.</div>
+          </div>
+          <div class="kpi" data-ev="wl">
+            <div class="kpi__v">24 frames</div>
+            <div class="kpi__k">Real-to-Sim Seed</div>
+            <div class="kpi__s">Phone-video frames per rebuilt robot scene; 0 action inputs inside Atlas.</div>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <div class="col">
-      <div class="note note--warn" data-ev="inf">
-        <p><b>The counter-evidence, kept in view.</b> Large video models do show emergent 3D consistency,
-        with outputs that are often reconstructible by structure from motion, and Wiedemer et al. (2025)
-        reported zero-shot physical reasoning in Veo 3. The defensible distinction for Atlas is narrower:
-        explicit pose conditioning removes one source of drift. It says nothing about dynamics.
-        <span class="ev ev--inf">inf</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 ------------------------------------------------------------------ -->
-  <section id="s3">
-    <div class="sec-head"><span class="num">03</span><h2>Four words, one machine</h2></div>
-    <div class="col">
-      <p data-ev="wl">
-        World Labs describes Atlas as a <b>multimodal autoregressive diffusion transformer</b>. Each word
-        carries a specific commitment. <span class="ev ev--wl">WL</span>
-      </p>
-    </div>
-
-    <div class="acc" data-acc>
-      <button type="button" class="acc__head" aria-expanded="true"><span class="n">01</span> Multimodal <span class="chev">›</span></button>
-      <div class="acc__body" data-ev="wl">
-        <p>Text, images, camera poses and depth maps, with video treated as a sequence of images. Every
-        image and depth map is conditioned on an explicit camera pose, which is the whole trick: geometry
-        is an input type, not something the model has to infer from pixels. <span class="ev ev--wl">WL</span></p>
-      </div>
-    </div>
-    <div class="acc" data-acc>
-      <button type="button" class="acc__head" aria-expanded="false"><span class="n">02</span> Autoregressive <span class="chev">›</span></button>
-      <div class="acc__body" data-ev="wl">
-        <p>The unit is an <i>element</i>, a whole image or depth map or pose, not a token. Each output is
-        generated one at a time, conditioned on what came before, so a task is a sequence of inputs
-        followed by outputs. Within an element, generation is diffusion; across elements, it is
-        autoregressive. That places Atlas beside MAR, Transfusion and Diffusion Forcing rather than beside
-        a plain video diffusion model. <span class="ev ev--wl">WL</span></p>
-      </div>
-    </div>
-    <div class="acc" data-acc>
-      <button type="button" class="acc__head" aria-expanded="false"><span class="n">03</span> Diffusion <span class="chev">›</span></button>
-      <div class="acc__body" data-ev="wl">
-        <p>A rectified-flow latent diffusion model, with distillation, classifier-free guidance, shifted
-        noise schedules and VAE improvements named as compatible techniques. Section 04 makes the flow part
-        interactive. <span class="ev ev--wl">WL</span></p>
-      </div>
-    </div>
-    <div class="acc" data-acc>
-      <button type="button" class="acc__head" aria-expanded="false"><span class="n">04</span> Transformer <span class="chev">›</span></button>
-      <div class="acc__body" data-ev="wl">
-        <p>Which buys the serving stack that language models already have: KV caching, cache-aware routing,
-        disaggregated serving. That detail is also a tell about the attention mask, below.
-        <span class="ev ev--wl">WL</span></p>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel__head">
-        <span>What KV caching implies about attention</span>
-        <button type="button" class="btn" id="att-toggle" style="margin-left:auto">Show full attention</button>
-      </div>
-      <div class="panel__body">
-        <div class="att" id="att"></div>
-      </div>
-      <div class="panel__foot" data-ev="inf">
-        A cache is only valid if earlier elements never attend to later ones and the cached context stays
-        fixed. That implies a block-causal mask: bidirectional inside the element being generated, causal to
-        everything before it. World Labs has not published the mask. <span class="ev ev--inf">inf</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 ------------------------------------------------------------------ -->
-  <section id="s4">
-    <div class="sec-head"><span class="num">04</span><h2>Rectified flow, by hand</h2></div>
-    <div class="col">
-      <p>
-        A diffusion model has to carry noise to data. Rectified flow does it along paths that are as close
-        to straight as training can make them, which is why so few integration steps are needed and why the
-        model distils well. Drag the slider: every particle travels its own straight line from a noise
-        sample to a data point.
-      </p>
-      <div class="formula">z(t) = (1 − t)·z<sub>data</sub> + t·ε &nbsp;&nbsp;|&nbsp;&nbsp; target velocity = ε − z<sub>data</sub> &nbsp;&nbsp;|&nbsp;&nbsp; loss = ‖ v<sub>θ</sub>(z(t), t | context) − (ε − z<sub>data</sub>) ‖²</div>
-    </div>
-
-    <div class="panel">
-      <div class="panel__head">
-        <span>Noise → data, K steps</span>
-        <span class="readout" id="flow-read" style="margin-left:auto">t = 1.00 · pure noise</span>
-      </div>
-      <div class="panel__body">
-        <canvas class="flow__canvas" id="flow" width="880" height="330" aria-label="Particles travelling from a noise cloud to two data clusters along straight paths"></canvas>
-        <div class="ctrl" style="margin-top:.8rem">
-          <label>t <input type="range" id="flow-t" min="0" max="100" value="100"></label>
-          <label>steps K <input type="range" id="flow-k" min="1" max="24" value="6"></label>
-          <span class="readout" id="flow-k-read">K = 6</span>
-          <button type="button" class="btn" id="flow-play">Play the sampler</button>
-          <button type="button" class="btn" id="flow-paths" aria-pressed="true">Hide paths</button>
+        <div class="exec-strip" aria-label="60-second executive verdict">
+          <div class="exec-col exec-col--bet" data-ev="wl">
+            <div class="exec-col__k">Core Bet</div>
+            <p>Make 6-DoF camera pose and pixel-aligned depth first-class modalities inside an element-wise autoregressive rectified-flow transformer, organizing world memory by <i>where</i> in 3D space rather than <i>when</i> in a video clip.</p>
+          </div>
+          <div class="exec-col exec-col--win" data-ev="inf">
+            <div class="exec-col__k">What Actually Works</div>
+            <p>Exogenous SE(3) pose conditioning removes camera-prompt trajectory drift (75% to 94% human preference), holds 100+ posed anchor views in KV-cached context, and reaches 25.3 × 10⁻³ mean pointmap AbsRel across seven 3D benchmarks.</p>
+          </div>
+          <div class="exec-col exec-col--gap" data-ev="inf">
+            <div class="exec-col__k">What Still Cracks</div>
+            <p>No paper, weights, or loop-closure revisit PSNR; unstated posed vs. unposed protocols on 3D reconstruction baselines; and zero action or force inputs, meaning external physics engines still do all dynamics work.</p>
+          </div>
         </div>
-      </div>
-      <div class="panel__foot">
-        Straight paths mean a coarse step lands near the true trajectory, so K can be small. Curved paths,
-        as in a classical diffusion schedule, need many more. The shifted timestep schedule World Labs
-        mentions biases training toward the high-noise end, which matters at 1440p because a higher
-        resolution keeps more signal at the same t. <span class="ev ev--wl">WL</span>
-      </div>
-    </div>
-  </section>
 
-  <!-- 5 ------------------------------------------------------------------ -->
-  <section id="s5">
-    <div class="sec-head"><span class="num">05</span><h2>Spatial context, and why it has to be managed</h2></div>
-    <div class="col">
-      <p data-ev="wl">
-        Every image is grounded at a 3D position, and those posed images form the spatial context. The
-        context holds more than 100 images, and two unrelated photographs placed in 3D produce a world that
-        interpolates between them. Memory is organised by <i>where</i>, not by <i>when</i>.
-        <span class="ev ev--wl">WL</span>
-      </p>
-      <p data-ev="inf">
-        How poses are encoded is not published. The two live candidates are Plücker ray maps, which attach a
-        six-vector per pixel and need a canonical world frame, and relative projective attention, which
-        injects the relative transform between two views into the attention logits and stays invariant to
-        the choice of world frame. Pixel-perfect control over 100+ views favours the relative family, but
-        the evidence cannot settle it. <span class="ev ev--inf">inf</span>
-      </p>
-      <div class="note note--warn" data-ev="spec">
-        <p><b>Not "attention in 3D Euclidean space".</b> Dot-product attention is not distance-aware by
-        itself. Geometry enters through the pose encoding. A literal 3D mechanism, rotary embeddings over
-        unprojected coordinates or k-nearest-neighbour attention, is possible but unsupported by anything
-        published. <span class="ev ev--spec">spec</span></p>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel__head"><span>Token budget for the one-minute demo</span><span class="readout" id="tok-total" style="margin-left:auto"></span></div>
-      <div class="panel__body">
-        <div class="ctrl">
-          <label>resolution
-            <select id="tok-res" style="font-family:var(--mono);font-size:.74rem;padding:.2rem .3rem">
-              <option value="1280x720">1280 × 720</option>
-              <option value="1920x1080">1920 × 1080</option>
-              <option value="2560x1440" selected>2560 × 1440</option>
-            </select>
-          </label>
-          <label>fps <input type="range" id="tok-fps" min="8" max="30" step="2" value="24"></label>
-          <span class="readout" id="tok-fps-read">24 fps</span>
-          <label>seconds <input type="range" id="tok-sec" min="5" max="60" step="5" value="60"></label>
-          <span class="readout" id="tok-sec-read">60 s</span>
+        <div class="filter" id="filter">
+          <span class="filter__label">Provenance</span>
+          <label class="sw sw--wl"><input type="checkbox" id="ev-wl" checked><span class="sw__dot"></span> Stated by World Labs</label>
+          <label class="sw sw--inf"><input type="checkbox" id="ev-inf" checked><span class="sw__dot"></span> Inference</label>
+          <label class="sw sw--spec"><input type="checkbox" id="ev-spec" checked><span class="sw__dot"></span> Speculation</label>
+          <span class="filter__note" id="filter-note">All three shown</span>
         </div>
-        <div style="margin-top:.9rem;height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)">
-          <div id="tok-bar" style="height:100%;width:100%;background:var(--accent)"></div>
+      </header>
+
+      <!-- 1 ------------------------------------------------------------------ -->
+      <section id="s1">
+        <div class="sec-head"><span class="num">01</span><h2>What a world model is asked to do</h2></div>
+        <div class="col">
+          <p data-ev="wl">
+            Fei-Fei Li's framing sets three requirements: a world model should be <b>generative</b>, producing
+            worlds that are perceptually, geometrically and physically consistent; <b>multimodal</b>, taking
+            images, text, gestures and actions; and <b>interactive</b>, outputting "the next states based on
+            input actions". <span class="ev ev--wl">WL</span>
+          </p>
+
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · Movie Set vs. Flight Simulator vs. Autopilot</div>
+            <p>Think of three jobs on an aircraft program. A <b>renderer</b> is a Hollywood LED wall outside a cockpit mockup: it paints convincing clouds for the pilot's eyes even if no wings or air physics exist behind the glass. A <b>simulator</b> is the aerodynamic wind-tunnel engine: push the control stick forward and it computes the true next airframe state. A <b>planner</b> is the autopilot: it reads the instruments and decides how hard to bank. World Labs pitches world models as simulators, yet Atlas today accepts camera coordinates rather than forces or actions, making it a geometrically locked 3D cockpit window whose contact physics still come from a separate engine.</p>
+          </div>
+
+          <p data-ev="wl">
+            World Labs' own taxonomy sorts models by what they emit inside the agent loop. Pick a class to see
+            what it produces and who sits there.
+          </p>
         </div>
-        <p class="mono" id="tok-detail" style="margin:.6rem 0 0;font-size:.76rem;color:var(--ink-2)"></p>
-      </div>
-      <div class="panel__foot" data-ev="inf">
-        Assuming 8× spatial compression, 2×2 patches and 4× temporal compression. The bar is scaled against
-        a one-million-token reference. A single forward pass over the full minute is not on the table, so
-        the video has to be produced in chunks from a selected context, which is what "spatial context
-        management" has to mean. <span class="ev ev--inf">inf</span>
-      </div>
-    </div>
 
-    <h3>What holds a minute together</h3>
-    <div class="col">
-      <ol class="checks" style="list-style:decimal;padding-left:1.2rem" data-ev="inf">
-        <li style="padding-left:0"><b>Exogenous poses.</b> The trajectory is given rather than predicted, so pose error cannot accumulate. This is the structural advantage over text-prompted video.</li>
-        <li style="padding-left:0"><b>Persistent anchors.</b> Reference images stay in context instead of ageing out of a temporal window.</li>
-        <li style="padding-left:0"><b>Spatial retrieval.</b> Context selected by co-visibility rather than recency, so a revisit conditions on frames that saw the same surface.</li>
-        <li style="padding-left:0"><b>Joint depth.</b> Generating depth alongside RGB pushes the output toward geometric self-consistency.</li>
-      </ol>
-      <div class="note note--warn">
-        <p><b>"No drift" is unproven.</b> World Labs showed one hand-designed one-minute 1440p path and
-        several paths through one scene. No revisit PSNR, no reprojection or loop-closure error, no MEt3R.
-        The expected failure modes are retrieval misses on revisit, hallucinated content hardening once a
-        generated frame becomes context, scale ambiguity from a single reference image, and dynamic content,
-        for which static-scene consistency says nothing. A controlled revisit test would settle it in an
-        afternoon. <span class="ev ev--inf">inf</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 ------------------------------------------------------------------ -->
-  <section id="s6">
-    <div class="sec-head"><span class="num">06</span><h2>End to end, one stage at a time</h2></div>
-    <div class="col">
-      <p>
-        This is the whole path from a handful of phone photographs to a scene a robot can be driven through.
-        Step through it; each stage says what is disclosed and what is a reasonable guess.
-      </p>
-    </div>
-
-    <div class="panel">
-      <div class="panel__head"><span>Pipeline</span><span class="readout" id="pipe-count" style="margin-left:auto"></span></div>
-      <div class="panel__body">
-        <div class="pipe__rail" id="pipe-rail"></div>
-        <div class="pipe__stage">
-          <div class="pipe__art" id="pipe-art"></div>
-          <div class="pipe__txt" id="pipe-txt"></div>
+        <div class="panel">
+          <div class="panel__head">Functional taxonomy · agent → action → state → observation</div>
+          <div class="panel__body">
+            <div class="tax" id="tax">
+              <button type="button" data-tax="renderer" aria-pressed="false">
+                <span class="tax__name">Renderer</span>
+                <span class="tax__out">outputs observations</span>
+              </button>
+              <button type="button" data-tax="simulator" aria-pressed="true">
+                <span class="tax__name">Simulator</span>
+                <span class="tax__out">outputs state</span>
+              </button>
+              <button type="button" data-tax="planner" aria-pressed="false">
+                <span class="tax__name">Planner</span>
+                <span class="tax__out">outputs actions</span>
+              </button>
+            </div>
+            <div class="tax__detail" id="tax-detail"></div>
+          </div>
+          <div class="panel__foot">World Labs calls the simulator "the linchpin".</div>
         </div>
-        <div class="pipe__nav">
-          <button type="button" class="btn" id="pipe-prev">← Previous</button>
-          <button type="button" class="btn" id="pipe-next">Next →</button>
+
+        <div class="col">
+          <div class="note" data-ev="inf">
+            <p><b>Where Atlas actually sits.</b> Its published inputs are text, images, camera poses and depth
+            maps. There is no action input and no force input, so a camera pose moves a disembodied viewpoint
+            rather than acting on the world. As disclosed, Atlas is a geometry-grounded renderer plus a state
+            estimator, not a dynamics simulator, and on the interactive axis it sits behind action-conditioned
+            models such as Genie 3. <span class="ev ev--inf">inf</span></p>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- 7 ------------------------------------------------------------------ -->
-  <section id="s7">
-    <div class="sec-head"><span class="num">07</span><h2>Does the evidence carry the claims?</h2></div>
+      <!-- 2 ------------------------------------------------------------------ -->
+      <section id="s2">
+        <div class="sec-head"><span class="num">02</span><h2>Why the two obvious approaches fall short</h2></div>
+        <div class="col">
+          <p>
+            The honest version of this argument is not that language models and video models fail. It is that
+            neither carries a structural guarantee of physical fidelity: nothing in either objective is
+            violated by a scene that cannot exist.
+          </p>
 
-    <h3>Camera-controlled generation</h3>
-    <div class="col">
-      <p data-ev="wl">
-        Human raters preferred Atlas over MiniMax H3 (75%), Gemini Omni Flash (81%), Happy Horse 1.1 (86%),
-        FLUX 3 (93%) and Seedance 2.5 (94%). <span class="ev ev--wl">WL</span>
-      </p>
-      <div class="note note--warn">
-        <p><b>What that comparison actually measures.</b> Atlas received native camera paths; every baseline
-        received a text description of the path, which World Labs acknowledges. The result supports "native
-        pose input beats prompting for camera control". It does not support "Atlas is the better generator".
-        Rater counts and confidence intervals are not reported. <span class="ev ev--inf">inf</span></p>
-      </div>
-    </div>
-
-    <h3>3D reconstruction</h3>
-    <div class="col">
-      <p data-ev="wl">
-        Mean pointmap AbsRel error, ×10⁻³, lower is better. Click a column to sort.
-        <span class="ev ev--wl">WL</span>
-      </p>
-    </div>
-    <div class="panel">
-      <div class="panel__head"><span>Pointmap error by dataset</span><span class="readout" style="margin-left:auto">sorted by Avg</span></div>
-      <div class="panel__body">
-        <div class="tablewrap">
-          <table id="bench">
-            <thead>
-              <tr>
-                <th scope="col" data-key="0" data-type="text">Method</th>
-                <th scope="col" data-key="1" aria-sort="ascending">Avg</th>
-                <th scope="col" data-key="2">DTU</th>
-                <th scope="col" data-key="3">ETH3D</th>
-                <th scope="col" data-key="4">KITTI</th>
-                <th scope="col" data-key="5">NRGBD</th>
-                <th scope="col" data-key="6">7-Scenes</th>
-                <th scope="col" data-key="7">T&amp;T</th>
-                <th scope="col" data-key="8">ScanNet</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · Guidebook Packing vs. Goldfish Camcorder</div>
+            <p>Asking a pure text model to reason about 3D space is like asking someone who has only ever read travel guidebooks to pack furniture into a van to the millimetre: sentences carry associations, not coordinate frames. Asking a plain text-to-video model to hold a room steady is like filming with a camcorder that only remembers the last five seconds of tape: walk out of the study and walk back in forty seconds later, and the camcorder cheerfully invents a different desk and coffee mug because the earlier frames scrolled off its short buffer.</p>
+          </div>
         </div>
-      </div>
-      <div class="panel__foot">Atlas's seven per-dataset values average to exactly 25.3, which confirms the numbers were read correctly from the page.</div>
+
+        <div class="two">
+          <div class="panel">
+            <div class="panel__head">Language models</div>
+            <div class="panel__body" data-ev="inf">
+              <p>State is a one-dimensional token sequence with no SE(3) structure and no metric grounding, so
+              spatial relations have to be rebuilt out of linguistic regularity. Li cites near-chance distance
+              estimation. This is an inductive-bias mismatch, not a scale problem. <span class="ev ev--inf">inf</span></p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head">Video diffusion</div>
+            <div class="panel__body" data-ev="inf">
+              <p>The model learns <span class="mono">p(x<sub>1:T</sub> | c)</span> with an unobserved camera, so
+              ego-motion and scene content stay entangled. There is no global frame, and memory is a bounded
+              temporal window: a place revisited after it leaves the window is regenerated rather than recalled.
+              Geometry is emergent, and dynamics learned from passive video leave
+              <span class="mono">p(s<sub>t+1</sub> | s<sub>t</sub>, a<sub>t</sub>)</span> unidentifiable without
+              action labels. <span class="ev ev--inf">inf</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="note note--warn" data-ev="inf">
+            <p><b>The counter-evidence, kept in view.</b> Large video models do show emergent 3D consistency,
+            with outputs that are often reconstructible by structure from motion, and Wiedemer et al. (2025)
+            reported zero-shot physical reasoning in Veo 3. The defensible distinction for Atlas is narrower:
+            explicit pose conditioning removes one source of drift. It says nothing about dynamics.
+            <span class="ev ev--inf">inf</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 ------------------------------------------------------------------ -->
+      <section id="s3">
+        <div class="sec-head"><span class="num">03</span><h2>Four words, one machine</h2></div>
+        <div class="col">
+          <p data-ev="wl">
+            World Labs describes Atlas as a <b>multimodal autoregressive diffusion transformer</b>. Each word
+            carries a specific commitment. <span class="ev ev--wl">WL</span>
+          </p>
+
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · Restoring a Hallway One Framed Mural Panel at a Time</div>
+            <p>Imagine painting a long gallery one framed wall panel at a time. You do not dab microscopic dots left-to-right across the entire building (token-by-token autoregression), nor do you spray all sixty metres of corridor simultaneously (full-clip video diffusion). Instead, you seal finished panels under protective glass (the KV cache), bolt a blank frame onto exact surveyed wall coordinates (the 6-DoF pose), bring that whole panel from foggy primer into crisp color and depth relief together (rectified-flow diffusion), seal it under glass, and step to the next frame.</p>
+          </div>
+        </div>
+
+        <div class="acc" data-acc>
+          <button type="button" class="acc__head" aria-expanded="true"><span class="n">01</span> Multimodal <span class="chev">›</span></button>
+          <div class="acc__body" data-ev="wl">
+            <p>Text, images, camera poses and depth maps, with video treated as a sequence of images. Every
+            image and depth map is conditioned on an explicit camera pose, which is the whole trick: geometry
+            is an input type, not something the model has to infer from pixels. <span class="ev ev--wl">WL</span></p>
+          </div>
+        </div>
+        <div class="acc" data-acc>
+          <button type="button" class="acc__head" aria-expanded="false"><span class="n">02</span> Autoregressive <span class="chev">›</span></button>
+          <div class="acc__body" data-ev="wl">
+            <p>The unit is an <i>element</i>, a whole image or depth map or pose, not a token. Each output is
+            generated one at a time, conditioned on what came before, so a task is a sequence of inputs
+            followed by outputs. Within an element, generation is diffusion; across elements, it is
+            autoregressive. That places Atlas beside MAR, Transfusion and Diffusion Forcing rather than beside
+            a plain video diffusion model. <span class="ev ev--wl">WL</span></p>
+          </div>
+        </div>
+        <div class="acc" data-acc>
+          <button type="button" class="acc__head" aria-expanded="false"><span class="n">03</span> Diffusion <span class="chev">›</span></button>
+          <div class="acc__body" data-ev="wl">
+            <p>A rectified-flow latent diffusion model, with distillation, classifier-free guidance, shifted
+            noise schedules and VAE improvements named as compatible techniques. Section 04 makes the flow part
+            interactive. <span class="ev ev--wl">WL</span></p>
+          </div>
+        </div>
+        <div class="acc" data-acc>
+          <button type="button" class="acc__head" aria-expanded="false"><span class="n">04</span> Transformer <span class="chev">›</span></button>
+          <div class="acc__body" data-ev="wl">
+            <p>Which buys the serving stack that language models already have: KV caching, cache-aware routing,
+            disaggregated serving. That detail is also a tell about the attention mask, below.
+            <span class="ev ev--wl">WL</span></p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <span>What KV caching implies about attention</span>
+            <button type="button" class="btn" id="att-toggle" style="margin-left:auto">Show full attention</button>
+          </div>
+          <div class="panel__body">
+            <div class="att" id="att"></div>
+          </div>
+          <div class="panel__foot" data-ev="inf">
+            A cache is only valid if earlier elements never attend to later ones and the cached context stays
+            fixed. That implies a block-causal mask: bidirectional inside the element being generated, causal to
+            everything before it. World Labs has not published the mask. <span class="ev ev--inf">inf</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 ------------------------------------------------------------------ -->
+      <section id="s4">
+        <div class="sec-head"><span class="num">04</span><h2>Rectified flow, by hand</h2></div>
+        <div class="col">
+          <p>
+            A diffusion model has to carry noise to data. Rectified flow does it along paths that are as close
+            to straight as training can make them, which is why so few integration steps are needed and why the
+            model distils well. Drag the slider: every particle travels its own straight line from a noise
+            sample to a data point.
+          </p>
+
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · Taut Zipline vs. Winding Mountain Switchbacks</div>
+            <p>Classical curved diffusion schedules walk from fog to a clear image down a winding mountain trail: if you try to take only four giant strides, you step right off a hairpin curve into a ravine. Rectified flow pulls a straight zipline between each random starting speck and its target latent. Because heading along a straight wire barely changes from start to finish, six brisk Euler steps land almost on top of twenty fine ones, making high-resolution 1440p distillation practical.</p>
+          </div>
+
+          <div class="formula">z(t) = (1 - t)·z<sub>data</sub> + t·ε &nbsp;&nbsp;|&nbsp;&nbsp; target velocity = ε - z<sub>data</sub> &nbsp;&nbsp;|&nbsp;&nbsp; loss = ‖ v<sub>θ</sub>(z(t), t | context) - (ε - z<sub>data</sub>) ‖²</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <span>Noise → data, K steps</span>
+            <span class="readout" id="flow-read" style="margin-left:auto">t = 1.00 · pure noise</span>
+          </div>
+          <div class="panel__body">
+            <canvas class="flow__canvas" id="flow" width="880" height="330" aria-label="Particles travelling from a noise cloud to two data clusters along straight paths"></canvas>
+            <div class="ctrl" style="margin-top:.8rem">
+              <label>t <input type="range" id="flow-t" min="0" max="100" value="100"></label>
+              <label>steps K <input type="range" id="flow-k" min="1" max="24" value="6"></label>
+              <span class="readout" id="flow-k-read">K = 6</span>
+              <button type="button" class="btn btn--primary" id="flow-play">Play the sampler</button>
+              <button type="button" class="btn" id="flow-paths" aria-pressed="true">Hide paths</button>
+            </div>
+          </div>
+          <div class="panel__foot">
+            Straight paths mean a coarse step lands near the true trajectory, so K can be small. Curved paths,
+            as in a classical diffusion schedule, need many more. The shifted timestep schedule World Labs
+            mentions biases training toward the high-noise end, which matters at 1440p because a higher
+            resolution keeps more signal at the same t. <span class="ev ev--wl">WL</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 ------------------------------------------------------------------ -->
+      <section id="s5">
+        <div class="sec-head"><span class="num">05</span><h2>Spatial context, and why it has to be managed</h2></div>
+        <div class="col">
+          <p data-ev="wl">
+            Every image is grounded at a 3D position, and those posed images form the spatial context. The
+            context holds more than 100 images, and two unrelated photographs placed in 3D produce a world that
+            interpolates between them. Memory is organised by <i>where</i>, not by <i>when</i>.
+            <span class="ev ev--wl">WL</span>
+          </p>
+
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · Pinning Photos to a Floorplan Instead of a Group Chat</div>
+            <p>Dump 150 apartment inspection photos into a chronological chat feed and checking what the hallway bookshelf looked like a minute ago means scrolling past dozens of kitchen close-ups. Pin every photo onto an architectural floorplan at the exact spot and compass heading where you stood, and turning back toward the hallway sixty seconds later simply means grabbing the four photos pinned in your line of sight. That spatial lookup is mandatory because keeping a full minute of 1440p frames in active attention at once would blow past five million tokens.</p>
+          </div>
+
+          <p data-ev="inf">
+            How poses are encoded is not published. The two live candidates are Plücker ray maps, which attach a
+            six-vector per pixel and need a canonical world frame, and relative projective attention, which
+            injects the relative transform between two views into the attention logits and stays invariant to
+            the choice of world frame. Pixel-perfect control over 100+ views favours the relative family, but
+            the evidence cannot settle it. <span class="ev ev--inf">inf</span>
+          </p>
+          <div class="note note--warn" data-ev="spec">
+            <p><b>Not "attention in 3D Euclidean space".</b> Dot-product attention is not distance-aware by
+            itself. Geometry enters through the pose encoding. A literal 3D mechanism, rotary embeddings over
+            unprojected coordinates or k-nearest-neighbour attention, is possible but unsupported by anything
+            published. <span class="ev ev--spec">spec</span></p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head"><span>Token budget for the one-minute demo</span><span class="readout" id="tok-total" style="margin-left:auto"></span></div>
+          <div class="panel__body">
+            <div class="ctrl">
+              <label>resolution
+                <select id="tok-res" style="font-family:var(--mono);font-size:.74rem;padding:.2rem .3rem">
+                  <option value="1280x720">1280 × 720</option>
+                  <option value="1920x1080">1920 × 1080</option>
+                  <option value="2560x1440" selected>2560 × 1440</option>
+                </select>
+              </label>
+              <label>fps <input type="range" id="tok-fps" min="8" max="30" step="2" value="24"></label>
+              <span class="readout" id="tok-fps-read">24 fps</span>
+              <label>seconds <input type="range" id="tok-sec" min="5" max="60" step="5" value="60"></label>
+              <span class="readout" id="tok-sec-read">60 s</span>
+            </div>
+            <div style="margin-top:.9rem;height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)">
+              <div id="tok-bar" style="height:100%;width:100%;background:var(--accent)"></div>
+            </div>
+            <p class="mono" id="tok-detail" style="margin:.6rem 0 0;font-size:.76rem;color:var(--ink-2)"></p>
+          </div>
+          <div class="panel__foot" data-ev="inf">
+            Assuming 8× spatial compression, 2×2 patches and 4× temporal compression. The bar is scaled against
+            a one-million-token reference. A single forward pass over the full minute is not on the table, so
+            the video has to be produced in chunks from a selected context, which is what "spatial context
+            management" has to mean. <span class="ev ev--inf">inf</span>
+          </div>
+        </div>
+
+        <h3>What holds a minute together</h3>
+        <div class="col">
+          <ol class="checks" style="list-style:decimal;padding-left:1.2rem" data-ev="inf">
+            <li style="padding-left:0"><b>Exogenous poses.</b> The trajectory is given rather than predicted, so pose error cannot accumulate. This is the structural advantage over text-prompted video.</li>
+            <li style="padding-left:0"><b>Persistent anchors.</b> Reference images stay in context instead of ageing out of a temporal window.</li>
+            <li style="padding-left:0"><b>Spatial retrieval.</b> Context selected by co-visibility rather than recency, so a revisit conditions on frames that saw the same surface.</li>
+            <li style="padding-left:0"><b>Joint depth.</b> Generating depth alongside RGB pushes the output toward geometric self-consistency.</li>
+          </ol>
+          <div class="note note--warn" data-ev="inf">
+            <p><b>"No drift" is unproven.</b> World Labs showed one hand-designed one-minute 1440p path and
+            several paths through one scene. No revisit PSNR, no reprojection or loop-closure error, no MEt3R.
+            The expected failure modes are retrieval misses on revisit, hallucinated content hardening once a
+            generated frame becomes context, scale ambiguity from a single reference image, and dynamic content,
+            for which static-scene consistency says nothing. A controlled revisit test would settle it in an
+            afternoon. <span class="ev ev--inf">inf</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3D LAB ------------------------------------------------------------- -->
+      <section id="s-3d">
+        <div class="sec-head"><span class="num">3D LAB</span><h2>3D Lab: Pose-Conditioned Gaussian Splat vs. Text-Prompted Drift</h2></div>
+        <div class="col">
+          <p data-ev="inf">
+            Orbit and zoom this indoor workspace built out of anisotropic 3D Gaussian splat ellipsoids
+            (tabletop, ceramic mug, floating shelf, and corner walls) while an animated camera frustum flies a
+            closed 60-second loop. Switch between <b>Native SE(3) Pose Path (Atlas)</b>,
+            <b>Text-Prompted Camera (Baseline Drift)</b>, and the <b>1-Min Chunked Context Test</b> to see how
+            exogenous poses and co-visibility retrieval behave versus sliding-window temporal drift.
+            <span class="ev ev--inf">inf</span>
+          </p>
+        </div>
+
+        <div class="lab3d" id="lab3d">
+          <div class="lab3d__bar" role="toolbar" aria-label="3D simulation modes">
+            <button type="button" class="lab3d__mode" data-mode="atlas" aria-pressed="true">Native SE(3) Pose Path (Atlas)</button>
+            <button type="button" class="lab3d__mode" data-mode="drift" aria-pressed="false">Text-Prompted Camera (Baseline Drift)</button>
+            <button type="button" class="lab3d__mode" data-mode="chunk" aria-pressed="false">1-Min Chunked Context Test</button>
+          </div>
+
+          <div class="lab3d__stage" id="lab3d-stage" aria-label="Interactive 3D Gaussian splat workspace. Drag to orbit, use plus and minus buttons to zoom.">
+            <div class="lab3d__hud">
+              <span class="lab3d__pill" id="lab3d-badge">Mode: Native SE(3) Pose Path · Drag to orbit</span>
+              <span class="lab3d__pill" id="lab3d-clock">Loop t = 0.0 s / 60.0 s · Chunk 1/6</span>
+            </div>
+            <div class="lab3d__legend">
+              <span><i style="background:#0d7a72"></i>Commanded SE(3) loop</span>
+              <span><i style="background:#2563eb"></i>Active camera &amp; anchors</span>
+              <span><i style="background:#dc2626"></i>Drifted path / ghost splats</span>
+            </div>
+            <div class="lab3d__cam">
+              <button type="button" class="iconbtn" id="lab3d-zin" aria-label="Zoom in">+</button>
+              <button type="button" class="iconbtn" id="lab3d-zout" aria-label="Zoom out">-</button>
+              <button type="button" class="iconbtn" id="lab3d-reset" aria-label="Reset 3D camera orbit">Reset</button>
+            </div>
+          </div>
+
+          <div class="lab3d__ctrl">
+            <button type="button" class="btn btn--primary" id="lab3d-play">Pause</button>
+            <label>Splat Density / Horizon
+              <input type="range" id="lab3d-density" min="25" max="100" step="5" value="85">
+              <span class="readout" id="lab3d-density-read">85% · 51s</span>
+            </label>
+            <label>Scrub Loop
+              <input type="range" id="lab3d-scrub" min="0" max="1000" value="0">
+            </label>
+          </div>
+
+          <div class="lab3d__stats">
+            <div class="stat-tile">
+              <div class="stat-tile__k">Trajectory Pose Error ‖ΔT‖</div>
+              <div class="stat-tile__v is-good" id="st-pose">0.018 m</div>
+              <div class="stat-tile__s" id="st-pose-s">Exogenous SE(3) pose spline locked</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile__k">Revisit Loop-Closure PSNR</div>
+              <div class="stat-tile__v is-good" id="st-psnr">31.4 dB</div>
+              <div class="stat-tile__s" id="st-psnr-s">Illustrative revisit consistency check</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile__k">Context Budget (14.4k tok/frame)</div>
+              <div class="stat-tile__v" id="st-tok">1.38M / 4.41M tok</div>
+              <div class="stat-tile__s" id="st-tok-s">96 posed views retrieved from full stream</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile__k">Active 3D Gaussian Splats</div>
+              <div class="stat-tile__v" id="st-splats">1,836 Gaussians</div>
+              <div class="stat-tile__s" id="st-splats-s">Anisotropic ellipsoids + soft radiance halo</div>
+            </div>
+          </div>
+
+          <div class="lab3d__caption" id="lab3d-caption" data-ev="inf">
+            <b>What you are seeing:</b> In <b>Native SE(3) Pose Path (Atlas)</b>, the camera frustum follows an exogenous pose trajectory and queries persistent posed anchors (blue pyramids), so revisiting the desk at 60 s finds the mug and shelf where they started. Switch to <b>Text-Prompted Camera (Baseline Drift)</b> to watch camera ego-motion wander and ghosted red-tinted mug/shelf splats shear away once early frames fall out of the temporal window.
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 ------------------------------------------------------------------ -->
+      <section id="s6">
+        <div class="sec-head"><span class="num">06</span><h2>End to end, one stage at a time</h2></div>
+        <div class="col">
+          <p>
+            This is the whole path from a handful of phone photographs to a scene a robot can be driven through.
+            Step through it; each stage says what is disclosed and what is a reasonable guess.
+          </p>
+
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · From Two Dozen Phone Snaps to a Walk-In Diorama</div>
+            <p>Picture handing a set designer 24 phone snapshots of a workshop. First they thumbtack each photo onto a surveyed room grid (spatial context). Next they stand at unphotographed angles and paint matching color views plus laser-distance sheets (autoregressive RGB + depth). Then they push every depth pixel into 3D space like pins in a pin-art frame (pointmap unprojection), puff tinted soap bubbles over the pin tips to seal blind spots (3D Gaussian splatting), and finally let a simulated robot drive a virtual RGB-D webcam through the finished diorama at millisecond speed.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head"><span>Pipeline</span><span class="readout" id="pipe-count" style="margin-left:auto"></span></div>
+          <div class="panel__body">
+            <div class="pipe__rail" id="pipe-rail"></div>
+            <div class="pipe__stage">
+              <div class="pipe__art" id="pipe-art"></div>
+              <div class="pipe__txt" id="pipe-txt"></div>
+            </div>
+            <div class="pipe__nav">
+              <button type="button" class="btn" id="pipe-prev">← Previous</button>
+              <button type="button" class="btn btn--primary" id="pipe-next">Next →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 ------------------------------------------------------------------ -->
+      <section id="s7">
+        <div class="sec-head"><span class="num">07</span><h2>Does the evidence carry the claims?</h2></div>
+
+        <div class="col">
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · Steering Wheel vs. Back-Seat Voice Directions</div>
+            <p>In the camera-control human study, Atlas was steered with exact 6-DoF numerical matrices while every baseline video generator was steered by typing English sentences describing how the camera ought to pan or dolly. Winning 75% to 94% of those matchups proves that turning a physical steering wheel tracks lane markers better than shouting "drift slightly left!" from the back seat. It validates native pose conditioning as an interface, not superiority of the underlying pixel generator.</p>
+          </div>
+        </div>
+
+        <h3>Camera-controlled generation</h3>
+        <div class="col">
+          <p data-ev="wl">
+            Human raters preferred Atlas over MiniMax H3 (75%), Gemini Omni Flash (81%), Happy Horse 1.1 (86%),
+            FLUX 3 (93%) and Seedance 2.5 (94%). <span class="ev ev--wl">WL</span>
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head"><span>Pairwise human preference for Atlas</span><span class="readout" style="margin-left:auto">camera-control eval</span></div>
+          <div class="panel__body">
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Baseline Model</th>
+                    <th scope="col">Atlas Win Rate</th>
+                    <th scope="col">Atlas Camera Input</th>
+                    <th scope="col">Baseline Camera Input</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="best"><td>MiniMax H3</td><td>75%</td><td>Explicit SE(3) pose trajectory</td><td>Text description of camera path</td></tr>
+                  <tr><td>Gemini Omni Flash</td><td>81%</td><td>Explicit SE(3) pose trajectory</td><td>Text description of camera path</td></tr>
+                  <tr><td>Happy Horse 1.1</td><td>86%</td><td>Explicit SE(3) pose trajectory</td><td>Text description of camera path</td></tr>
+                  <tr><td>FLUX 3</td><td>93%</td><td>Explicit SE(3) pose trajectory</td><td>Text description of camera path</td></tr>
+                  <tr><td>Seedance 2.5</td><td>94%</td><td>Explicit SE(3) pose trajectory</td><td>Text description of camera path</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel__foot" data-ev="inf">
+            <b>What that comparison actually measures:</b> Atlas received native camera paths; every baseline
+            received a text description of the path, which World Labs acknowledges. Rater counts and confidence
+            intervals are not reported. <span class="ev ev--inf">inf</span>
+          </div>
+        </div>
+
+        <h3>3D reconstruction</h3>
+        <div class="col">
+          <p data-ev="wl">
+            Mean pointmap AbsRel error, ×10⁻³, lower is better. Click any column header to sort.
+            <span class="ev ev--wl">WL</span>
+          </p>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><span>Pointmap error by dataset</span><span class="readout" id="bench-sort-read" style="margin-left:auto">sorted by Avg</span></div>
+          <div class="panel__body">
+            <div class="tablewrap">
+              <table id="bench">
+                <thead>
+                  <tr>
+                    <th scope="col" data-key="0" data-type="text">Method</th>
+                    <th scope="col" data-key="1" aria-sort="ascending">Avg</th>
+                    <th scope="col" data-key="2">DTU</th>
+                    <th scope="col" data-key="3">ETH3D</th>
+                    <th scope="col" data-key="4">KITTI</th>
+                    <th scope="col" data-key="5">NRGBD</th>
+                    <th scope="col" data-key="6">7-Scenes</th>
+                    <th scope="col" data-key="7">T&amp;T</th>
+                    <th scope="col" data-key="8">ScanNet</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel__foot">Atlas's seven per-dataset values average to exactly 25.3, which confirms the numbers were read correctly from the page.</div>
+        </div>
+
+        <div class="col">
+          <div class="note note--warn" data-ev="inf">
+            <p><b>Protocol gaps that matter.</b> Atlas receives images <i>and</i> their camera poses. Only Pi3X
+            is labelled posed; if the others ran unposed they solved a harder problem, and that is undisclosed.
+            Against the one confirmed posed baseline the margin is modest: 25.3 against 28.7, a tie on Tanks and
+            Temples, 60.0 against 60.2 on KITTI. Views per trial, alignment, seeds and variance are unreported,
+            there is no third-party reproduction, and one outlet reports a prior contamination warning for
+            VGGT-Ω <span class="ev ev--spec">unverified</span>. <span class="ev ev--inf">inf</span></p>
+            <p><b>What the evidence does support:</b> native pose conditioning beats text-prompted camera
+            control, and Atlas is competitive to modestly better at posed sparse-view pointmap prediction.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 ------------------------------------------------------------------ -->
+      <section id="s8">
+        <div class="sec-head"><span class="num">08</span><h2>The robotics claim, measured</h2></div>
+        <div class="col">
+          <p data-ev="wl">
+            As a simulated robot moves, Atlas generates the RGB and depth its sensors would observe. Two large
+            environments were reconstructed from 24 phone-video frames each, and views were generated from
+            body-mounted cameras. <span class="ev ev--wl">WL</span>
+          </p>
+
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · Rolling Through a Hologram vs. Touching the Workbench</div>
+            <p>Training a robot strictly through Atlas views is like rolling a wheeled dolly through a high-definition 3D hologram of a kitchen: wherever the camera points, counter edges, shadows, and rangefinder distances match the real room, which is genuinely useful for visual navigation. The instant a gripper reaches out to lift a mug, however, the hologram has no notion of mass, slip, or finger torque unless a classical rigid-or-deformable physics engine computes contact underneath.</p>
+          </div>
+
+          <p data-ev="inf">
+            The simulator supplies the base pose; forward kinematics and the camera mount give
+            <span class="mono">T<sup>w</sup><sub>cam</sub> = T<sup>w</sup><sub>base</sub> · T<sup>base</sup><sub>link</sub>(q) · T<sup>link</sup><sub>cam</sub></span>,
+            which becomes an Atlas query pose with matched intrinsics. <span class="ev ev--inf">inf</span>
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">Two ways to use it, and only one is practical at training scale</div>
+          <div class="panel__body">
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th scope="col">Axis</th><th scope="col">Render from the Atlas-built splat</th><th scope="col">Query Atlas per frame</th></tr></thead>
+                <tbody>
+                  <tr class="best"><td>Latency</td><td>Milliseconds, real-time rasterisation</td><td>Seconds, K flow steps per chunk</td></tr>
+                  <tr><td>Determinism</td><td>Deterministic</td><td>Stochastic unless the seed is pinned</td></tr>
+                  <tr><td>Unseen regions</td><td>Holes or blur outside coverage</td><td>Plausible generative hallucination</td></tr>
+                  <tr><td>Dynamics</td><td>Static geometry</td><td>Static, there is no action input</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel__foot" data-ev="inf">
+            The post does not say which mode the navigation demos use. For training at scale only the first is
+            practical today. <span class="ev ev--inf">inf</span>
+          </div>
+        </div>
+
+        <h3>Six limits on closed-loop policy training</h3>
+        <div id="limits"></div>
+
+        <div class="col">
+          <div class="note" data-ev="inf">
+            <p><b>Who does the physics.</b> Atlas "aids in building a simulation"; the articulated and
+            deformable behaviour in the demos is credited to the real-to-sim workflow, not to Atlas. The likely
+            division is appearance and geometry from Atlas, dynamics from a physics layer with system-identified
+            mass, friction and joint axes, validated by matched open-loop replay of identical action sequences
+            in simulation and reality. <span class="ev ev--inf">inf</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 ------------------------------------------------------------------ -->
+      <section id="s9">
+        <div class="sec-head"><span class="num">09</span><h2>The vocabulary, with something to hold on to</h2></div>
+        <div class="col">
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · A Pocket Translator Across Three Engineering Tribes</div>
+            <p>Spatial world-model papers braid together three separate dialects: robot kinematics (SE(3), 6-DoF), multi-view 3D geometry (depth unprojection, Gaussian splats), and LLM-era generative modeling (element-wise autoregression, KV cache, rectified flow). Treat the seven flip-cards below as a pocket field guide: each term names one concrete mechanical gear inside Atlas.</p>
+          </div>
+          <p>Every card has a plain definition and, underneath, the analogy that makes it stick. Click any card to flip.</p>
+        </div>
+        <div class="gloss" id="gloss"></div>
+        <div class="col">
+          <div class="note note--wl" style="margin-top:1.2rem">
+            <p><b>How the pieces combine.</b> Bricks, the autoregressive elements, are laid on a surveyor's map,
+            the spatial context. Each brick is driven out of the fog by rectified flow, its placement fixed by
+            six numbers and its shape read off a pin bed of depth. The finished wall is converted into soap
+            bubbles, the Gaussian splat, for real-time viewing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 ----------------------------------------------------------------- -->
+      <section id="s10">
+        <div class="sec-head"><span class="num">10</span><h2>What I would want next</h2></div>
+        <div class="col">
+          <div class="analogy-box" data-ev="inf">
+            <div class="analogy-box__k">Everyday Analogy · Bolting Pedals onto the Concept Car and Publishing Lap Times</div>
+            <p>Right now Atlas is a gleaming concept car filmed on a private test track: the camera rig hugs a pre-programmed rail and a one-minute lap looks effortless. Turning that demo into an engineering instrument requires two upgrades: wiring real throttle, brake, and contact pedals into the transition model (action conditioning), and releasing calibrated lap telemetry (revisit PSNR, pose-matched baselines, and frames-per-second throughput) so outside labs can test where grip breaks down.</p>
+          </div>
+
+          <p>
+            The gap between this and an interactive simulator is one input: actions. Everything else in the
+            spatial-context design, posed elements and depth as a first-class modality, is already close to
+            geometry-aware policy work.
+          </p>
+          <ul class="checks">
+            <li>A technical report with the pose protocol stated for <i>every</i> reconstruction baseline.</li>
+            <li>A long-horizon revisit metric, so "consistent for a minute" becomes a number rather than a demo.</li>
+            <li>Inference throughput, which decides whether generative querying can ever sit inside a training loop.</li>
+            <li>A multi-task sim-to-real rank correlation, not one task at one checkpoint.</li>
+            <li>A plain splat reconstruction from the same 24 frames as a baseline, to isolate what generative gap-filling adds.</li>
+          </ul>
+          <p style="margin-top:1.1rem">
+            The testable question underneath all of it: does open-loop generative fidelity predict closed-loop
+            policy success? Report the two as separate axes, with three or more seeds, and the answer is worth a
+            paper on its own.
+          </p>
+        </div>
+      </section>
+
+      <!-- SELF-CHECK QUIZ ---------------------------------------------------- -->
+      <section id="selfcheck">
+        <div class="sec-head"><span class="num">QUIZ</span><h2>Self-check: five questions to test your model of Atlas</h2></div>
+        <div class="col">
+          <div class="sc-head">
+            <p style="margin:0;color:var(--ink-2);font-size:.94rem">Try answering each question before expanding its note.</p>
+            <button type="button" class="btn" id="sc-toggle">Show all answers</button>
+          </div>
+          <ol class="sc-list" id="sc-list">
+            <li>
+              <details>
+                <summary>Why is Atlas classified here as a geometry-grounded renderer plus state estimator rather than a full dynamics simulator?</summary>
+                <div class="sc-a">Its disclosed inputs are text, images, 6-DoF camera poses, and depth maps, with zero action or force inputs. Changing the query camera pose moves a disembodied observer rather than acting on objects (<span class="mono">p(s<sub>t+1</sub> | s<sub>t</sub>, a<sub>t</sub>)</span> is not modeled), so contact and rigid/deformable dynamics in robot demos must come from an external physics simulator.</div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>What architectural detail does World Labs' mention of KV caching and cache-aware routing quietly give away?</summary>
+                <div class="sc-a">A KV cache is only valid if earlier elements never attend to later elements and their cached representations stay clean and fixed once generated. That implies a block-causal attention mask: bidirectional full attention inside the single posed element currently undergoing K rectified-flow denoising steps, and strictly causal attention to previously finalized elements.</div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>Why cannot Atlas generate its one-minute 1440p demo in a single full-attention pass, and how does it resist drift across chunks?</summary>
+                <div class="sc-a">At 2560 × 1440 resolution and 24 fps (with 8× spatial VAE compression, 2×2 patching, and 4× temporal compression), one latent frame costs 14,400 tokens, reaching roughly 5.18M tokens per minute. Generation must therefore proceed in chunks using spatial context management: exogenous SE(3) poses prevent trajectory error accumulation, anchor views stay pinned instead of ageing out, co-visibility selects context by 3D location rather than recency, and joint depth stabilizes geometry.</div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>What do the 75% to 94% camera-control preference scores and the 25.3 × 10⁻³ pointmap AbsRel average actually prove?</summary>
+                <div class="sc-a">In the camera-control human eval, Atlas received exact SE(3) pose paths while baselines received text descriptions of the motion, proving that native pose conditioning beats text prompting for camera control rather than isolating raw backbone quality. In 3D reconstruction, Atlas takes posed images while only Pi3X is explicitly labelled posed (25.3 vs. 28.7 mean AbsRel), demonstrating strong posed sparse-view pointmap estimation while leaving unposed parity and revisit PSNR open.</div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>For closed-loop robot policy training, why is exporting an Atlas-built 3D Gaussian splat practical while querying Atlas per frame is not?</summary>
+                <div class="sc-a">Querying a multi-billion-parameter diffusion transformer over 14,400 tokens for K flow steps takes seconds per chunk and introduces sampling stochasticity unless seeds are pinned, whereas RL and large-scale policy training require deterministic millisecond rendering (10⁴ to 10⁶ batched fps). Rasterizing the fused, gap-filled 3D Gaussian splat delivers deterministic real-time views while a physics engine handles state transitions.</div>
+              </details>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="plate">Sources</div>
+        <ul>
+          <li><a href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">Atlas: A World Model for Spatial Intelligence</a> · World Labs, 2026-09-01</li>
+          <li><a href="https://www.worldlabs.ai/blog/real-to-sim-to-real" target="_blank" rel="noopener">Building Worlds That Train Robots</a> · World Labs, 2026-07-28</li>
+          <li><a href="https://www.worldlabs.ai/blog/taxonomy-of-world-models" target="_blank" rel="noopener">A Functional Taxonomy of World Models</a> · World Labs, 2026-06-03</li>
+          <li><a href="https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence" target="_blank" rel="noopener">From Words to Worlds: Spatial Intelligence</a> · Fei-Fei Li, 2025-11-10</li>
+        </ul>
+        <p style="margin-top:1rem;font-size:.82rem;color:var(--ink-3)">
+          Literature named from prior knowledge, not re-verified here: rectified flow (Liu et al. 2022),
+          shifted schedules (Esser et al. 2024), MAR (Li et al. 2024), Transfusion (Zhou et al. 2024),
+          Diffusion Forcing (Chen et al. 2024), CausVid (Yin et al. 2025), CameraCtrl (He et al. 2024),
+          CAT3D (Gao et al. 2024), GTA (Miyato et al. 2024), PRoPE (Li et al. 2025), Gen3C (Ren et al. 2025),
+          Voyager (Huang et al. 2025), PhysTwin (Jiang et al. 2025), 3DGS (Kerbl et al. 2023).
+        </p>
+      </footer>
     </div>
-
-    <div class="col">
-      <div class="note note--warn">
-        <p><b>Protocol gaps that matter.</b> Atlas receives images <i>and</i> their camera poses. Only Pi3X
-        is labelled posed; if the others ran unposed they solved a harder problem, and that is undisclosed.
-        Against the one confirmed posed baseline the margin is modest: 25.3 against 28.7, a tie on Tanks and
-        Temples, 60.0 against 60.2 on KITTI. Views per trial, alignment, seeds and variance are unreported,
-        there is no third-party reproduction, and one outlet reports a prior contamination warning for
-        VGGT-Ω <span class="ev ev--spec">unverified</span>. <span class="ev ev--inf">inf</span></p>
-        <p><b>What the evidence does support:</b> native pose conditioning beats text-prompted camera
-        control, and Atlas is competitive to modestly better at posed sparse-view pointmap prediction.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 ------------------------------------------------------------------ -->
-  <section id="s8">
-    <div class="sec-head"><span class="num">08</span><h2>The robotics claim, measured</h2></div>
-    <div class="col">
-      <p data-ev="wl">
-        As a simulated robot moves, Atlas generates the RGB and depth its sensors would observe. Two large
-        environments were reconstructed from 24 phone-video frames each, and views were generated from
-        body-mounted cameras. <span class="ev ev--wl">WL</span>
-      </p>
-      <p data-ev="inf">
-        The simulator supplies the base pose; forward kinematics and the camera mount give
-        <span class="mono">T<sup>w</sup><sub>cam</sub> = T<sup>w</sup><sub>base</sub> · T<sup>base</sup><sub>link</sub>(q) · T<sup>link</sup><sub>cam</sub></span>,
-        which becomes an Atlas query pose with matched intrinsics. <span class="ev ev--inf">inf</span>
-      </p>
-    </div>
-
-    <div class="panel">
-      <div class="panel__head">Two ways to use it, and only one is practical at training scale</div>
-      <div class="panel__body tablewrap">
-        <table>
-          <thead><tr><th scope="col">&nbsp;</th><th scope="col">Render from the Atlas-built splat</th><th scope="col">Query Atlas per frame</th></tr></thead>
-          <tbody>
-            <tr><td>Latency</td><td>milliseconds, real time</td><td>seconds, K flow steps per chunk</td></tr>
-            <tr><td>Determinism</td><td>deterministic</td><td>stochastic unless the seed is pinned</td></tr>
-            <tr><td>Unseen regions</td><td>holes or blur</td><td>plausible hallucination</td></tr>
-            <tr><td>Dynamics</td><td>static</td><td>static, there is no action input</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="panel__foot" data-ev="inf">
-        The post does not say which mode the navigation demos use. For training at scale only the first is
-        practical today. <span class="ev ev--inf">inf</span>
-      </div>
-    </div>
-
-    <h3>Six limits on closed-loop policy training</h3>
-    <div id="limits"></div>
-
-    <div class="col">
-      <div class="note">
-        <p><b>Who does the physics.</b> Atlas "aids in building a simulation"; the articulated and
-        deformable behaviour in the demos is credited to the real-to-sim workflow, not to Atlas. The likely
-        division is appearance and geometry from Atlas, dynamics from a physics layer with system-identified
-        mass, friction and joint axes, validated by matched open-loop replay of identical action sequences
-        in simulation and reality. <span class="ev ev--inf">inf</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9 ------------------------------------------------------------------ -->
-  <section id="s9">
-    <div class="sec-head"><span class="num">09</span><h2>The vocabulary, with something to hold on to</h2></div>
-    <div class="col"><p>Every card has a plain definition and, underneath, the analogy that makes it stick. Click to flip.</p></div>
-    <div class="gloss" id="gloss"></div>
-    <div class="col">
-      <div class="note note--wl" style="margin-top:1.2rem">
-        <p><b>How the pieces combine.</b> Bricks, the autoregressive elements, are laid on a surveyor's map,
-        the spatial context. Each brick is driven out of the fog by rectified flow, its placement fixed by
-        six numbers and its shape read off a pin bed of depth. The finished wall is converted into soap
-        bubbles, the Gaussian splat, for real-time viewing.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10 ----------------------------------------------------------------- -->
-  <section id="s10">
-    <div class="sec-head"><span class="num">10</span><h2>What I would want next</h2></div>
-    <div class="col">
-      <p>
-        The gap between this and an interactive simulator is one input: actions. Everything else in the
-        spatial-context design, posed elements and depth as a first-class modality, is already close to
-        geometry-aware policy work.
-      </p>
-      <ul class="checks">
-        <li>A technical report with the pose protocol stated for <i>every</i> reconstruction baseline.</li>
-        <li>A long-horizon revisit metric, so "consistent for a minute" becomes a number rather than a demo.</li>
-        <li>Inference throughput, which decides whether generative querying can ever sit inside a training loop.</li>
-        <li>A multi-task sim-to-real rank correlation, not one task at one checkpoint.</li>
-        <li>A plain splat reconstruction from the same 24 frames as a baseline, to isolate what generative gap-filling adds.</li>
-      </ul>
-      <p style="margin-top:1.1rem">
-        The testable question underneath all of it: does open-loop generative fidelity predict closed-loop
-        policy success? Report the two as separate axes, with three or more seeds, and the answer is worth a
-        paper on its own.
-      </p>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="plate">Sources</div>
-    <ul>
-      <li><a href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">Atlas: A World Model for Spatial Intelligence</a> · World Labs, 2026-09-01</li>
-      <li><a href="https://www.worldlabs.ai/blog/real-to-sim-to-real" target="_blank" rel="noopener">Building Worlds That Train Robots</a> · World Labs, 2026-07-28</li>
-      <li><a href="https://www.worldlabs.ai/blog/taxonomy-of-world-models" target="_blank" rel="noopener">A Functional Taxonomy of World Models</a> · World Labs, 2026-06-03</li>
-      <li><a href="https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence" target="_blank" rel="noopener">From Words to Worlds: Spatial Intelligence</a> · Fei-Fei Li, 2025-11-10</li>
-    </ul>
-    <p style="margin-top:1rem;font-size:.82rem;color:var(--ink-3)">
-      Literature named from prior knowledge, not re-verified here: rectified flow (Liu et al. 2022),
-      shifted schedules (Esser et al. 2024), MAR (Li et al. 2024), Transfusion (Zhou et al. 2024),
-      Diffusion Forcing (Chen et al. 2024), CausVid (Yin et al. 2025), CameraCtrl (He et al. 2024),
-      CAT3D (Gao et al. 2024), GTA (Miyato et al. 2024), PRoPE (Li et al. 2025), Gen3C (Ren et al. 2025),
-      Voyager (Huang et al. 2025), PhysTwin (Jiang et al. 2025), 3DGS (Kerbl et al. 2023).
-    </p>
-  </footer>
+  </div>
 </div>
 
+<button type="button" class="at-top-btn" id="at-top-btn" hidden aria-label="Back to top">↑ Top</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function () {
   "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function el(tag, cls, html) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -570,35 +1186,224 @@
   function css(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   }
+  var themeListeners = [];
 
-  /* ---- provenance filter ---------------------------------------------- */
+  /* ---- theme toggle (#at-theme-toggle in host backbar) ------------------ */
+  (function () {
+    var btn = $("#at-theme-toggle");
+    function isDark() { return document.documentElement.getAttribute("data-theme") === "dark"; }
+    function syncBtn() {
+      if (!btn) return;
+      btn.textContent = isDark() ? "Theme: Dark" : "Theme: Light";
+      btn.setAttribute("aria-pressed", String(isDark()));
+    }
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var next = isDark() ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        syncBtn();
+        themeListeners.forEach(function (fn) { try { fn(); } catch (e) {} });
+      });
+      syncBtn();
+    }
+  })();
+
+  /* ---- reading progress, floating top pill, mobile drawer & scroll-spy -- */
+  (function () {
+    var prog = $("#at-prog-bar");
+    var topBtn = $("#at-top-btn");
+    var nav = $("#at-nav");
+    var menuBtn = $("#at-menu-btn");
+    var backdrop = $("#at-backdrop");
+    var navLinks = $$(".at-nl", nav);
+
+    function closeDrawer() {
+      if (!nav) return;
+      nav.classList.remove("is-open");
+      if (backdrop) backdrop.classList.remove("is-open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    }
+    if (menuBtn && nav) {
+      menuBtn.addEventListener("click", function () {
+        var open = !nav.classList.contains("is-open");
+        nav.classList.toggle("is-open", open);
+        if (backdrop) backdrop.classList.toggle("is-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+    }
+    if (backdrop) backdrop.addEventListener("click", closeDrawer);
+    navLinks.forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (window.innerWidth <= 960) closeDrawer();
+      });
+    });
+
+    function onScroll() {
+      var doc = document.documentElement;
+      var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      if (prog) prog.style.width = Math.min(100, Math.max(0, (y / max) * 100)).toFixed(1) + "%";
+      if (topBtn) topBtn.hidden = y < 420;
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+
+    if (topBtn) {
+      topBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      });
+    }
+
+    var targets = [];
+    navLinks.forEach(function (a) {
+      var id = a.getAttribute("href");
+      if (id && id.charAt(0) === "#") {
+        var sec = document.getElementById(id.slice(1));
+        if (sec) targets.push({ id: id.slice(1), el: sec, link: a });
+      }
+    });
+    function activate(id) {
+      targets.forEach(function (t) { t.link.classList.toggle("is-active", t.id === id); });
+    }
+    if ("IntersectionObserver" in window && targets.length) {
+      var visible = {};
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          visible[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
+        });
+        var bestId = null, bestTop = Infinity;
+        targets.forEach(function (t) {
+          if (visible[t.id] > 0) {
+            var r = t.el.getBoundingClientRect();
+            var dist = Math.abs(r.top - 90);
+            if (dist < bestTop) { bestTop = dist; bestId = t.id; }
+          }
+        });
+        if (bestId) activate(bestId);
+      }, { rootMargin: "-10% 0px -62% 0px", threshold: [0, 0.15, 0.4] });
+      targets.forEach(function (t) { io.observe(t.el); });
+    }
+  })();
+
+  /* ---- sticky top search (#at-search, / shortcut, <mark> snippets) ------ */
+  (function () {
+    var input = $("#at-search");
+    var res = $("#at-search-res");
+    if (!input || !res) return;
+
+    var index = [];
+    function buildIndex() {
+      index = [];
+      var secs = $$("#at-top, #at section[id]");
+      secs.forEach(function (sec) {
+        var numEl = $(".sec-head .num", sec);
+        var hEl = $("h1, .sec-head h2", sec);
+        var label = numEl ? numEl.textContent.trim() : "Overview";
+        var title = hEl ? hEl.textContent.trim() : sec.id;
+        var text = (sec.textContent || "").replace(/\s+/g, " ").trim();
+        index.push({ id: sec.id, label: label, title: title, text: text, lower: text.toLowerCase(), el: sec });
+      });
+    }
+    buildIndex();
+
+    function escHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function escRe(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function runSearch() {
+      var q = input.value.trim();
+      if (q.length < 2) { res.hidden = true; res.innerHTML = ""; return; }
+      if (!index.length || index[0].text.length < 80) buildIndex();
+      var ql = q.toLowerCase();
+      var hits = [];
+      index.forEach(function (it) {
+        var pos = it.lower.indexOf(ql);
+        if (pos !== -1) hits.push({ item: it, pos: pos });
+      });
+      res.innerHTML = "";
+      if (!hits.length) {
+        res.appendChild(el("div", "at-sr-item", '<div class="at-sr-p">No matches for "' + escHtml(q) + '".</div>'));
+        res.hidden = false;
+        return;
+      }
+      var re = new RegExp("(" + escRe(escHtml(q)) + ")", "ig");
+      hits.slice(0, 8).forEach(function (h) {
+        var start = Math.max(0, h.pos - 55);
+        var end = Math.min(h.item.text.length, h.pos + q.length + 95);
+        var raw = (start > 0 ? "..." : "") + h.item.text.slice(start, end) + (end < h.item.text.length ? "..." : "");
+        var marked = escHtml(raw).replace(re, "<mark>$1</mark>");
+        var a = el("a", "at-sr-item",
+          '<div class="at-sr-k">' + escHtml(h.item.label) + '</div>' +
+          '<div class="at-sr-t">' + escHtml(h.item.title) + '</div>' +
+          '<div class="at-sr-p">' + marked + '</div>');
+        a.href = "#" + h.item.id;
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          res.hidden = true;
+          h.item.el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          h.item.el.classList.remove("at-flash");
+          void h.item.el.offsetWidth;
+          h.item.el.classList.add("at-flash");
+        });
+        res.appendChild(a);
+      });
+      res.hidden = false;
+    }
+
+    input.addEventListener("input", runSearch);
+    input.addEventListener("focus", function () { if (input.value.trim().length >= 2) runSearch(); });
+    document.addEventListener("click", function (e) {
+      if (!res.hidden && e.target !== input && !res.contains(e.target)) res.hidden = true;
+    });
+    document.addEventListener("keydown", function (e) {
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select" && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        input.focus();
+        input.select();
+      } else if (e.key === "Escape") {
+        if (!res.hidden) { res.hidden = true; input.blur(); }
+      }
+    });
+  })();
+
+  /* ---- provenance filter ------------------------------------------------ */
   (function () {
     var boxes = { wl: $("#ev-wl"), inf: $("#ev-inf"), spec: $("#ev-spec") };
     var note = $("#filter-note");
-    var blocks = Array.prototype.slice.call(document.querySelectorAll("[data-ev]"));
     function apply() {
+      var blocks = $$("[data-ev]");
       var off = [];
-      Object.keys(boxes).forEach(function (k) { if (!boxes[k].checked) off.push(k); });
+      Object.keys(boxes).forEach(function (k) { if (boxes[k] && !boxes[k].checked) off.push(k); });
       blocks.forEach(function (b) {
         b.classList.toggle("is-muted", off.indexOf(b.getAttribute("data-ev")) !== -1);
       });
-      note.textContent = off.length === 0 ? "All three shown"
-        : off.length === 3 ? "Everything dimmed, which is the point"
-        : "Dimmed: " + off.join(", ");
+      if (note) {
+        note.textContent = off.length === 0 ? "All three shown"
+          : off.length === 3 ? "Everything dimmed, which is the point"
+          : "Dimmed: " + off.join(", ");
+      }
     }
-    Object.keys(boxes).forEach(function (k) { boxes[k].addEventListener("change", apply); });
+    Object.keys(boxes).forEach(function (k) { if (boxes[k]) boxes[k].addEventListener("change", apply); });
+    window.__atApplyProvenance = apply;
     apply();
   })();
 
-  /* ---- taxonomy -------------------------------------------------------- */
+  /* ---- taxonomy --------------------------------------------------------- */
   (function () {
     var detail = $("#tax-detail");
+    if (!detail) return;
     var copy = {
       renderer: "<p><b>Output: observations.</b> Pixels for human eyes. Text-to-video models and Genie 3 sit here. The world only has to look right from the camera it happens to be showing you.</p>",
       simulator: "<p><b>Output: state.</b> A representation that is geometrically, physically or dynamically faithful, which other systems can then query. World Labs puts Marble here and calls this class the linchpin.</p><p>Atlas produces geometry and appearance for this class, but it has no action input, so it does not close the loop a dynamics simulator has to close.</p>",
       planner: "<p><b>Output: actions.</b> Vision-language-action models and world action models. The model is no longer describing the world, it is deciding what to do in it.</p>"
     };
-    var btns = Array.prototype.slice.call(document.querySelectorAll("[data-tax]"));
+    var btns = $$("[data-tax]");
     function pick(key) {
       btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tax") === key)); });
       detail.innerHTML = copy[key];
@@ -607,10 +1412,11 @@
     pick("simulator");
   })();
 
-  /* ---- accordions ------------------------------------------------------ */
+  /* ---- accordions ------------------------------------------------------- */
   function wireAccordion(scope) {
-    Array.prototype.slice.call(scope.querySelectorAll(".acc__head")).forEach(function (head) {
+    $$(".acc__head", scope).forEach(function (head) {
       var body = head.nextElementSibling;
+      if (!body) return;
       body.hidden = head.getAttribute("aria-expanded") !== "true";
       head.addEventListener("click", function () {
         var open = head.getAttribute("aria-expanded") === "true";
@@ -621,15 +1427,15 @@
   }
   wireAccordion(document);
 
-  /* ---- attention mask -------------------------------------------------- */
+  /* ---- attention mask --------------------------------------------------- */
   (function () {
     var grid = $("#att"), toggle = $("#att-toggle");
-    if (!grid) return;
+    if (!grid || !toggle) return;
     var els = ["text", "img@T₁", "dep@T₁", "img@T₂", "dep@T₂", "img@T₃"];
     var n = els.length, full = false;
     function draw() {
       grid.innerHTML = "";
-      grid.style.gridTemplateColumns = "minmax(52px, .8fr) repeat(" + n + ", 1fr)";
+      grid.style.gridTemplateColumns = "minmax(54px, .85fr) repeat(" + n + ", 1fr)";
       grid.appendChild(el("div", "att__col-label", ""));
       els.forEach(function (name) { grid.appendChild(el("div", "att__col-label", name)); });
       for (var i = 0; i < n; i++) {
@@ -651,7 +1457,7 @@
     draw();
   })();
 
-  /* ---- rectified flow -------------------------------------------------- */
+  /* ---- rectified flow --------------------------------------------------- */
   (function () {
     var cv = $("#flow");
     if (!cv || !cv.getContext) return;
@@ -660,7 +1466,6 @@
         kRead = $("#flow-k-read"), play = $("#flow-play"), pathBtn = $("#flow-paths");
     var W = 880, H = 330, N = 240, showPaths = true, t = 1, K = 6, anim = null;
 
-    // Deterministic pseudo-random, so the picture is the same for every reader.
     var seed = 7;
     function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
     function gauss() { return (rnd() + rnd() + rnd() + rnd() - 2) * 0.9; }
@@ -672,7 +1477,8 @@
         dx: (left ? W * 0.34 : W * 0.66) + gauss() * 42,
         dy: H * 0.5 + gauss() * 46 + (left ? -22 : 22),
         nx: W * 0.5 + gauss() * 150,
-        ny: H * 0.5 + gauss() * 78
+        ny: H * 0.5 + gauss() * 78,
+        left: left
       });
     }
 
@@ -687,14 +1493,15 @@
 
     function draw() {
       var accent = css("--accent") || "#0d7a72";
-      var ink3 = css("--ink-3") || "#78877f";
-      var line = css("--line-strong") || "#b9c2ba";
+      var cardEv = css("--card-ev") || "#2563eb";
+      var ink3 = css("--ink-3") || "#6c7d78";
+      var line = css("--line-strong") || "#cdd9d6";
       ctx.clearRect(0, 0, W, H);
 
       if (showPaths) {
         ctx.strokeStyle = line;
-        ctx.globalAlpha = 0.28;
-        ctx.lineWidth = 0.6;
+        ctx.globalAlpha = 0.34;
+        ctx.lineWidth = 0.7;
         ctx.beginPath();
         for (var p = 0; p < pts.length; p += 3) {
           ctx.moveTo(pts[p].nx, pts[p].ny);
@@ -704,7 +1511,6 @@
         ctx.globalAlpha = 1;
       }
 
-      // step markers on five tracked particles, to show what K buys
       ctx.fillStyle = ink3;
       for (var s = 0; s < 5; s++) {
         var q = pts[s * 17];
@@ -712,7 +1518,7 @@
           var tk = k / K;
           ctx.globalAlpha = 0.5;
           ctx.beginPath();
-          ctx.arc(q.dx + (q.nx - q.dx) * tk, q.dy + (q.ny - q.dy) * tk, 1.8, 0, 6.283);
+          ctx.arc(q.dx + (q.nx - q.dx) * tk, q.dy + (q.ny - q.dy) * tk, 1.9, 0, 6.283);
           ctx.fill();
         }
       }
@@ -723,18 +1529,18 @@
         var x = pt.dx + (pt.nx - pt.dx) * t;
         var y = pt.dy + (pt.ny - pt.dy) * t;
         var mix = 1 - t;
-        ctx.fillStyle = accent;
-        ctx.globalAlpha = 0.25 + 0.65 * mix;
+        ctx.fillStyle = pt.left ? accent : cardEv;
+        ctx.globalAlpha = 0.28 + 0.68 * mix;
         ctx.beginPath();
-        ctx.arc(x, y, 1.9 + 1.1 * mix, 0, 6.283);
+        ctx.arc(x, y, 2.0 + 1.15 * mix, 0, 6.283);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
 
       ctx.font = "500 11px " + (css("--mono") || "monospace");
       ctx.fillStyle = ink3;
-      ctx.fillText("noise  z(1) = ε", 12, 20);
-      ctx.fillText("data  z(0)", 12, H - 12);
+      ctx.fillText("noise  z(1) = ε", 14, 22);
+      ctx.fillText("data  z(0)", 14, H - 14);
     }
 
     function setT(v) {
@@ -767,15 +1573,12 @@
     });
 
     window.addEventListener("resize", fit);
-    if (window.matchMedia) {
-      var mq = window.matchMedia("(prefers-color-scheme: dark)");
-      if (mq.addEventListener) mq.addEventListener("change", draw);
-    }
+    themeListeners.push(draw);
     fit();
     setT(1);
   })();
 
-  /* ---- token budget ---------------------------------------------------- */
+  /* ---- token budget ----------------------------------------------------- */
   (function () {
     var res = $("#tok-res"), fps = $("#tok-fps"), sec = $("#tok-sec");
     var total = $("#tok-total"), bar = $("#tok-bar"), detail = $("#tok-detail");
@@ -797,10 +1600,722 @@
         (tokens > 1e6 ? " · beyond a single full-attention pass" : "");
     }
     [res, fps, sec].forEach(function (c) { c.addEventListener("input", calc); c.addEventListener("change", calc); });
+    themeListeners.push(calc);
     calc();
   })();
 
-  /* ---- pipeline -------------------------------------------------------- */
+  /* ---- Interactive 3D Three.js Gaussian Splat Lab (#s-3d) --------------- */
+  (function () {
+    var stage = $("#lab3d-stage");
+    if (!stage) return;
+
+    var modeBtns = $$(".lab3d__mode");
+    var badge = $("#lab3d-badge"), clockEl = $("#lab3d-clock");
+    var playBtn = $("#lab3d-play"), densIn = $("#lab3d-density"), densRead = $("#lab3d-density-read");
+    var scrubIn = $("#lab3d-scrub"), captionEl = $("#lab3d-caption");
+    var stPose = $("#st-pose"), stPoseS = $("#st-pose-s");
+    var stPsnr = $("#st-psnr"), stPsnrS = $("#st-psnr-s");
+    var stTok = $("#st-tok"), stTokS = $("#st-tok-s");
+    var stSplats = $("#st-splats"), stSplatsS = $("#st-splats-s");
+
+    var mode = "atlas";
+    var playing = !reduced;
+    var density = 0.85;
+    var u = 0; // loop phase in [0, 1)
+    var lastTs = 0;
+
+    // Orbit view camera controls
+    var orbit = { theta: 0.66, phi: 0.44, radius: 5.4, dragging: false, lx: 0, ly: 0, targetY: 0.86 };
+
+    // Deterministic PRNG for reproducible indoor 3D Gaussian-splat workspace
+    var rSeed = 4219;
+    function srnd() { rSeed = (rSeed * 1664525 + 1013904223) % 4294967296; return rSeed / 4294967296; }
+    function srange(a, b) { return a + (b - a) * srnd(); }
+
+    // Build workspace Gaussian splat primitives: tabletop, legs, ceramic mug, wall shelf, books, plant, walls, floor
+    var splats = [];
+    var driftSplats = [];
+    function addSplat(x, y, z, sx, sy, sz, rx, ry, rz, r, g, b, canDrift) {
+      var item = {
+        x: x, y: y, z: z,
+        sx: sx, sy: sy, sz: sz,
+        rx: rx, ry: ry, rz: rz,
+        r: Math.max(0, Math.min(1, r)),
+        g: Math.max(0, Math.min(1, g)),
+        b: Math.max(0, Math.min(1, b)),
+        rank: srnd()
+      };
+      splats.push(item);
+      if (canDrift && srnd() < 0.72) driftSplats.push(item);
+    }
+
+    // 1. Floor surfels
+    for (var fx = -2.3; fx <= 2.3; fx += 0.42) {
+      for (var fz = -1.9; fz <= 1.9; fz += 0.42) {
+        var checker = ((Math.round(fx * 2) + Math.round(fz * 2)) & 1) ? 0.04 : -0.02;
+        addSplat(fx + srange(-0.08, 0.08), 0.015, fz + srange(-0.08, 0.08),
+          0.22, 0.022, 0.22, 0, srange(0, 3.14), 0,
+          0.74 + checker, 0.78 + checker, 0.80 + checker, false);
+      }
+    }
+    // 2. Back wall (z = -1.75) + sunlit window / art poster splats
+    for (var wx = -2.2; wx <= 2.2; wx += 0.31) {
+      for (var wy = 0.22; wy <= 2.25; wy += 0.29) {
+        var inFrame = (wx > 0.35 && wx < 1.65 && wy > 1.05 && wy < 1.98);
+        var cr = inFrame ? 0.24 + (wy - 1.05) * 0.35 : 0.84 + srange(-0.03, 0.03);
+        var cg = inFrame ? 0.56 + (wx - 0.35) * 0.18 : 0.87 + srange(-0.03, 0.03);
+        var cb = inFrame ? 0.82 : 0.90 + srange(-0.02, 0.02);
+        addSplat(wx + srange(-0.05, 0.05), wy + srange(-0.04, 0.04), -1.75 + srange(-0.02, 0.02),
+          0.18, 0.16, 0.028, 0, 0, srange(-0.2, 0.2), cr, cg, cb, inFrame);
+      }
+    }
+    // 3. Left corner wall (x = -2.25)
+    for (var lz = -1.7; lz <= 1.5; lz += 0.33) {
+      for (var ly = 0.22; ly <= 2.25; ly += 0.30) {
+        addSplat(-2.25 + srange(-0.02, 0.02), ly + srange(-0.04, 0.04), lz + srange(-0.05, 0.05),
+          0.028, 0.16, 0.18, srange(-0.2, 0.2), 0, 0,
+          0.79 + srange(-0.03, 0.03), 0.84 + srange(-0.03, 0.03), 0.87 + srange(-0.02, 0.02), false);
+      }
+    }
+    // 4. Oak tabletop (y = 0.78, x in [-1.15, 1.15], z in [-0.72, 0.58]) + 4 legs
+    for (var tx = -1.08; tx <= 1.08; tx += 0.17) {
+      for (var tz = -0.66; tz <= 0.54; tz += 0.16) {
+        var grain = Math.sin(tx * 5.2 + tz * 1.5) * 0.045;
+        addSplat(tx + srange(-0.03, 0.03), 0.78 + srange(-0.012, 0.012), tz + srange(-0.03, 0.03),
+          0.115, 0.026, 0.095, 0, srange(-0.25, 0.25), 0,
+          0.72 + grain, 0.51 + grain * 0.8, 0.31 + grain * 0.5, true);
+      }
+    }
+    var legCoords = [[-1.0, -0.58], [1.0, -0.58], [-1.0, 0.46], [1.0, 0.46]];
+    legCoords.forEach(function (lc) {
+      for (var h = 0.08; h <= 0.72; h += 0.13) {
+        addSplat(lc[0], h, lc[1], 0.048, 0.085, 0.048, 0, 0, 0, 0.34, 0.28, 0.24, false);
+      }
+    });
+    // 5. Teal ceramic coffee mug on tabletop (center x = 0.22, z = -0.05, y = 0.81..1.08) + handle + coffee
+    var mugX = 0.22, mugZ = -0.05, mugR = 0.145;
+    for (var ring = 0; ring < 5; ring++) {
+      var my = 0.83 + ring * 0.052;
+      for (var a = 0; a < 16; a++) {
+        var ang = (a / 16) * Math.PI * 2;
+        addSplat(mugX + Math.cos(ang) * mugR, my, mugZ + Math.sin(ang) * mugR,
+          0.038, 0.038, 0.024, 0, -ang, 0,
+          0.06 + ring * 0.02, 0.56 + ring * 0.04, 0.58 + ring * 0.03, true);
+      }
+    }
+    // Mug handle arc + dark roast interior
+    for (var ha = -1.2; ha <= 1.2; ha += 0.3) {
+      addSplat(mugX + mugR + Math.cos(ha) * 0.075, 0.94 + Math.sin(ha) * 0.085, mugZ,
+        0.026, 0.028, 0.022, 0, 0, ha, 0.08, 0.62, 0.64, true);
+    }
+    for (var crd = 0; crd < 10; crd++) {
+      var ca = (crd / 10) * Math.PI * 2, rr = 0.07 * srnd() + 0.02;
+      addSplat(mugX + Math.cos(ca) * rr, 1.03, mugZ + Math.sin(ca) * rr,
+        0.05, 0.014, 0.05, 0, ca, 0, 0.22, 0.13, 0.08, true);
+    }
+    // Small calibration cube / notebook beside mug (x = -0.46, z = 0.04)
+    for (var bx = -0.62; bx <= -0.30; bx += 0.08) {
+      for (var bz = -0.10; bz <= 0.18; bz += 0.08) {
+        addSplat(bx, 0.825, bz, 0.052, 0.022, 0.052, 0, 0.18, 0, 0.18, 0.40, 0.82, true);
+      }
+    }
+    // 6. Floating wall shelf (y = 1.48, z = -1.55, x in [-1.35, -0.15]) + books + green potted plant
+    for (var sx = -1.32; sx <= -0.18; sx += 0.14) {
+      for (var sz = -1.68; sz <= -1.42; sz += 0.12) {
+        addSplat(sx, 1.46, sz, 0.09, 0.024, 0.08, 0, 0, 0, 0.56, 0.39, 0.24, true);
+      }
+    }
+    var bookColors = [[0.84, 0.34, 0.18], [0.16, 0.46, 0.78], [0.46, 0.22, 0.76], [0.88, 0.64, 0.14]];
+    for (var bi = 0; bi < 4; bi++) {
+      var bkx = -1.18 + bi * 0.11;
+      for (var bky = 1.52; bky <= 1.72; bky += 0.065) {
+        addSplat(bkx, bky, -1.54, 0.038, 0.048, 0.085, 0, 0, 0.04 * (bi - 1),
+          bookColors[bi][0], bookColors[bi][1], bookColors[bi][2], true);
+      }
+    }
+    // Potted plant on shelf (x = -0.42, z = -1.53)
+    for (var pi = 0; pi < 18; pi++) {
+      var pa = (pi / 18) * Math.PI * 2, pr = 0.05 + (pi % 3) * 0.035;
+      addSplat(-0.42 + Math.cos(pa) * pr, 1.58 + (pi % 4) * 0.045, -1.53 + Math.sin(pa) * pr,
+        0.048, 0.036, 0.036, srange(-0.5, 0.5), pa, srange(-0.5, 0.5),
+        0.12, 0.64 + (pi % 3) * 0.08, 0.36, true);
+    }
+
+    // Sort splats by rank so the density slider reveals/thins evenly across every object
+    splats.sort(function (a, b) { return a.rank - b.rank; });
+    driftSplats.sort(function (a, b) { return a.rank - b.rank; });
+
+    // 8 Posed Spatial Context Anchor Cameras around the workspace
+    var anchors = [
+      { x: 1.75, y: 1.38, z: 1.42 },
+      { x: 0.45, y: 1.46, z: 1.76 },
+      { x: -1.05, y: 1.42, z: 1.56 },
+      { x: -1.72, y: 1.32, z: 0.45 },
+      { x: -1.48, y: 1.54, z: -0.68 },
+      { x: -0.15, y: 1.62, z: -0.82 },
+      { x: 1.25, y: 1.50, z: -0.52 },
+      { x: 1.88, y: 1.30, z: 0.38 }
+    ];
+    var lookCenter = { x: -0.05, y: 0.96, z: -0.35 };
+
+    // Closed 60s SE(3) pose spline (u in [0, 1))
+    function evalTargetPose(phase) {
+      var a = phase * Math.PI * 2;
+      var x = 0.12 + 1.72 * Math.cos(a - 0.55) + 0.18 * Math.sin(2 * a);
+      var z = 0.05 + 1.48 * Math.sin(a - 0.55);
+      var y = 1.32 + 0.22 * Math.sin(2 * a + 0.4);
+      return { x: x, y: y, z: z };
+    }
+    // Baseline text-prompted camera drift offset (accumulates after leaving temporal window, fails loop closure)
+    function evalDriftOffset(phase) {
+      var ramp = Math.pow(Math.sin(Math.min(1, phase * 1.08) * Math.PI * 0.78), 1.35);
+      var wobble = Math.sin(phase * Math.PI * 6) * 0.14;
+      return {
+        dx: (0.64 * ramp + wobble) * (0.45 + 0.55 * phase),
+        dy: (0.26 * Math.sin(phase * Math.PI * 2.3) + 0.18 * phase) * ramp,
+        dz: (-0.52 * ramp + Math.cos(phase * Math.PI * 4) * 0.11) * (0.4 + 0.6 * phase)
+      };
+    }
+
+    function computeCovisibleAnchors(camPos) {
+      var list = [];
+      var vx = lookCenter.x - camPos.x, vz = lookCenter.z - camPos.z;
+      var vn = Math.max(1e-4, Math.hypot(vx, vz));
+      anchors.forEach(function (an, idx) {
+        var ax = lookCenter.x - an.x, az = lookCenter.z - an.z;
+        var anorm = Math.max(1e-4, Math.hypot(ax, az));
+        var cosSim = (vx * ax + vz * az) / (vn * anorm);
+        if (cosSim > 0.36) list.push(idx);
+      });
+      if (!list.length) list.push(0);
+      return list;
+    }
+
+    function updateTelemetry(camPos, covisCount) {
+      var horizonSec = Math.round(density * 60);
+      var curSec = (u * horizonSec).toFixed(1);
+      var chunkIdx = Math.min(6, Math.floor(u * 6) + 1);
+      if (clockEl) clockEl.textContent = "Loop t = " + curSec + " s / " + horizonSec + ".0 s · Chunk " + chunkIdx + "/6";
+      if (densRead) densRead.textContent = Math.round(density * 100) + "% · " + horizonSec + "s";
+
+      var fullTokM = (14400 * (24 * horizonSec / 4)) / 1e6;
+      var activeViews = mode === "drift" ? 16 : Math.round(72 + covisCount * 8);
+      var activeTokM = (activeViews * 14400) / 1e6;
+
+      var poseErr, psnr;
+      if (mode === "atlas") {
+        poseErr = 0.014 + 0.008 * Math.abs(Math.sin(u * Math.PI * 2));
+        psnr = 31.8 - 0.7 * Math.abs(Math.sin(u * Math.PI));
+        stPose.className = "stat-tile__v is-good";
+        stPsnr.className = "stat-tile__v is-good";
+        stPoseS.textContent = "Exogenous SE(3) spline · zero accumulated pose drift";
+        stPsnrS.textContent = "Persistent spatial anchors hold revisit geometry";
+      } else if (mode === "drift") {
+        var d = evalDriftOffset(u);
+        poseErr = Math.hypot(d.dx, d.dy, d.dz);
+        psnr = Math.max(15.4, 29.5 - poseErr * 13.8);
+        stPose.className = "stat-tile__v is-warn";
+        stPsnr.className = poseErr > 0.32 ? "stat-tile__v is-warn" : "stat-tile__v";
+        stPoseS.textContent = "Unobserved camera wanders off commanded path";
+        stPsnrS.textContent = u > 0.55 ? "Revisited mug & shelf regenerated with shear!" : "Early frames scrolling out of temporal window";
+      } else {
+        poseErr = 0.021 + 0.009 * ((chunkIdx - 1) / 5);
+        psnr = 30.4 - 0.25 * (chunkIdx - 1) + (u > 0.86 ? 0.8 : 0);
+        stPose.className = "stat-tile__v is-good";
+        stPsnr.className = "stat-tile__v is-good";
+        stPoseS.textContent = "Chunk " + chunkIdx + "/6 · co-visible anchors (" + covisCount + "/8 active)";
+        stPsnrS.textContent = u > 0.84 ? "Loop-closure revisit recalls Chunk 1 anchors!" : "Spatial retrieval caps active KV budget";
+      }
+
+      stPose.textContent = poseErr.toFixed(3) + " m";
+      stPsnr.textContent = psnr.toFixed(1) + " dB";
+      stTok.textContent = activeTokM.toFixed(2) + "M / " + fullTokM.toFixed(2) + "M tok";
+      stTokS.textContent = mode === "drift"
+        ? "Sliding recency window (16 latent frames, forgets t=0)"
+        : activeViews + " posed context views selected from " + Math.round(24 * horizonSec / 4) + " frames";
+
+      var visEllipsoids = Math.max(40, Math.round(splats.length * density));
+      var visTotal = visEllipsoids * 3;
+      stSplats.textContent = visTotal.toLocaleString() + " Gaussians";
+      stSplatsS.textContent = visEllipsoids + " core ellipsoids + " + (visEllipsoids * 2) + " radiance halos";
+    }
+
+    // Orbit pointer interactions shared by WebGL & 2D fallback
+    stage.addEventListener("mousedown", function (e) {
+      if (e.target.closest && e.target.closest("button")) return;
+      orbit.dragging = true; orbit.lx = e.clientX; orbit.ly = e.clientY;
+      stage.classList.add("is-dragging");
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!orbit.dragging) return;
+      var dx = e.clientX - orbit.lx, dy = e.clientY - orbit.ly;
+      orbit.lx = e.clientX; orbit.ly = e.clientY;
+      orbit.theta -= dx * 0.0075;
+      orbit.phi = Math.max(0.12, Math.min(1.32, orbit.phi + dy * 0.0065));
+    });
+    window.addEventListener("mouseup", function () {
+      orbit.dragging = false;
+      stage.classList.remove("is-dragging");
+    });
+    stage.addEventListener("touchstart", function (e) {
+      if (e.touches.length === 1) {
+        orbit.dragging = true; orbit.lx = e.touches[0].clientX; orbit.ly = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    stage.addEventListener("touchmove", function (e) {
+      if (!orbit.dragging || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - orbit.lx, dy = e.touches[0].clientY - orbit.ly;
+      orbit.lx = e.touches[0].clientX; orbit.ly = e.touches[0].clientY;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        orbit.theta -= dx * 0.008;
+        orbit.phi = Math.max(0.12, Math.min(1.32, orbit.phi + dy * 0.006));
+      }
+    }, { passive: true });
+    stage.addEventListener("touchend", function () { orbit.dragging = false; });
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      orbit.radius = Math.max(2.7, Math.min(9.0, orbit.radius + (e.deltaY > 0 ? 0.35 : -0.35)));
+    }, { passive: false });
+
+    $("#lab3d-zin").addEventListener("click", function () { orbit.radius = Math.max(2.7, orbit.radius - 0.55); });
+    $("#lab3d-zout").addEventListener("click", function () { orbit.radius = Math.min(9.0, orbit.radius + 0.55); });
+    $("#lab3d-reset").addEventListener("click", function () { orbit.theta = 0.66; orbit.phi = 0.44; orbit.radius = 5.4; });
+
+    var modeCaptions = {
+      atlas: '<b>What you are seeing:</b> In <b>Native SE(3) Pose Path (Atlas)</b>, the camera frustum tracks an exogenous SE(3) trajectory and conditions on persistent posed anchors (blue pyramids). When the 60-second loop closes, the ceramic mug, book spines, and shelf splats lock to their starting coordinates.',
+      drift: '<b>What you are seeing:</b> In <b>Text-Prompted Camera (Baseline Drift)</b>, camera motion is inferred from text rather than SE(3) matrices and memory is a short temporal window. Watch the coral camera trail wander off the teal loop while a ghosted, drifted copy of the mug and shelf regenerates out of alignment on revisit.',
+      chunk: '<b>What you are seeing:</b> In <b>1-Min Chunked Context Test</b>, a full minute at 1440p costs ~5.18M latent tokens (far beyond one forward pass). Bright cyan rays connect the moving camera frustum only to <b>co-visible 3D spatial anchors</b>, keeping the active context around ~1.38M tokens while preserving loop-closure revisit PSNR.'
+    };
+    var modeBadges = {
+      atlas: "Mode: Native SE(3) Pose Path · Drag to orbit",
+      drift: "Mode: Text-Prompted Baseline Drift · Drag to orbit",
+      chunk: "Mode: 1-Min Chunked Spatial Retrieval · Drag to orbit"
+    };
+
+    modeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        mode = b.getAttribute("data-mode");
+        modeBtns.forEach(function (m) { m.setAttribute("aria-pressed", String(m === b)); });
+        if (badge) badge.textContent = modeBadges[mode];
+        if (captionEl) captionEl.innerHTML = modeCaptions[mode];
+      });
+    });
+
+    if (playBtn) {
+      playBtn.textContent = playing ? "Pause" : "Play";
+      playBtn.addEventListener("click", function () {
+        playing = !playing;
+        playBtn.textContent = playing ? "Pause" : "Play";
+      });
+    }
+    if (densIn) {
+      densIn.addEventListener("input", function () {
+        density = (+densIn.value) / 100;
+        if (onDensityChange) onDensityChange();
+      });
+    }
+    if (scrubIn) {
+      scrubIn.addEventListener("input", function () {
+        playing = false;
+        if (playBtn) playBtn.textContent = "Play";
+        u = (+scrubIn.value) / 1000;
+      });
+    }
+
+    var onDensityChange = null;
+    var webglOk = false;
+
+    /* ---- Three.js r128 WebGL Engine ---- */
+    if (window.THREE) {
+      try {
+        var THREE = window.THREE;
+        var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+        stage.insertBefore(renderer.domElement, stage.firstChild);
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.1, 60);
+
+        function syncStageTheme() {
+          var dark = document.documentElement.getAttribute("data-theme") === "dark";
+          scene.background = new THREE.Color(dark ? 0x111a18 : 0xf6f8fa);
+        }
+        syncStageTheme();
+        themeListeners.push(syncStageTheme);
+
+        // Subtle world floor coordinate grid
+        var grid = new THREE.GridHelper(5.4, 14, 0x0d7a72, 0xcdd9d6);
+        grid.position.y = 0.002;
+        if (grid.material) { grid.material.transparent = true; grid.material.opacity = 0.28; }
+        scene.add(grid);
+
+        // Build single merged BufferGeometry of anisotropic oriented 3D ellipsoid splats (icosahedron, 20 tris = 60 verts each)
+        var baseGeo = new THREE.IcosahedronBufferGeometry(1, 0);
+        var bPos = baseGeo.attributes.position;
+        var vertsPerSplat = bPos.count;
+
+        function buildSplatMesh(list, tintRed, opacity) {
+          var totalV = list.length * vertsPerSplat;
+          var posArr = new Float32Array(totalV * 3);
+          var colArr = new Float32Array(totalV * 3);
+          var m4 = new THREE.Matrix4();
+          var q = new THREE.Quaternion();
+          var eul = new THREE.Euler();
+          var sc = new THREE.Vector3();
+          var tr = new THREE.Vector3();
+          var v = new THREE.Vector3();
+
+          for (var i = 0; i < list.length; i++) {
+            var s = list[i];
+            eul.set(s.rx, s.ry, s.rz);
+            q.setFromEuler(eul);
+            tr.set(s.x, s.y, s.z);
+            sc.set(s.sx, s.sy, s.sz);
+            m4.compose(tr, q, sc);
+
+            for (var k = 0; k < vertsPerSplat; k++) {
+              var lx = bPos.getX(k), ly = bPos.getY(k), lz = bPos.getZ(k);
+              v.set(lx, ly, lz).applyMatrix4(m4);
+              var idx = (i * vertsPerSplat + k) * 3;
+              posArr[idx] = v.x;
+              posArr[idx + 1] = v.y;
+              posArr[idx + 2] = v.z;
+
+              // Subtle top-lit shading so each 3D Gaussian ellipsoid reads clearly in depth
+              var shade = 0.84 + 0.20 * ly;
+              if (tintRed) {
+                colArr[idx] = Math.min(1, (s.r * 0.45 + 0.55) * shade);
+                colArr[idx + 1] = s.g * 0.34 * shade;
+                colArr[idx + 2] = s.b * 0.34 * shade;
+              } else {
+                colArr[idx] = Math.min(1, s.r * shade);
+                colArr[idx + 1] = Math.min(1, s.g * shade);
+                colArr[idx + 2] = Math.min(1, s.b * shade);
+              }
+            }
+          }
+          var geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
+          geo.setAttribute("color", new THREE.BufferAttribute(colArr, 3));
+          var mat = new THREE.MeshBasicMaterial({
+            vertexColors: true,
+            transparent: true,
+            opacity: opacity
+          });
+          return new THREE.Mesh(geo, mat);
+        }
+
+        var mainSplatMesh = buildSplatMesh(splats, false, 0.88);
+        scene.add(mainSplatMesh);
+
+        var driftSplatMesh = buildSplatMesh(driftSplats, true, 0.0);
+        driftSplatMesh.visible = false;
+        scene.add(driftSplatMesh);
+
+        // Soft radial-Gaussian halo sprite cloud (2 halo splats per core ellipsoid)
+        var haloCv = document.createElement("canvas");
+        haloCv.width = 64; haloCv.height = 64;
+        var hCtx = haloCv.getContext("2d");
+        var grad = hCtx.createRadialGradient(32, 32, 1, 32, 32, 31);
+        grad.addColorStop(0, "rgba(255,255,255,0.95)");
+        grad.addColorStop(0.38, "rgba(255,255,255,0.48)");
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        hCtx.fillStyle = grad;
+        hCtx.fillRect(0, 0, 64, 64);
+        var haloTex = new THREE.CanvasTexture(haloCv);
+
+        var haloCount = splats.length * 2;
+        var hPos = new Float32Array(haloCount * 3);
+        var hCol = new Float32Array(haloCount * 3);
+        for (var hi = 0; hi < splats.length; hi++) {
+          var hs = splats[hi];
+          for (var rep = 0; rep < 2; rep++) {
+            var o = (hi * 2 + rep) * 3;
+            var jit = rep === 0 ? 0.0 : 0.45;
+            hPos[o] = hs.x + (srnd() - 0.5) * hs.sx * jit;
+            hPos[o + 1] = hs.y + (srnd() - 0.5) * hs.sy * jit;
+            hPos[o + 2] = hs.z + (srnd() - 0.5) * hs.sz * jit;
+            hCol[o] = hs.r; hCol[o + 1] = hs.g; hCol[o + 2] = hs.b;
+          }
+        }
+        var haloGeo = new THREE.BufferGeometry();
+        haloGeo.setAttribute("position", new THREE.BufferAttribute(hPos, 3));
+        haloGeo.setAttribute("color", new THREE.BufferAttribute(hCol, 3));
+        var haloPoints = new THREE.Points(haloGeo, new THREE.PointsMaterial({
+          size: 0.24, map: haloTex, vertexColors: true, transparent: true, opacity: 0.42, depthWrite: false
+        }));
+        scene.add(haloPoints);
+
+        onDensityChange = function () {
+          var nCore = Math.max(40, Math.round(splats.length * density));
+          mainSplatMesh.geometry.setDrawRange(0, nCore * vertsPerSplat);
+          haloPoints.geometry.setDrawRange(0, nCore * 2);
+          var nDrift = Math.max(20, Math.round(driftSplats.length * density));
+          driftSplatMesh.geometry.setDrawRange(0, nDrift * vertsPerSplat);
+        };
+        onDensityChange();
+
+        // Commanded closed SE(3) spline loop
+        var loopSamples = 160;
+        var loopPts = [];
+        for (var li = 0; li <= loopSamples; li++) {
+          var lp = evalTargetPose(li / loopSamples);
+          loopPts.push(new THREE.Vector3(lp.x, lp.y, lp.z));
+        }
+        var targetLoopLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(loopPts),
+          new THREE.LineBasicMaterial({ color: 0x0d7a72 })
+        );
+        scene.add(targetLoopLine);
+
+        // Drifted camera trail line (shown in Baseline Drift mode)
+        var driftPts = [];
+        for (var di = 0; di <= loopSamples; di++) {
+          var ph = di / loopSamples;
+          var tp = evalTargetPose(ph), dd = evalDriftOffset(ph);
+          driftPts.push(new THREE.Vector3(tp.x + dd.dx, tp.y + dd.dy, tp.z + dd.dz));
+        }
+        var driftLoopLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(driftPts),
+          new THREE.LineBasicMaterial({ color: 0xdc2626 })
+        );
+        driftLoopLine.visible = false;
+        scene.add(driftLoopLine);
+
+        // 8 Posed Spatial Reference Anchor Frustums
+        function makeSmallFrustum(hex, scale) {
+          var w = 0.11 * scale, h = 0.075 * scale, d = 0.19 * scale;
+          var pts = [
+            0,0,0, -w,-h,-d,  0,0,0, w,-h,-d,  0,0,0, w,h,-d,  0,0,0, -w,h,-d,
+            -w,-h,-d, w,-h,-d,  w,-h,-d, w,h,-d,  w,h,-d, -w,h,-d,  -w,h,-d, -w,-h,-d
+          ];
+          var g = new THREE.BufferGeometry();
+          g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+          return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: 0.75 }));
+        }
+
+        var anchorMeshes = anchors.map(function (an) {
+          var fr = makeSmallFrustum(0x2563eb, 1.0);
+          fr.position.set(an.x, an.y, an.z);
+          fr.lookAt(lookCenter.x, lookCenter.y, lookCenter.z);
+          scene.add(fr);
+          return fr;
+        });
+
+        // Active Moving Query Camera Frustum + Optical Sight Ray
+        var queryCam = new THREE.Group();
+        var qWire = makeSmallFrustum(0x0284c7, 2.15);
+        queryCam.add(qWire);
+        var coneGeo = new THREE.ConeBufferGeometry(0.28, 0.44, 4);
+        coneGeo.rotateX(Math.PI / 2);
+        coneGeo.rotateZ(Math.PI / 4);
+        coneGeo.translate(0, 0, -0.22);
+        var qCone = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({
+          color: 0x0284c7, transparent: true, opacity: 0.16, depthWrite: false
+        }));
+        queryCam.add(qCone);
+        scene.add(queryCam);
+
+        // Co-visibility retrieval rays from moving camera to selected spatial anchors
+        var rayPositions = new Float32Array(anchors.length * 6);
+        var rayGeo = new THREE.BufferGeometry();
+        rayGeo.setAttribute("position", new THREE.BufferAttribute(rayPositions, 3));
+        var covisLines = new THREE.LineSegments(rayGeo, new THREE.LineBasicMaterial({
+          color: 0x06b6d4, transparent: true, opacity: 0.65
+        }));
+        scene.add(covisLines);
+
+        function fitRenderer() {
+          var w = stage.clientWidth || 800;
+          var h = stage.clientHeight || 420;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / Math.max(1, h);
+          camera.updateProjectionMatrix();
+        }
+        window.addEventListener("resize", fitRenderer);
+        fitRenderer();
+
+        function render3D(ts) {
+          requestAnimationFrame(render3D);
+          if (!lastTs) lastTs = ts;
+          var dt = Math.min(0.05, (ts - lastTs) / 1000);
+          lastTs = ts;
+
+          if (playing) {
+            u = (u + dt * 0.062) % 1;
+            if (scrubIn) scrubIn.value = String(Math.round(u * 1000));
+          }
+
+          // Orbit inspection camera
+          var cx = Math.cos(orbit.phi) * Math.sin(orbit.theta) * orbit.radius;
+          var cy = orbit.targetY + Math.sin(orbit.phi) * orbit.radius;
+          var cz = Math.cos(orbit.phi) * Math.cos(orbit.theta) * orbit.radius;
+          camera.position.set(cx, cy, cz);
+          camera.lookAt(0, orbit.targetY, -0.25);
+
+          // Query camera pose along loop
+          var baseP = evalTargetPose(u);
+          var camP = { x: baseP.x, y: baseP.y, z: baseP.z };
+          var lookP = { x: lookCenter.x, y: lookCenter.y, z: lookCenter.z };
+
+          if (mode === "drift") {
+            var dOff = evalDriftOffset(u);
+            camP.x += dOff.dx; camP.y += dOff.dy; camP.z += dOff.dz;
+            lookP.x += dOff.dx * 0.55; lookP.z += dOff.dz * 0.45;
+            driftLoopLine.visible = true;
+            var driftDrawPts = Math.max(2, Math.floor(u * loopSamples) + 1);
+            driftLoopLine.geometry.setDrawRange(0, driftDrawPts);
+
+            // Show ghosted drifted mug/shelf splats shearing away after temporal eviction
+            var shear = Math.max(0, (u - 0.22) / 0.78);
+            driftSplatMesh.visible = shear > 0.02;
+            driftSplatMesh.material.opacity = Math.min(0.72, shear * 0.85);
+            driftSplatMesh.position.set(0.36 * shear, 0.07 * Math.sin(u * 6.28) * shear, -0.28 * shear);
+            driftSplatMesh.rotation.y = 0.22 * shear;
+            qWire.material.color.setHex(0xdc2626);
+            qCone.material.color.setHex(0xdc2626);
+          } else {
+            driftLoopLine.visible = false;
+            driftSplatMesh.visible = false;
+            qWire.material.color.setHex(mode === "chunk" ? 0x7c3aed : 0x0284c7);
+            qCone.material.color.setHex(mode === "chunk" ? 0x7c3aed : 0x0284c7);
+          }
+
+          queryCam.position.set(camP.x, camP.y, camP.z);
+          queryCam.lookAt(lookP.x, lookP.y, lookP.z);
+
+          // Co-visibility anchor rays & highlights
+          var covis = computeCovisibleAnchors(camP);
+          var rIdx = 0;
+          anchors.forEach(function (an, idx) {
+            var active = mode !== "drift" && covis.indexOf(idx) !== -1;
+            anchorMeshes[idx].visible = mode !== "drift" || idx === 0;
+            anchorMeshes[idx].material.opacity = active ? 0.95 : 0.25;
+            anchorMeshes[idx].material.color.setHex(active ? (mode === "chunk" ? 0x06b6d4 : 0x2563eb) : 0x8e9591);
+            if (active && (mode === "chunk" || mode === "atlas")) {
+              rayPositions[rIdx++] = camP.x; rayPositions[rIdx++] = camP.y; rayPositions[rIdx++] = camP.z;
+              rayPositions[rIdx++] = an.x; rayPositions[rIdx++] = an.y; rayPositions[rIdx++] = an.z;
+            }
+          });
+          covisLines.geometry.setDrawRange(0, rIdx / 3);
+          covisLines.geometry.attributes.position.needsUpdate = true;
+          covisLines.material.opacity = mode === "chunk" ? 0.82 : 0.32;
+
+          updateTelemetry(camP, covis.length);
+          renderer.render(scene, camera);
+        }
+        webglOk = true;
+        requestAnimationFrame(render3D);
+      } catch (err) {
+        webglOk = false;
+      }
+    }
+
+    /* ---- Clean 2D Perspective Canvas Fallback if Three.js/WebGL unavailable ---- */
+    if (!webglOk) {
+      var fCv = document.createElement("canvas");
+      stage.insertBefore(fCv, stage.firstChild);
+      var fCtx = fCv.getContext("2d");
+
+      function proj3D(x, y, z, w, h) {
+        var dy0 = y - orbit.targetY, dz0 = z + 0.25;
+        var ct = Math.cos(-orbit.theta), st = Math.sin(-orbit.theta);
+        var x1 = x * ct + dz0 * st;
+        var z1 = -x * st + dz0 * ct;
+        var cp = Math.cos(orbit.phi), sp = Math.sin(orbit.phi);
+        var y2 = dy0 * cp - z1 * sp;
+        var z2 = dy0 * sp + z1 * cp + orbit.radius;
+        if (z2 < 0.3) return null;
+        var f = Math.min(w, h) * 1.05 / z2;
+        return { sx: w * 0.5 + x1 * f, sy: h * 0.52 - y2 * f, z: z2, f: f };
+      }
+
+      function renderFallback(ts) {
+        requestAnimationFrame(renderFallback);
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        if (playing) {
+          u = (u + dt * 0.062) % 1;
+          if (scrubIn) scrubIn.value = String(Math.round(u * 1000));
+        }
+
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var w = stage.clientWidth || 800, h = stage.clientHeight || 420;
+        if (fCv.width !== Math.round(w * dpr) || fCv.height !== Math.round(h * dpr)) {
+          fCv.width = Math.round(w * dpr); fCv.height = Math.round(h * dpr);
+        }
+        fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fCtx.fillStyle = css("--stage-bg") || "#f6f8fa";
+        fCtx.fillRect(0, 0, w, h);
+
+        var nVis = Math.max(40, Math.round(splats.length * density));
+        var drawList = [];
+        for (var i = 0; i < nVis; i++) {
+          var s = splats[i];
+          var p = proj3D(s.x, s.y, s.z, w, h);
+          if (p) drawList.push({ p: p, s: s, ghost: false });
+        }
+        if (mode === "drift" && u > 0.22) {
+          var sh = (u - 0.22) / 0.78;
+          var nD = Math.max(20, Math.round(driftSplats.length * density));
+          for (var g = 0; g < nD; g++) {
+            var ds = driftSplats[g];
+            var gp = proj3D(ds.x + 0.36 * sh, ds.y, ds.z - 0.28 * sh, w, h);
+            if (gp) drawList.push({ p: gp, s: ds, ghost: true });
+          }
+        }
+        drawList.sort(function (a, b) { return b.p.z - a.p.z; });
+        drawList.forEach(function (it) {
+          var rx = Math.max(2, Math.max(it.s.sx, it.s.sz) * it.p.f);
+          var ry = Math.max(1.6, it.s.sy * it.p.f + rx * 0.35);
+          fCtx.fillStyle = it.ghost ? "rgba(220,38,38,0.42)"
+            : "rgba(" + Math.round(it.s.r * 255) + "," + Math.round(it.s.g * 255) + "," + Math.round(it.s.b * 255) + ",0.72)";
+          fCtx.beginPath();
+          fCtx.ellipse(it.p.sx, it.p.sy, rx, ry, 0, 0, 6.283);
+          fCtx.fill();
+        });
+
+        // Draw target SE(3) loop
+        fCtx.strokeStyle = "#0d7a72";
+        fCtx.lineWidth = 1.8;
+        fCtx.beginPath();
+        for (var k = 0; k <= 90; k++) {
+          var lp = evalTargetPose(k / 90);
+          var pp = proj3D(lp.x, lp.y, lp.z, w, h);
+          if (pp) { if (k === 0) fCtx.moveTo(pp.sx, pp.sy); else fCtx.lineTo(pp.sx, pp.sy); }
+        }
+        fCtx.stroke();
+
+        var baseP = evalTargetPose(u);
+        var camP = { x: baseP.x, y: baseP.y, z: baseP.z };
+        if (mode === "drift") {
+          var dO = evalDriftOffset(u);
+          camP.x += dO.dx; camP.y += dO.dy; camP.z += dO.dz;
+        }
+        var cp2 = proj3D(camP.x, camP.y, camP.z, w, h);
+        var covis = computeCovisibleAnchors(camP);
+        if (cp2) {
+          if (mode !== "drift") {
+            fCtx.strokeStyle = "rgba(6,182,212,0.55)";
+            fCtx.lineWidth = 1.2;
+            covis.forEach(function (idx) {
+              var ap = proj3D(anchors[idx].x, anchors[idx].y, anchors[idx].z, w, h);
+              if (ap) { fCtx.beginPath(); fCtx.moveTo(cp2.sx, cp2.sy); fCtx.lineTo(ap.sx, ap.sy); fCtx.stroke(); }
+            });
+          }
+          fCtx.fillStyle = mode === "drift" ? "#dc2626" : "#2563eb";
+          fCtx.beginPath();
+          fCtx.arc(cp2.sx, cp2.sy, 6.5, 0, 6.283);
+          fCtx.fill();
+        }
+        updateTelemetry(camP, covis.length);
+      }
+      requestAnimationFrame(renderFallback);
+    }
+  })();
+
+  /* ---- pipeline --------------------------------------------------------- */
   (function () {
     var rail = $("#pipe-rail"), art = $("#pipe-art"), txt = $("#pipe-txt"), count = $("#pipe-count");
     if (!rail) return;
@@ -833,7 +2348,7 @@
         title: "One element at a time, K flow steps each",
         art: '<svg viewBox="0 0 260 130" color="currentColor" aria-hidden="true">' +
              '<rect x="14" y="52" width="40" height="30" rx="5" ' + A + '/><text x="20" y="71" font-size="9" fill="currentColor">ctx</text>' +
-             '<path d="M58 67 L86 67" ' + A + ' marker-end="url(#ar)"/>' +
+             '<path d="M58 67 L86 67" ' + A + '/>' +
              '<circle cx="110" cy="67" r="16" ' + A + ' stroke-dasharray="2 3"/><text x="100" y="70" font-size="9" fill="currentColor">z~N</text>' +
              '<path d="M130 67 L160 67" ' + A + '/><text x="130" y="58" font-size="9" fill="currentColor">K steps</text>' +
              '<rect x="162" y="48" width="38" height="38" rx="5" ' + A + ' stroke-width="2"/><text x="170" y="71" font-size="9" fill="currentColor">img</text>' +
@@ -896,8 +2411,7 @@
       txt.innerHTML = "<h4>" + s.title + "</h4>" + s.body;
       txt.setAttribute("data-ev", s.ev);
       count.textContent = "stage " + (at + 1) + " of " + stages.length;
-      document.getElementById("ev-" + s.ev) &&
-        txt.classList.toggle("is-muted", !document.getElementById("ev-" + s.ev).checked);
+      if (window.__atApplyProvenance) window.__atApplyProvenance();
     }
     stages.forEach(function (s, i) {
       var b = el("button", "pipe__step", "<b>" + (i + 1) + "</b>" + s.tag);
@@ -914,6 +2428,7 @@
   /* ---- benchmark table -------------------------------------------------- */
   (function () {
     var table = $("#bench");
+    var sortRead = $("#bench-sort-read");
     if (!table) return;
     var rows = [
       ["Atlas", 25.3, 8.6, 9.3, 60.0, 6.5, 37.8, 42.4, 12.4],
@@ -941,15 +2456,17 @@
       });
     }
     var dir = 1, key = 1;
-    Array.prototype.slice.call(table.querySelectorAll("thead th")).forEach(function (th, i) {
+    var ths = $$("thead th", table);
+    ths.forEach(function (th, i) {
       th.addEventListener("click", function () {
         dir = key === i ? -dir : 1;
         key = i;
         rows.sort(function (a, b) {
           return i === 0 ? dir * String(a[0]).localeCompare(String(b[0])) : dir * (a[i] - b[i]);
         });
-        Array.prototype.slice.call(table.querySelectorAll("thead th")).forEach(function (h) { h.removeAttribute("aria-sort"); });
+        ths.forEach(function (h) { h.removeAttribute("aria-sort"); });
         th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+        if (sortRead) sortRead.textContent = "sorted by " + th.textContent.trim();
         render();
       });
     });
@@ -979,6 +2496,7 @@
       host.appendChild(box);
     });
     wireAccordion(host);
+    if (window.__atApplyProvenance) window.__atApplyProvenance();
   })();
 
   /* ---- glossary --------------------------------------------------------- */
@@ -1010,6 +2528,22 @@
       });
       host.appendChild(card);
     });
+  })();
+
+  /* ---- self-check quiz (#selfcheck) ------------------------------------- */
+  (function () {
+    var btn = $("#sc-toggle");
+    var details = $$("#sc-list details");
+    if (!btn || !details.length) return;
+    function allOpen() { return details.every(function (d) { return d.open; }); }
+    function sync() { btn.textContent = allOpen() ? "Hide all answers" : "Show all answers"; }
+    btn.addEventListener("click", function () {
+      var next = !allOpen();
+      details.forEach(function (d) { d.open = next; });
+      sync();
+    });
+    details.forEach(function (d) { d.addEventListener("toggle", sync); });
+    sync();
   })();
 })();
 </script>

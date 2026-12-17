@@ -16,6 +16,10 @@
   </ol>
   <p>The payoff is hardware that behaves like software: it can be regenerated, branched, diffed, reviewed and optimized
     in the same loop as its controller. The lab below runs that loop on a toy planar arm.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 06</div>
+    <p><b>LaTeX &amp; Git Diff for Aluminum Links Instead of Clicking Mice in Word:</b> Dragging extrusions by mouse in GUI CAD traps a robot's body inside opaque binary blobs. Writing the arm in Python (<code>build123d</code>) from a YAML spec lets an agent lengthen a forearm, check shoulder stall torque, and open a clean three-line <code>git diff</code> before cutting metal.</p>
+  </div>
 
   <div class="lab lab--wide" id="lab-spec">
     <div class="lab__head"><span class="lab__tag">Lab C</span><h3>From spec to robot, and back</h3>
@@ -89,6 +93,10 @@
     the outcome. The discussion's claim is that adding noise back, probably inside representation space rather than raw
     joint space, determines final success. The target it named is continuous dynamics inside a discrete space: a finite
     token vocabulary whose embeddings still respect continuity.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 07</div>
+    <p><b>Sheet Music Chords vs Recording Every Finger Tremor:</b> A shaky human demonstrator adds coffee jitters to every 20 ms servo tick. Compressing a 50-step reach into a handful of smooth DCT frequency notes (FAST) strips away the tremor while keeping the melody, and nudging the low notes explores genuinely new reaches instead of vibrating in place.</p>
+  </div>
   <ul class="dots">
     <li><b>VQ-VAE</b> (van den Oord et al., 2017) encodes an input, snaps it to the nearest entry of a learned codebook, and decodes from that discrete code. It is the natural interface for any modality. <span class="g g--m">Measured</span></li>
     <li><b>ViT</b> (Dosovitskiy et al., 2020) is the precedent for brute force: cut an image into 16&times;16 patches, project them linearly, drop the convolutional prior. Strictly, ViT's patch tokens are continuous embeddings; the discrete step belongs to VQ-VAE. <span class="g g--m">Measured</span></li>
@@ -156,6 +164,10 @@
     is a design choice that can be written down. <span class="g g--t">Talk</span> The first is now measured, with a catch:
     free of robot data is not free of design. The same model got worse with naive demonstrations (Part 03) and much
     better with a structured context.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 08</div>
+    <p><b>Air-Traffic Readback Receipts vs Dumping Raw Radar Screenshots:</b> Pasting raw camera snapshots and unlabelled 7-D numbers into a prompt confuses even GPT-6 Astra. RoboICL formats every turn like an air-traffic logbook (what you saw, the move you requested, the IK receipt of what actually ran, and explicit <code>&lt;TRAJECTORY_GAP&gt;</code> markers), turning negative transfer into a +64-point real-robot jump.</p>
+  </div>
 
   <h3>RoboICL's grammar</h3>
   <p>RoboICL (Liu et al., arXiv 2609.34261) gives the model one action tool. The model emits a continuous action chunk and
@@ -207,6 +219,10 @@
     it. The continuous dynamics underneath may need a JEPA-style model, which the discussion did not see as a
     contradiction of the thesis. There is no need to inject these skills into the weights; the output format can force the
     choice. <span class="g g--t">Talk</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 09</div>
+    <p><b>Spinal Reflexes Catching a Hot Mug Before Your Cortex Writes an Essay:</b> If a 50 Hz quadruped waited for a language model to write a 1,500-word essay before every ankle twitch, gravity would win in twenty milliseconds. Action chunking and optional zero-thought slots let the model fire 25-step muscle bursts at full speed and save verbal monologue for crossroads.</p>
+  </div>
   <p>Shipped systems already make this choice. &pi;0.5 decodes discrete tokens for high-level steps and continuous
     flow-matching outputs for motor commands, in one model. <span class="g g--m">Measured</span> In the Galbot hybrid,
     Astra passed &pi;0.5's actions through and rewrote only 14.4% of control steps. On RoboCurve's bowl task Astra spent
@@ -283,6 +299,10 @@
     200 Hz visuomotor policy as System 1, and trains the pair end-to-end. <span class="g g--m">Measured</span> So the useful
     question is not one system or two but whether the interface between them is learned or hand-designed. Click a system
     to place it on that axis.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 10</div>
+    <p><b>Rally Driver and Co-Driver Speaking Morse Code vs Shared Neural Shorthand:</b> Having a slow navigator (7 Hz VLM) and a fast wheel-spinner (200 Hz policy) does not make a system brittle; forcing them to communicate only through hand-typed JSON postcards does. Helix trains both halves together so they invent a continuous latent cable between eye and hand.</p>
+  </div>
   <div class="panel">
     <div class="spectrum" id="spec-axis">
       <div class="spectrum__axis"></div>

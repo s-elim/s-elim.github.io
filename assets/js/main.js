@@ -1339,6 +1339,12 @@
     var canvas = document.getElementById("idea-map-canvas");
     var panel = document.getElementById("idea-map-panel");
     var panelBody = panel ? panel.querySelector(".im-panel__body") : null;
+    var wrap3d = document.getElementById("idea-3d");
+    var canvas3d = document.getElementById("idea-3d-canvas");
+    var tip3d = document.getElementById("idea-3d-tip");
+    var panel3d = document.getElementById("idea-3d-panel");
+    var panel3dBody = document.getElementById("idea-3d-panel-body");
+    var expandAllBtn = document.getElementById("ideas-expand-all");
     var searchInput = document.getElementById("idea-search");
     var emptyMsg = document.getElementById("ideas-empty");
     var countEl = document.getElementById("ideas-count");
@@ -1406,13 +1412,14 @@
         if (show) visible++;
       });
       resort();
-      if (emptyMsg) emptyMsg.hidden = visible > 0 || state.view === "map";
+      if (emptyMsg) emptyMsg.hidden = visible > 0 || state.view === "map" || state.view === "3d";
       if (countEl) {
         countEl.textContent = visible === models.length
           ? models.length + (models.length === 1 ? " idea" : " ideas")
           : visible + " of " + models.length + " ideas";
       }
       if (state.view === "map") drawMap();
+      if (state.view === "3d") sync3D();
     }
 
     function syncThemePills() {
@@ -1691,12 +1698,12 @@
       clearHighlight();
     }
 
-    function openPanel(ideaId) {
+    function populateIdeaPanel(targetPanel, targetBody, ideaId) {
       var m = byId[ideaId];
-      if (!m || !panel || !panelBody) return;
+      if (!m || !targetPanel || !targetBody) return false;
       var th = themeById[m.theme] || { label: m.theme, color: "#2563eb" };
-      panel.style.setProperty("--idea-color", th.color);
-      panelBody.innerHTML = "";
+      targetPanel.style.setProperty("--idea-color", th.color);
+      targetBody.innerHTML = "";
 
       var head = document.createElement("div");
       head.className = "im-panel__head";
@@ -1712,17 +1719,20 @@
       head.appendChild(themeLine);
       head.appendChild(title);
       head.appendChild(status);
-      panelBody.appendChild(head);
+      targetBody.appendChild(head);
 
       var summary = m.card.querySelector(".idea-card__summary");
-      if (summary) panelBody.appendChild(summary.cloneNode(true));
+      if (summary) targetBody.appendChild(summary.cloneNode(true));
+
+      var analogy = m.card.querySelector(".idea-card__analogy");
+      if (analogy) targetBody.appendChild(analogy.cloneNode(true));
 
       var details = m.card.querySelector(".idea-card__details");
       if (details) {
         var copy = details.cloneNode(true);
         copy.removeAttribute("id");
         copy.hidden = false;
-        panelBody.appendChild(copy);
+        targetBody.appendChild(copy);
       }
 
       var open = document.createElement("button");
@@ -1733,10 +1743,15 @@
         setViewMode("cards");
         revealCard(ideaId);
       });
-      panelBody.appendChild(open);
+      targetBody.appendChild(open);
 
-      panel.hidden = false;
-      panel.scrollTop = 0;
+      targetPanel.hidden = false;
+      targetPanel.scrollTop = 0;
+      return true;
+    }
+
+    function openPanel(ideaId) {
+      if (!populateIdeaPanel(panel, panelBody, ideaId)) return;
       selected = "i:" + ideaId;
       highlight(selected, true);
     }
@@ -1757,19 +1772,466 @@
       }, 60);
     }
 
+    /* -- 3D Constellation (lazy Three.js r128 + 2D fallback) -------------- */
+    var c3d = { booted: false, loading: false, active: false, spin: !prefersReduced, focusId: null, sync: null, focus: null, close: null };
+
+    function close3DPanel() {
+      if (!panel3d) return;
+      panel3d.hidden = true;
+      if (panel3dBody) panel3dBody.innerHTML = "";
+      c3d.focusId = null;
+      if (c3d.sync) c3d.sync();
+    }
+
+    function open3DPanel(ideaId) {
+      if (!populateIdeaPanel(panel3d, panel3dBody, ideaId)) return;
+      c3d.focusId = ideaId;
+      if (c3d.focus) c3d.focus(ideaId);
+      if (c3d.sync) c3d.sync();
+    }
+
+    function sync3D() {
+      if (c3d.sync) c3d.sync();
+    }
+
+    function loadThree(cb) {
+      if (window.THREE) { cb(true); return; }
+      if (c3d.loading) {
+        var poll = window.setInterval(function () {
+          if (window.THREE) { window.clearInterval(poll); cb(true); }
+        }, 80);
+        return;
+      }
+      c3d.loading = true;
+      var sc = document.createElement("script");
+      sc.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+      sc.async = true;
+      sc.onload = function () { c3d.loading = false; cb(!!window.THREE); };
+      sc.onerror = function () { c3d.loading = false; cb(false); };
+      document.head.appendChild(sc);
+    }
+
+    function makeLabelSprite(THREE, text, borderHex, isTheme) {
+      var cv = document.createElement("canvas");
+      var ctx = cv.getContext("2d");
+      var label = text.length > 36 ? text.slice(0, 34) + "..." : text;
+      var fs = isTheme ? 24 : 21;
+      ctx.font = "700 " + fs + "px system-ui, -apple-system, Segoe UI, sans-serif";
+      var tw = Math.ceil(ctx.measureText(label).width);
+      var padX = 20, padY = 12;
+      cv.width = tw + padX * 2;
+      cv.height = fs + padY * 2;
+      ctx.font = "700 " + fs + "px system-ui, -apple-system, Segoe UI, sans-serif";
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      ctx.fillStyle = dark ? "rgba(18, 26, 25, 0.88)" : "rgba(255, 255, 255, 0.92)";
+      ctx.strokeStyle = borderHex || "#0d7a72";
+      ctx.lineWidth = isTheme ? 3.5 : 2.5;
+      var r = 12, w = cv.width - 4, h = cv.height - 4, x = 2, y = 2;
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = dark ? "#e8eeec" : "#16211f";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, padX, cv.height / 2 + 1);
+      var tex = new THREE.CanvasTexture(cv);
+      tex.minFilter = THREE.LinearFilter;
+      var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+      var sp = new THREE.Sprite(mat);
+      var scale = isTheme ? 0.0135 : 0.0118;
+      sp.scale.set(cv.width * scale, cv.height * scale, 1);
+      return sp;
+    }
+
+    function ensure3D(pendingIdeaId) {
+      if (!canvas3d) return;
+      if (c3d.booted) {
+        if (pendingIdeaId) open3DPanel(pendingIdeaId);
+        if (c3d.resize) c3d.resize();
+        return;
+      }
+      loadThree(function (ok) {
+        if (!ok || !window.THREE) {
+          canvas3d.innerHTML = '<div style="display:grid;place-items:center;height:100%;padding:2rem;text-align:center;color:var(--muted)">3D WebGL library could not load offline. Switch to the 2D Mind Map or Card view.</div>';
+          return;
+        }
+        var THREE = window.THREE;
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        } catch (err) {
+          canvas3d.innerHTML = '<div style="display:grid;place-items:center;height:100%;padding:2rem;text-align:center;color:var(--muted)">WebGL is disabled in this browser. Switch to the 2D Mind Map view.</div>';
+          return;
+        }
+        c3d.booted = true;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        canvas3d.innerHTML = "";
+        canvas3d.appendChild(renderer.domElement);
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(46, 1, 0.1, 160);
+        var sph = { theta: 0.55, phi: 1.08, dist: 21.5, targetTheta: null };
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+        var d1 = new THREE.DirectionalLight(0xffffff, 0.72);
+        d1.position.set(12, 18, 14);
+        scene.add(d1);
+        var d2 = new THREE.PointLight(0x6366f1, 0.55, 45);
+        d2.position.set(-10, -8, -10);
+        scene.add(d2);
+
+        var world = new THREE.Group();
+        scene.add(world);
+
+        // Central Physical Super Intelligence Core
+        var coreMat = new THREE.MeshStandardMaterial({ color: 0x0d7a72, emissive: 0x0d7a72, emissiveIntensity: 0.32, roughness: 0.25, metalness: 0.35 });
+        var coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 1), coreMat);
+        coreMesh.userData = { kind: "root", id: "__root", label: "Physical Super Intelligence", sub: "Click to show all themes" };
+        world.add(coreMesh);
+        var halo = new THREE.Mesh(
+          new THREE.TorusGeometry(1.62, 0.03, 12, 64),
+          new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.45 })
+        );
+        halo.rotation.x = Math.PI / 2.4;
+        world.add(halo);
+        var coreLbl = makeLabelSprite(THREE, "Physical Super Intelligence", "#0d7a72", true);
+        coreLbl.position.set(0, 1.85, 0);
+        world.add(coreLbl);
+
+        var pickables = [coreMesh];
+        var themeNodes = {};
+        var ideaNodes = {};
+        var edges3d = [];
+
+        // 10 Theme orbital hubs
+        var nT = Math.max(1, themes.length);
+        var orbitRing = new THREE.Mesh(
+          new THREE.TorusGeometry(5.6, 0.018, 8, 120),
+          new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.25 })
+        );
+        orbitRing.rotation.x = Math.PI / 2;
+        world.add(orbitRing);
+
+        themes.forEach(function (t, idx) {
+          var ang = (idx / nT) * Math.PI * 2;
+          var r = 5.6;
+          var pos = new THREE.Vector3(Math.cos(ang) * r, Math.sin(ang * 2) * 0.95, Math.sin(ang) * r);
+          var col = new THREE.Color(t.color || "#2563eb");
+          var mat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.2, roughness: 0.3, metalness: 0.2 });
+          var mesh = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 24), mat);
+          mesh.position.copy(pos);
+          mesh.userData = { kind: "theme", id: t.id, label: t.label, sub: t.blurb || "Click to filter theme", color: t.color };
+          world.add(mesh);
+          pickables.push(mesh);
+
+          var sp = makeLabelSprite(THREE, t.label, t.color, true);
+          sp.position.set(pos.x, pos.y + 0.85, pos.z);
+          world.add(sp);
+
+          // Core -> Theme curve
+          var mid = pos.clone().multiplyScalar(0.5);
+          mid.y += 0.65;
+          var curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, 0), mid, pos);
+          var lGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
+          var lMat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.32 });
+          var line = new THREE.Line(lGeo, lMat);
+          world.add(line);
+          themeNodes[t.id] = { mesh: mesh, sprite: sp, pos: pos, angle: ang, color: col, coreLine: line };
+        });
+
+        // 8 Research Idea crystals arranged around their primary themes
+        var perThemeCount = {};
+        (graph.ideas || []).forEach(function (gi, idx) {
+          var tNode = themeNodes[gi.theme] || themeNodes[themes[0] && themes[0].id];
+          var baseAng = tNode ? tNode.angle : (idx / 8) * Math.PI * 2;
+          var slot = perThemeCount[gi.theme] || 0;
+          perThemeCount[gi.theme] = slot + 1;
+          var offsetAng = (slot === 0 ? 0 : (slot % 2 === 1 ? 1 : -1) * Math.ceil(slot / 2) * 0.28);
+          var ang = baseAng + offsetAng;
+          var rad = 9.8 + (slot % 2) * 1.15;
+          var yOff = ((idx % 3) - 1) * 1.65 + (tNode ? tNode.pos.y * 0.6 : 0);
+          var pos = new THREE.Vector3(Math.cos(ang) * rad, yOff, Math.sin(ang) * rad);
+          var thHex = (themeById[gi.theme] && themeById[gi.theme].color) || "#2563eb";
+          var col = new THREE.Color(thHex);
+          var size = 0.42 + (gi.priority || 3) * 0.085;
+
+          var mat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.28, roughness: 0.2, metalness: 0.45 });
+          var crystal = new THREE.Mesh(new THREE.OctahedronGeometry(size, 0), mat);
+          crystal.position.copy(pos);
+          crystal.userData = { kind: "idea", id: gi.id, label: gi.title, sub: (gi.status || "idea").toUpperCase() + " · Priority " + (gi.priority || 3) + "/5 · Click to inspect", theme: gi.theme, color: thHex };
+          world.add(crystal);
+          pickables.push(crystal);
+
+          var wire = new THREE.Mesh(
+            new THREE.OctahedronGeometry(size * 1.24, 0),
+            new THREE.MeshBasicMaterial({ color: col, wireframe: true, transparent: true, opacity: 0.35 })
+          );
+          crystal.add(wire);
+
+          var sp = makeLabelSprite(THREE, gi.title, thHex, false);
+          sp.position.set(pos.x, pos.y + size + 0.62, pos.z);
+          world.add(sp);
+
+          ideaNodes[gi.id] = { mesh: crystal, wire: wire, sprite: sp, pos: pos, angle: ang, meta: gi, baseScale: 1 };
+
+          // Primary theme -> idea filament
+          if (tNode) {
+            var mid = tNode.pos.clone().lerp(pos, 0.5);
+            mid.y += 0.9;
+            var cv1 = new THREE.QuadraticBezierCurve3(tNode.pos, mid, pos);
+            var g1 = new THREE.BufferGeometry().setFromPoints(cv1.getPoints(26));
+            var m1 = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.72 });
+            var ln1 = new THREE.Line(g1, m1);
+            world.add(ln1);
+            edges3d.push({ line: ln1, ideaId: gi.id, baseOp: 0.72 });
+          }
+
+          // Secondary `also` theme filaments
+          (gi.also || []).forEach(function (aid) {
+            var aNode = themeNodes[aid];
+            if (!aNode) return;
+            var midA = aNode.pos.clone().lerp(pos, 0.5);
+            midA.y -= 0.7;
+            var cvA = new THREE.QuadraticBezierCurve3(aNode.pos, midA, pos);
+            var gA = new THREE.BufferGeometry().setFromPoints(cvA.getPoints(22));
+            var mA = new THREE.LineDashedMaterial({ color: aNode.color, dashSize: 0.32, gapSize: 0.22, transparent: true, opacity: 0.3 });
+            var lnA = new THREE.Line(gA, mA);
+            lnA.computeLineDistances();
+            world.add(lnA);
+            edges3d.push({ line: lnA, ideaId: gi.id, baseOp: 0.3 });
+          });
+        });
+
+        // Cross-idea `related` filaments
+        var seenPairs = {};
+        (graph.ideas || []).forEach(function (gi) {
+          var nA = ideaNodes[gi.id];
+          if (!nA) return;
+          (gi.related || []).forEach(function (rid) {
+            var nB = ideaNodes[rid];
+            if (!nB) return;
+            var key = gi.id < rid ? gi.id + ":" + rid : rid + ":" + gi.id;
+            if (seenPairs[key]) return;
+            seenPairs[key] = true;
+            var midR = nA.pos.clone().lerp(nB.pos, 0.5);
+            midR.y += 1.5;
+            var cvR = new THREE.QuadraticBezierCurve3(nA.pos, midR, nB.pos);
+            var gR = new THREE.BufferGeometry().setFromPoints(cvR.getPoints(24));
+            var mR = new THREE.LineDashedMaterial({ color: 0x8b5cf6, dashSize: 0.28, gapSize: 0.2, transparent: true, opacity: 0.38 });
+            var lnR = new THREE.Line(gR, mR);
+            lnR.computeLineDistances();
+            world.add(lnR);
+            edges3d.push({ line: lnR, ideaId: gi.id, peerId: rid, baseOp: 0.38 });
+          });
+        });
+
+        // Ambient 3D starfield dust
+        var pCount = 200;
+        var pPos = new Float32Array(pCount * 3);
+        for (var pi = 0; pi < pCount; pi++) {
+          var pr = 13 + Math.random() * 14;
+          var pt = Math.random() * Math.PI * 2;
+          var pp = Math.acos(2 * Math.random() - 1);
+          pPos[pi * 3] = pr * Math.sin(pp) * Math.cos(pt);
+          pPos[pi * 3 + 1] = pr * Math.cos(pp) * 0.55;
+          pPos[pi * 3 + 2] = pr * Math.sin(pp) * Math.sin(pt);
+        }
+        var pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+        var stars = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x64748b, size: 0.09, transparent: true, opacity: 0.45 }));
+        world.add(stars);
+
+        c3d.sync = function () {
+          Object.keys(ideaNodes).forEach(function (id) {
+            var nd = ideaNodes[id];
+            var m = byId[id];
+            var vis = !m || m.visible !== false;
+            var isFoc = !c3d.focusId || c3d.focusId === id;
+            nd.mesh.visible = vis;
+            nd.sprite.visible = vis;
+            nd.mesh.material.opacity = isFoc ? 1 : 0.32;
+            nd.mesh.material.transparent = !isFoc;
+            nd.sprite.material.opacity = isFoc ? 1 : 0.35;
+          });
+          edges3d.forEach(function (e) {
+            var mA = byId[e.ideaId];
+            var visA = !mA || mA.visible !== false;
+            var visB = !e.peerId || !byId[e.peerId] || byId[e.peerId].visible !== false;
+            e.line.visible = visA && visB;
+            if (c3d.focusId) {
+              var hit = e.ideaId === c3d.focusId || e.peerId === c3d.focusId;
+              e.line.material.opacity = hit ? Math.min(1, e.baseOp + 0.35) : 0.08;
+            } else {
+              e.line.material.opacity = e.baseOp;
+            }
+          });
+        };
+
+        c3d.focus = function (ideaId) {
+          var nd = ideaNodes[ideaId];
+          if (!nd) return;
+          sph.targetTheta = Math.atan2(nd.pos.x, nd.pos.z);
+          c3d.spin = false;
+        };
+
+        c3d.resize = function () {
+          var rect = canvas3d.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          renderer.setSize(rect.width, rect.height, false);
+          camera.aspect = rect.width / rect.height;
+          camera.updateProjectionMatrix();
+        };
+        c3d.resize();
+        window.addEventListener("resize", function () { if (state.view === "3d" && c3d.resize) c3d.resize(); });
+
+        // Pointer orbit, zoom, hover raycast & click
+        var raycaster = new THREE.Raycaster();
+        var mouse = new THREE.Vector2();
+        var dragging = false, moved = false, lastX = 0, lastY = 0, hovered = null;
+
+        function updateRay(clientX, clientY) {
+          var rect = renderer.domElement.getBoundingClientRect();
+          mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(mouse, camera);
+          var hits = raycaster.intersectObjects(pickables, false).filter(function (h) { return h.object.visible; });
+          return hits.length ? hits[0].object : null;
+        }
+
+        renderer.domElement.addEventListener("pointerdown", function (ev) {
+          dragging = true; moved = false; lastX = ev.clientX; lastY = ev.clientY;
+          sph.targetTheta = null;
+          canvas3d.classList.add("is-panning");
+          renderer.domElement.setPointerCapture(ev.pointerId);
+        });
+        renderer.domElement.addEventListener("pointermove", function (ev) {
+          if (dragging) {
+            var dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+            if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+            sph.theta -= dx * 0.0065;
+            sph.phi = Math.max(0.32, Math.min(Math.PI - 0.32, sph.phi - dy * 0.0065));
+            lastX = ev.clientX; lastY = ev.clientY;
+            if (tip3d) tip3d.hidden = true;
+            return;
+          }
+          var obj = updateRay(ev.clientX, ev.clientY);
+          if (hovered && hovered !== obj) hovered.scale.setScalar(1);
+          hovered = obj;
+          if (obj) {
+            obj.scale.setScalar(1.24);
+            canvas3d.style.cursor = "pointer";
+            if (tip3d) {
+              var rect = canvas3d.getBoundingClientRect();
+              tip3d.innerHTML = "<small>" + obj.userData.kind + "</small><b>" + obj.userData.label + "</b>" + (obj.userData.sub || "");
+              tip3d.style.left = Math.min(rect.width - 260, Math.max(10, ev.clientX - rect.left + 14)) + "px";
+              tip3d.style.top = Math.min(rect.height - 80, Math.max(10, ev.clientY - rect.top + 14)) + "px";
+              tip3d.hidden = false;
+            }
+          } else {
+            canvas3d.style.cursor = "grab";
+            if (tip3d) tip3d.hidden = true;
+          }
+        });
+        ["pointerup", "pointercancel"].forEach(function (evt) {
+          renderer.domElement.addEventListener(evt, function (ev) {
+            if (!dragging) return;
+            dragging = false;
+            canvas3d.classList.remove("is-panning");
+            if (!moved && evt === "pointerup") {
+              var obj = updateRay(ev.clientX, ev.clientY);
+              if (!obj) { close3DPanel(); return; }
+              if (obj.userData.kind === "idea") {
+                open3DPanel(obj.userData.id);
+              } else if (obj.userData.kind === "theme") {
+                state.theme = state.theme === obj.userData.id ? "all" : obj.userData.id;
+                syncThemePills();
+                close3DPanel();
+                apply();
+              } else if (obj.userData.kind === "root") {
+                state.theme = "all";
+                syncThemePills();
+                close3DPanel();
+                apply();
+              }
+            }
+          });
+        });
+        renderer.domElement.addEventListener("wheel", function (ev) {
+          ev.preventDefault();
+          sph.dist = Math.max(8.5, Math.min(36, sph.dist * (ev.deltaY > 0 ? 1.09 : 0.92)));
+        }, { passive: false });
+
+        document.querySelectorAll(".im-btn[data-i3d]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var act = btn.getAttribute("data-i3d");
+            if (act === "in") sph.dist = Math.max(8.5, sph.dist * 0.84);
+            else if (act === "out") sph.dist = Math.min(36, sph.dist * 1.18);
+            else if (act === "spin") c3d.spin = !c3d.spin;
+            else if (act === "fit") { sph.theta = 0.55; sph.phi = 1.08; sph.dist = 21.5; sph.targetTheta = null; close3DPanel(); }
+          });
+        });
+
+        var clockT = 0;
+        function tick() {
+          window.requestAnimationFrame(tick);
+          if (state.view !== "3d") return;
+          clockT += 0.012;
+          if (c3d.spin && !dragging) sph.theta += 0.0022;
+          if (sph.targetTheta !== null) {
+            var diff = sph.targetTheta - sph.theta;
+            sph.theta += diff * 0.08;
+            if (Math.abs(diff) < 0.005) sph.targetTheta = null;
+          }
+          halo.rotation.z = clockT * 0.5;
+          coreMesh.rotation.y = clockT * 0.35;
+          Object.keys(ideaNodes).forEach(function (id, k) {
+            var nd = ideaNodes[id];
+            nd.mesh.rotation.y = clockT * 0.6 + k;
+            nd.mesh.rotation.x = Math.sin(clockT + k) * 0.25;
+          });
+          camera.position.set(
+            sph.dist * Math.sin(sph.phi) * Math.sin(sph.theta),
+            sph.dist * Math.cos(sph.phi),
+            sph.dist * Math.sin(sph.phi) * Math.cos(sph.theta)
+          );
+          camera.lookAt(0, 0, 0);
+          renderer.render(scene, camera);
+        }
+        c3d.sync();
+        if (pendingIdeaId) open3DPanel(pendingIdeaId);
+        tick();
+      });
+    }
+
+    if (panel3d) {
+      var close3dBtn = panel3d.querySelector("[data-i3d-close]");
+      if (close3dBtn) close3dBtn.addEventListener("click", close3DPanel);
+    }
+
     /* -- view switching -------------------------------------------------- */
-    function setViewMode(mode) {
+    function setViewMode(mode, pendingIdeaId) {
       state.view = mode;
       document.querySelectorAll(".dl-seg[data-iview]").forEach(function (b) {
         b.classList.toggle("is-active", b.getAttribute("data-iview") === mode);
       });
       if (mapWrap) mapWrap.hidden = mode !== "map";
-      grid.hidden = mode === "map";
+      if (wrap3d) wrap3d.hidden = mode !== "3d";
+      grid.hidden = mode !== "cards";
       if (mode === "map") {
+        close3DPanel();
         drawMap();
         if (emptyMsg) emptyMsg.hidden = true;
+      } else if (mode === "3d") {
+        closePanel();
+        if (emptyMsg) emptyMsg.hidden = true;
+        ensure3D(pendingIdeaId);
       } else {
         closePanel();
+        close3DPanel();
         apply();
       }
     }
@@ -1820,6 +2282,22 @@
         var open = more.getAttribute("aria-expanded") === "true";
         more.setAttribute("aria-expanded", String(!open));
         pnl.hidden = open;
+        return;
+      }
+      var focus3d = e.target.closest(".js-idea-focus3d");
+      if (focus3d) {
+        var id3 = focus3d.getAttribute("data-focus3d");
+        var m3 = byId[id3];
+        if (m3 && !m3.visible) {
+          state.theme = "all"; state.status = "all"; state.query = "";
+          if (searchInput) searchInput.value = "";
+          syncThemePills();
+          document.querySelectorAll(".dl-seg[data-istatus]").forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-istatus") === "all");
+          });
+          apply();
+        }
+        setViewMode("3d", id3);
         return;
       }
       var focus = e.target.closest(".js-idea-focus");
@@ -1884,8 +2362,41 @@
       var closeBtn = panel.querySelector(".im-panel__close");
       if (closeBtn) closeBtn.addEventListener("click", closePanel);
     }
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener("click", function () {
+        var openAll = expandAllBtn.getAttribute("aria-pressed") !== "true";
+        expandAllBtn.setAttribute("aria-pressed", String(openAll));
+        expandAllBtn.classList.toggle("is-active", openAll);
+        expandAllBtn.innerHTML = openAll
+          ? '<i class="fas fa-compress-alt" aria-hidden="true"></i> Collapse all'
+          : '<i class="fas fa-expand-alt" aria-hidden="true"></i> Expand all';
+        cards.forEach(function (c) {
+          var more = c.querySelector(".js-idea-more");
+          var det = c.querySelector(".idea-card__details");
+          if (more && det) {
+            more.setAttribute("aria-expanded", String(openAll));
+            det.hidden = !openAll;
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-open-view]").forEach(function (lnk) {
+      lnk.addEventListener("click", function (ev) {
+        var targetMode = lnk.getAttribute("data-open-view");
+        if (!targetMode) return;
+        ev.preventDefault();
+        setViewMode(targetMode);
+        var ideasSec = document.getElementById("ideas");
+        if (ideasSec) ideasSec.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+      });
+    });
+
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && panel && !panel.hidden) closePanel();
+      if (e.key === "Escape") {
+        if (panel && !panel.hidden) closePanel();
+        if (panel3d && !panel3d.hidden) close3DPanel();
+      }
     });
 
     /* -- zoom and pan ----------------------------------------------------- */
@@ -1962,6 +2473,8 @@
       if (byId[wanted]) revealCard(wanted);
     } else if (hash === "#map") {
       setViewMode("map");
+    } else if (hash === "#3d") {
+      setViewMode("3d");
     }
   }
 

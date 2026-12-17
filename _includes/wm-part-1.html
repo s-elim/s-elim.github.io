@@ -20,6 +20,10 @@
     highlights. A pixel loss still spends gradient on them. In a learned space the encoder is free to drop what it cannot
     predict, so the loss pays only for what is predictable. The V-JEPA 2 paper makes the same point about "each blade of
     grass in a field". <span class="g g--m">Paper §1</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 01</div>
+    <p><b>Catching a Fly Ball on a Windy Afternoon:</b> When an outfielder tracks a baseball against rustling stadium trees, their brain predicts the ball's arc without forecasting which way ten thousand leaves will flutter. Pixel world models get graded on every leaf; a JEPA keeps only the ball's trajectory.</p>
+  </div>
 
   <div class="lab lab--wide" id="lab-pix">
     <div class="lab__head"><span class="lab__tag">Lab 1</span><h3>Predict pixels, or predict features?</h3>
@@ -78,6 +82,10 @@
     prediction is conditioned on (positions, actions, pooled macro-actions), the distance (L2 or L1), how collapse is
     prevented (a slow teacher, a batch regulariser, an action-regression head), and what the result is used for (frozen
     features, or a simulator a planner searches). Click a node.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 02</div>
+    <p><b>Same Engine Block, Five Gearboxes:</b> From I-JEPA to H-JEPA, the core cylinder never changes (encode the visible, predict the hidden encoding). Each new paper simply swaps the transmission: moving from still postcards to video reels, wiring a steering wheel into the predictor, or stacking overdrive gears for cross-town trips.</p>
+  </div>
   <div class="panel">
     <div class="wm-lin" id="wm-lineage"></div>
     <div class="wm-card" id="wm-lineage-card" aria-live="polite"></div>
@@ -119,6 +127,10 @@
   <p>Attention compares every token with every other, so its cost grows with N², and a 9× longer sequence costs about 81×
     more per layer. That is why V-JEPA 2 trains at 16 frames and 256 px and only cools down at 64 frames and 384 px.
     <span class="g g--m">Paper §2.4, Table 9</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 03</div>
+    <p><b>Packing Moving Boxes Before Loading the Van:</b> Carrying a household item by item takes ten thousand trips; packing 2 frames by 16x16 pixels into standardized cardboard bricks (tubelets) lets the transformer carry 2,048 neat boxes at once, while saving the giant 18,432-box truck for the final cooldown lap.</p>
+  </div>
 
   <div class="lab lab--wide" id="lab-tok">
     <div class="lab__head"><span class="lab__tag">Lab 2</span><h3>Tokenize an input</h3>
@@ -166,6 +178,10 @@
     and the last 4 are left alone. Rotating queries and keys by angles proportional to position makes their dot product depend
     on the difference of positions, so attention sees relative offsets. <span class="g g--m">Paper §2.1</span>
     <span class="g g--d">modules.py</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 04</div>
+    <p><b>Three Clock Hands Stamped on Every Brick:</b> Without coordinates, self-attention sees a bag of shuffled Lego bricks. 3D-RoPE sets three tiny clock hands on every brick (one for frame time, one for row, one for column) so any two bricks instantly read how far apart they sit just by comparing the angle between their hands.</p>
+  </div>
   <div class="eq">
     <math display="block"><mrow><mo>(</mo><mtable><mtr><mtd><msubsup><mi>q</mi><mrow><mn>2</mn><mi>j</mi></mrow><mo>′</mo></msubsup></mtd></mtr><mtr><mtd><msubsup><mi>q</mi><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mrow><mo>′</mo></msubsup></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mi>cos</mi><mi>p</mi><msub><mi>ω</mi><mi>j</mi></msub></mtd><mtd><mo>−</mo><mi>sin</mi><mi>p</mi><msub><mi>ω</mi><mi>j</mi></msub></mtd></mtr><mtr><mtd><mi>sin</mi><mi>p</mi><msub><mi>ω</mi><mi>j</mi></msub></mtd><mtd><mi>cos</mi><mi>p</mi><msub><mi>ω</mi><mi>j</mi></msub></mtd></mtr></mtable><mo>)</mo></mrow><mrow><mo>(</mo><mtable><mtr><mtd><msub><mi>q</mi><mrow><mn>2</mn><mi>j</mi></mrow></msub></mtd></mtr><mtr><mtd><msub><mi>q</mi><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></mtd></mtr></mtable><mo>)</mo></mrow><mo>,</mo><mspace width="0.6em"/><msub><mi>ω</mi><mi>j</mi></msub><mo>=</mo><msup><mn>10000</mn><mrow><mo>−</mo><mi>j</mi><mo>/</mo><mo stretchy="false">(</mo><mi>D</mi><mo>/</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msup><mo>,</mo><mspace width="0.6em"/><mo>⟨</mo><msub><mi>R</mi><mi>p</mi></msub><mi>q</mi><mo>,</mo><msub><mi>R</mi><mrow><mi>p</mi><mo>′</mo></mrow></msub><mi>k</mi><mo>⟩</mo><mo>=</mo><mo>⟨</mo><mi>q</mi><mo>,</mo><msub><mi>R</mi><mrow><mi>p</mi><mo>′</mo><mo>−</mo><mi>p</mi></mrow></msub><mi>k</mi><mo>⟩</mo></math>
     <span class="eq__cap">Intended RoPE on one axis segment of size D. p is the token's index along that axis.</span>
@@ -220,6 +236,10 @@
     frame, this is spatiotemporal inpainting, not extrapolation; the explicit predict-the-next-frame objective appears only in
     V-JEPA 2-AC. V-JEPA's ablation: random tubes at 90% masking give 51.5 / 46.4 / 55.6 on K400 / SSv2 / IN1K against 72.9 /
     67.4 / 72.8 for multiblock. <span class="g g--m">V-JEPA Table 4</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 05</div>
+    <p><b>Taping Cardboard Pillars Over a Flipbook:</b> If you white-out one word on page 5 of a flipbook but leave pages 4 and 6 untouched, any student can cheat by peeking one page over. Punching a solid hole punch straight through all 16 pages (tube masking) forces the model to understand how objects actually move behind the pillar.</p>
+  </div>
 
   <div class="lab lab--wide" id="lab-mask">
     <div class="lab__head"><span class="lab__tag">Lab 4</span><h3>Sample the masks</h3>
@@ -262,6 +282,10 @@
     <b>predictor</b>, which gives the online branch a degree of freedom the target lacks. Tian, Chen and Ganguli (ICML 2021)
     analyse why this works for linear networks; SimSiam showed the EMA is not needed if stop-gradient and a predictor are
     kept. V-JEPA 2 reports no rank or spectrum diagnostic. <span class="g g--m">Paper §2.1</span> <span class="g g--m">Tian et al. 2021</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 06</div>
+    <p><b>Two Detectives Forbidden From Colluding on One Lazy Alibi:</b> If two witnesses are allowed to edit their stories together, they can agree to answer "nothing happened" to every question and score zero contradiction. Locking the senior witness behind one-way glass (stop-gradient + slow EMA average) forces the junior detective to keep real details alive.</p>
+  </div>
 
   <div class="lab lab--wide" id="lab-collapse">
     <div class="lab__head"><span class="lab__tag">Lab 5</span><h3>Train a linear JEPA and watch it collapse, or not</h3>

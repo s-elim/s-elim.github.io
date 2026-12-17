@@ -11,6 +11,10 @@
     hierarchy trained end to end from pixels. Level 1 encodes each observation, z<sup>(1)</sup><sub>t</sub> = E<sup>(1)</sup>(o<sub>t</sub>),
     and each action block, a<sup>(1)</sup><sub>t</sub> = A<sup>(1)</sup>(a<sub>t</sub>). Level ℓ &gt; 1 pools the level below with a
     stride s<sub>ℓ</sub> (how far each window advances) and a window w<sub>ℓ</sub> (how many steps it spans):</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 12</div>
+    <p><b>Footsteps, Street Blocks, and Subway Stops:</b> Planning a cross-city errand footstep by footstep drowns in ankle wobble. H-JEPA stacks a subway-map level above a street-block level above footsteps, where joint training naturally teaches the subway map to forget how your knees bend while keeping which neighbourhood you reach.</p>
+  </div>
   <div class="eq">
     <math display="block"><msubsup><mi>z</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>ℓ</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><msup><mi>E</mi><mrow><mo stretchy="false">(</mo><mi>ℓ</mi><mo stretchy="false">)</mo></mrow></msup><mo>(</mo><msubsup><mi>z</mi><mrow><mi>t</mi><msub><mi>s</mi><mi>ℓ</mi></msub><mo>:</mo><mi>t</mi><msub><mi>s</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>w</mi><mi>ℓ</mi></msub></mrow><mrow><mo stretchy="false">(</mo><mi>ℓ</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>)</mo><mo>,</mo><mspace width="1em"/><msubsup><mi>a</mi><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>ℓ</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><msup><mi>A</mi><mrow><mo stretchy="false">(</mo><mi>ℓ</mi><mo stretchy="false">)</mo></mrow></msup><mo>(</mo><msubsup><mi>a</mi><mrow><mi>t</mi><msub><mi>s</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>w</mi><mi>ℓ</mi></msub><mo>−</mo><mn>1</mn><mspace width="0.2em"/><mo>:</mo><mspace width="0.2em"/><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><msub><mi>s</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>w</mi><mi>ℓ</mi></msub><mo>−</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mi>ℓ</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>)</mo></math>
     <span class="eq__cap">Eq. 1. The state encoder pools a w-step window into one abstract state; the action encoder pools the s action embeddings that move the system to the next upper-level state (a macro-action). All experiments use w = 1.</span>
@@ -67,17 +71,21 @@
     <small>H-JEPA App. K, L; LeJEPA <span class="g g--m">Papers</span></small></p>
   <p><b>SIGReg</b> (Balestriero and LeCun, LeJEPA) tests normality one direction at a time. Project the n embeddings of a
     batch onto M random unit directions u<sub>m</sub>, and for each projection compare its empirical characteristic function
-    with that of a standard normal. By the Cramér–Wold theorem, matching every one-dimensional projection means matching the
+    with that of a standard normal. By the Cramér-Wold theorem, matching every one-dimensional projection means matching the
     whole distribution.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 13</div>
+    <p><b>CT-Scan Shadows Plus a Spot Quiz on Which Knob Moved:</b> SIGReg shines 1,024 random flashlights through an embedding cloud to check that every shadow looks like a healthy bell curve, replacing the EMA teacher. Yet on varied kitchens a bell curve can still memorize the wallpaper and ignore the robot arm, so an inverse-dynamics quiz forces consecutive states to reveal which motor command fired between them.</p>
+  </div>
   <div class="eq">
     <math display="block"><mi>SIGReg</mi><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>M</mi></mfrac><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover><msub><mi>T</mi><mtext>EP</mtext></msub><mo stretchy="false">(</mo><mi>Z</mi><msub><mi>u</mi><mi>m</mi></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="1em"/><msub><mi>T</mi><mtext>EP</mtext></msub><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo>=</mo><mi>n</mi><mo>∫</mo><msup><mrow><mo>|</mo><msub><mover><mi>φ</mi><mo>^</mo></mover><mi>h</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup><mo>/</mo><mn>2</mn></mrow></msup><mo>|</mo></mrow><mn>2</mn></msup><mi>w</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>d</mi><mi>t</mi><mo>,</mo><mspace width="1em"/><msub><mover><mi>φ</mi><mo>^</mo></mover><mi>h</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msup><mi>e</mi><mrow><mi>i</mi><mi>t</mi><msub><mi>h</mi><mi>i</mi></msub></mrow></msup></math>
-    <span class="eq__cap">Eq. 9 with the Epps–Pulley statistic; Gaussian weight w(t). The LeWM implementation evaluates the integral on [0, 3] with 17 trapezoidal knots, using that the integrand is even. On Gaussian data the statistic sits at a floor of about 1; on collapsed data it grows linearly with n.</span>
+    <span class="eq__cap">Eq. 9 with the Epps-Pulley statistic; Gaussian weight w(t). The LeWM implementation evaluates the integral on [0, 3] with 17 trapezoidal knots, using that the integrand is even. On Gaussian data the statistic sits at a floor of about 1; on collapsed data it grows linearly with n.</span>
   </div>
 
   <div class="lab lab--wide" id="lab-sig">
     <div class="lab__head"><span class="lab__tag">Lab 13</span><h3>Run SIGReg on a batch of embeddings</h3>
       <p>Draw n embeddings of dimension 16 from a distribution, project them on M random directions and compute the
-        Epps–Pulley statistic of each projection, the way Eq. 9 does. The histogram shows one bar per direction.</p></div>
+        Epps-Pulley statistic of each projection, the way Eq. 9 does. The histogram shows one bar per direction.</p></div>
     <div class="lab__body">
       <div class="lab__stage"><canvas id="sig-cv" width="900" height="460" aria-label="Statistic per projection and the projected samples"></canvas></div>
       <div class="lab__side">
@@ -165,8 +173,12 @@
   </div>
   <p>Unlike V-JEPA 2-AC, every level optimises its actions by gradient descent through its own rollout (AdamW, at most 90
     steps, early stopping), not by CEM. Upper levels have no natural action bounds, so their search starts from a Gaussian
-    fitted to the last 4,000 training macro-actions and is clipped to their 2nd–98th percentiles. The agent executes two
+    fitted to the last 4,000 training macro-actions and is clipped to their 2nd-98th percentiles. The agent executes two
     level-1 blocks (10 environment steps) and replans from scratch. <span class="g g--m">App. E</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 14</div>
+    <p><b>Dropping Breadcrumb Pins Along Corridors Before Steering Your Feet:</b> At ankle level, distance to a bedroom behind two walls looks flat until you are already inside the doorway. The upper planner sees corridor connectivity as a smooth downhill ramp and drops breadcrumb pins at each doorway so the lower controller always has a clear downhill slope to follow.</p>
+  </div>
   <p>Two things change at once, and the paper separates them. <b>Temporal decomposition</b>: tracking the next subgoal is an
     easy, short problem; along expert trajectories the subgoal-tracking cost falls monotonically (−Spearman 0.89 to 1.00) where
     the full-horizon goal cost does not (0.48 to 0.75). <b>A better space to measure progress</b>: keeping level-1 rollouts
@@ -205,6 +217,68 @@
   </aside>
 </section>
 
+<!-- 3D ===================================================================== -->
+<section class="part" id="wm-3d">
+  <div class="part__num">3D Stage</div>
+  <h2>Interactive 3D geometry: spatiotemporal tubelet masking &amp; latent energy funnels</h2>
+  <p class="claim">Two 3D structures govern this entire lecture: the 3D brick crystal of visible versus masked video tubelets
+    during pretraining, and the 3D latent energy terrain where flat horizon-1 CEM stalls behind a barrier that H-JEPA's
+    top-down subgoals bridge.
+    <small>Interactive Three.js r128 stage <span class="g g--w">3D Toy</span></small></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; 3D Lab</div>
+    <p><b>X-Raying a Rubik's Cube of Time &amp; Scouting Over a Ridge:</b> Mode 1 lets you pull apart a video clip like a glass Rubik's cube whose columns run through time, seeing why punching full-depth pillars stops frame-to-frame copying. Mode 2 flies a drone over the planner's energy mountain so you can watch flat one-step darts bounce off a ridge while hierarchical waypoints route cleanly over the pass.</p>
+  </div>
+
+  <div class="lab lab--wide" id="lab-wm3d">
+    <div class="lab__head">
+      <span class="lab__tag">3D Lab</span>
+      <h3>Explore the 3D tubelet crystal and the 3D planning energy landscape</h3>
+      <p>Drag to orbit, scroll to zoom, switch between V-JEPA 2 tubelet masking and CEM vs H-JEPA energy funnels, and adjust masking ratio, time explosion, or subgoal guidance live.</p>
+    </div>
+    <div class="lab__body">
+      <div class="lab__stage">
+        <div class="wm-3d-wrap" id="wm3d-wrap">
+          <div class="wm-3d-hud">
+            <div class="wm-3d-leg" id="wm3d-leg">
+              <span><i class="wm-3d-dot" style="background:#0284c7"></i>Visible context E_theta(x_C)</span>
+              <span><i class="wm-3d-dot" style="background:#7c3aed"></i>Masked target tubes P_phi</span>
+              <span><i class="wm-3d-dot" style="background:#94a3b8"></i>Batch-truncated tokens</span>
+            </div>
+            <span id="wm3d-hint">Drag to orbit &middot; Wheel to zoom</span>
+          </div>
+        </div>
+      </div>
+      <div class="lab__side">
+        <div class="chips" id="wm3d-mode" role="group" aria-label="3D Mode"></div>
+        <div id="wm3d-ctls-tubes">
+          <div class="ctl"><label for="w3-mask">Multiblock tube mask ratio <output id="w3-mask-o">72%</output></label><input type="range" id="w3-mask" min="25" max="90" step="5" value="72"></div>
+          <div class="ctl"><label for="w3-exp">Explode time slices (T/2) <output id="w3-exp-o">1.25x</output></label><input type="range" id="w3-exp" min="0.8" max="2.4" step="0.05" value="1.25"></div>
+          <div class="btns">
+            <button type="button" class="btn btn--sm" id="w3-resamp">Resample 3D blocks</button>
+            <button type="button" class="btn btn--sm" id="w3-spin" aria-pressed="true">Auto-orbit</button>
+            <button type="button" class="btn btn--sm" id="w3-reset">Reset camera</button>
+          </div>
+        </div>
+        <div id="wm3d-ctls-energy" hidden>
+          <div class="ctl"><label for="w3-ridge">Non-greedy pick-and-place ridge <output id="w3-ridge-o">1.15</output></label><input type="range" id="w3-ridge" min="0.2" max="1.8" step="0.05" value="1.15"></div>
+          <div class="ctl"><label for="w3-sub">H-JEPA upper-level subgoals K <output id="w3-sub-o">3</output></label><input type="range" id="w3-sub" min="1" max="5" step="1" value="3"></div>
+          <div class="btns">
+            <button type="button" class="btn btn--sm" id="w3-recem">Resample CEM &amp; rollout</button>
+            <button type="button" class="btn btn--sm" id="w3-spin2" aria-pressed="true">Auto-orbit</button>
+          </div>
+        </div>
+        <div class="reads">
+          <div class="read"><b id="w3-r1">-</b><span id="w3-l1">context tokens</span></div>
+          <div class="read"><b id="w3-r2">-</b><span id="w3-l2">predicted tubes</span></div>
+          <div class="read"><b id="w3-r3">-</b><span id="w3-l3">copy shortcut</span></div>
+        </div>
+        <p class="status" id="w3-status">3D spatiotemporal tubelets span the full clip depth so neighbouring frames cannot leak.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 15 ===================================================================== -->
 <section class="part" id="wm-eval">
   <div class="part__num">Part 15</div>
@@ -213,6 +287,10 @@
     much the predictions respond to the action, whether the planner's energy tracks real progress, and whether the task gets
     done.
     <small>An evaluation protocol <span class="g g--t">Derived</span></small></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 15</div>
+    <p><b>Checking Steering, Compass, and Lap Time Instead of Just Paint Shine:</b> Judging a world model by latent MSE alone is like certifying a race car because its speedometer needle sits still when unplugged. You have to wiggle the wheel (action sensitivity), check that the GPS distance drops toward the finish (energy monotonicity), and actually drive 50 laps.</p>
+  </div>
   <div class="tbl-wrap">
     <table class="tbl tp">
       <thead><tr><th>Axis</th><th>Why one number is not enough</th><th>A protocol that measures it</th></tr></thead>
@@ -281,6 +359,10 @@
   <h2>Research directions, and the sources</h2>
   <p class="lead">Six experiments I would run next, ordered by what they would teach per unit of cost. Each names what would
     falsify it. These are proposals, not results. <span class="g g--r">Open</span></p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Part 16</div>
+    <p><b>Lab Bench Blueprints With Pre-Registered Kill Switches:</b> Good research proposals read like aircraft test cards: each card states the exact hypothesis, the cheapest flight test that isolates it, the GPU and robot budget, and the clear reading that tells you to scrap the idea and move on.</p>
+  </div>
   <div class="wm-dirs" id="wm-dirs"></div>
   <div class="mn" style="float:none;margin:1.2rem 0;width:auto;background:var(--red-soft);padding:.8rem 1rem;border-radius:0 10px 10px 0">
     <span class="mn__h">How this maps onto my work</span>
@@ -322,4 +404,44 @@
     labelled as such. The full teardown with its sixteen-step 3D tour, story mode and audit is at
     <a href="/notes/v-jepa/teardown/">/notes/v-jepa/teardown/</a>.
   </p>
+</section>
+
+<!-- QUIZ =================================================================== -->
+<section class="part" id="selfcheck">
+  <div class="part__num">Self-Check</div>
+  <div class="wm-quiz-head">
+    <h2 style="margin:0">Six-question self-check quiz</h2>
+    <button type="button" class="btn btn--sm" id="quiz-toggle" aria-expanded="false">Show all answers</button>
+  </div>
+  <p class="lead">Verify that the tensor mechanics, code audits, and anti-collapse proofs clicked before building on V-JEPA 2-AC or H-JEPA.</p>
+  <div class="analogy-box">
+    <div class="analogy-box__k">Everyday Analogy &middot; Self-Check</div>
+    <p><b>Oral Qualifying Exam Without the Chalkboard Stress:</b> Answer each question in your own words first, then click to unfold the exact equation, commit-level code fact, or theorem behind it.</p>
+  </div>
+  <div class="wm-quiz">
+    <details class="wm-q">
+      <summary><span class="wm-q__n">Q1</span>Why does V-JEPA 2 mask spatiotemporal tubes across all T frames rather than masking independent random patches per frame?<span class="wm-q__chev">&#8250;</span></summary>
+      <div class="wm-q__ans"><p>Adjacent video frames at 4 to 15 Hz are nearly identical, so a patch hidden at frame <i>t</i> but visible at <i>t - 1</i> or <i>t + 1</i> can be solved by trivial temporal interpolation. Extending multiblock masks across the entire clip depth eliminates frame-copy shortcuts; in V-JEPA Table 4, multiblock tube masking beats random 90% tube masking by more than 20 points on Frozen SSv2 (67.4% vs 46.4%).</p></div>
+    </details>
+    <details class="wm-q">
+      <summary><span class="wm-q__n">Q2</span>How does V-JEPA 2-AC encode time when feeding frames into the frozen ViT-g encoder, and what is the real wall-clock stride on DROID?<span class="wm-q__chev">&#8250;</span></summary>
+      <div class="wm-q__ans"><p>Surprisingly, the frozen ViT-g encoder sees <b>zero temporal motion</b> in V-JEPA 2-AC: each individual RGB frame is duplicated to fill a 2-frame tubelet, yielding 256 spatial tokens of width 1408, so all temporal dynamics live inside the 300M block-causal predictor. Furthermore, because DROID MP4 headers report 60 fps on 15 Hz recordings, striding by <code>ceil(60 / 4) = 15</code> frames spaces consecutive frames ~1.0 second (~13 cm) apart in real wall-clock time.</p></div>
+    </details>
+    <details class="wm-q">
+      <summary><span class="wm-q__n">Q3</span>Why did flat V-JEPA 2-AC score 80% on pick-and-place in Table 2 yet 0/50 in HWM's single-goal Franka benchmark?<span class="wm-q__chev">&#8250;</span></summary>
+      <div class="wm-q__ans"><p>Table 2 supplies <b>human-captured intermediate sub-goal photos</b> (reach/grasp for 4 steps, lift/carry for 10 steps, final placement for 4 steps) to a horizon-1 greedy terminal L1 energy planner. Given only a single final goal photo, reaching down to grasp the cup initially increases pixel/feature distance from the lifted goal state, trapping a short-horizon greedy planner at 0/50 until a hierarchy proposes intermediate subgoals (lifting success to 35/50).</p></div>
+    </details>
+    <details class="wm-q">
+      <summary><span class="wm-q__n">Q4</span>Why does SIGReg alone prevent representation collapse on fixed-room mazes yet fail completely on DROID robot scenes?<span class="wm-q__chev">&#8250;</span></summary>
+      <div class="wm-q__ans"><p>By H-JEPA Proposition 1 and Theorem 1, SIGReg constrains only the <i>marginal</i> distribution of embeddings across the batch to match an isotropic Gaussian. On DROID, 75% of variance sits between episodes (changing kitchens, lighting, cameras), so an encoder can read only static background wallpaper, reshape that background distribution into a perfect unit Gaussian (<code>SIGReg = 0</code>), and predict next steps with identity (<code>L_pred = 0</code>) while ignoring the robot arm completely (action sensitivity &lt; 0.05).</p></div>
+    </details>
+    <details class="wm-q">
+      <summary><span class="wm-q__n">Q5</span>How does adding an Inverse-Dynamics Model (IDM) loss break slow-feature collapse, and what does it still leave unsolved?<span class="wm-q__chev">&#8250;</span></summary>
+      <div class="wm-q__ans"><p>By Proposition 3, regressing <code>a_t</code> from <code>(z_t, z_(t+1))</code> forces any background-only collapsed encoder to pay an irreducible penalty proportional to within-episode action variance (cost ~50 at weight <code>gamma = 50</code>), lifting DROID offline Frechet fidelity from -81% to 30.66%. However, IDM requires explicit action labels (unavailable on raw internet video) and does not penalize retaining unpredictable distractors alongside the arm.</p></div>
+    </details>
+    <details class="wm-q">
+      <summary><span class="wm-q__n">Q6</span>When does H-JEPA's multi-level hierarchy exhibit selective state abstraction, and what are the two distinct planning levers it provides?<span class="wm-q__chev">&#8250;</span></summary>
+      <div class="wm-q__ans"><p>Selective abstraction (dropping fast joint angles or distractors while retaining coarse room position) emerges when fast and slow environment factors differ in spectral centroid frequency by at least ~2x (AntMaze, Humanoid, FourRoom, though not tabletop Push-T or Cube). For planning, H-JEPA helps via (1) <b>temporal decomposition</b> into short monotonic subgoal segments and (2) <b>smoother upper-level cost geometry</b> where projected distances grade smoothly along corridors instead of saturating flat far from the goal.</p></div>
+    </details>
+  </div>
 </section>

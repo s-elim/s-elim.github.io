@@ -133,6 +133,14 @@ ideas:
       Replace 2D image-space grasp/release points in a WAM API with lightweight 6D grasp-approach poses, oriented
       affordance masks, and bimanual phase tags (automatically extracted from existing robot demonstrations) to
       close GR00T 2's admitted "how-to-manipulate" and camera-viewpoint gaps without paying a 38% System 2 waiting tax.
+    analogy: >-
+      Telling a mover "grab here and drop there" with two flat sticker dots on a photo works for tossing laundry into a
+      basket, but fails when pouring hot tea or threading a bolt because flat dots cannot show wrist twist or tilt.
+      Passing a 3D arrow with wrist orientation and approach angle turns a flat laser pointer into true 3D hand guidance.
+    hypothesis: >-
+      Conditioning a WAM on camera-invariant 6D grasp-approach frames T_grasp in SE(3) + residual pose posteriors raises
+      "how-to-manipulate" Action/Grasp pass@1 by >= 20 pp over 2D pixel marks (55.6% -> >= 78%) and preserves >= 70% SR
+      under RandCam viewpoint shifts while a distilled local proposer cuts System 2 idle wait from 38% to <= 10%.
     why: >-
       GR00T 2's visual steering proves that marking grasp and release pixels on the camera view lifts YAM what-and-where
       accuracy from 40% to 92% and trash sorting from 0/20 to 17/20, yet Action (72.2%) and Grasp (55.6%) lag because
@@ -218,6 +226,14 @@ ideas:
       GR00T 2 Lightning's 4× spatial video compression (Wan 2.2: 70 vs. 280 tokens/frame/view) barely hurts parallel
       grippers (−6.7 pp on YAM) yet cuts 22-DoF dexterous-hand success in half (68.6% → 34.3%); routing high-resolution
       future video tokens selectively to wrist cameras and contact phases could recover full dexterity at edge latency.
+    analogy: >-
+      Human vision does not waste high-definition pixels equally across your peripheral vision while walking across a
+      room; your fovea zooms in sharply only on your fingertips right as you thread a needle. A robot world model should
+      spend coarse tokens on the room and save high-resolution tokens for wrist cameras during finger contact.
+    hypothesis: >-
+      Asymmetric foveated tokenization (70 coarse tokens on head camera + 280 fine tokens on wrist cameras gated by
+      contact phase) recovers >= 90% of uniform-fine 22-DoF dexterous SR (>= 62% vs. 68.6%) while cutting DiT attention
+      FLOPs by >= 3.2x and keeping edge latency under 65 ms on RTX 5090 / 160 ms on Jetson Thor.
     why: >-
       Section 5 of the GR00T 2 whitepaper admits that most predicted video tokens encode background pixels irrelevant
       to the next action, and that it remains unknown which parts of the future a WAM must predict, at what resolution,
@@ -298,6 +314,14 @@ ideas:
       Every agentic manipulation result that retries should carry four numbers beside its headline: first-try success,
       success within k retries, the recovery rate after a failure, and the share of verifier-passed rollouts a human marks
       as failures, with time per success.
+    analogy: >-
+      Saying an archer hits the bullseye 99% of the time sounds miraculous until you learn they get eight arrows per turn
+      and their friend scores misses as hits 10% of the time. Separating first-arrow accuracy, retry recovery, and
+      judge mistakes tells you whether you have an Olympic archer or just a big quiver.
+    hypothesis: >-
+      Observed loop success decomposes as P_rep(k) = (1 - alpha_FP) * [1 - (1 - p_1) * (1 - r_rec * p_retry)^(k-1)] +
+      alpha_FP; auditing (p_1, r_rec, alpha_FP, t_succ) across agentic manipulation benchmarks will reveal a >= 35 pp
+      pass@1-to-pass@8 gap and >= 8% visual-verifier false-pass rate on contact-rich fastening tasks.
     why: >-
       ENPIRE's 99% is pass@8 with in-context retries inside one rollout, and first-try reliability is not reported. With
       three subtasks at 60% first-try success and full recovery, pass@8 is 99.8% while pass@1 is 21.6%; if one failure in
@@ -346,6 +370,7 @@ ideas:
       - 'AGI: Agentic Intelligence and Latent Lookahead for Robust Manipulation'
     related:
       - generative-fidelity-vs-policy
+      - gr00t2-affordance-steering
     tags:
       - agentic robotics
       - evaluation
@@ -374,6 +399,14 @@ ideas:
       branch (windows of commanded twist in, realised twist out, scheduled by speed and payload) while the scene
       latent stays learned, then test whether fine-tuning only that branch on seconds of real driving closes the
       sim-to-real gap.
+    analogy: >-
+      When you put winter tires and heavy luggage on your car, the rules of traffic and how buildings look out the
+      windshield do not change at all, only how the pedals and steering wheel respond. Freezing the visual world model
+      and recalibrating just the tiny chassis-response module lets a robot adapt in 20 seconds of driving.
+    hypothesis: >-
+      Factorizing latent dynamics into z_{t+1} = f_scene(z_t, v_real) with v_real = g_NCM(u_{t-n:t}; speed, mass) allows
+      20 s of real-robot transient-only fine-tuning to cut multi-step sim-to-real ego-pose RMSE by >= 25% over full
+      monolithic latent fine-tuning while preserving visual scene rollouts without catastrophic forgetting.
     why: >-
       Sim-to-real error for autonomous mobile robots concentrates in actuation: wheel slip, motor lag, payload. A
       monolithic latent model has to relearn that from scarce real data, and every planner that rolls the model
@@ -458,6 +491,14 @@ ideas:
       World-action models such as Cosmos3-Nano-Policy-DROID denoise future video alongside every action
       chunk, then discard the video at inference. Whether those video tokens improve the action, or only
       cost compute, has not been tested at matched compute.
+    analogy: >-
+      Imagine a chess player who draws a full color painting of the chessboard before every move and then throws the
+      painting in the trash without looking at it. Did painting the board actually train a sharper chess brain, or could
+      they play twice as fast and just as well by skipping the canvas at match time?
+    hypothesis: >-
+      In a matched 2x2 factorial ablation (training video loss ON/OFF x inference video denoising K_v in {0, 1, 2}) on
+      the same backbone and dataset, training-time video loss accounts for >= 80% of the closed-loop SR gain over pure
+      VLAs, allowing K_v = 0 or coarse latent targets at inference with <= 3 pp SR drop and >= 3x lower latency.
     why: >-
       The case for world-action models over plain VLAs rests on the claim that predicting consequences
       improves acting. Cosmos 3 reports a large RoboLab gain over π0.5, but that comparison changes the
@@ -511,6 +552,8 @@ ideas:
     related:
       - generative-fidelity-vs-policy
       - action-sensitivity-jepa
+      - gr00t2-video-token-resolution-budget
+      - gr00t2-affordance-steering
     tags:
       - world-action models
       - VLA
@@ -537,6 +580,14 @@ ideas:
       A latent world model can track passive dynamics accurately while barely responding
       to the action. When that happens the planner energy is flat in a and CEM degenerates
       into random search, yet nothing in the usual reporting would show it.
+    analogy: >-
+      A weather forecast that predicts "tomorrow looks almost identical to today" scores low error most days, yet it is
+      completely useless for deciding whether turning on your garden sprinkler will wet the lawn. A robot world model
+      must be graded on how sharply its forecast changes when you change your action, not just how well it copies the background.
+    hypothesis: >-
+      Enforcing an explicit action-sensitivity lower bound (or inverse-dynamics auxiliary loss I(a_t; z_{t+1} | z_t))
+      prevents slow-feature scene-identity collapse, increasing the action-to-state Jacobian ratio ||df/da|| / ||df/dz||
+      and lifting closed-loop CEM planning success by >= 20 pp even when raw L1 latent rollout error rises slightly.
     why: >-
       Every paper in the JEPA world-model line reports latent prediction error, which is
       minimised by throwing away action-relevant information and is zero under collapse.
@@ -555,6 +606,15 @@ ideas:
       so a positive result there says little about contact-rich manipulation; the answer
       is to carry the winning configuration to one contact-rich task rather than to claim
       generality from the toy suite.
+    facts:
+      - label: Representation vs. planning gap
+        value: V-JEPA 2 leads frozen image encoders by +20 pts on SSv2, yet flat single-goal V-JEPA 2-AC scores 0% on HWM Franka pick-and-place without human subgoals
+      - label: SIGReg slow-feature collapse (H-JEPA)
+        value: H-JEPA proves marginal-only SIGReg collapses to scene identity on diverse DROID scenes and requires an inverse-dynamics barrier
+      - label: Latent metric sensitivity
+        value: Changing only the latent space of goal distance moves FourRoom planning success 4× (9.3% to 38.7%); Visual AntMaze rises 18.0% flat to 73.3% hierarchical
+      - label: Deployed CEM cost
+        value: Released V-JEPA 2-AC real-robot deployments plan at horizon H = 1 and take ~16 s per action step
     questions:
       - >-
         How large is the action-conditional variation of published latent world models relative
@@ -617,6 +677,14 @@ ideas:
       has shown that the fidelity metrics they report, chamfer distance, AbsRel depth error,
       human preference, rank-correlate with closed-loop policy success in the environments
       they generate.
+    analogy: >-
+      A wax apple in a museum display case can win first prize for photorealistic shine and millimeter shape accuracy,
+      yet shatter a robot's gripper the moment it tries to peel it because friction, mass, and contact compliance are
+      wrong. Pretty pixels do not automatically make a trustworthy flight simulator.
+    hypothesis: >-
+      Across generative real-to-sim reconstructions on tight-tolerance manipulation, open-loop visual/geometric metrics
+      (PSNR, AbsRel depth, human preference) exhibit weak rank correlation with real-robot policy transfer (Kendall tau
+      < 0.35), whereas contact-collider accuracy and counterfactual action divergence achieve Kendall tau >= 0.75.
     why: >-
       Atlas reports 25.3 x 10-3 mean AbsRel and a preference win rate, and the V2D challenge
       reports chamfer distance and contact penetration. Both are open-loop appearance and
@@ -636,6 +704,13 @@ ideas:
       grasp rather than a wide-margin pick. The missing baseline everyone skips, a plain
       reconstruction from the same frames, is the cheapest row in the matrix and the most
       informative.
+    facts:
+      - label: Atlas posed depth margin
+        value: 25.3 vs. 28.7 x 10-3 mean AbsRel against the single posed baseline, with a tie on Tanks and Temples and zero action inputs
+      - label: Token budget wall
+        value: ~14,400 tokens per 1440p frame (~5.2M tokens/min), forcing chunked context selection with no reported revisit PSNR or loop-closure error
+      - label: Physics-calibrated contrast (GR00T 2 SimFoundry)
+        value: Hand-calibrated dual-collider rigid-body twins reach r = 0.93 Elo correlation with real robots (95-99% of binomial noise ceiling), setting the bar generative sims must match
     questions:
       - >-
         What is the Kendall tau between open-loop reconstruction error and closed-loop success
@@ -699,6 +774,14 @@ ideas:
       into three coupled tracks and asks which stage loses the task-relevant signal: 4D
       reconstruction from monocular third-person video, robotic grounding of that reconstruction
       into a policy, and egocentric video to policy end to end.
+    analogy: >-
+      Translating a chef's cooking video into a robot skill is like a three-person game of telephone: person one sketches
+      3D hand and tool shapes from flat video, person two retargets human fingers onto robot joints in physics sim, and
+      person three trains the robot controller. Sweeping noise at each handoff reveals which link actually garbles the message.
+    hypothesis: >-
+      In the V2D 3-stage chain, contact penetration and wrench-timing errors at the retargeting boundary degrade
+      downstream Tier-3 policy success >= 3x more steeply per standard deviation than global mesh Chamfer or trajectory
+      translation jitter, and training the grounding RL stage on Tier-2 contact corruptions closes >= 60% of the Tier 1->3 drop.
     why: >-
       The field reports reconstruction quality and policy success in separate papers with
       separate protocols, so nobody has shown that lowering chamfer distance raises manipulation
