@@ -30,11 +30,62 @@
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
       var cur = doc.documentElement.getAttribute('data-theme');
-      var dark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      var next = dark ? 'light' : 'dark';
+      var next = (cur === 'dark') ? 'light' : 'dark';
       doc.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       redraw2D();
+    });
+  }
+
+  /* ---- reading progress bar & back-to-top button ----------------------- */
+  var progBar = $('#g2-prog-bar');
+  var topBtn = $('#g2-top-btn');
+  function onScroll() {
+    var scrollY = window.scrollY || doc.documentElement.scrollTop || 0;
+    var maxY = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight);
+    if (progBar) progBar.style.width = clamp((scrollY / maxY) * 100, 0, 100).toFixed(2) + '%';
+    if (topBtn) topBtn.hidden = scrollY < 600;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+  if (topBtn) {
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---- expand / collapse all math proofs ------------------------------- */
+  var proofToggle = $('#g2-toggle-proofs');
+  if (proofToggle) {
+    proofToggle.addEventListener('click', function () {
+      var cards = $$('#s9-math details.math-proof');
+      var openAll = proofToggle.getAttribute('aria-pressed') !== 'true';
+      cards.forEach(function (d) { d.open = openAll; });
+      proofToggle.setAttribute('aria-pressed', String(openAll));
+      proofToggle.textContent = openAll ? 'Collapse all proofs' : 'Expand all proofs';
+    });
+  }
+
+  /* ---- one-click BibTeX copy ------------------------------------------- */
+  var copyBib = $('#g2-copy-bib');
+  if (copyBib) {
+    copyBib.addEventListener('click', function () {
+      var pre = $('#g2-bib-text');
+      if (!pre) return;
+      var txt = pre.textContent;
+      function done() {
+        copyBib.textContent = 'Copied!';
+        setTimeout(function () { copyBib.textContent = 'Copy BibTeX'; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, done);
+      } else {
+        var ta = doc.createElement('textarea');
+        ta.value = txt; doc.body.appendChild(ta); ta.select();
+        try { doc.execCommand('copy'); } catch (e) {}
+        doc.body.removeChild(ta); done();
+      }
     });
   }
 

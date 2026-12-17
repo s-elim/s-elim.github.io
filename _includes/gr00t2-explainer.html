@@ -19,6 +19,8 @@
 {% include dive-styles.html %}
 {% include gr00t2-style.html %}
 
+<div class="g2-prog" aria-hidden="true"><div class="g2-prog__bar" id="g2-prog-bar"></div></div>
+
 <div class="wrap" id="g2">
 
   <header class="head">
@@ -47,14 +49,29 @@
       <div class="kpi"><div class="kpi__v">r = 0.93</div><div class="kpi__k">Sim-vs-Real Elo</div><div class="kpi__s">25 YAM tasks, 14 policies (95-99% of noise ceiling)</div></div>
     </div>
 
+    <div class="exec-strip" aria-label="60-second executive summary">
+      <div class="exec-col exec-col--bet">
+        <div class="exec-col__k">Core Bet (1 Sentence)</div>
+        <p>Train one 2B joint video-action DiT so 402.7k h of actionless human video teach visual physics, while a thin robot layer, RL, and System 2 turn it into a deployable generalist.</p>
+      </div>
+      <div class="exec-col exec-col--win">
+        <div class="exec-col__k">What Actually Works</div>
+        <p>22-DoF dexterity (68.6% vs. 0-0.7% VLAs), zero-teleop X-Adapt (DexUMI → Sharpa 35-70%), CPS+EMA-GRPO+SI (88-98%), MCP assembly (97-98%), 124 ms Thor humanoid, and r = 0.93 sim twins.</p>
+      </div>
+      <div class="exec-col exec-col--gap">
+        <div class="exec-col__k">What Still Cracks</div>
+        <p>No matched video-loss-off ablation, zero tactile input, Lightning halves 22-DoF hand SR (−34.3 pp), 2D marks cannot express 6D pose, and GPT-6 Astra pauses eat 32-38% of episode time.</p>
+      </div>
+    </div>
+
     <div class="jump">
       <a class="primary" href="#tour">Open the 14-step tour</a>
       <a href="#story">Story mode</a>
       <a href="#s1-contrib">Innovations &amp; literature</a>
       <a href="#s9-math">Math proofs &amp; logic</a>
+      <a href="#playbook">Builder playbook</a>
       <a href="#s10">Evaluation audit</a>
       <a href="#s0">Caveats first</a>
-      <a href="#s12">Missing experiments &amp; my arc</a>
       <a href="#refs">Equations &amp; BibTeX</a>
     </div>
 
@@ -74,6 +91,8 @@
       <a href="#s10"><b>10</b> Audit &amp; Glossary</a>
       <a href="#tour"><b>11</b> 14-Step Tour</a>
       <a href="#s12"><b>12</b> Open Problems &amp; Arc</a>
+      <a href="#playbook"><b>12A</b> Playbook</a>
+      <a href="#refs"><b>13</b> Refs &amp; BibTeX</a>
     </nav>
 
     <div class="filter" id="g2-filter">
@@ -94,6 +113,8 @@
 {% include gr00t2-closing.html %}
 
 </div>
+
+<button type="button" class="g2-top-btn" id="g2-top-btn" aria-label="Scroll back to top" hidden>↑ Top</button>
 
 <!-- Lightbox modal for zooming any official whitepaper figure -->
 <div class="g2-lb" id="g2-lb" hidden role="dialog" aria-modal="true" aria-labelledby="g2-lb-title">

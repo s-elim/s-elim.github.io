@@ -83,6 +83,94 @@
     </div>
   </section>
 
+  <!-- 12A ---------------------------------------------------------------- -->
+  <section id="playbook">
+    <div class="sec-head"><span class="num">12A</span><h2>Builder's playbook: exact recipes &amp; embodiment roster</h2></div>
+    <div class="col">
+      <p data-ev="app">
+        Every actionable engineering knob across the 136-page whitepaper and Appendices A-K, condensed into two copy-ready
+        reference tables for researchers reproducing or building on GR00T 2. <span class="ev ev--app">Apps. A-K synthesis</span>
+      </p>
+      <h3>1. Training, adaptation, RL, and serving recipes (what actually works)</h3>
+    </div>
+
+    <div class="tablewrap" data-ev="app">
+      <table>
+        <thead>
+          <tr><th>Stage / Pipeline</th><th>Key Hyperparameters &amp; Setup</th><th>Compute &amp; Wall Time</th><th>Critical Engineering Gotcha</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Pretraining (3 Stages)</b><br><span class="mono">§4.1, App. K</span></td>
+            <td>Cosmos-Predict2.5-2B; 1,024 GB300s, batch 16/GPU, ZeRO-2; Wan 2.1 (280 tok) or Wan 2.2 (70 tok); frozen Cosmos-Reason1; 224×320 @ 5 fps.</td>
+            <td>1,024 GB300s + LanceDS (12k windows/s, 0.37 ms wait).</td>
+            <td>Upweight dexterous hands (18% h → 34.6% samples); disable Linux readahead on LanceDS to stop 28×-60× I/O amplification.</td>
+          </tr>
+          <tr>
+            <td><b>5-Shot LoRA Fast-Adapt</b><br><span class="mono">§3.1, App. A.3</span></td>
+            <td>Rank-32 LoRA on 2B DiT; 5 demos/task on Dexter-50; no full-backbone unfreeze required.</td>
+            <td><b>30 min on 1× RTX 5090</b> per task.</td>
+            <td>Needs clean multi-view demos; headline 95% reflects tasks clearing an ≥80% 5-shot candidate filter.</td>
+          </tr>
+          <tr>
+            <td><b>X-Adapt · UMI &amp; DexUMI</b><br><span class="mono">App. B.2-B.4, E</span></td>
+            <td>Virtual-pinhole wrist warp (74 → 8 px); Eq. 9 shared HSV mask (<span class="eq">σ=6 px</span>); DexUMI 60k steps, LR 3×10<sup>−5</sup>, 40-step stride-2 + ACP (<span class="eq">s<sub>acp</sub>: 1.0→0.3</span>).</td>
+            <td>Zero target-task teleop; 1:1 play co-training for cross-hand Sharpa.</td>
+            <td>Without virtual-pinhole warp, UMI → YAM drops 60% → 0%; without shared temporal mask, video denoiser ignores i.i.d. noise.</td>
+          </tr>
+          <tr>
+            <td><b>X-Adapt · 1-Video H2Sim2Real</b><br><span class="mono">App. B.5, Tab. 6</span></td>
+            <td>V2D (SAM3 + FoundationPose + GATOR) → CHORD+SAPG privileged RL → 1,500 perturbed Isaac Lab eps/task → SFT with training-time RTC (freeze decoders).</td>
+            <td>1 human video + 3D mesh; zero-shot real Sharpa at 20 Hz (2a/1v).</td>
+            <td>Inject random action bursts &amp; object teleports so sim demos include recoveries; tight bimanual handovers still sensitive to latency.</td>
+          </tr>
+          <tr>
+            <td><b>Real-Robot RL + Self-Imitation</b><br><span class="mono">App. F.1-F.4</span></td>
+            <td>Action-only CPS at joint steps <span class="eq">k∈&#123;0,2&#125;</span>; Persistent Context-EMA (<span class="eq">h=2, α=0.25</span>); L<sub>2</sub> weight anchor; Self-Imitation SFT on <span class="eq">D<sub>succ</sub></span> from SFT init.</td>
+            <td>62-72 min/iter (Lance async buffer); &lt;100 real eps → <b>88-98%</b>.</td>
+            <td>Never apply CPS noise to video tokens; always group by initial scene+seed; always rewind to SFT init before Self-Imitation.</td>
+          </tr>
+          <tr>
+            <td><b>DreamDojo Neural-Sim RL</b><br><span class="mono">App. F.5, Eqs. 19-20</span></td>
+            <td>Adapt DreamDojo on ~300 real rollouts/task; latent carryover (<span class="eq">Tail<sub>2</sub></span>); noise hardening <span class="eq">σ∈&#123;0, 0.0245, 0.048, 0.0925&#125;</span>; binary VideoMAE reward + Flow-SDE.</td>
+            <td>Offline rollouts in neural sim; +29.2 pp real YAM mean SR.</td>
+            <td>Always audit per-task outside the world model (Pick glasses regressed −19.8 pp despite +19.6 pp sim average).</td>
+          </tr>
+          <tr>
+            <td><b>Visual Steering Mid-Train</b><br><span class="mono">App. G.2, Tab. 20</span></td>
+            <td>20k steps, AdamW LR 5×10<sup>−5</sup>; auto-extracted magenta (L) / cyan (R) grasp discs &amp; release crosses; zero-shot GPT-6 Astra S2.</td>
+            <td>32-64 GB300s mid-train; 5.5-7.5 s/turn &amp; $0.14-$0.35/ep runtime.</td>
+            <td>Solves What+Where (92%), fails orientation/grasp style (55.6%) and causes 32-38% robot idle waiting.</td>
+          </tr>
+          <tr>
+            <td><b>Edge Serving + Noisy RTC</b><br><span class="mono">App. I.1-I.3</span></td>
+            <td>TensorRT + CUDA Graphs + FP8 joint DiT (BF16 norms/action) + cached text &amp; video K/V + 5k-step RTC fine-tune (<span class="eq">σ=0.1</span> noisy prefix) + phase retiming.</td>
+            <td><b>38.4 ms</b> RTX 5090 · <b>124.0 ms</b> Jetson Thor (1v2a Lightning).</td>
+            <td>Clean-prefix RTC (<span class="eq">σ=0</span>) hurts SR via copycat inertia; noisy-prefix (<span class="eq">σ=0.1</span>) cuts peak jerk −69% to −87% and lifts SR.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col"><h3>2. Complete embodiment &amp; capture hardware roster (Apps. B, C, E, H, I)</h3></div>
+    <div class="tablewrap" data-ev="app">
+      <table>
+        <thead>
+          <tr><th>Platform</th><th>Morphology &amp; DoF</th><th>Cameras &amp; Sensing</th><th>Action Chunk &amp; Control</th><th>Primary Role in GR00T 2</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>YAM Bimanual</b></td><td>Dual 6-DoF arms + 1-DoF parallel grippers (14 DoF)</td><td>Head/top + L/R wrist + optional bottom (up to 4 cams)</td><td>48 steps @ 30 Hz (1.6 s), 2v4a (180 ms 5090 / 54 ms GB300)</td><td>Core generalist benchmark (YAM V2, GearArena, SimFoundry, MCP assembly)</td></tr>
+          <tr><td><b>Dexter (Sharpa)</b></td><td>Dual arms + twin 22-DoF 5-finger Sharpa hands</td><td>Head + L/R wrist (3 cams); tactile used only to extract marks</td><td>48 steps @ 30 Hz (1.6 s), 2v2a (153 ms 5090 / 48 ms GB300)</td><td>Dexter-50, Dexter-71, Human-1M scaling, Human→Dexter &amp; H2Sim2Real</td></tr>
+          <tr><td><b>XHAND1 Pro-U</b></td><td>Dual arms + twin 16-DoF hands (20 joints, 4 coupled)</td><td>Head + wrist; 30 force channels/hand via DexUMI</td><td>40 steps stride 2 + Joint-Space ACP virtual offsets (Eqs. 1-3)</td><td>Zero-teleop DexUMI compliant manipulation (Banana Yogurt, Fire Chemistry)</td></tr>
+          <tr><td><b>Wuji Hand</b></td><td>Tianji 7-DoF arms + 20-DoF Wuji hands</td><td>Multi-view RGB + joint proprioception</td><td>Pretraining embodiment MLP (14.0% of robot samples)</td><td>Cross-hand dexterous pretraining diversity (1,256 h teleop)</td></tr>
+          <tr><td><b>Franka DROID</b></td><td>Single 7-DoF Panda arm + 2-finger gripper</td><td>Exterior + wrist RGB (564 scenes)</td><td>Joint/EE action chunks (350 h pretraining)</td><td>Cross-benchmark evaluation (MolmoSpaces, LIBERO-PRO, RoboCasa)</td></tr>
+          <tr><td><b>Unitree G1</b></td><td>Full humanoid torso + legs + bimanual grippers</td><td>Head + L/R wrist (3 cams) onboard Jetson Thor (120 W)</td><td>80 SONIC latent tokens @ 50 Hz (1.6 s) at 1 Hz → 1000 Hz PD</td><td>Onboard Lightning (124 ms) + SONIC whole-body loco-manipulation</td></tr>
+          <tr><td><b>GEAR UMI / DexUMI</b></td><td>Handheld compliant flexure gripper / RCM green exoskeleton</td><td>Fisheye stereo/iPhone wrist + width/30-ch force sensors</td><td>Offline capture → pinhole warp (Eq. 9) &amp; ACP targets</td><td>Zero-teleop UMI-10K (10,184 h) &amp; dexterous X-Adapt data collection</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- REFS & EQUATIONS --------------------------------------------------- -->
   <section id="refs">
     <div class="sec-head"><span class="num">13</span><h2>Complete 21-equation index, sources, and BibTeX</h2></div>
@@ -113,7 +201,12 @@
         <li>Key building blocks cited in whitepaper: Cosmos-Predict2.5 (arXiv 2511.00062), Wan 2.1/2.2 (2503.20314), Cosmos-Reason1 (2503.15558), SONIC (Science Robotics 2026), DreamDojo (2602.06949), Flora (2610.31779), ASPIRE (2607.00272), CHORD (2607.00033), SimFoundry (2606.28276), CPS (2509.05952), Training-time RTC (2512.05964), Lance (2504.15247).</li>
         <li>Sibling deep dives on this site: <a href="/notes/cosmos3/">Cosmos 3 Teardown</a>, <a href="/notes/v-jepa/">V-JEPA 2 &amp; H-JEPA Lecture</a>, <a href="/notes/language-eats-robotics/">Language Will Eat Robotics</a>, <a href="/notes/atlas/">World Labs Atlas</a>.</li>
       </ul>
-      <pre class="bib">@techreport{nvidia2026gr00t2,
+      <div class="bib-wrap">
+        <div class="bib-head">
+          <span>BibTeX citation (NVIDIA GEAR Whitepaper, Dec 2026)</span>
+          <button type="button" class="btn" id="g2-copy-bib">Copy BibTeX</button>
+        </div>
+        <pre class="bib" id="g2-bib-text">@techreport{nvidia2026gr00t2,
   title       = &#123;{GR00T 2}: Scaling Robot Foundation Models for
                  Generalization, Dexterity, and Adaptation},
   author      = &#123;{NVIDIA et al.}&#125;,
@@ -122,5 +215,6 @@
   year        = {2026},
   url         = {https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf}
 }</pre>
+      </div>
     </div>
   </section>
