@@ -24,7 +24,7 @@
         entirely; real rollouts ran sequentially 0%→1%→10%→100% (not blinded), with a single training seed per scale.
         <span class="ev ev--rep">§4.2.1, p. 16</span> <span class="ev ev--gap">App. C.1.5, p. 61</span></li>
       <li data-ev="gap"><b>G1 sim-to-real WAM vs. VLA superiority (63.3% vs. 40.0%) is not statistically conclusive at n = 30.</b>
-        That gap is 19/30 vs. 12/30 successes — the authors themselves compute a two-sided Fisher exact test of
+        That gap is 19/30 vs. 12/30 successes; the authors themselves compute a two-sided Fisher exact test of
         <span class="eq">p ≈ 0.12</span> and call it "suggestive rather than conclusive".
         <span class="ev ev--gap">App. H.3, Tab. 25, p. 113</span></li>
       <li data-ev="gap"><b>RoboDojo's #1 agentic leaderboard entry (75.8%) is evaluated on 1 of 3 official layout banks.</b> The
@@ -35,19 +35,19 @@
         changes backbone, initialization, and objective simultaneously; comparing against "w/o UMI pretraining" uses an
         earlier developmental checkpoint with fewer samples and mixture differences. The cleanest controlled proof is
         DexUMI → Sharpa (App. B.4), where <em>neither</em> checkpoint ever saw DexUMI data yet full pretraining wins
-        35–70% vs. 0–15%. <span class="ev ev--gap">App. B.1.5, B.4, E.2</span></li>
+        35-70% vs. 0-15%. <span class="ev ev--gap">App. B.1.5, B.4, E.2</span></li>
       <li data-ev="gap"><b>Agentic control is slow, and visual steering fails to convey "how".</b> In visually steered trash sorting,
-        GPT-6 Astra takes 5.5–7.5 s per turn ($0.14–$0.35/episode) and the robot sits idle waiting for System 2 during a
-        median 32–38% of the episode. Image-space grasp/release marks boost what-and-where to 92% on YAM, yet action-type
+        GPT-6 Astra takes 5.5-7.5 s per turn ($0.14-$0.35/episode) and the robot sits idle waiting for System 2 during a
+        median 32-38% of the episode. Image-space grasp/release marks boost what-and-where to 92% on YAM, yet action-type
         (72.2%) and grasp-type (55.6%) lag because 2D pixels cannot encode 6D orientation, pouring, or bimanual handovers;
-        unseen-scene real-robot generalization was not tested. <span class="ev ev--gap">App. G.2, Tabs. 22–23, p. 108</span></li>
+        unseen-scene real-robot generalization was not tested. <span class="ev ev--gap">App. G.2, Tabs. 22-23, p. 108</span></li>
       <li data-ev="gap"><b>GR00T 2 never takes tactile or force feedback as an input.</b> Force appears only as an <em>output</em>
-        (predicted joint torques in DexUMI ACP compliance, Eqs. 1–3). On real assembly, 3 of the 8 total agentic failures
+        (predicted joint torques in DexUMI ACP compliance, Eqs. 1-3). On real assembly, 3 of the 8 total agentic failures
         were partially driven screws that both GR00T 2 and System 2 falsely verified as complete visually.
         <span class="ev ev--rep">§5 Model &amp; Eval, pp. 27</span> <span class="ev ev--gap">App. G.1, p. 102</span></li>
       <li data-ev="gap"><b>Cross-modality pretraining ratios, total GPU-hours, and OFU percentages are undisclosed.</b> We know
         1,024 GB300 GPUs, batch 16/GPU, ZeRO-2, 402.7k h Human-1M, 10.2k h UMI-10K, and 23.5k h robot teleop, plus
-        within-robot shares (Tab. 10) — but neither the Human:UMI:Robot mixing weights nor total training wall-clock days
+        within-robot shares (Tab. 10), but neither the Human:UMI:Robot mixing weights nor total training wall-clock days
         or FLOP utilization numbers are published. <span class="ev ev--gap">App. C &amp; K, silent</span></li>
     </ol>
   </section>
@@ -59,24 +59,24 @@
       <h3>Why predicting the world beats mapping pixels straight to torques</h3>
       <p data-ev="rep">
         Standard VLAs (<span class="eq">π<sub>0.5</sub></span>, GR00T 1.7) map pixels directly to torques,
-        <span class="eq">p(a | o<sub>t</sub>, l)</span> — discarding all actionless human video.
+        <span class="eq">p(a | o<sub>t</sub>, l)</span>: discarding all actionless human video.
         <strong>GR00T 2</strong> instead trains one 2B diffusion transformer to jointly denoise future multi-view video
         <em>and</em> robot actions, <span class="eq">p(o<sub>t+1:t+H</sub>, a<sub>t:t+H</sub> | o<sub>≤t</sub>, s<sub>t</sub>, l)</span>,
         so human video, handheld UMI, and robot teleoperation supervise the same physical backbone.
-        <span class="ev ev--rep">§1–2, pp. 3–5</span>
+        <span class="ev ev--rep">§1-2, pp. 3-5</span>
       </p>
     </div>
 
     <figure class="fig-card" data-ev="inf">
       <div class="fig-card__head">
         <span><b>Method Visual 1</b> · World-Action Model (GR00T 2) vs. Direct VLA paradigm</span>
-        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-wam-vs-vla.webp" data-title="Method Visual 1 — GR00T 2 World-Action Model vs. Direct VLA">Zoom ↗</button>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-wam-vs-vla.webp" data-title="Method Visual 1: GR00T 2 World-Action Model vs. Direct VLA">Zoom ↗</button>
       </div>
-      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-wam-vs-vla.webp" data-title="Method Visual 1 — GR00T 2 World-Action Model vs. Direct VLA">
+      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-wam-vs-vla.webp" data-title="Method Visual 1: GR00T 2 World-Action Model vs. Direct VLA">
         <img src="/images/gr00t2/diag-wam-vs-vla.webp" alt="Side-by-side schematic comparing a Direct VLA discarding 402.7k h human video against GR00T 2 2B DiT jointly denoising future multi-view video and 48-step actions" loading="lazy">
       </div>
       <figcaption class="fig-card__cap">
-        <b>Analogy — Film Director Holding the Puppet Strings:</b> A VLA is a reflex puppeteer glancing at one frame;
+        <b>Analogy: Film Director Holding the Puppet Strings:</b> A VLA is a reflex puppeteer glancing at one frame;
         GR00T 2 storyboards the next 1.6 s across all cameras while steering the hands through bidirectional cross-attention,
         turning 402,730 hours of actionless human video into a 40× denser physical supervisor.
       </figcaption>
@@ -85,9 +85,9 @@
     <figure class="fig-card" data-ev="rep">
       <div class="fig-card__head">
         <span><b>Figure 1</b> · GR00T 2 end-to-end world-action paradigm &amp; capability map</span>
-        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig01-overview.webp" data-title="Whitepaper Fig. 1 (p. 4) — GR00T 2 Overview">Zoom ↗</button>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig01-overview.webp" data-title="Whitepaper Fig. 1 (p. 4): GR00T 2 Overview">Zoom ↗</button>
       </div>
-      <div class="fig-card__media" data-zoom="/images/gr00t2/fig01-overview.webp" data-title="Whitepaper Fig. 1 (p. 4) — GR00T 2 Overview">
+      <div class="fig-card__media" data-zoom="/images/gr00t2/fig01-overview.webp" data-title="Whitepaper Fig. 1 (p. 4): GR00T 2 Overview">
         <img src="/images/gr00t2/fig01-overview.webp" alt="GR00T 2 overview: inputs, joint video-action prediction, X-Adapt modes, RL post-training, Agentic control and steering, and GR00T 2 Lightning + SONIC humanoid control" loading="lazy">
       </div>
       <figcaption class="fig-card__cap">
@@ -114,7 +114,7 @@
           <tr><td><b>Visual space</b></td><td>Frozen Wan 2.1 VAE (4×t, 8× space; 280 tok/f/view)</td><td>Frozen Wan 2.2 VAE (4×t, 16× space; 70 tok/f/view)</td><td>Frozen Wan 2.2 VAE (4×t, 32×32 patch) + ViT</td><td>Learned abstract feature space (no pixels)</td></tr>
           <tr><td><b>Language conditioning</b></td><td>Frozen Cosmos-Reason1 VLM via cross-attention</td><td>Same (CPU-offloadable on edge)</td><td>Internal AR tower cached K/V</td><td>None (goal image only)</td></tr>
           <tr><td><b>Multi-view handling</b></td><td>Native multi-view tokens (up to 4 cams) + learned view embeddings</td><td>Same (3 cams on G1)</td><td>Views tiled into one 540×640 canvas</td><td>Single fixed camera</td></tr>
-          <tr><td><b>Control mechanism</b></td><td>Joint flow matching on future video + actions (1–2v / 2–4a steps)</td><td>Same (1v2a on G1 → 124 ms on Thor)</td><td>Joint flow matching (4 steps, CFG=3, 2× RTX Pro 6000)</td><td>CEM planning in latent space (16 s/action, H=1)</td></tr>
+          <tr><td><b>Control mechanism</b></td><td>Joint flow matching on future video + actions (1-2v / 2-4a steps)</td><td>Same (1v2a on G1 → 124 ms on Thor)</td><td>Joint flow matching (4 steps, CFG=3, 2× RTX Pro 6000)</td><td>CEM planning in latent space (16 s/action, H=1)</td></tr>
           <tr><td><b>Action interface</b></td><td>Per-embodiment state/action MLPs (YAM, Sharpa, XHAND, Wuji, Franka, G1 SONIC)</td><td>Same + 80-token SONIC latent chunks</td><td>Unified 9D relative pose (mid-train), 32-step joints on DROID</td><td>7-DoF end-effector delta (Franka DROID)</td></tr>
           <tr><td><b>Post-training stack</b></td><td>Rank-32 LoRA, CPS+GRPO, Self-Imitation, Residual RL, DreamDojo RL, MCP Agent + Visual Steering</td><td>SFT + CMA-ES motion-centric sim co-training</td><td>SFT policy only (no RL or agentic loop)</td><td>Frozen encoder, no RL</td></tr>
         </tbody>
@@ -128,7 +128,7 @@
   <section id="s2">
     <div class="sec-head"><span class="num">02</span><h2>Architecture, tokenization, and three-stage pretraining</h2></div>
     <div class="col">
-      <h3>Inside the 2B Video–Action Diffusion Transformer</h3>
+      <h3>Inside the 2B Video-Action Diffusion Transformer</h3>
       <p data-ev="rep">
         GR00T 2 initializes from <strong>Cosmos-Predict2.5-2B</strong> (arXiv 2511.00062), a video diffusion transformer
         pretrained for physical world simulation. At every control step it ingests: (i) a <strong>0.8 s history</strong>
@@ -145,37 +145,37 @@
           <strong>view embedding</strong> labels which camera each token belongs to. <strong>GR00T 2 Lightning</strong>
           swaps in the frozen <strong>Wan 2.2 VAE</strong> (16× spatial compression), shrinking the spatial grid by
           <strong>4×</strong> to <strong>70 tokens per latent frame per camera</strong> while keeping the exact same 2B
-          transformer and action horizon. <span class="ev ev--rep">§2, pp. 5–6</span> <span class="ev ev--inf">14×20=280, 7×10=70 arithmetic</span></li>
+          transformer and action horizon. <span class="ev ev--rep">§2, pp. 5-6</span> <span class="ev ev--inf">14×20=280, 7×10=70 arithmetic</span></li>
         <li><b>Language path:</b> A frozen <strong>Cosmos-Reason1</strong> VLM encodes the instruction, and the 2B DiT
           reads those text features through <strong>cross-attention</strong>. Because instructions rarely change mid-task,
-          text features are cached across control steps — and on memory-constrained edge hardware (Jetson Thor), the text
+          text features are cached across control steps, and on memory-constrained edge hardware (Jetson Thor), the text
           encoder can be offloaded to CPU RAM. <span class="ev ev--rep">§2, p. 5</span> <span class="ev ev--app">App. I.1, K.5</span></li>
         <li><b>State &amp; action heads:</b> Lightweight <strong>embodiment-specific MLPs</strong> project robot
           proprioception and the noisy action chunk into the DiT hidden dimension, and an embodiment-specific action
           decoder projects denoised action tokens back to motor commands (or SONIC whole-body latents).
           <span class="ev ev--rep">§2, p. 5</span></li>
         <li><b>Attention topology &amp; flow matching:</b> Video tokens attend across time and cameras; <strong>action
-          tokens attend to ALL video tokens — including the future frames currently being denoised</strong>. Both
+          tokens attend to ALL video tokens: including the future frames currently being denoised</strong>. Both
           modalities train jointly with conditional <strong>flow matching</strong> (Lipman et al., 2023), with separate
           video and action losses (<span class="eq">λ<sub>v</sub> L<sub>video</sub> + λ<sub>a</sub> L<sub>action</sub></span>;
-          action loss masked off when a human clip lacks valid hand actions). At inference, only <strong>1–2 video
-          steps</strong> and <strong>2–4 action steps</strong> are needed, and action-only steps reuse the attention keys
-          and values cached from the last joint video–action pass! <span class="ev ev--rep">§2, p. 5; §4.6.1, p. 23</span> <span class="ev ev--app">App. F.1, Fig. 47</span></li>
+          action loss masked off when a human clip lacks valid hand actions). At inference, only <strong>1-2 video
+          steps</strong> and <strong>2-4 action steps</strong> are needed, and action-only steps reuse the attention keys
+          and values cached from the last joint video-action pass! <span class="ev ev--rep">§2, p. 5; §4.6.1, p. 23</span> <span class="ev ev--app">App. F.1, Fig. 47</span></li>
       </ul>
     </div>
 
     <figure class="fig-card" data-ev="rep">
       <div class="fig-card__head">
         <span><b>Method Visual 3</b> · Inside the 2B GR00T 2 DiT: Token Factory &amp; 1v2a Cached Inference</span>
-        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-dit-token-flow.webp" data-title="Method Visual 3 — 2B DiT Token Factory &amp; 1v2a Cached Inference">Zoom ↗</button>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-dit-token-flow.webp" data-title="Method Visual 3: 2B DiT Token Factory &amp; 1v2a Cached Inference">Zoom ↗</button>
       </div>
-      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-dit-token-flow.webp" data-title="Method Visual 3 — 2B DiT Token Factory &amp; 1v2a Cached Inference">
+      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-dit-token-flow.webp" data-title="Method Visual 3: 2B DiT Token Factory &amp; 1v2a Cached Inference">
         <img src="/images/gr00t2/diag-dit-token-flow.webp" alt="Architecture diagram of GR00T 2 2B DiT showing Wan 2.1 vs Wan 2.2 VAE tokens, Cosmos-Reason1 cross-attention, Joint Step 1 O(L_v^2), Frozen Video K/V Cache, and Fast Action-Only Steps 2-4 O(L_a * L_v)" loading="lazy">
       </div>
       <figcaption class="fig-card__cap">
-        <b>Why asymmetric K/V caching works (§2, §4.6.1, Fig. 47):</b> Video tokens outnumber action tokens 30–100×, so
+        <b>Why asymmetric K/V caching works (§2, §4.6.1, Fig. 47):</b> Video tokens outnumber action tokens 30-100×, so
         Joint Step 1 dominates cost (<span class="eq">O(L<sub>v</sub>²)</span>). Caching the denoised video K/V lets action-only
-        steps 2–4 run ~50× cheaper (<span class="eq">O(L<sub>a</sub>·L<sub>v</sub>)</span>). Swapping Wan 2.1 → Wan 2.2 (Lightning)
+        steps 2-4 run ~50× cheaper (<span class="eq">O(L<sub>a</sub>·L<sub>v</sub>)</span>). Swapping Wan 2.1 → Wan 2.2 (Lightning)
         shrinks <span class="eq">L<sub>v</sub></span> by 4× and attention FLOPs by <b>16×</b> (38.4 ms RTX 5090 / 124 ms Jetson Thor).
       </figcaption>
     </figure>
@@ -191,9 +191,9 @@
       <table>
         <thead><tr><th>Stage</th><th>Views</th><th>Objective</th><th>Data Emphasis</th><th>Purpose</th></tr></thead>
         <tbody>
-          <tr><td><b>Stage 1</b><br>Single-view video pretraining</td><td>Single camera</td><td>Future video flow matching only</td><td>Egocentric Human-1M + supplemental robot video</td><td>Adapt Cosmos-Predict2.5-2B from web video to embodied hand–object physics prior</td></tr>
-          <tr><td><b>Stage 2</b><br>Multi-view video–action training</td><td>Multi-view (head + wrists)</td><td>Joint video + action flow matching (action loss gated by availability)</td><td>Human-1M (tracked 3D hand poses) + UMI-10K + upweighted YAM &amp; dexterous robots</td><td>Bind multi-view visual dynamics to embodiment-specific action heads in one shared space</td></tr>
-          <tr><td><b>Stage 3</b><br>Robot-upweighted video–action</td><td>Multi-view (up to 4 cams)</td><td>Joint video + action flow matching</td><td>Robot-heavy (especially YAM) while retaining dexterous hands, Human-1M, UMI-10K</td><td>Sharpen executable robot motor accuracy without erasing human/cross-body priors</td></tr>
+          <tr><td><b>Stage 1</b><br>Single-view video pretraining</td><td>Single camera</td><td>Future video flow matching only</td><td>Egocentric Human-1M + supplemental robot video</td><td>Adapt Cosmos-Predict2.5-2B from web video to embodied hand-object physics prior</td></tr>
+          <tr><td><b>Stage 2</b><br>Multi-view video-action training</td><td>Multi-view (head + wrists)</td><td>Joint video + action flow matching (action loss gated by availability)</td><td>Human-1M (tracked 3D hand poses) + UMI-10K + upweighted YAM &amp; dexterous robots</td><td>Bind multi-view visual dynamics to embodiment-specific action heads in one shared space</td></tr>
+          <tr><td><b>Stage 3</b><br>Robot-upweighted video-action</td><td>Multi-view (up to 4 cams)</td><td>Joint video + action flow matching</td><td>Robot-heavy (especially YAM) while retaining dexterous hands, Human-1M, UMI-10K</td><td>Sharpen executable robot motor accuracy without erasing human/cross-body priors</td></tr>
         </tbody>
       </table>
     </div>
@@ -203,7 +203,7 @@
         <p>
           Think of GR00T 2 and GR00T 2 Lightning as the same surgeon operating with two pairs of glasses. GR00T 2 wears
           high-magnification loupes (Wan 2.1, 280 tokens per frame per camera); Lightning wears wide-angle safety glasses
-          (Wan 2.2, 70 tokens per frame per camera — 4× fewer spatial tokens). For gross bimanual tasks on parallel
+          (Wan 2.2, 70 tokens per frame per camera: 4× fewer spatial tokens). For gross bimanual tasks on parallel
           grippers (YAM), wide-angle glasses cost only 6.7 points of success (71.7% → 65.0%) while running 3× faster.
           For microsurgery with 22-DoF five-fingered Sharpa hands (threading a battery cap or seating a GB300 memory
           blade), losing 4× spatial detail cuts success in half (68.6% → 34.3%).
@@ -222,7 +222,7 @@
         <strong>Human-1M</strong> supplies broad world physics and object/scene diversity; <strong>UMI-10K</strong>
         supplies task-focused, robot-compatible bimanual skills (88% non-pick-and-place); and <strong>Robot
         Teleoperation</strong> grounds executable kinematics across grippers, dexterous hands, and humanoids.
-        <span class="ev ev--rep">§4.2, pp. 15–16</span> <span class="ev ev--app">App. C, Tabs. 7–10</span>
+        <span class="ev ev--rep">§4.2, pp. 15-16</span> <span class="ev ev--app">App. C, Tabs. 7-10</span>
       </p>
     </div>
 
@@ -231,7 +231,7 @@
         <thead><tr><th>Source</th><th>Embodiment / Sensor</th><th>Episodes</th><th>Hours</th><th>Key Details &amp; Share</th></tr></thead>
         <tbody>
           <tr><td><b>Human-1M (filtered)</b></td><td>Egocentric human (head + ~90k h wrist, SLAM, 21 3D hand keypoints/hand)</td><td>13.75M</td><td><b>402,730</b></td><td>&gt;51,500 collectors, 123,000 scenes (~80k h studio; 3,000 h / 700k eps robot-aligned studio v1.3.2); 100k h open as <code>Human-1M-100K</code></td></tr>
-          <tr><td><b>UMI-10K</b></td><td>Handheld GEAR Gripper UMI (fisheye wrists + width encoder)</td><td>942k</td><td><b>10,184</b></td><td>2,897 tasks (none &gt;1.2% h), 49 skills, 356 object cats, 2,798 skill–object pairs, 88% non-p&amp;p, 29% dynamic, ~25% rejected by 3-stage QC</td></tr>
+          <tr><td><b>UMI-10K</b></td><td>Handheld GEAR Gripper UMI (fisheye wrists + width encoder)</td><td>942k</td><td><b>10,184</b></td><td>2,897 tasks (none &gt;1.2% h), 49 skills, 356 object cats, 2,798 skill-object pairs, 88% non-p&amp;p, 29% dynamic, ~25% rejected by 3-stage QC</td></tr>
           <tr><td><b>Teleop · YAM</b></td><td>Bimanual YAM parallel grippers</td><td>610.7k</td><td>15,146</td><td>51.2% of robot-data samples</td></tr>
           <tr><td><b>Teleop · ABC-130k</b></td><td>Bimanual YAM (XDOF, 2026)</td><td>130.7k</td><td>3,591</td><td>10.4% of robot-data samples</td></tr>
           <tr><td><b>Teleop · Sharpa</b></td><td>Bimanual arms + 22-DoF Sharpa hands</td><td>202.6k</td><td>2,890</td><td><b>20.6%</b> of robot-data samples (upweighted!)</td></tr>
@@ -242,7 +242,7 @@
         </tbody>
       </table>
     </div>
-    <p class="src" data-ev="app">Compiled from Whitepaper §4.2 (pp. 15–16), App. C.1–C.3 (pp. 58–64), Tabs. 7–10, and Project Page datamix.js.</p>
+    <p class="src" data-ev="app">Compiled from Whitepaper §4.2 (pp. 15-16), App. C.1-C.3 (pp. 58-64), Tabs. 7-10, and Project Page datamix.js.</p>
 
     <div class="col">
       <ul class="checks" data-ev="app">
@@ -252,12 +252,12 @@
           enforce a 95% per-episode pass rate.</li>
         <li><b>Robot-aligned studio protocol v1.3.2 (Table 8, p. 60):</b> For the 3,000 h in-lab human corpus aligned to
           Tianji+Sharpa, operators follow reference-video speed (&lt;5% frames ≥ 0.40 m/s, ≤60% below 0.03 m/s), keep
-          both hands visible in 100% of frames, calibrate wrist mounts using a 4.4 cm block (0.8–1.2× robot scale,
+          both hands visible in 100% of frames, calibrate wrist mounts using a 4.4 cm block (0.8-1.2× robot scale,
           hand-robot IoU &gt; 0.5), and record 400 demos/task (8 environments × 50 each).</li>
-        <li><b>Flora annotation engine (§4.2.4, App. C.4, pp. 64–65):</b> Three specialized models — <em>Flora-TempSeg</em>
+        <li><b>Flora annotation engine (§4.2.4, App. C.4, pp. 64-65):</b> Three specialized models: <em>Flora-TempSeg</em>
           (sliding-window action boundaries, separating concurrent bimanual actions), <em>Flora-Captioner</em> (tiled
           multi-view imperative instructions using neighbor-interval context; failed attempts captioned with intended goal),
-          and <em>Flora-Rewarder</em> (outcome, dense, and rubric rewards) — trained with SFT + GRPO. On WGO-Bench, Flora
+          and <em>Flora-Rewarder</em> (outcome, dense, and rubric rewards): trained with SFT + GRPO. On WGO-Bench, Flora
           hits <strong>50.3 F1</strong> vs. <strong>46.0</strong> for GPT-6 Astra and relabels all ~400,000 hours of
           Human-1M in <strong>~2 days</strong>.</li>
       </ul>
@@ -275,9 +275,9 @@
     <figure class="fig-card" data-ev="rep">
       <div class="fig-card__head">
         <span><b>Figure 10</b> · Scaling Human-1M video in pretraining (0% → 1% → 10% → 100%)</span>
-        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig10-human-scaling.webp" data-title="Whitepaper Fig. 10 (p. 15) — Scaling Human Video in Pretraining">Zoom ↗</button>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig10-human-scaling.webp" data-title="Whitepaper Fig. 10 (p. 15): Scaling Human Video in Pretraining">Zoom ↗</button>
       </div>
-      <div class="fig-card__media" data-zoom="/images/gr00t2/fig10-human-scaling.webp" data-title="Whitepaper Fig. 10 (p. 15) — Scaling Human Video in Pretraining">
+      <div class="fig-card__media" data-zoom="/images/gr00t2/fig10-human-scaling.webp" data-title="Whitepaper Fig. 10 (p. 15): Scaling Human Video in Pretraining">
         <img src="/images/gr00t2/fig10-human-scaling.webp" alt="Scaling curves across 0%, 1%, 10%, 100% of Human-1M video showing real robot success rate rising from 18% to 41% and progress from 50% to 70%" loading="lazy">
       </div>
       <figcaption class="fig-card__cap">
@@ -301,7 +301,7 @@
         absent from Dexter's training data</strong> (present only in YAM gripper data, human video, or both). Out of the
         box from language alone, GR00T 2 succeeds in <strong>40%</strong> of trials and completes <strong>40/50</strong>
         tasks at least once (hitting 100% on 4 tasks such as unloading a dish rack and unstacking Rubik's cubes).
-        <span class="ev ev--rep">§3.1, pp. 6–8</span> <span class="ev ev--app">App. A.3, pp. 41–43</span>
+        <span class="ev ev--rep">§3.1, pp. 6-8</span> <span class="ev ev--app">App. A.3, pp. 41-43</span>
       </p>
       <p data-ev="app">
         Most zero-shot misses execute the right sequence of steps but fumble a single dexterous hand maneuver (lifting a
@@ -320,9 +320,9 @@
       <figure class="fig-card" data-ev="rep">
         <div class="fig-card__head">
           <span><b>Figure 2</b> · Dexter-50 0/1/5-shot transfer</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig02-dexter50.webp" data-title="Whitepaper Fig. 2 (p. 6) — Dexter-50 Transfer">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig02-dexter50.webp" data-title="Whitepaper Fig. 2 (p. 6): Dexter-50 Transfer">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig02-dexter50.webp" data-title="Whitepaper Fig. 2 (p. 6) — Dexter-50 Transfer">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig02-dexter50.webp" data-title="Whitepaper Fig. 2 (p. 6): Dexter-50 Transfer">
           <img src="/images/gr00t2/fig02-dexter50.webp" alt="Dexter-50 bar and stacked histogram showing 40%, 71%, 95% success from 0, 1, 5 episodes" loading="lazy">
         </div>
         <figcaption class="fig-card__cap">
@@ -333,9 +333,9 @@
       <figure class="fig-card" data-ev="app">
         <div class="fig-card__head">
           <span><b>Figure 23</b> · YAM post-training Pareto frontier</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig23-pareto.webp" data-title="Whitepaper Fig. 23 (p. 40) — YAM Pareto Frontier">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig23-pareto.webp" data-title="Whitepaper Fig. 23 (p. 40): YAM Pareto Frontier">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig23-pareto.webp" data-title="Whitepaper Fig. 23 (p. 40) — YAM Pareto Frontier">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig23-pareto.webp" data-title="Whitepaper Fig. 23 (p. 40): YAM Pareto Frontier">
           <img src="/images/gr00t2/fig23-pareto.webp" alt="Pareto frontier of average task progress versus RTX 5090 latency across 7 models" loading="lazy">
         </div>
         <figcaption class="fig-card__cap">
@@ -363,18 +363,18 @@
           <tr><td>Wire into Breaker</td><td>98.5 / 95.0</td><td class="hi-cell">100.0 / 100.0</td><td>17.0 / 0.0</td><td>30.0 / 30.0</td><td>FastWAM 18.5/5 · MolmoAct2 10/10 · FLUX3 8/0</td></tr>
           <tr><td><b>YAM Average (6 tasks)</b></td><td class="hi-cell">81.3 / 71.7</td><td>77.9 / 65.0</td><td>22.6 / 8.3</td><td>28.8 / 12.5</td><td>FastWAM 15.5/8.3 · MolmoAct2 16.5/7.5 · FLUX3 6.7/0</td></tr>
           <tr><td colspan="6" style="background:var(--surface-2);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em"><b>Table 1b · Dexter 22-DoF Sharpa Long-Horizon Post-Training (p. 7)</b></td></tr>
-          <tr><td>Make Shipping Label</td><td class="hi-cell">78.0 / 60.0</td><td>73.0 / <b>60.0</b></td><td>41.0 / 5.0</td><td>16.0 / 0.0</td><td>—</td></tr>
-          <tr><td>Flashlight Battery Replacement</td><td class="hi-cell">86.0 / 55.0</td><td>49.0 / 15.0</td><td>34.0 / 0.0</td><td>41.0 / 0.0</td><td>—</td></tr>
-          <tr><td>GB300 Memory Module Swap</td><td class="hi-cell">96.0 / 85.0</td><td>81.0 / 50.0</td><td>43.0 / 0.0</td><td>55.0 / 0.0</td><td>—</td></tr>
+          <tr><td>Make Shipping Label</td><td class="hi-cell">78.0 / 60.0</td><td>73.0 / <b>60.0</b></td><td>41.0 / 5.0</td><td>16.0 / 0.0</td><td>-</td></tr>
+          <tr><td>Flashlight Battery Replacement</td><td class="hi-cell">86.0 / 55.0</td><td>49.0 / 15.0</td><td>34.0 / 0.0</td><td>41.0 / 0.0</td><td>-</td></tr>
+          <tr><td>GB300 Memory Module Swap</td><td class="hi-cell">96.0 / 85.0</td><td>81.0 / 50.0</td><td>43.0 / 0.0</td><td>55.0 / 0.0</td><td>-</td></tr>
           <tr><td>Truck Assembly <span class="ev ev--gap">easier starts</span></td><td class="hi-cell">98.0 / 65.0*</td><td>43.0 / 5.0*</td><td>0.0 / 0.0</td><td>0.0 / 0.0</td><td>*GR00T 2 original starts: 94.0 prog / 35.0 SR (7/20)</td></tr>
-          <tr><td>Crude Salt Filtering</td><td class="hi-cell">98.0 / 85.0</td><td>88.0 / 65.0</td><td>17.0 / 0.0</td><td>14.0 / 0.0</td><td>—</td></tr>
-          <tr><td>Vitamin C Test</td><td class="hi-cell">86.0 / 75.0</td><td>67.0 / 25.0</td><td>9.0 / 0.0</td><td>14.0 / 0.0</td><td>—</td></tr>
-          <tr><td>Microscope Slide &amp; Focus</td><td class="hi-cell">64.0 / 55.0</td><td>33.0 / 20.0</td><td>10.0 / 0.0</td><td>9.0 / 0.0</td><td>—</td></tr>
+          <tr><td>Crude Salt Filtering</td><td class="hi-cell">98.0 / 85.0</td><td>88.0 / 65.0</td><td>17.0 / 0.0</td><td>14.0 / 0.0</td><td>-</td></tr>
+          <tr><td>Vitamin C Test</td><td class="hi-cell">86.0 / 75.0</td><td>67.0 / 25.0</td><td>9.0 / 0.0</td><td>14.0 / 0.0</td><td>-</td></tr>
+          <tr><td>Microscope Slide &amp; Focus</td><td class="hi-cell">64.0 / 55.0</td><td>33.0 / 20.0</td><td>10.0 / 0.0</td><td>9.0 / 0.0</td><td>-</td></tr>
           <tr><td><b>Dexter Average (7 tasks)</b></td><td class="hi-cell">86.6 / 68.6</td><td>62.0 / 34.3</td><td>22.0 / 0.7</td><td>21.3 / 0.0</td><td>Lightning loses <b>half</b> of SR on 22-DoF hands!</td></tr>
-          <tr><td colspan="6" style="background:var(--surface-2);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em"><b>Tables 2 &amp; 3 · Zero-Shot Generalization (visually verified against rendered pp. 40–41)</b></td></tr>
-          <tr><td>YAM V2 · Language Following (14)</td><td>45.2 / <b>31.4</b></td><td>41.2 / 31.0</td><td><b>47.7</b> / 30.4†</td><td>21.5 / 17.9</td><td>MolmoAct2: – / – (no result)</td></tr>
-          <tr><td>YAM V2 · Motion Primitives Easy (10)</td><td class="hi-cell">54.1 / 36.6</td><td>53.6 / 33.0</td><td>47.5 / 27.5†</td><td>16.9 / 14.2</td><td>MolmoAct2: – / –</td></tr>
-          <tr><td>YAM V2 · Motion Primitives Med/Hard (14)</td><td class="hi-cell">40.6 / 29.9</td><td>33.2 / 19.7</td><td>13.6 / 5.4†</td><td>1.8 / 0.0</td><td>MolmoAct2: – / –</td></tr>
+          <tr><td colspan="6" style="background:var(--surface-2);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em"><b>Tables 2 &amp; 3 · Zero-Shot Generalization (visually verified against rendered pp. 40-41)</b></td></tr>
+          <tr><td>YAM V2 · Language Following (14)</td><td>45.2 / <b>31.4</b></td><td>41.2 / 31.0</td><td><b>47.7</b> / 30.4†</td><td>21.5 / 17.9</td><td>MolmoAct2: - / - (no result)</td></tr>
+          <tr><td>YAM V2 · Motion Primitives Easy (10)</td><td class="hi-cell">54.1 / 36.6</td><td>53.6 / 33.0</td><td>47.5 / 27.5†</td><td>16.9 / 14.2</td><td>MolmoAct2: - / -</td></tr>
+          <tr><td>YAM V2 · Motion Primitives Med/Hard (14)</td><td class="hi-cell">40.6 / 29.9</td><td>33.2 / 19.7</td><td>13.6 / 5.4†</td><td>1.8 / 0.0</td><td>MolmoAct2: - / -</td></tr>
           <tr><td><b>Dexter Zero-Shot · All 71 tasks (3 tr/task)</b></td><td class="hi-cell">72.9 / 49.8</td><td>61.4 / 36.6</td><td>43.3 / 18.3</td><td>56.2 / 26.3</td><td>49 dexterous + 22 OOD; blinded success + VLM prog</td></tr>
         </tbody>
       </table>
@@ -383,9 +383,9 @@
     <figure class="fig-card" data-ev="rep">
       <div class="fig-card__head">
         <span><b>Figure 3</b> · Representative long-horizon post-training tasks (Hot Wheels YAM &amp; Shipping Label Dexter)</span>
-        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig03-benchmarks.webp" data-title="Whitepaper Fig. 3 (p. 7) — Representative Post-Training Tasks">Zoom ↗</button>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig03-benchmarks.webp" data-title="Whitepaper Fig. 3 (p. 7): Representative Post-Training Tasks">Zoom ↗</button>
       </div>
-      <div class="fig-card__media" data-zoom="/images/gr00t2/fig03-benchmarks.webp" data-title="Whitepaper Fig. 3 (p. 7) — Representative Post-Training Tasks">
+      <div class="fig-card__media" data-zoom="/images/gr00t2/fig03-benchmarks.webp" data-title="Whitepaper Fig. 3 (p. 7): Representative Post-Training Tasks">
         <img src="/images/gr00t2/fig03-benchmarks.webp" alt="Keyframes of Hot Wheels Assembly on YAM and Make Shipping Label on Dexter" loading="lazy">
       </div>
     </figure>
@@ -398,17 +398,17 @@
       <p data-ev="rep">
         GR00T 2's defining scientific claim is <strong>X-Adaptability</strong>: learning a brand-new task on a target
         robot with <em>zero teleoperated demonstrations of that task</em>. Across Sections 3.2, 4.4, and Appendices B
-        and E, the paper proves four distinct zero-teleop recipes — and uncovers a crisp rule separating what a
+        and E, the paper proves four distinct zero-teleop recipes, and uncovers a crisp rule separating what a
         world-action model can bridge automatically from what must be fixed geometrically. <span class="ev ev--rep">§3.2, §4.4</span> <span class="ev ev--app">Apps. B &amp; E</span>
       </p>
 
       <div class="analogy-box" data-ev="inf">
-        <div class="analogy-box__k">Analogy · Chess Tape + Finger Drills — and Why a Translator Cannot Fix a Warped Map</div>
+        <div class="analogy-box__k">Analogy · Chess Tape + Finger Drills, and Why a Translator Cannot Fix a Warped Map</div>
         <p>
           Two mental models explain all of X-Adaptability. First, <b>factorizing task from body</b>: human or UMI
           demonstrations teach <em>what</em> the task is (like studying grandmaster chess tapes), task-agnostic robot play
           data teach <em>how this specific robot body looks and moves</em> (finger drills on empty squares), and
-          cross-embodiment pretraining is the <em>Rosetta Stone</em> that merges them — so when GR00T 2 sees a robot start
+          cross-embodiment pretraining is the <em>Rosetta Stone</em> that merges them, so when GR00T 2 sees a robot start
           frame for a human-only task, it imagines <em>the robot's own arms</em> completing it (Figs. 14 &amp; 28).
         </p>
         <p>
@@ -424,9 +424,9 @@
     <figure class="fig-card" data-ev="rep">
       <div class="fig-card__head">
         <span><b>Figure 4</b> · All four zero-teleop X-Adapt pipelines &amp; real-robot success rates</span>
-        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig04-xadapt-matrix.webp" data-title="Whitepaper Fig. 4 (p. 8) — Learning New Tasks Without Teleoperation">Zoom ↗</button>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig04-xadapt-matrix.webp" data-title="Whitepaper Fig. 4 (p. 8): Learning New Tasks Without Teleoperation">Zoom ↗</button>
       </div>
-      <div class="fig-card__media" data-zoom="/images/gr00t2/fig04-xadapt-matrix.webp" data-title="Whitepaper Fig. 4 (p. 8) — Learning New Tasks Without Teleoperation">
+      <div class="fig-card__media" data-zoom="/images/gr00t2/fig04-xadapt-matrix.webp" data-title="Whitepaper Fig. 4 (p. 8): Learning New Tasks Without Teleoperation">
         <img src="/images/gr00t2/fig04-xadapt-matrix.webp" alt="Four columns comparing Human->Dexter, DexUMI->XHAND, UMI->YAM, and Human->Sim->Real against baselines" loading="lazy">
       </div>
       <figcaption class="fig-card__cap">
@@ -442,14 +442,14 @@
         6-DoF wrist trackers (60 Hz → 30 Hz). Because the head camera sits at the robot's head-camera pose, wrists anchor
         directly in the gravity-aligned robot base frame. A closed-form geometric IK solver (Chen et al., 2026b; Kong et al.,
         2026) retargets hands <em>before</em> arms via a unified <strong>"palm-box" frame anchored at the index
-        fingertip</strong> — preserving thumb–index pinch geometry while running at <strong>118,000 bimanual solves/s</strong>
+        fingertip</strong>: preserving thumb-index pinch geometry while running at <strong>118,000 bimanual solves/s</strong>
         (<strong>8.48 μs</strong> native compute on a single Intel Core Ultra 9 285K core; FK error &lt; 10<sup>−15</sup> m).
         Videos stay completely unmodified. Co-training <strong>100 human demos/task 1:1</strong> with task-agnostic
         Tianji+Sharpa play data in a shared <strong>62-D state / 62-D action</strong> space yields <strong>65%</strong>
         (Filter Paper), <strong>30%</strong> (Dropper), <strong>10%</strong> (Microscope Slide), and <strong>50%</strong>
-        (dynamic Conveyor Package Tossing — a fast throw teleoperation cannot even demonstrate!), vs. 0/0/0/20% without
+        (dynamic Conveyor Package Tossing; a fast throw teleoperation cannot even demonstrate!), vs. 0/0/0/20% without
         cross-embodiment pretraining and 0/0/0/5% for GR00T 1.7. Adding just 10 teleop demos lifts the chemistry tasks to
-        <strong>95% / 70% / 50%</strong>. <span class="ev ev--app">App. B.1, Figs. 26–28, pp. 42–48</span>
+        <strong>95% / 70% / 50%</strong>. <span class="ev ev--app">App. B.1, Figs. 26-28, pp. 42-48</span>
       </p>
     </div>
 
@@ -457,42 +457,42 @@
       <figure class="fig-card" data-ev="rep">
         <div class="fig-card__head">
           <span><b>Figure 12</b> · Human → Dexter capture, retargeting &amp; co-training</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig12-h2r-pipeline.webp" data-title="Whitepaper Fig. 12 (p. 18) — Human-to-Robot Pipeline">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig12-h2r-pipeline.webp" data-title="Whitepaper Fig. 12 (p. 18): Human-to-Robot Pipeline">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig12-h2r-pipeline.webp" data-title="Whitepaper Fig. 12 (p. 18) — Human-to-Robot Pipeline">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig12-h2r-pipeline.webp" data-title="Whitepaper Fig. 12 (p. 18): Human-to-Robot Pipeline">
           <img src="/images/gr00t2/fig12-h2r-pipeline.webp" alt="4-stage Human to Dexter pipeline: wearable sensors, closed-form IK retargeting, 1:1 co-training, robot deployment" loading="lazy">
         </div>
       </figure>
       <figure class="fig-card" data-ev="app">
         <div class="fig-card__head">
           <span><b>Figure 28</b> · Imagined robot futures on human-only tasks</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig28-h2r-futures.webp" data-title="Whitepaper Fig. 28 (p. 47) — Predicted Robot Futures on Human-Only Tasks">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig28-h2r-futures.webp" data-title="Whitepaper Fig. 28 (p. 47): Predicted Robot Futures on Human-Only Tasks">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig28-h2r-futures.webp" data-title="Whitepaper Fig. 28 (p. 47) — Predicted Robot Futures on Human-Only Tasks">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig28-h2r-futures.webp" data-title="Whitepaper Fig. 28 (p. 47): Predicted Robot Futures on Human-Only Tasks">
           <img src="/images/gr00t2/fig28-h2r-futures.webp" alt="Autoregressive video rollouts showing GR00T 2 imagining Sharpa robot hands executing tasks demonstrated only by humans" loading="lazy">
         </div>
       </figure>
     </div>
 
     <div class="col">
-      <h3>Path 2 · Gripper UMI → YAM &amp; compliant flexure hardware (App. B.2, E.1–E.3)</h3>
+      <h3>Path 2 · Gripper UMI → YAM &amp; compliant flexure hardware (App. B.2, E.1-E.3)</h3>
       <p data-ev="app">
         NVIDIA's open-source <strong>GEAR Gripper UMI</strong> replaces original UMI's pin joints, bearings, and return
         springs with a single desktop-3D-printed <strong>PLA Basic + 4 TPU 90A flexure linkage</strong> riding on a
         150 mm MGN9 rail (Fig. 40). Printed wider than the rail stops (<strong>163.8 mm</strong> relaxed vs.
         <strong>118.1 mm</strong> at open stops → <strong>22.9 mm/side pre-strain</strong>), the TPU joints act as built-in
         return springs and deliver constant force scaling (~0.35× finger force, 2.9× jaw travel vs. original UMI collapsing
-        to ~20% force at closure), paired with an occlusion-free width encoder. <span class="ev ev--app">App. E.1, Figs. 40–41, pp. 74–76</span>
+        to ~20% force at closure), paired with an occlusion-free width encoder. <span class="ev ev--app">App. E.1, Figs. 40-41, pp. 74-76</span>
       </p>
       <p data-ev="app">
-        Deploying 41–75 wild UMI demos onto an off-the-shelf <strong>YAM</strong> arm (zero target-task YAM demos, 0.6:0.4
+        Deploying 41-75 wild UMI demos onto an off-the-shelf <strong>YAM</strong> arm (zero target-task YAM demos, 0.6:0.4
         UMI:YAM play co-training) exposes three physical gaps (Table 15): <strong>sensing</strong> (180° OAK fisheye vs.
         78×63° RealSense D405, 4.9 cm lens offset), <strong>actuation</strong> (85.55 mm vs. 96 mm opening, 0.1347 m grasp
         site offset, low-stiffness YAM follower lagging leader by ~4 frames = 133 ms), and <strong>environment</strong>.
         Fitting a virtual pinhole re-render in Isaac Sim on 112 paired frames (focal length 202.96 px, pitched 27.1° down)
-        cuts scene pixel error from <strong>74–94 px → 8–11 px</strong> and raises grasp-zone resolution from
+        cuts scene pixel error from <strong>74-94 px → 8-11 px</strong> and raises grasp-zone resolution from
         <strong>6.9 → 12.5 px/cm</strong>. The ablations in Table 16 are brutal and illuminating:
-        <span class="ev ev--app">App. B.2, E.3, Tabs. 4, 15–16, pp. 48–49, 76–82</span>
+        <span class="ev ev--app">App. B.2, E.3, Tabs. 4, 15-16, pp. 48-49, 76-82</span>
       </p>
     </div>
 
@@ -505,7 +505,7 @@
           <tr><td><b>No wrist-view warp (stereographic)</b></td><td class="warn-cell">79.0 / 0.0</td><td class="warn-cell">76.0 / 0.0</td><td>46.0</td><td>Geometry gap kills long-horizon SR completely!</td></tr>
           <tr><td>Random 50/50 warp</td><td class="warn-cell">86.0 / 0.0</td><td class="warn-cell">78.0 / 0.0</td><td>60.0</td><td>Mixing geometries still destroys precision</td></tr>
           <tr><td>Half UMI demos (~37 / 37 / 20)</td><td>92.0 / 30.0</td><td class="warn-cell">68.0 / 0.0</td><td>84.0</td><td>Rarest subskill (hex-nut: 5/10→0/10) sets floor</td></tr>
-          <tr><td>Quarter UMI demos (~19 / 19 / 10)</td><td>81.0 / 10.0</td><td>66.0 / 0.0</td><td>70.0</td><td>10–20 demos already yield end-to-end success</td></tr>
+          <tr><td>Quarter UMI demos (~19 / 19 / 10)</td><td>81.0 / 10.0</td><td>66.0 / 0.0</td><td>70.0</td><td>10-20 demos already yield end-to-end success</td></tr>
           <tr><td>Without UMI-10K pretraining</td><td>84.0 / 20.0</td><td class="warn-cell">65.0 / 0.0</td><td>34.0</td><td>Pretraining aligns UMI &amp; YAM before post-train</td></tr>
           <tr><td>Baselines: GR00T 1.7 / π<sub>0.5</sub> / LingBot-VA</td><td>0/0 · 0/0 · 0/0</td><td>50/0 · 28/0 · 43/0</td><td>28 · 0 · 0</td><td>Zero baseline completions on long-horizon tasks</td></tr>
         </tbody>
@@ -516,39 +516,39 @@
       <figure class="fig-card" data-ev="rep">
         <div class="fig-card__head">
           <span><b>Figure 14</b> · Co-training flips imagined arms from human to YAM</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig14-cotrain-imagination.webp" data-title="Whitepaper Fig. 14 (p. 19) — Imagination With vs. Without YAM Co-Training">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig14-cotrain-imagination.webp" data-title="Whitepaper Fig. 14 (p. 19): Imagination With vs. Without YAM Co-Training">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig14-cotrain-imagination.webp" data-title="Whitepaper Fig. 14 (p. 19) — Imagination With vs. Without YAM Co-Training">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig14-cotrain-imagination.webp" data-title="Whitepaper Fig. 14 (p. 19): Imagination With vs. Without YAM Co-Training">
           <img src="/images/gr00t2/fig14-cotrain-imagination.webp" alt="UMI-only generates human arms and blue fingers whereas UMI+YAM co-training generates YAM robot arms" loading="lazy">
         </div>
       </figure>
       <figure class="fig-card" data-ev="app">
         <div class="fig-card__head">
           <span><b>Figure 44</b> · Fisheye vs. YAM-aligned virtual pinhole</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig44-wrist-warp.webp" data-title="Whitepaper Fig. 44 (p. 79) — Wrist-View Reprojection">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig44-wrist-warp.webp" data-title="Whitepaper Fig. 44 (p. 79): Wrist-View Reprojection">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig44-wrist-warp.webp" data-title="Whitepaper Fig. 44 (p. 79) — Wrist-View Reprojection">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig44-wrist-warp.webp" data-title="Whitepaper Fig. 44 (p. 79): Wrist-View Reprojection">
           <img src="/images/gr00t2/fig44-wrist-warp.webp" alt="Comparison of raw UMI fisheye, stereo-rectified, YAM-aligned re-render, and real YAM wrist camera" loading="lazy">
         </div>
       </figure>
     </div>
 
     <div class="col">
-      <h3>Path 3 · GEAR DexUMI → XHAND1 Pro-U &amp; Cross-Hand to Sharpa (App. B.3, B.4, E.4–E.6)</h3>
+      <h3>Path 3 · GEAR DexUMI → XHAND1 Pro-U &amp; Cross-Hand to Sharpa (App. B.3, B.4, E.4-E.6)</h3>
       <p data-ev="app">
         <strong>GEAR DexUMI</strong> is a machined, anodized-green bimanual exoskeleton replicating the <strong>16-DoF
         XHAND1 Pro-U</strong> (20 joints, 4 coupled pairs) via a Remote-Center-of-Motion (RCM) parallel four-bar linkage
         and "kicked-out" thumb (Fig. 45), carrying <strong>30 force channels/hand</strong> (5 fingertips × 2 pads × 3
         axes) and an iPhone wrist tracker. Two algorithmic innovations replace brittle offline video editing and brittle
-        position control: <span class="ev ev--app">App. B.3, E.4–E.6, pp. 50–52, 82–84</span>
+        position control: <span class="ev ev--app">App. B.3, E.4-E.6, pp. 50-52, 82-84</span>
       </p>
     </div>
     <figure class="fig-card" data-ev="inf">
       <div class="fig-card__head">
         <span><b>Method Visual 4</b> · X-Adaptability Mechanisms: Virtual-Pinhole Warp, Eq. 9 Inpainting &amp; Joint-Space ACP</span>
-        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-xadapt-geometry.webp" data-title="Method Visual 4 — X-Adaptability Geometry, Inpainting &amp; ACP Compliance">Zoom ↗</button>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-xadapt-geometry.webp" data-title="Method Visual 4: X-Adaptability Geometry, Inpainting &amp; ACP Compliance">Zoom ↗</button>
       </div>
-      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-xadapt-geometry.webp" data-title="Method Visual 4 — X-Adaptability Geometry, Inpainting &amp; ACP Compliance">
+      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-xadapt-geometry.webp" data-title="Method Visual 4: X-Adaptability Geometry, Inpainting &amp; ACP Compliance">
         <img src="/images/gr00t2/diag-xadapt-geometry.webp" alt="Three-panel mechanism diagram: (A) Virtual-Pinhole Camera Warp 74 px to 8 px, (B) WAM-Native HSV Inpainting across frames, (C) Joint-Space ACP Compliance converting predicted forces to virtual position offsets" loading="lazy">
       </div>
       <figcaption class="fig-card__cap">
@@ -559,7 +559,7 @@
     </figure>
 
     <div class="formula" data-ev="app">
-      <b>Joint-Space Adaptive Compliance Policy (Eqs. 1–3, p. 52):</b><br>
+      <b>Joint-Space Adaptive Compliance Policy (Eqs. 1-3, p. 52):</b><br>
       τ<sub>t</sub> = B<sup>⊤</sup> ∑<sub>i</sub> J<sub>i</sub>(q<sub>t</sub>)<sup>⊤</sup> f<sub>i,t</sub> &nbsp;&nbsp;(Eq. 1) &nbsp;·&nbsp;
       K<sub>eff</sub> = s<sub>acp</sub> k<sub>p</sub>, &nbsp; s<sub>acp</sub>: 1.0 → 0.3 as τ<sub>t</sub>: 0.1 → 0.4 N·m &nbsp;&nbsp;(Eq. 2)<br>
       a<sub>t</sub> = q<sub>t</sub> + clip(K<sub>eff</sub><sup>−1</sup> τ<sub>t</sub>, ±1.0 rad) &nbsp;&nbsp;(Eq. 3)<br><br>
@@ -570,13 +570,13 @@
       <p data-ev="app">
         Trained on DexUMI demos alone (no robot play data, 60k steps, LR 3×10<sup>−5</sup>, 40-step chunks at stride 2),
         GR00T 2 hits <strong>60%</strong> (Banana Yogurt), <strong>80%</strong> (Scoop Granola), and <strong>75%</strong>
-        (Fire Chemistry — striking a match, lighting a lamp, extinguishing it in water) while GR00T 1.7 and
+        (Fire Chemistry: striking a match, lighting a lamp, extinguishing it in water) while GR00T 1.7 and
         π<sub>0.5</sub> score <strong>0%</strong> (Table 5). Even better, retargeting those same XHAND DexUMI demos to
         the completely different <strong>22-DoF Sharpa hand</strong> (reprojecting the ~31° wrist-camera offset onto a
         fronto-parallel plane at pinch depth + 1:1 Sharpa play co-training) achieves <strong>55% / 35% / 60% / 70%</strong>
-        SR across the four chemistry &amp; tossing tasks — vs. <strong>5% / 0% / 0% / 15%</strong> without cross-embodiment
+        SR across the four chemistry &amp; tossing tasks: vs. <strong>5% / 0% / 0% / 15%</strong> without cross-embodiment
         pretraining (Fig. 31), the cleanest controlled ablation in the paper since <em>neither</em> checkpoint ever saw
-        DexUMI during pretraining! <span class="ev ev--app">App. B.3–B.4, Tab. 5, Fig. 31</span>
+        DexUMI during pretraining! <span class="ev ev--app">App. B.3-B.4, Tab. 5, Fig. 31</span>
       </p>
     </div>
 
@@ -584,18 +584,18 @@
       <figure class="fig-card" data-ev="app">
         <div class="fig-card__head">
           <span><b>Figure 40</b> · GEAR Gripper UMI compliant flexure</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig40-umi-flexure.webp" data-title="Whitepaper Fig. 40 (p. 75) — Gripper UMI Flexure Linkage">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig40-umi-flexure.webp" data-title="Whitepaper Fig. 40 (p. 75): Gripper UMI Flexure Linkage">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig40-umi-flexure.webp" data-title="Whitepaper Fig. 40 (p. 75) — Gripper UMI Flexure Linkage">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig40-umi-flexure.webp" data-title="Whitepaper Fig. 40 (p. 75): Gripper UMI Flexure Linkage">
           <img src="/images/gr00t2/fig40-umi-flexure.webp" alt="PLA and TPU 90A compliant flexure linkage cut view and 4 joint section dimensions" loading="lazy">
         </div>
       </figure>
       <figure class="fig-card" data-ev="app">
         <div class="fig-card__head">
           <span><b>Figure 45</b> · GEAR DexUMI RCM &amp; kicked-out thumb</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig45-dexumi-rcm.webp" data-title="Whitepaper Fig. 45 (p. 83) — GEAR DexUMI Kinematic Design">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig45-dexumi-rcm.webp" data-title="Whitepaper Fig. 45 (p. 83): GEAR DexUMI Kinematic Design">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig45-dexumi-rcm.webp" data-title="Whitepaper Fig. 45 (p. 83) — GEAR DexUMI Kinematic Design">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig45-dexumi-rcm.webp" data-title="Whitepaper Fig. 45 (p. 83): GEAR DexUMI Kinematic Design">
           <img src="/images/gr00t2/fig45-dexumi-rcm.webp" alt="GEAR DexUMI anodized green RCM four-bar linkage and kicked-out thumb exoskeleton" loading="lazy">
         </div>
       </figure>
@@ -605,18 +605,18 @@
       <figure class="fig-card" data-ev="rep">
         <div class="fig-card__head">
           <span><b>Figure 15</b> · DexUMI demo → autonomous XHAND1 Pro-U</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig15-dexumi-rollout.webp" data-title="Whitepaper Fig. 15 (p. 19) — DexUMI Breakfast Rollout">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig15-dexumi-rollout.webp" data-title="Whitepaper Fig. 15 (p. 19): DexUMI Breakfast Rollout">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig15-dexumi-rollout.webp" data-title="Whitepaper Fig. 15 (p. 19) — DexUMI Breakfast Rollout">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig15-dexumi-rollout.webp" data-title="Whitepaper Fig. 15 (p. 19): DexUMI Breakfast Rollout">
           <img src="/images/gr00t2/fig15-dexumi-rollout.webp" alt="Prepare Banana Yogurt keyframes comparing DexUMI human collection against autonomous GR00T 2 rollout" loading="lazy">
         </div>
       </figure>
       <figure class="fig-card" data-ev="rep">
         <div class="fig-card__head">
           <span><b>Figure 16</b> · Path 4: 1-video Human → Sim → Real</span>
-          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig16-h2sim2real.webp" data-title="Whitepaper Fig. 16 (p. 20) — Human-to-Sim-to-Real Pipeline">Zoom ↗</button>
+          <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/fig16-h2sim2real.webp" data-title="Whitepaper Fig. 16 (p. 20): Human-to-Sim-to-Real Pipeline">Zoom ↗</button>
         </div>
-        <div class="fig-card__media" data-zoom="/images/gr00t2/fig16-h2sim2real.webp" data-title="Whitepaper Fig. 16 (p. 20) — Human-to-Sim-to-Real Pipeline">
+        <div class="fig-card__media" data-zoom="/images/gr00t2/fig16-h2sim2real.webp" data-title="Whitepaper Fig. 16 (p. 20): Human-to-Sim-to-Real Pipeline">
           <img src="/images/gr00t2/fig16-h2sim2real.webp" alt="4-stage pipeline: V2D reconstruction from 1 human video, CHORD RL in sim, perturbed rollout harvesting, GR00T 2 zero-shot real deployment" loading="lazy">
         </div>
       </figure>
@@ -636,7 +636,7 @@
         Flask</strong> (sim: 20/20, 19/20, 13/20), while GR00T 1.7 and π<sub>0.5</sub> score <strong>0/10</strong> on all
         three real tasks. <em>Honest failure diagnosis:</em> Handover Flask collapses to 2/10 in reality because tight
         bimanual contact timing is sensitive to observation/inference latency (a high-frequency specialist policy succeeds).
-        <span class="ev ev--app">App. B.5, Tab. 6, pp. 54–57</span>
+        <span class="ev ev--app">App. B.5, Tab. 6, pp. 54-57</span>
       </p>
     </div>
   </section>

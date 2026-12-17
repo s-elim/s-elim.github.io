@@ -3,7 +3,7 @@
     <div class="sec-head"><span class="num">01A</span><h2>Innovations, core contributions &amp; delta vs. existing literature</h2></div>
     <div class="col">
       <p data-ev="inf">
-        GR00T 2 is not six unrelated papers stapled together — it is a single <b>six-layer error-cancellation stack</b>
+        GR00T 2 is not six unrelated papers stapled together; it is a single <b>six-layer error-cancellation stack</b>
         where every layer exists to fix the exact mathematical failure mode left behind by the layer below it.
         <span class="ev ev--inf">Visual synthesis &amp; novelty audit</span>
       </p>
@@ -12,16 +12,16 @@
     <figure class="fig-card" data-ev="inf">
       <div class="fig-card__head">
         <span><b>Method Visual 2</b> · GR00T 2 Six-Layer Error-Cancellation Stack (what each layer solves)</span>
-        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-6layer-stack.webp" data-title="Method Visual 2 — GR00T 2 Six-Layer Error-Cancellation Stack">Zoom ↗</button>
+        <button type="button" class="fig-card__zoom" data-zoom="/images/gr00t2/diag-6layer-stack.webp" data-title="Method Visual 2: GR00T 2 Six-Layer Error-Cancellation Stack">Zoom ↗</button>
       </div>
-      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-6layer-stack.webp" data-title="Method Visual 2 — GR00T 2 Six-Layer Error-Cancellation Stack">
+      <div class="fig-card__media" data-zoom="/images/gr00t2/diag-6layer-stack.webp" data-title="Method Visual 2: GR00T 2 Six-Layer Error-Cancellation Stack">
         <img src="/images/gr00t2/diag-6layer-stack.webp" alt="Six-layer S-flow diagram showing Pretraining -> X-Adapt -> RL Post-Training -> Agentic System 2 -> Real-Time Edge Lightning+SONIC -> Verified Evaluation, with coral failure-cancellation tags on every arrow" loading="lazy">
       </div>
       <figcaption class="fig-card__cap">
         <b>Read the red tags on the arrows:</b> Pretraining hits unseen cameras/hands → fixed by X-Adapt; SFT plateaus on
         tight contact → fixed by CPS/EMA-GRPO + Self-Imitation; 0.8 s history loses track over 44 stages → fixed by MCP +
         Visual Marks; 720 ms diffusion breaks humanoids → fixed by Lightning + Noisy RTC + SONIC; real A/B tests hit a
-        285–1,152 trial wall → fixed by GearArena + SimFoundry (<span class="eq">r = 0.93</span>).
+        285-1,152 trial wall → fixed by GearArena + SimFoundry (<span class="eq">r = 0.93</span>).
       </figcaption>
     </figure>
 
@@ -33,10 +33,10 @@
           <span class="novelty-pill novelty-pill--new">Algorithmic Delta</span>
         </div>
         <ul>
-          <li><b>Action-Only CPS + EMA-GRPO + Self-Imitation (Eqs. 10–16):</b> Deterministic video + stochastic action SDE, scene-keyed EMA (<span class="eq">h=2</span>) rescuing dead binary batches, and EM SFT distillation (40–66% → <b>88–98%</b>).</li>
+          <li><b>Action-Only CPS + EMA-GRPO + Self-Imitation (Eqs. 10-16):</b> Deterministic video + stochastic action SDE, scene-keyed EMA (<span class="eq">h=2</span>) rescuing dead binary batches, and EM SFT distillation (40-66% → <b>88-98%</b>).</li>
           <li><b>Unified 4-Path X-Adapt + Pinhole Warp + Eq. 9:</b> One WAM absorbs human, UMI, DexUMI, and 1-video H2Sim2Real without an external inpainter (UMI→YAM: 0% → <b>60%</b>).</li>
-          <li><b>Joint-Space ACP (Eqs. 1–3):</b> Turns predicted fingertip wrenches into compliant joint offsets (<span class="eq">s<sub>acp</sub>: 1.0→0.3</span>) inside a position-only head.</li>
-          <li><b>Noisy-Prefix RTC + Phase Retiming:</b> Zero-latency smooth chunk blending (−69–87% jerk) + 3× transport / 1× contact retiming.</li>
+          <li><b>Joint-Space ACP (Eqs. 1-3):</b> Turns predicted fingertip wrenches into compliant joint offsets (<span class="eq">s<sub>acp</sub>: 1.0→0.3</span>) inside a position-only head.</li>
+          <li><b>Noisy-Prefix RTC + Phase Retiming:</b> Zero-latency smooth chunk blending (−69-87% jerk) + 3× transport / 1× contact retiming.</li>
           <li><b>Human-1M Scaling &amp; AutoRL:</b> First 402.7k h human→22-DoF scaling curve (18%→41%) + 35-day autonomous RL discovery (+10 pp).</li>
         </ul>
       </div>
@@ -47,8 +47,8 @@
           <span class="novelty-pill novelty-pill--syn">Integration</span>
         </div>
         <ul>
-          <li><b>GR00T 2 Lightning (Wan 2.2 16×):</b> Exposes the visual-token cliff — 4× fewer tokens enable 124 ms Thor control with −6.7 pp on grippers but −34.3 pp on 22-DoF hands.</li>
-          <li><b>MCP + CaP + Visual Steering:</b> Wraps the WAM as a callable tool + 2D grasp/release marks (97–98% cluttered assembly; 1.7%→53.3% long-horizon).</li>
+          <li><b>GR00T 2 Lightning (Wan 2.2 16×):</b> Exposes the visual-token cliff: 4× fewer tokens enable 124 ms Thor control with −6.7 pp on grippers but −34.3 pp on 22-DoF hands.</li>
+          <li><b>MCP + CaP + Visual Steering:</b> Wraps the WAM as a callable tool + 2D grasp/release marks (97-98% cluttered assembly; 1.7%→53.3% long-horizon).</li>
           <li><b>Lightning + SONIC Humanoid:</b> 1 Hz 80-step SONIC latent chunks driving a 50 Hz whole-body RL balance controller.</li>
           <li><b>GearArena + SimFoundry + LanceDS:</b> Paired BT Elo, dual-collider twins (<span class="eq">r=0.93</span>, Eq. 21), and 1,024-GB300 streaming (0.37 ms wait).</li>
         </ul>
@@ -83,7 +83,7 @@
             <td><b>1. Direct VLAs</b><br><span class="mono">RT-2, OpenVLA, π<sub>0.5</sub>, GR00T 1.7</span></td>
             <td>Cannot train on actionless human video; collapses on 22-DoF dexterity &amp; zero-teleop transfer (π<sub>0.5</sub>: 1.8% YAM Hard, 0% UMI→YAM).</td>
             <td>Joint future-video + action flow matching unlocks 402.7k h Human-1M pretraining and 40× denser visual supervision.</td>
-            <td>Cheaper single-step inference; broader open-world semantics when backed by 7B–70B VLMs.</td>
+            <td>Cheaper single-step inference; broader open-world semantics when backed by 7B-70B VLMs.</td>
           </tr>
           <tr>
             <td><b>2. Pixel World Models</b><br><span class="mono">UniSim, Genie 2, Cosmos 3, DreamerV3</span></td>
@@ -94,7 +94,7 @@
           <tr>
             <td><b>3. Latent / JEPA Models</b><br><span class="mono">V-JEPA 2-AC, H-JEPA, DINO-WM</span></td>
             <td>Test-time CEM search is slow (16 s/action in V-JEPA 2-AC) and unproven on 22-DoF hands or 44-stage assembly.</td>
-            <td>Amortized joint flow actions at 1–26 Hz across 3–4 cameras with native language and visual-mark conditioning.</td>
+            <td>Amortized joint flow actions at 1-26 Hz across 3-4 cameras with native language and visual-mark conditioning.</td>
             <td>Avoids wasting capacity predicting background pixels (§5 leaves pixel-vs-latent inference open).</td>
           </tr>
           <tr>

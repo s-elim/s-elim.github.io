@@ -1,6 +1,6 @@
 <script>
 /* ==========================================================================
-   GR00T 2 Teardown — interactive runtime
+   GR00T 2 Teardown: interactive runtime
    Provenance filter, lightbox zoom, concept guide, 20-row evidence audit
    board, functional world-model taxonomy SVG, 14-step tour (6 Three.js 3D
    orbitable scenes + 8 interactive HiDPI canvas labs) & Story Mode.
@@ -74,19 +74,19 @@
   /* ---- concept guide (14 flip cards) ----------------------------------- */
   var GLOSS = [
     ['World-Action Model (WAM)', 'A single diffusion transformer that jointly denoises future multi-view video latents and future robot actions from past observations, state, and language.', 'p(o<sub>t+1:t+H</sub>, a<sub>t:t+H</sub> | o<sub>≤t</sub>, s<sub>t</sub>, l)', 'A film director who storyboards the next two seconds on all three cameras while pulling the puppet strings in sync.'],
-    ['GR00T 2 Lightning', 'Swaps Wan 2.1 (8× spatial → 280 tok/f/cam) for Wan 2.2 (16× spatial → 70 tok/f/cam), cutting video tokens 4× so the 2B DiT runs in 124 ms onboard Jetson Thor.', '224×320: 14×20=280 tok → 7×10=70 tok', 'Trading heavy surgical magnification loupes for lightweight wide-angle glasses — fast enough for walking, too coarse for tiny 22-DoF fingers.'],
+    ['GR00T 2 Lightning', 'Swaps Wan 2.1 (8× spatial → 280 tok/f/cam) for Wan 2.2 (16× spatial → 70 tok/f/cam), cutting video tokens 4× so the 2B DiT runs in 124 ms onboard Jetson Thor.', '224×320: 14×20=280 tok → 7×10=70 tok', 'Trading heavy surgical magnification loupes for lightweight wide-angle glasses: fast enough for walking, too coarse for tiny 22-DoF fingers.'],
     ['X-Adaptability', 'Learning a new robot skill with zero target-robot teleop: human/UMI demos define the task, task-agnostic play data define the body, cross-embodiment pretraining binds them.', 'Task (human/UMI) + Body (play) → Robot skill', 'Studying grandmaster chess tapes for strategy while doing empty-board finger drills to learn your own hand.'],
-    ['Appearance vs. Geometry Split', 'Co-training absorbs visual appearance shifts automatically, but camera geometry (180° fisheye, 4.9 cm lens offset) must be aligned via virtual-pinhole reprojection.', '74–94 px error → 8–11 px; SR: 0% → 60%', 'A translator easily adapts to a regional accent, but cannot navigate using a warped, shifted map.'],
-    ['Joint-Space ACP Compliance', 'Projects 30-channel DexUMI fingertip forces into joint torques via hand Jacobians, linearly softening stiffness (1.0→0.3) and offsetting joint targets under contact.', 'τ = B<sup>⊤</sup>∑J<sup>⊤</sup>f · K<sub>eff</sub> = s<sub>acp</sub>k<sub>p</sub> (Eqs. 1–3)', 'Relaxing your wrist the instant a knife hits a cutting board so positional error becomes controlled pressure, not a crash.'],
-    ['WAM-Native Inpainting', 'Segments the green DexUMI exoskeleton via HSV + ±2f temporal vote and applies shared Gaussian-feathered (σ=6 px) color/luma corruption during training — replacing ProPainter.', 'x̃ = x + (G<sub>6</sub>*m) ⊙ (c(x) − x) (Eq. 9)', 'Dyeing a stunt actor\'s green suit random dark shades in every take so the director stops relying on suit color.'],
+    ['Appearance vs. Geometry Split', 'Co-training absorbs visual appearance shifts automatically, but camera geometry (180° fisheye, 4.9 cm lens offset) must be aligned via virtual-pinhole reprojection.', '74-94 px error → 8-11 px; SR: 0% → 60%', 'A translator easily adapts to a regional accent, but cannot navigate using a warped, shifted map.'],
+    ['Joint-Space ACP Compliance', 'Projects 30-channel DexUMI fingertip forces into joint torques via hand Jacobians, linearly softening stiffness (1.0→0.3) and offsetting joint targets under contact.', 'τ = B<sup>⊤</sup>∑J<sup>⊤</sup>f · K<sub>eff</sub> = s<sub>acp</sub>k<sub>p</sub> (Eqs. 1-3)', 'Relaxing your wrist the instant a knife hits a cutting board so positional error becomes controlled pressure, not a crash.'],
+    ['WAM-Native Inpainting', 'Segments the green DexUMI exoskeleton via HSV + ±2f temporal vote and applies shared Gaussian-feathered (σ=6 px) color/luma corruption during training: replacing ProPainter.', 'x̃ = x + (G<sub>6</sub>*m) ⊙ (c(x) − x) (Eq. 9)', 'Dyeing a stunt actor\'s green suit random dark shades in every take so the director stops relying on suit color.'],
     ['CPS Action-Only Exploration', 'Coefficients-Preserving Sampling injects calibrated Gaussian noise ONLY into executed action denoising while keeping video deterministic, yielding exact transition log-likelihoods.', 's<sub>k</sub> = clip(σ<sub>k+1</sub> sin(ηπ/2), s<sub>min</sub>, s<sub>max</sub>) (Eq. 11)', 'Adding a tiny calibrated hand tremor to discover better peg alignments while keeping your eyes steady on the target.'],
     ['Persistent Context-EMA GRPO', 'Pools a per-context historical success EMA (m<sub>g</sub>, α=0.25) with weight h=2 into the leave-one-out baseline so all-pass or all-fail rollout groups keep nonzero gradient.', 'b<sub>g,i</sub> = (2m<sub>g</sub> + ∑<sub>j≠i</sub>R<sub>g,j</sub>)/(N<sub>g</sub> + 1) (Eq. 12)', 'A lab notebook that remembers your usual 70% pass rate so an 0-for-4 slump still delivers a crisp warning signal.'],
-    ['GRPO-Induced Self-Imitation', 'Collects all successful trajectories from the best GRPO run, rewinds back to the SFT checkpoint, and fine-tunes with original joint video–action flow matching (72%→98% Finger Placement).', 'L<sub>SI</sub>(θ) = λ<sub>v</sub>L<sub>v</sub> + λ<sub>a</sub>L<sub>a</sub> on D<sub>succ</sub> (Eq. 16)', 'Throwing away your messy practice notes and re-drilling exclusively from highlight reels of your cleanest takes.'],
-    ['DreamDojo Neural Simulation', 'A video world model adapted from ~300 robot rollouts that carries history in latent space (Eq. 19) with noise hardening (Eq. 20) to supply closed-loop Flow-SDE RL rollouts.', 'C<sub>r+1</sub> = Tail<sub>2</sub>([C<sub>r</sub>, F<sub>r</sub>]) · C̃ = (1−σ)C + σε', 'Practicing with a holographic sparring partner — huge real-world gains (+29 pp), until fragile glass geometry breaks the illusion.'],
+    ['GRPO-Induced Self-Imitation', 'Collects all successful trajectories from the best GRPO run, rewinds back to the SFT checkpoint, and fine-tunes with original joint video-action flow matching (72%→98% Finger Placement).', 'L<sub>SI</sub>(θ) = λ<sub>v</sub>L<sub>v</sub> + λ<sub>a</sub>L<sub>a</sub> on D<sub>succ</sub> (Eq. 16)', 'Throwing away your messy practice notes and re-drilling exclusively from highlight reels of your cleanest takes.'],
+    ['DreamDojo Neural Simulation', 'A video world model adapted from ~300 robot rollouts that carries history in latent space (Eq. 19) with noise hardening (Eq. 20) to supply closed-loop Flow-SDE RL rollouts.', 'C<sub>r+1</sub> = Tail<sub>2</sub>([C<sub>r</sub>, F<sub>r</sub>]) · C̃ = (1−σ)C + σε', 'Practicing with a holographic sparring partner: huge real-world gains (+29 pp), until fragile glass geometry breaks the illusion.'],
     ['WAM API & Visual Steering', 'Exposes GR00T 2 over MCP alongside CaP/SAM3/cuRobo tools, or lets GPT-6 Astra paint arm-colored grasp discs & release crosses directly onto camera views (what/where 40%→92%).', 'Magenta = Left · Cyan = Right · ○ grasp, + release', 'Handing the site foreman a two-color laser pointer instead of making them shout long paragraphs across a cluttered shop floor.'],
     ['SONIC Whole-Body Latents', 'A 50 Hz learned whole-body humanoid controller sitting below 1 Hz GR00T 2 Lightning, translating compact 80-token motion chunks into dynamically balanced Unitree G1 joint targets.', 'S2 → Lightning (1 Hz) → SONIC (50 Hz) → PD (1 kHz)', 'Conscious brain decides where to walk and scoop; the cerebellum quietly keeps both feet from tipping over.'],
-    ['Noisy-Prefix RTC', 'Perturbs the committed action prefix with σ=0.1 Gaussian noise during a 5k-step fine-tune while feeding clean prefixes at inference, cutting cross-chunk jerk 69–87% without hurting SR.', '160 ms: 34.8% SR (−69% peak jerk) · 320 ms: −87% p95', 'Practicing relay baton passes with slightly shaky hands so you still watch the lane instead of blindly trusting the handoff.'],
-    ['GearArena & Dual Colliders', 'Blinded within-minute A/B matches fit via Bradley-Terry Elo with per-pair task normalization (Eq. 7) + SimFoundry twins pairing coarse convex hulls with fine SDF bolt threads (r=0.93).', 'P(i&gt;j)=p<sub>i</sub>/(p<sub>i</sub>+p<sub>j</sub>) · r = 0.93 (95–99% ceiling)', 'Running Swiss chess matches on identical boards five minutes apart, then validating them with crash-test dummies that include real screw threads.']
+    ['Noisy-Prefix RTC', 'Perturbs the committed action prefix with σ=0.1 Gaussian noise during a 5k-step fine-tune while feeding clean prefixes at inference, cutting cross-chunk jerk 69-87% without hurting SR.', '160 ms: 34.8% SR (−69% peak jerk) · 320 ms: −87% p95', 'Practicing relay baton passes with slightly shaky hands so you still watch the lane instead of blindly trusting the handoff.'],
+    ['GearArena & Dual Colliders', 'Blinded within-minute A/B matches fit via Bradley-Terry Elo with per-pair task normalization (Eq. 7) + SimFoundry twins pairing coarse convex hulls with fine SDF bolt threads (r=0.93).', 'P(i&gt;j)=p<sub>i</sub>/(p<sub>i</sub>+p<sub>j</sub>) · r = 0.93 (95-99% ceiling)', 'Running Swiss chess matches on identical boards five minutes apart, then validating them with crash-test dummies that include real screw threads.']
   ];
   (function buildGloss() {
     var box = $('#g2-gloss');
@@ -128,10 +128,10 @@
       c: 'GR00T 2: 86.6 prog / 68.6% SR · Lightning: 62.0 / 34.3%', b: 'GR00T 1.7: 22.0 / 0.7% · π0.5: 21.3 / 0.0%',
       p: 'Truck Assembly ran on revised easier starts for GR00T 2 (65% vs 35% / 7 of 20 on original starts). Lightning loses half of SR.',
       f: ['sc', 'nca'], cite: 'Tab. 1b, p. 7', ok: 'Step-change in 22-DoF dexterity' },
-    { n: 'YAM V2 & Dexter Zero-Shot (Tabs. 2–3)', ax: ['dex'], m: '38 unseen YAM V2 tasks + 71 unseen Dexter tasks (3 trials/task, blinded success).',
+    { n: 'YAM V2 & Dexter Zero-Shot (Tabs. 2-3)', ax: ['dex'], m: '38 unseen YAM V2 tasks + 71 unseen Dexter tasks (3 trials/task, blinded success).',
       c: 'YAM V2: 31.4 / 36.6 / 29.9% SR · Dexter 71: 72.9 prog / 49.8% SR', b: 'GR00T 1.7: 30.4 / 27.5 / 5.4% (YAM), 18.3% (Dex) · π0.5: 17.9 / 14.2 / 0% (YAM), 26.3% (Dex)',
-      p: 'MolmoAct2 cells are empty (–) in Tab. 2; YAM V2 trial counts vary across ongoing evals; GR00T 1.7 marked preliminary.',
-      f: ['nd', 'bk'], cite: 'App. A.2, pp. 40–41', ok: 'Blinded Dexter 71-task protocol' },
+      p: 'MolmoAct2 cells are empty (-) in Tab. 2; YAM V2 trial counts vary across ongoing evals; GR00T 1.7 marked preliminary.',
+      f: ['nd', 'bk'], cite: 'App. A.2, pp. 40-41', ok: 'Blinded Dexter 71-task protocol' },
     { n: 'Human-1M Video Scaling (Fig. 10, C.1.5)', ax: ['xa'], m: '0%, 1%, 10%, 100% of 84.4k h multi-view Human-1M; 72 Dexter tasks (864 real + 2,160 vid/model).',
       c: 'Real SR: 18 → 27 → 28 → 41% (+23.1 pts, CI [13.4, 33.3]) · Prog: 50 → 70%', b: 'Internal scaling ablation (0% = Dexter-only)',
       p: '0% skips the shared human-video pretraining stage; 1 training seed/scale; fixed sequential eval order 0%→100% (unblinded).',
@@ -140,14 +140,14 @@
       c: '65% Filter · 30% Dropper · 10% Slide · 50% Conveyor Toss (+10 teleop → 95/70/50%)', b: 'GR00T 2 w/o cross-emb: 0/0/0/20% · GR00T 1.7: 0/0/0/5%',
       p: 'Play-pool size & hyperparams undisclosed; ablation changes embodiments + human data + scale jointly.',
       f: ['nd'], cite: 'App. B.1, Fig. 27', ok: 'Conveyor toss beats teleop capability' },
-    { n: 'UMI → YAM 0-Teleop (Tab. 4 & 16)', ax: ['xa'], m: '41–75 wild Gripper UMI demos + 0.6:0.4 YAM play + virtual pinhole warp.',
+    { n: 'UMI → YAM 0-Teleop (Tab. 4 & 16)', ax: ['xa'], m: '41-75 wild Gripper UMI demos + 0.6:0.4 YAM play + virtual pinhole warp.',
       c: '60% Dumptruck · 50% NIST · 86% Conveyor (avg 65.3% SR)', b: 'GR00T 1.7: 0/0/28% · π0.5 & LingBot-VA: 0/0/0%',
       p: 'No warp collapses long-horizon SR to 0%/0%; w/o UMI-10K checkpoint is an earlier dev model (not single-variable).',
       f: ['sc'], cite: 'App. B.2, E.3', ok: 'Crisp geometry-vs-appearance ablation' },
     { n: 'DexUMI → XHAND & Sharpa (Tab. 5, Fig. 31)', ax: ['xa'], m: 'DexUMI demos alone on XHAND (ACP force) + retargeted cross-hand to 22-DoF Sharpa.',
       c: 'XHAND: 60% Banana · 80% Granola · 75% Match · Sharpa: 55/35/60/70%', b: 'GR00T 1.7 & π0.5: 0% all · Sharpa w/o cross-emb: 5/0/0/15%',
       p: 'No ACP-off ablation on XHAND; demo count per XHAND task undisclosed. Sharpa ablation is the cleanest proof (neither saw DexUMI).',
-      f: ['nd'], cite: 'App. B.3–B.4', ok: 'Cleanest cross-embodiment control' },
+      f: ['nd'], cite: 'App. B.3-B.4', ok: 'Cleanest cross-embodiment control' },
     { n: '1-Video Human → Sim → Real (Tab. 6)', ax: ['xa'], m: 'V2D + CHORD + SAPG + 1.5k perturbed Isaac Lab eps → zero-shot real Sharpa (10 trials).',
       c: 'Real: 9/10 Hammer · 8/10 Brush · 2/10 Handover (Sim: 20/19/13 of 20)', b: 'GR00T 1.7 & π0.5: 0/10 on all 3 real tasks',
       p: 'Assumes supplied 3D object mesh; Handover Flask fails 8/10 in real due to observation/inference latency.',
@@ -156,46 +156,46 @@
       c: 'Self-imitation: 88% Pipe · 98% Finger · 94% Cable · 96% Charger (GRPO: 86/72/92/94%)', b: 'SFT: 66/58/76/40% · Residual RL: 76/84/82/70%',
       p: 'GRPO vs SFT Fisher test n.s. on Cable & Finger at n=50; training rollout hours & Residual RL human interventions undisclosed.',
       f: ['nd', 'ns'], cite: '§3.3, App. F.4', ok: '50 trials/bar + 95% Wilson CIs' },
-    { n: 'DreamDojo Neural Sim RL (Figs. 51–53)', ax: ['rl'], m: 'Flow-SDE RL inside adapted DreamDojo; eval outside world model (5k RoboLab + 240 real).',
+    { n: 'DreamDojo Neural Sim RL (Figs. 51-53)', ax: ['rl'], m: 'Flow-SDE RL inside adapted DreamDojo; eval outside world model (5k RoboLab + 240 real).',
       c: 'RoboLab 10-task: 51.3→70.9% · Real 4-task: 42.5→71.7% · 9-instr sort: 51.2→70.4%', b: 'SFT GR00T 2 baseline',
       p: 'Pick glasses regresses 29.6%→9.8% (−19.8 pp, unexplained); still needs ~300 physical rollouts/task to adapt world model.',
       f: ['reg', 'nd'], cite: '§4.5.3, App. F.5', ok: '500 eps/task native eval' },
-    { n: 'Cluttered Assembly & Multi-Insert (Fig. 7)', ax: ['ag'], m: '100 randomly dumped trials/toy (5–14 min) + 20 5× cable/charger chains.',
+    { n: 'Cluttered Assembly & Multi-Insert (Fig. 7)', ax: ['ag'], m: '100 randomly dumped trials/toy (5-14 min) + 20 5× cable/charger chains.',
       c: 'Plane 98 · Tractor 97 · Hot Wheels 97 (/100) · Cables 19/20 · Chargers 20/20', b: 'SFT: 69/51/23 · +DAgger: 84/71/78 · SFT+Agent: 12/20 & 2/20',
       p: 'S2 LLM identity, latency & cost undisclosed in G.1; 3/8 assembly failures were visual verifier false-passes on half-driven screws.',
       f: ['nd'], cite: '§3.4, App. G.1', ok: '300 continuous cluttered trials + full autopsy' },
-    { n: 'Visual Steering WAM API (Tabs. 21–23)', ax: ['ag'], m: 'GPT-6 Astra + magenta/cyan grasp/release marks on YAM (144+30) & Dexter (64+20).',
+    { n: 'Visual Steering WAM API (Tabs. 21-23)', ax: ['ag'], m: 'GPT-6 Astra + magenta/cyan grasp/release marks on YAM (144+30) & Dexter (64+20).',
       c: 'YAM short 83.3% (what/where 92%), trash 17/20 · Dexter short 70.3%, trash 9/20', b: 'Base: 41.7%, 0/20 (YAM) · +Agent Lang: 55.6%, 0/20 (YAM)',
-      p: '32–38% of episode spent waiting on Astra (5.5–7.5 s/turn, $0.14–$0.35/ep); Grasp (55.6%) & Action (72.2%) lag; unseen scenes untested.',
-      f: ['wt', 'sc'], cite: 'App. G.2, Tabs. 21–23', ok: 'Counterfactual pairs 16.7→79.2%' },
-    { n: 'Unitree G1 Loco-Manipulation (Tab. 24)', ax: ['hum'], m: '4 real whole-body tasks (30–48 strict binary trials) onboard Jetson Thor (124 ms) + SONIC.',
+      p: '32-38% of episode spent waiting on Astra (5.5-7.5 s/turn, $0.14-$0.35/ep); Grasp (55.6%) & Action (72.2%) lag; unseen scenes untested.',
+      f: ['wt', 'sc'], cite: 'App. G.2, Tabs. 21-23', ok: 'Counterfactual pairs 16.7→79.2%' },
+    { n: 'Unitree G1 Loco-Manipulation (Tab. 24)', ax: ['hum'], m: '4 real whole-body tasks (30-48 strict binary trials) onboard Jetson Thor (124 ms) + SONIC.',
       c: 'Popcorn 100% (48/48) · Table 93.3% · Ground 83.3% · Spill 46.7% (avg 80.8%)', b: 'GR00T 1.7: 62.5% · DP: 18.5% · π0.5: 7.5%',
       p: 'Spill clean-up (foot-wipe + kneel) remains hard (46.7% vs 43.3% GR00T 1.7); flat objects missed by grippers.',
       f: ['ns'], cite: 'App. H.2, Tab. 24', ok: 'Onboard real-time, strict binary scoring' },
     { n: 'G1 WAM vs. VLA Sim2Real (Tab. 25)', ax: ['hum', 'sim'], m: 'Real vs. Real + 250k CMA-ES SONIC sim episodes; 30 trials/cell ID & OOD.',
       c: 'Lightning OOD: 6.7% → 63.3% (19/30) · ID: 73.3% → 83.3%', b: 'GR00T 1.7 OOD: 6.7→40.0% (12/30) · π0.5 ID drops 40→16.7%',
-      p: 'Authors note 19/30 vs 12/30 gives two-sided Fisher exact p ≈ 0.12 — suggestive rather than statistically conclusive.',
+      p: 'Authors note 19/30 vs 12/30 gives two-sided Fisher exact p ≈ 0.12: suggestive rather than statistically conclusive.',
       f: ['ns'], cite: 'App. H.3, Tab. 25', ok: 'Honest p-value reported' },
-    { n: 'Noisy-Prefix RTC & Phase Speedup (Tabs. 27–28)', ax: ['hum'], m: '1,200 RoboDojo eps at 160/320 ms delay + 3 Dexter tasks with phase retiming.',
+    { n: 'Noisy-Prefix RTC & Phase Speedup (Tabs. 27-28)', ax: ['hum'], m: '1,200 RoboDojo eps at 160/320 ms delay + 3 Dexter tasks with phase retiming.',
       c: '160 ms: 34.75% (−69% peak jerk) · 320 ms: 21.42% (−87% p95) · Time −15% to −26%', b: 'Naive async: 32.83 / 15.00% · Clean RTC: 30.67 / 21.42%',
       p: 'Physical sim joint states at 320 ms show +13.4% peak jerk; Tab. 28 trial counts & speed multipliers undisclosed.',
-      f: ['nd'], cite: 'App. I.2–I.3', ok: '1,200 matched layouts' },
-    { n: 'GearArena Blinded A/B (Tabs. 11–13)', ax: ['sim'], m: '16,044 YAM rollouts, 11,767 matches, BT Elo + 500 task-clustered bootstrap resamples.',
+      f: ['nd'], cite: 'App. I.2-I.3', ok: '1,200 matched layouts' },
+    { n: 'GearArena Blinded A/B (Tabs. 11-13)', ax: ['sim'], m: '16,044 YAM rollouts, 11,767 matches, BT Elo + 500 task-clustered bootstrap resamples.',
       c: '+236 Elo vs π0.5 (80% win) · +95 Elo vs GR00T 1.7 (63% win) · +206 Elo Jul→Nov', b: 'Lightning statistically tied with GR00T 2 on YAM V2 (−14 Elo, CI [−58, +28])',
-      p: '30–35% ties; median 95% CI width 93 Elo (38 independent tasks); 1 campaign withheld (unblinded); 4 paused at snapshot.',
+      p: '30-35% ties; median 95% CI width 93 Elo (38 independent tasks); 1 campaign withheld (unblinded); 4 paused at snapshot.',
       f: ['bk'], cite: '§4.3, App. D', ok: 'Blinded within-minute A/B' },
     { n: 'Real-to-Sim Proxy Correlation (Fig. 18, J.2)', ax: ['sim'], m: '14 YAM checkpoints × 25 digital twins + 5 DROID checkpoints × 10 twins, zero-shot in sim.',
-      c: 'YAM: r = 0.93 prog, 0.92 SR, 0.93 Elo (95–99% ceiling) · DROID: r = 0.98 / 0.95 / 0.97', b: 'Theoretical binomial noise ceiling (Eq. 21)',
+      c: 'YAM: r = 0.93 prog, 0.92 SR, 0.93 Elo (95-99% ceiling) · DROID: r = 0.98 / 0.95 / 0.97', b: 'Theoretical binomial noise ceiling (Eq. 21)',
       p: 'Not yet validated for contact-rich assembly, RL policies that exploit sim bugs, or cross-recipe comparisons (§5).',
-      f: ['sc'], cite: '§4.5.2, App. J.2', ok: '95–99% of theoretical noise ceiling' },
-    { n: 'RoboCasa365 & RoboDojo (Tabs. 18, 29–30)', ax: ['sim', 'ag'], m: 'Public sim leaderboards (Nov 6, 2026); SFT policy & SFT+RL+Agent.',
+      f: ['sc'], cite: '§4.5.2, App. J.2', ok: '95-99% of theoretical noise ceiling' },
+    { n: 'RoboCasa365 & RoboDojo (Tabs. 18, 29-30)', ax: ['sim', 'ag'], m: 'Public sim leaderboards (Nov 6, 2026); SFT policy & SFT+RL+Agent.',
       c: 'RC365: 67.2% SFT (#1) / 88.0% Agent (#1) · RD: 35.5% SFT (#1) / 75.8%* Agent (#1)', b: 'RC365: Awomo-0.5I 64.4%, HexaShell 85.6% · RD: WALL-OSS 35.0%, Q0-Preview 68.9%',
       p: 'RoboDojo agentic entry evaluated on 1 of 3 official layout banks; S2 recovery succeeds only 24.3% on RD (Tab. 19).',
       f: ['bk'], cite: 'App. G.1, J.3', ok: 'Official 3-bank SFT #1 on both' },
-    { n: 'RoboLab, MolmoSpaces & G1 Factory (Tabs. 31–33)', ax: ['sim'], m: 'Zero-shot real-DROID→sim (RoboLab 1.2k, MolmoSpaces 8.9k) + G1 Factory (900 eps).',
+    { n: 'RoboLab, MolmoSpaces & G1 Factory (Tabs. 31-33)', ax: ['sim'], m: 'Zero-shot real-DROID→sim (RoboLab 1.2k, MolmoSpaces 8.9k) + G1 Factory (900 eps).',
       c: 'RoboLab 47.4% (#3) · MolmoSpaces 45.12% (#2) · G1 Factory 84.7% (9/9 wins)', b: 'Lakeside 51.0% (RLab) · ZoeInside 49.5% & Cosmos3 39.0% (Molmo) · GR00T 1.7 69.4% (G1)',
       p: 'MolmoSpaces Pick-v2 RandCam drops to 20.3% (vs 45.5% ZoeInside), exposing camera-viewpoint sensitivity.',
-      f: ['bk', 'reg'], cite: 'App. J.3, pp. 125–127', ok: 'Beats Cosmos 3 on both RoboLab & MolmoSpaces' }
+      f: ['bk', 'reg'], cite: 'App. J.3, pp. 125-127', ok: 'Beats Cosmos 3 on both RoboLab & MolmoSpaces' }
   ];
   (function renderBoard() {
     var box = $('#g2-board');
@@ -249,7 +249,7 @@
     if (!box) return;
     var pts = [
       { id: 'g2', name: 'GR00T 2 (2B)', x: 82, y: 74, col: '#0d7a72', r: 9,
-        why: 'GR00T 2 (2B WAM): strongest closed-loop manipulation, X-Adaptability, RL post-training, and agentic steerability — predicts low-res 224×320 multi-view video purely to ground actions, not 720p cinema.' },
+        why: 'GR00T 2 (2B WAM): strongest closed-loop manipulation, X-Adaptability, RL post-training, and agentic steerability: predicts low-res 224×320 multi-view video purely to ground actions, not 720p cinema.' },
       { id: 'g2l', name: 'GR00T 2 Lightning', x: 88, y: 55, col: '#5a9200', r: 8,
         why: 'GR00T 2 Lightning (2B + Wan 2.2 16×): trades 4× visual resolution for 124 ms onboard Jetson Thor control of Unitree G1 + SONIC; competitive on grippers, loses half of SR on 22-DoF hands.' },
       { id: 'c3', name: 'Cosmos 3 (16B/64B)', x: 58, y: 88, col: '#2f64a8', r: 8,
@@ -306,8 +306,8 @@
     { s: 1, t: 'Act 1 · Why predict the future?', p: 'Start with the core bet: instead of mapping pixels directly to torques, GR00T 2 denoises future multi-view video and robot actions inside one 2B DiT so human video and robot teleop share one physics engine.' },
     { s: 4, t: 'Act 2 · Scale human experience first', p: '402,730 hours of Human-1M double zero-shot Dexter success (18%→41%) without adding a single extra robot episode, while Sharpa and Wuji hands are upweighted to 34.6% of robot samples.' },
     { s: 5, t: 'Act 3 · Transfer without teleoperation', p: 'UMI → YAM and Human → Dexter factorize task intent from body schema. Co-training absorbs appearance, while virtual-pinhole camera warping closes the 74→8 px geometry gap.' },
-    { s: 7, t: 'Act 4 · Sharpen contact with RL', p: 'CPS adds action-only exploration noise; persistent context EMA (h=2) prevents flat-group zero gradients; self-imitation re-trains SFT on winning rollouts to hit 88–98% precision.' },
-    { s: 10, t: 'Act 5 · Let System 2 steer and recover', p: 'GPT-6 Astra paints magenta/cyan grasp and release marks (raising what-and-where to 92% and trash sorting to 17/20), while MCP + CaP pushes 300 cluttered assemblies to 97–98%.' },
+    { s: 7, t: 'Act 4 · Sharpen contact with RL', p: 'CPS adds action-only exploration noise; persistent context EMA (h=2) prevents flat-group zero gradients; self-imitation re-trains SFT on winning rollouts to hit 88-98% precision.' },
+    { s: 10, t: 'Act 5 · Let System 2 steer and recover', p: 'GPT-6 Astra paints magenta/cyan grasp and release marks (raising what-and-where to 92% and trash sorting to 17/20), while MCP + CaP pushes 300 cluttered assemblies to 97-98%.' },
     { s: 11, t: 'Act 6 · Run onboard in real time', p: 'Wan 2.2 compression + TensorRT + FP8 + noisy-prefix RTC run GR00T 2 Lightning in 124 ms on Jetson Thor, feeding 1.6 s SONIC latent chunks to a walking Unitree G1 humanoid.' }
   ];
 
@@ -373,7 +373,7 @@
   function make3D(stage, builder) {
     stage.innerHTML = '';
     if (!window.THREE) {
-      stage.innerHTML = '<div class="stage__msg">3D scene loading (or offline) — interactive controls and calculations remain active below.</div>';
+      stage.innerHTML = '<div class="stage__msg">3D scene loading (or offline): interactive controls and calculations remain active below.</div>';
       return { update: function () {}, destroy: function () {} };
     }
     var T = window.THREE;
@@ -382,7 +382,7 @@
     try {
       renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
     } catch (e) {
-      stage.innerHTML = '<div class="stage__msg">WebGL unavailable in this browser — controls and metrics below remain active.</div>';
+      stage.innerHTML = '<div class="stage__msg">WebGL unavailable in this browser: controls and metrics below remain active.</div>';
       return { update: function () {}, destroy: function () {} };
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -631,7 +631,7 @@
         var dt = (!warp) ? 0 : (!co ? 5 : (!pre ? 20 : 60));
         var nist = (!warp || !pre) ? 0 : (!co ? 0 : 50);
         var conv = !warp ? 46 : (!pre ? 34 : 86);
-        var err = warp ? '8–11 px' : '74–94 px';
+        var err = warp ? '8-11 px' : '74-94 px';
         $('#g2-s5-calc').innerHTML =
           '<div class="stat-tile"><div class="stat-tile__v' + (!warp ? ' warn' : '') + '">' + err + '</div><div class="stat-tile__k">Wrist pixel geometry error</div></div>' +
           '<div class="stat-tile"><div class="stat-tile__v' + (dt < 20 ? ' warn' : '') + '">' + dt + '%</div><div class="stat-tile__k">Dumptruck SR (Tab. 16)</div></div>' +
@@ -763,7 +763,7 @@
         ctx.fillStyle = nv; ctx.fillText('● Real SR (18→41%)', pL + 190, 18);
         ctx.fillStyle = '#2f64a8'; ctx.fillText('● Video SR (30→51%)', pL + 350, 18);
         $('#g2-s4-calc').innerHTML =
-          '<div class="stat-tile"><div class="stat-tile__v">18% → 41%</div><div class="stat-tile__k">Real SR (+23.1 pts, CI 13.4–33.3)</div></div>' +
+          '<div class="stat-tile"><div class="stat-tile__v">18% → 41%</div><div class="stat-tile__k">Real SR (+23.1 pts, CI 13.4-33.3)</div></div>' +
           '<div class="stat-tile"><div class="stat-tile__v">50% → 70%</div><div class="stat-tile__k">Real Progress (+20.1 pts)</div></div>' +
           '<div class="stat-tile"><div class="stat-tile__v">+6 / +9 pts</div><div class="stat-tile__k">Per 10× human data (prog / vid SR)</div></div>';
       } else {
@@ -1075,7 +1075,7 @@
       });
       $('#g2-s13-calc').innerHTML =
         '<div class="stat-tile"><div class="stat-tile__v">' + (winP * 100).toFixed(1) + '%</div><div class="stat-tile__k">Expected A/B win (+' + dElo + ' Elo)</div></div>' +
-        '<div class="stat-tile"><div class="stat-tile__v' + (nReq > 200 ? ' warn' : '') + '">' + (nReq > 50000 ? '—' : nReq.toLocaleString()) + '</div><div class="stat-tile__k">Trials / policy (α=0.05, 80% pwr)</div></div>' +
+        '<div class="stat-tile"><div class="stat-tile__v' + (nReq > 200 ? ' warn' : '') + '">' + (nReq > 50000 ? '-' : nReq.toLocaleString()) + '</div><div class="stat-tile__k">Trials / policy (α=0.05, 80% pwr)</div></div>' +
         '<div class="stat-tile"><div class="stat-tile__v">r = 0.93</div><div class="stat-tile__k">YAM Sim Elo (98% noise ceiling)</div></div>';
     }
   };

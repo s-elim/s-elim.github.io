@@ -3,7 +3,7 @@
     <div class="sec-head"><span class="num">09B</span><h2>First-principles mathematics, visual proofs &amp; logical audit</h2></div>
     <div class="col">
       <p data-ev="inf">
-        Every core equation in GR00T 2 is visual first: scan the diagram below (plus Method Visuals 1–6 above), then
+        Every core equation in GR00T 2 is visual first: scan the diagram below (plus Method Visuals 1-6 above), then
         <b>click any proof card</b> to expand its step-by-step derivation and limiting-case breakdown.
         <span class="ev ev--inf">Visual proofs &amp; expandable math</span>
       </p>
@@ -13,7 +13,7 @@
     <figure class="fig-card" data-ev="inf">
       <div class="fig-card__head">
         <span><b>Method Visual 7</b> · Why Actionless Human Video Transfers (Bayes) &amp; Why Real Eval Hits a 1/Δ² Wall</span>
-        <span class="mini">Vector SVG · Eqs. 4–8 &amp; 21</span>
+        <span class="mini">Vector SVG · Eqs. 4-8 &amp; 21</span>
       </div>
       <div class="fig-card__media" style="background:var(--surface);cursor:default;padding:1rem;">
         <svg viewBox="0 0 1080 430" width="100%" role="img" aria-label="Two-panel visual: Panel A Bayes factorization of Human-1M visual physics prior and local inverse dynamics; Panel B GearArena 1/Delta^2 statistical trial wall showing 121, 285, and 1,152 required trials per policy">
@@ -95,9 +95,9 @@
           <!-- Bottom callout -->
           <rect x="572" y="312" width="476" height="88" rx="9" fill="var(--surface)" stroke="var(--app-ev)" stroke-width="1.3"/>
           <text x="588" y="335" fill="var(--app-ev)" font-family="var(--mono)" font-size="11" font-weight="700">HOW GEARARENA + SIMFOUNDRY FIGHT THE WALL:</text>
-          <text x="588" y="356" fill="var(--ink-2)" font-family="var(--body)" font-size="12.5">• Paired Bradley–Terry MLE cancels scene variance by factor (1 − ρ_scene).</text>
-          <text x="588" y="375" fill="var(--ink-2)" font-family="var(--body)" font-size="12.5">• Eq. 21 Binomial Noise Ceiling: finite trials cap observable sim-real r ≤ 0.95–0.98.</text>
-          <text x="588" y="393" fill="var(--accent)" font-family="var(--mono)" font-size="11.5" font-weight="600">→ SimFoundry r = 0.93 already hits 95–99% of theoretical ceiling!</text>
+          <text x="588" y="356" fill="var(--ink-2)" font-family="var(--body)" font-size="12.5">• Paired Bradley-Terry MLE cancels scene variance by factor (1 − ρ_scene).</text>
+          <text x="588" y="375" fill="var(--ink-2)" font-family="var(--body)" font-size="12.5">• Eq. 21 Binomial Noise Ceiling: finite trials cap observable sim-real r ≤ 0.95-0.98.</text>
+          <text x="588" y="393" fill="var(--accent)" font-family="var(--mono)" font-size="11.5" font-weight="600">→ SimFoundry r = 0.93 already hits 95-99% of theoretical ceiling!</text>
         </svg>
       </div>
     </figure>
@@ -134,8 +134,8 @@
         <div class="math-proof__body">
           <div class="proof-formula">p_θ(o_{t+1:H}, a_{t:H} | o_{≤t}, s_t, l) = p_θ(o_{t+1:H} | o_{≤t}, l) [Factor A: Human-1M] × p_θ(a_{t:H} | o_{≤t}, o_{t+1:H}, s_t, l) [Factor B: Robot]</div>
           <ol class="proof-steps">
-            <li><b>Factor A (Physics):</b> Object motion under language obeys Newtonian physics regardless of embodiment — Human-1M scales Factor A with zero robot actions.</li>
-            <li><b>Factor B (Inverse Dynamics):</b> Mapping an already-imagined visual trajectory to local joint velocities is low-dimensional — learnable from 23.5k h teleop or 5-shot LoRA.</li>
+            <li><b>Factor A (Physics):</b> Object motion under language obeys Newtonian physics regardless of embodiment: Human-1M scales Factor A with zero robot actions.</li>
+            <li><b>Factor B (Inverse Dynamics):</b> Mapping an already-imagined visual trajectory to local joint velocities is low-dimensional: learnable from 23.5k h teleop or 5-shot LoRA.</li>
             <li><b>Failure boundary:</b> Breaks whenever visual shift <span class="eq">D<sub>KL</sub>(p<sub>human</sub>(o) ‖ p<sub>robot</sub>(o))</span> is large or distinct contact forces look identical in 224×320 RGB.</li>
           </ol>
         </div>
@@ -144,13 +144,13 @@
       <!-- DERIVATION 3 -->
       <details class="math-proof" data-ev="inf">
         <summary>
-          <span class="math-proof__k">Proof 03 · Pinhole Warp &amp; ACP (Eqs. 1–3, 9)</span>
+          <span class="math-proof__k">Proof 03 · Pinhole Warp &amp; ACP (Eqs. 1-3, 9)</span>
           <span class="math-proof__t">74 px = 5.0 cm (&gt; 4 cm gripper) → 8 px = 5.4 mm, and impedance disguised as position control</span>
           <span class="math-proof__tog">Expand proof ▾</span>
         </summary>
         <div class="math-proof__body">
           <div class="proof-formula">ΔX = (74 px / 220 px) × 0.15 m ≈ 5.0 cm (misses 4 cm jaw)  →  (8 / 220) × 0.15 m ≈ 5.4 mm (flips 0% → 60% SR!)
-τ_t = Bᵀ ∑ J_i(q_t)ᵀ f_{i,t}  (Eq. 1)   |   a_t = q_t + clip((s_acp · k_p)⁻¹ τ_t, ±1 rad)  ⇒  τ_cmd = (1/s_acp) τ_t  (Eqs. 2–3)</div>
+τ_t = Bᵀ ∑ J_i(q_t)ᵀ f_{i,t}  (Eq. 1)   |   a_t = q_t + clip((s_acp · k_p)⁻¹ τ_t, ±1 rad)  ⇒  τ_cmd = (1/s_acp) τ_t  (Eqs. 2-3)</div>
           <ol class="proof-steps">
             <li><b>Virtual-work torque:</b> External fingertip wrench <span class="eq">f<sub>i,t</sub></span> does virtual work <span class="eq">δW = ∑ f<sub>i</sub><sup>⊤</sup> J<sub>i</sub>(q) δq</span>, giving joint torque <span class="eq">τ<sub>t</sub> = B<sup>⊤</sup>∑ J<sub>i</sub><sup>⊤</sup>f<sub>i</sub></span>.</li>
             <li><b>Impedance trick:</b> Feeding <span class="eq">q<sub>target</sub> = q<sub>t</sub> + K<sub>eff</sub><sup>−1</sup>τ<sub>t</sub></span> into a fixed-gain PD loop (<span class="eq">K<sub>p</sub>(q<sub>target</sub> − q<sub>t</sub>)</span>) produces controlled contact torque <span class="eq">(1/s<sub>acp</sub>)τ<sub>t</sub></span> without force input tokens.</li>
@@ -162,7 +162,7 @@
       <!-- DERIVATION 4 -->
       <details class="math-proof" data-ev="inf">
         <summary>
-          <span class="math-proof__k">Proof 04 · Flow-RL Paradox (Eqs. 10–16)</span>
+          <span class="math-proof__k">Proof 04 · Flow-RL Paradox (Eqs. 10-16)</span>
           <span class="math-proof__t">CPS cos²+sin²=1 invariance, 52.2% GRPO collapse proof, 64% EMA variance cut &amp; Self-Imitation EM</span>
           <span class="math-proof__tog">Expand proof ▾</span>
         </summary>
@@ -173,7 +173,7 @@ Persistent EMA (h=2):   b_{g,i} = (2 m_g + ∑_{j≠i} R_{g,j}) / (N_g + 1)  ⇒
 Self-Imitation EM:      θ_SI = argmin_θ D_KL(π_RL · I[R=1] ‖ π_θ)  (collapses CPS jitter back to clean SFT mode: +2 to +14 pp)</div>
           <ol class="proof-steps">
             <li><b>CPS keeps video deterministic:</b> Applying stochasticity only to action tokens at <span class="eq">k ∈ &#123;0,2&#125;</span> concentrates policy-gradient signal on low-D motor space instead of 26,880 pixel latents.</li>
-            <li><b>Weight anchoring (<span class="eq">λ‖θ−θ<sub>SFT</sub>‖²</span>):</b> Prevents off-manifold parameter random walks across unvisited contexts on 50–100 real episodes (AutoRL Fig. 48).</li>
+            <li><b>Weight anchoring (<span class="eq">λ‖θ−θ<sub>SFT</sub>‖²</span>):</b> Prevents off-manifold parameter random walks across unvisited contexts on 50-100 real episodes (AutoRL Fig. 48).</li>
           </ol>
         </div>
       </details>
@@ -197,7 +197,7 @@ Phase Speedup: S = 1 / (0.45/3 + 0.30/1.5 + 0.25/1) = 1.67× net throughput  |  
       <!-- DERIVATION 6 -->
       <details class="math-proof" data-ev="inf">
         <summary>
-          <span class="math-proof__k">Proof 06 · GearArena BT MLE &amp; Noise Ceiling (Eqs. 4–8, 21)</span>
+          <span class="math-proof__k">Proof 06 · GearArena BT MLE &amp; Noise Ceiling (Eqs. 4-8, 21)</span>
           <span class="math-proof__t">1/Δ² power cliff (121 → 285 → 1,152 trials), unique concave MLE &amp; 98% noise-ceiling proof</span>
           <span class="math-proof__tog">Expand proof ▾</span>
         </summary>
@@ -206,7 +206,7 @@ Phase Speedup: S = 1 / (0.45/3 + 0.30/1.5 + 0.25/1) = 1.67× net throughput  |  
 ℓ(s) = ∑ w_m [ y_{ijm} log σ(s_i−s_j) + (1−y_{ijm}) log σ(s_j−s_i) ]  (strictly concave ⇒ unique global Elo)</div>
           <ol class="proof-steps">
             <li><b>Paired cancellation:</b> Evaluating A and B on matched initial scenes introduces <span class="eq">ρ<sub>scene</sub> &gt; 0</span>, cutting estimator variance by <span class="eq">(1 − ρ<sub>scene</sub>)</span>.</li>
-            <li><b>Eq. 21 ceiling:</b> Finite real rollouts (<span class="eq">n<sub>ct</sub> ≈ 10–20</span>) cap even a physically perfect simulator at <span class="eq">r ≤ 0.95–0.98</span> — proving SimFoundry's <span class="eq">r = 0.93</span> captures 95–99% of all measurable signal.</li>
+            <li><b>Eq. 21 ceiling:</b> Finite real rollouts (<span class="eq">n<sub>ct</sub> ≈ 10-20</span>) cap even a physically perfect simulator at <span class="eq">r ≤ 0.95-0.98</span>, proving SimFoundry's <span class="eq">r = 0.93</span> captures 95-99% of all measurable signal.</li>
           </ol>
         </div>
       </details>
@@ -224,7 +224,7 @@ Phase Speedup: S = 1 / (0.45/3 + 0.30/1.5 + 0.25/1) = 1.67× net throughput  |  
           <tr><td><b>A2 · Short 0.8 s Markov window</b></td><td>Fails 44-stage tracking without external S2 agent (23% SFT vs. 97% Agent on Hot Wheels).</td><td>Causal-confusion-resistant episodic / keyframe memory.</td></tr>
           <tr><td><b>A3 · Calibrated camera stability</b></td><td>UMI→YAM drops 60%→0% without pinhole warp (Tab. 16); MolmoSpaces RandCam drops to 20.3%.</td><td>3D Gaussian spatial tokens (<em>GaussVLA</em>) + extrinsic conditioning.</td></tr>
           <tr><td><b>A4 · 2D marks encode intent</b></td><td>Action (72.2%) &amp; Grasp (55.6%) lag What+Where (92%); pouring &amp; handovers unexpressible.</td><td>6D SE(3) affordance fields &amp; approach axes (<em>AFFORD-X</em>).</td></tr>
-          <tr><td><b>A5 · Synchronous S2 pauses</b></td><td>5.5–7.5 s/turn eats 32–38% idle episode wall-clock at $0.14–$0.35/episode.</td><td>Async dual-rate S2 prefetching + distilled local edge VLM.</td></tr>
+          <tr><td><b>A5 · Synchronous S2 pauses</b></td><td>5.5-7.5 s/turn eats 32-38% idle episode wall-clock at $0.14-$0.35/episode.</td><td>Async dual-rate S2 prefetching + distilled local edge VLM.</td></tr>
           <tr><td><b>A6 · Unbiased DreamDojo rollouts</b></td><td>Hallucination bias compounds as <span class="eq">O(ε<sub>model</sub>·H²)</span> beyond medium horizons.</td><td>Uncertainty-gated hybrid neural + rigid-body SimFoundry checks.</td></tr>
         </tbody>
       </table>

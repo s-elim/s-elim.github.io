@@ -131,13 +131,13 @@ ideas:
     venue: CoRL 2027 or CVPR 2028 (natural bridge from AFFORD-X and GaussVLA into WAMs)
     summary: >-
       Replace 2D image-space grasp/release points in a WAM API with lightweight 6D grasp-approach poses, oriented
-      affordance masks, and bimanual phase tags — automatically extracted from existing robot demonstrations — to
+      affordance masks, and bimanual phase tags (automatically extracted from existing robot demonstrations) to
       close GR00T 2's admitted "how-to-manipulate" and camera-viewpoint gaps without paying a 38% System 2 waiting tax.
     why: >-
       GR00T 2's visual steering proves that marking grasp and release pixels on the camera view lifts YAM what-and-where
       accuracy from 40% to 92% and trash sorting from 0/20 to 17/20, yet Action (72.2%) and Grasp (55.6%) lag because
       2D points cannot specify final object orientation, grasp approach, pouring, wiping, or coordinated bimanual
-      handovers (Whitepaper §3.4 p. 13 & App. G.2 p. 108). Worse, GPT-6 Astra takes 5.5–7.5 s per turn (32–38% robot
+      handovers (Whitepaper §3.4 p. 13 & App. G.2 p. 108). Worse, GPT-6 Astra takes 5.5-7.5 s per turn (32-38% robot
       idle time), and 2D projections remain brittle under viewpoint shifts (MolmoSpaces Pick-v2 RandCam drops to 20.3%).
       Section 3.4 literally calls for "target 6D object poses, goal images, or affordance-based marking" as the next
       WAM API.
@@ -149,7 +149,7 @@ ideas:
       grasp/release points vs. 6D affordance steering) across both nominal and randomized-camera (RandCam) layouts,
       reporting pass@1, pass@k, S2 idle share, and verifier false-pass rate. The objection I expect is that 6D pose
       estimation adds noise; the answer is to pass a residual pose posterior (my MSP-FRAMEWORK representation) rather
-      than a brittle point estimate. Cost: ~1–2 GPU-weeks in LIBERO-PRO / RoboLab before testing on SO101/Piper.
+      than a brittle point estimate. Cost: ~1-2 GPU-weeks in LIBERO-PRO / RoboLab before testing on SO101/Piper.
     facts:
       - label: YAM short-horizon steering (Tab. 22)
         value: Nominal/Spatial/Exclusion hit 100%, but Action is 72.2% and Grasp is 55.6% (what/where 92% vs. how 59%)
@@ -162,7 +162,7 @@ ideas:
     questions:
       - Does adding oriented 6D approach axes and short 3D motion arcs close GR00T 2's Action (72.2%) and Grasp (55.6%) gap?
       - Do 3D Gaussian/affordance tokens survive randomized camera viewpoints (RandCam) where 2D pixel stamps break?
-      - Can a distilled affordance-proposal head cut the 32–38% System 2 waiting tax while keeping counterfactual grounding above 80%?
+      - Can a distilled affordance-proposal head cut the 32-38% System 2 waiting tax while keeping counterfactual grounding above 80%?
       - How much of the visual verifier false-pass rate (3/8 real assembly failures on half-driven screws) disappears when contact/force residuals are included in verification?
     next:
       - Replicate GR00T 2's LIBERO-PRO 2D mark baseline (p. 108) on our local LIBERO-PRO workspace to establish the exact 69.6% → 85.0% reference curve.
@@ -199,7 +199,7 @@ ideas:
       - LIBERO-PRO
       - RandCam
     note: >-
-      All GR00T 2 numbers verified directly against the Dec 2026 whitepaper (Tabs. 20–23, 32) and project page on 16 Dec 2026.
+      All GR00T 2 numbers verified directly against the Dec 2026 whitepaper (Tabs. 20-23, 32) and project page on 16 Dec 2026.
 
   - id: gr00t2-video-token-resolution-budget
     title: 'Task-adaptive video-token budgets for World-Action Models'
@@ -222,7 +222,7 @@ ideas:
       Section 5 of the GR00T 2 whitepaper admits that most predicted video tokens encode background pixels irrelevant
       to the next action, and that it remains unknown which parts of the future a WAM must predict, at what resolution,
       and whether prediction helps mainly in training or at inference. Table 1 gives the sharpest natural experiment in
-      the literature: identical 2B DiT, identical data, 4× fewer spatial tokens — losing only 6.7 pp on YAM (71.7% →
+      the literature: identical 2B DiT, identical data, 4× fewer spatial tokens, losing only 6.7 pp on YAM (71.7% →
       65.0%, actually winning Wire into Breaker at 100%) while crashing from 68.6% to 34.3% on Dexter's 22-DoF Sharpa
       hands. Uniform spatial compression is clearly the wrong trade-off: head cameras and free-space transport need
       coarse global layout, while wrist cameras during finger contact need fine spatial tokens.
@@ -231,7 +231,7 @@ ideas:
       keep coarse tokens (16× / latent JEPA-style) on the third-person/head view and during reaching/transport phases,
       and allocate fine spatial tokens (8×) only to wrist views (or foveated fingertip crops) during contact-rich grasp
       and insertion phases. Test in simulation first (RoboDojo precision + dexterous benchmarks) across four matched
-      arms: uniform fine (280), uniform coarse (70), wrist-only fine, and phase-gated foveated fine — reporting
+      arms: uniform fine (280), uniform coarse (70), wrist-only fine, and phase-gated foveated fine, reporting
       closed-loop SR, inference latency (ms), and FLOPs. The main risk is that asymmetric VAEs complicate multi-view
       cross-attention positional embeddings; a shared multi-scale patchify (1×1 on wrist, 2×2 on head) avoids needing
       two separate VAEs.
@@ -241,7 +241,7 @@ ideas:
       - label: Embodiment-dependent cliff (Tab. 1)
         value: YAM avg SR 71.7% → 65.0% (−6.7 pp) vs. Dexter 22-DoF avg SR 68.6% → 34.3% (−34.3 pp, −50% relative)
       - label: Edge speedup (Tab. 26)
-        value: G1 Lightning hits 38.4 ms on RTX 5090 and 124.0 ms onboard Jetson Thor (vs. 152.8–179.8 ms for GR00T 2 on 5090)
+        value: G1 Lightning hits 38.4 ms on RTX 5090 and 124.0 ms onboard Jetson Thor (vs. 152.8-179.8 ms for GR00T 2 on 5090)
       - label: Unresolved question (§5, p. 26)
         value: Authors state the comparison does not isolate the cause and ask what aspects of the future a policy should predict
     questions:
