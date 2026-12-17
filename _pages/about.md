@@ -132,7 +132,8 @@ redirect_from:
         <a href="{{ arc_pubs_url }}"><b data-count="{{ glance_pubs }}">{{ glance_pubs }}</b> papers</a><span class="arc-sep" aria-hidden="true">&middot;</span>
         <a href="{{ arc_pubs_url }}"><b data-count="{{ glance_first }}">{{ glance_first }}</b> first-author</a><span class="arc-sep" aria-hidden="true">&middot;</span>
         <a href="{{ '/experience/' | relative_url }}"><b data-count="{{ site.data.reviewing | size }}">{{ site.data.reviewing | size }}</b> venues reviewed</a><span class="arc-sep" aria-hidden="true">&middot;</span>
-        <a href="#awards"><b data-count="{{ site.data.awards | size }}">{{ site.data.awards | size }}</b> awards</a>
+        <a href="#awards"><b data-count="{{ site.data.awards | size }}">{{ site.data.awards | size }}</b> awards</a><span class="arc-sep" aria-hidden="true">&middot;</span>
+        <button type="button" class="arc-cadence js-modal-open" data-modal-target="#about-modal" aria-label="Roughly 80 hours per week lab immersion across hardware, simulation, and writing"><b>~80h</b>/wk<span class="arc-tip" role="tooltip">~80h/wk lab immersion (hardware, sim &amp; writing)</span></button>
       </p>
       <p class="arc-legend" aria-label="Legend"><span><i class="arc-key arc-key--pub" aria-hidden="true"></i>Published</span><span><i class="arc-key arc-key--review" aria-hidden="true"></i>Under review</span><span><i class="arc-key arc-key--prep" aria-hidden="true"></i>In preparation</span></p>
     </div>
@@ -153,6 +154,8 @@ redirect_from:
 <p>My research focuses on <strong>3D computer vision &amp; spatial intelligence, 6D pose estimation, vision-language-action (VLA) models, world models, and agentic robotics</strong> for robot manipulation. I aim to build embodied agents capable of perceiving, reasoning, and acting within the physical world, working toward <strong>physical super intelligence</strong>. My contributions in these areas include first-author publications at <strong>BMVC'26</strong> and in <strong>IEEE Access (SCIE-Q1)</strong>.</p>
 
 <p>Before joining YU, I completed a one-year Korean Language &amp; Literature program at KLI under the GKS program, and spent a year as a full-time Research Assistant in the <a href="https://nthu-en.site.nthu.edu.tw/" target="_blank" rel="noopener">WCSP Lab at National Tsing Hua University</a>, Taiwan. I earned my B.Tech (Electronics &amp; Electrical Engineering) as an <a href="https://studyinindia.gov.in/" target="_blank" rel="noopener">SII Scholar</a> from the <a href="https://kiit.ac.in/" target="_blank" rel="noopener">Kalinga Institute of Industrial Technology (KIIT)</a>, and interned at <a href="https://www.iitr.ac.in/" target="_blank" rel="noopener">IIT Roorkee</a> on image processing for biomedical signals.</p>
+
+<p class="about-cadence"><span class="about-cadence__dot" aria-hidden="true"></span><code>~80h/wk</code> lab immersion (hardware, sim &amp; writing) &middot; Advanced Visual Intelligence Lab, Daegu (KST, UTC+9)</p>
     </div>
   </div>
 </div>

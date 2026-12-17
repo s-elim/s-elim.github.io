@@ -365,6 +365,96 @@
 .arc-counts a:hover b,
 .arc-counts a:focus-visible b { color: var(--accent); }
 .arc-sep { color: var(--border-strong); }
+
+.arc-cadence {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--border-strong);
+  background: none;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.arc-cadence:hover,
+.arc-cadence:focus-visible {
+  border-bottom-color: var(--accent);
+  outline: none;
+}
+.arc-cadence:hover b,
+.arc-cadence:focus-visible b {
+  color: var(--accent);
+}
+.arc-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + .52rem);
+  z-index: 35;
+  width: max-content;
+  max-width: 17.5rem;
+  padding: .48rem .72rem;
+  border-radius: 9px;
+  background: var(--arc-card-bg);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-lg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .72rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--text-strong);
+  white-space: normal;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity .16s var(--ease), transform .16s var(--ease), visibility 0s linear .16s;
+  pointer-events: none;
+}
+.arc-cadence:hover .arc-tip,
+.arc-cadence:focus-visible .arc-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.about-cadence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin: 1.05rem 0 0 !important;
+  padding-top: .78rem;
+  border-top: 1px dashed var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.about-cadence__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, .16);
+  flex-shrink: 0;
+}
+.about-cadence code {
+  padding: .1rem .38rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2, rgba(148, 163, 184, .1));
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
 .arc-legend {
   display: flex;
   flex-wrap: wrap;
