@@ -31,9 +31,10 @@ permalink: /notes/gr00t2/
     [hidden] { display: none !important; }
     .backbar {
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      width: 100%; max-width: none; margin: 0 auto; padding: .75rem clamp(20px, 3vw, 48px) 0;
+      width: 100%; max-width: min(92vw, 1320px); margin: 0 auto; padding: .75rem clamp(16px, 2.5vw, 36px) 0;
       font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .74rem;
     }
+    @media (max-width: 720px) { .backbar { max-width: 100%; } }
     .backbar a { color: var(--accent, #0d7a72); text-decoration: none; }
     .backbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .backbar__right { display: inline-flex; align-items: center; gap: .9rem; }

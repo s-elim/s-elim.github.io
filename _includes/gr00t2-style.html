@@ -60,8 +60,11 @@
 /* provenance pills beyond the shared three */
 #g2.wrap {
   width: 100%;
-  max-width: none;
-  padding-inline: clamp(20px, 3vw, 48px);
+  max-width: min(92vw, 1320px);
+  padding-inline: clamp(16px, 2.5vw, 36px);
+}
+@media (max-width: 720px) {
+  #g2.wrap { max-width: 100%; }
 }
 #g2 .col,
 #g2 .lede {
