@@ -25,6 +25,46 @@
 # ==========================================================================
 
 dives:
+  - id: robot-frontier
+    title: 'Robot Frontier: World Models and Agentic Robotics, Paper by Paper'
+    subtitle: 25 recent papers and their code, taken apart one by one and then read against each other
+    kicker: 'Paper dissections · 23 Dec 2026'
+    read: 45 min
+    cta: Open the dissections
+    verdict_label: What the evidence supports
+    summary: >-
+      Twelve papers on world models for manipulation and thirteen on agentic robotics, June to December 2026. Each one
+      gets the same treatment: problem, novelty, research questions, method as an animated pipeline, data, training,
+      evaluation, contributions, limits, and what its repository shows that the paper does not. Across them: a map, the
+      field story, eight patterns, five disagreements with the experiment that would settle each, eight open problems,
+      and four small labs. Every statement links to a PDF page or a line of code, or is marked as our reading. The findings take about 45
+      minutes, each paper about 20 more.
+    verdict: >-
+      Training a policy to predict the future helps; showing it the prediction at run time adds less, where both were
+      measured. Coding agents score high in simulators that stop the clock while the model thinks, so treat those
+      scores as optimistic for a robot. Real-robot tests use 3 to 50 trials per task, and several leads disappear in a
+      significance test. Claude Opus 5.5 dissected the first 17 papers. Claude Opus 5.6 dissected the next five, redid
+      HexaShell and revised SEAR when newer versions appeared, wrote the synthesis and built the page. Gemini Neon
+      (High) drafted the last three (Uni-MapX, Kinex, COHERE), and Claude Opus 5.6 checked and corrected them. A script
+      confirmed that every quote behind a statement exists in its source; nobody reran the papers' code.
+    highlights:
+      - >-
+        Learning to predict matters more than looking at the prediction. The future loss takes V-JEPA Policy from 91.65
+        to 97.25% on LIBERO, while showing LaWAM's action expert the decoded future adds 1.2 points on LIBERO-10 (both sim).
+      - >-
+        The success signal is the weak part of self-improving robots. A check that one SEAR run built for itself declared
+        success on 699 simulated rollouts, and 91% of those were false. RoboScript's agent accepted the scene in 23 of 82
+        failed episodes (sim).
+      - >-
+        Code and trained policies break in different places. When LIBERO-PRO shifts the scene, X-Harness does better with
+        3D primitives alone (56.9%) than with the trained policy added as a tool (48.4%). When a fault moves the camera
+        in SEAR, code falls to 9% and the trained policy keeps 69% (all sim).
+      - >-
+        With 20 real trials per side, a lead of four successes or fewer never reaches significance (our calculation,
+        two-sided Fisher test). FAR's 12 of 20 against 0 on a fast conveyor does.
+    page: /learn/robot-frontier/
+    tags: [world models, world-action models, JEPA, agentic robotics, coding agents, robot manipulation, evaluation, paper dissections, reproducibility]
+
   - id: nvidia-gr00t-2
     title: NVIDIA GR00T 2
     subtitle: One 2B joint video-action diffusion transformer across parallel grippers, 22-DoF dexterous hands,
