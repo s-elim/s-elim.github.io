@@ -24,7 +24,7 @@ description: "Peer-reviewed publications and preprints by Md Selim Sarowar acros
 {% endfor %}
 {% assign years = pubs | map: "year" | uniq %}
 
-<div class="stat-row reveal">
+<div class="stat-row stat-row--slim reveal">
   <div class="stat"><div class="stat__num">{{ out }}</div><div class="stat__label">Published or Accepted</div></div>
   <div class="stat"><div class="stat__num">{{ review }}</div><div class="stat__label">Under Review</div></div>
   <div class="stat"><div class="stat__num">{{ flag_out }}</div><div class="stat__label">Flagship Conference (A* &amp; A Rank)</div></div>

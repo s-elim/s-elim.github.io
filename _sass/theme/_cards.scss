@@ -684,6 +684,15 @@ a.stat > span { display: block; }
 .project-cat-card[id] { scroll-margin-top: 84px; }
 .stat__num { font-family: var(--font-head); font-weight: 800; font-size: var(--fs-2xl); color: var(--cat, var(--accent)); line-height: 1; font-variant-numeric: tabular-nums; }
 .stat__label { font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-top: .3rem; }
+// Low boxes for /publications/: the label sits beside the number.
+.stat-row--slim {
+  gap: .6rem;
+  margin-bottom: 1rem;
+  .stat { display: flex; align-items: center; gap: .6rem; padding: .45rem .85rem; }
+  .stat__num { font-size: var(--fs-xl); }
+  .stat__label { margin-top: 0; line-height: 1.3; letter-spacing: .03em; }
+  @media (min-width: 1200px) { .stat { flex-basis: auto; } } // wider box for the longest label, so every label fits one line
+}
 
 // On very narrow phones a long impact pill ("SCIE-Q1, IF: 30.4, Top 1%") cannot
 // shrink, so it overflowed the card and scrolled the page sideways. Let the
