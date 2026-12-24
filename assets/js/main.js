@@ -4171,7 +4171,7 @@
   // Each event is a strip of photos that scrolls sideways. That part is plain
   // CSS, so touch and pages without JS work too. This adds the arrows, the
   // pause button, an endless loop and the automatic slides.
-  var GALLERY_DELAY = 4200;
+  var GALLERY_DELAY = 1500;
 
   function galleryIcon(shape) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shape + "</svg>";
@@ -4333,7 +4333,7 @@
       }, { threshold: [0, 0.6] }).observe(grid);
     }
     // Neighbouring strips start at different times, so they never move together.
-    setTimeout(tick, 2600 + (order % 3) * 1400);
+    setTimeout(tick, 1000 + (order % 3) * 500);
   }
 
   // Full-screen viewer. Without <dialog> or JS the links still open the photo.
