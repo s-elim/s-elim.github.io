@@ -17,10 +17,17 @@
     - { file: 'bmvc-2026-main-hall', caption: 'Main Hall', alt: 'BMVC 2026 title slide on the stage of the Main Hall, below a tall red-lit pipe organ and a painted ceiling' }
     - { file: 'bmvc-2026-day-1', caption: 'Day 1', alt: 'Selim Sarowar beside a red BMVC 2026 flag at the entrance of Lancaster Town Hall' }
     - { file: 'bmvc-2026-gaussvla-poster', caption: 'GaussVLA poster', alt: 'Selim Sarowar in a gray suit next to the GaussVLA poster' }
+    - { file: 'bmvc-2026-town-hall', caption: 'Lancaster Town Hall', alt: 'Stone front of Lancaster Town Hall with tall columns and a clock tower at sunrise' }
     - { file: 'bmvc-2026-poster-hall', caption: 'Poster hall', alt: 'Rows of poster boards under brass chandeliers in a wood-paneled hall' }
     - { file: 'bmvc-2026-vedaldi-keynote', caption: 'Keynote by Andrea Vedaldi', alt: 'Andrea Vedaldi on stage with a slide on the Visual Geometry Grounded Transformer (VGGT)' }
+    - { file: 'bmvc-2026-seats', caption: 'Before the opening', alt: 'Rows of empty red chairs facing the BMVC 2026 stage in the Main Hall' }
+    - { file: 'bmvc-2026-badge', caption: 'My badge', alt: 'BMVC 2026 delegate badge of Md Selim Sarowar, Yeungnam University, on a red lanyard' }
+    - { file: 'bmvc-2026-dinner', caption: 'Conference dinner', alt: 'Selim Sarowar pointing at a screen that reads Welcome to the BMVC 2026 Conference Dinner' }
     - { file: 'bmvc-2026-lancaster-castle', caption: 'Lancaster Castle', alt: 'Selim Sarowar in front of the Lancaster Castle gatehouse, lit red at night' }
+    - { file: 'bmvc-2026-castle-day', caption: 'Castle gatehouse', alt: 'Lancaster Castle gatehouse under a blue sky with white clouds' }
+    - { file: 'bmvc-2026-ashton-memorial', caption: 'Ashton Memorial', alt: 'Domed stone Ashton Memorial in Williamson Park' }
     - { file: 'bmvc-2026-williamson-park', caption: 'Williamson Park', alt: 'Selim Sarowar on a stone balcony in Williamson Park, with Lancaster and the bay behind' }
+    - { file: 'bmvc-2026-street', caption: 'Lancaster rooftops', alt: 'Steep street of stone terraced houses with Lancaster Castle on the skyline' }
 
 - id: 'edinburgh'
   title: 'Edinburgh'
@@ -31,13 +38,22 @@
   text: 'The castle, the Old Town and the climb up Arthur''s Seat, after the conference.'
   photos:
     - { file: 'edinburgh-phone-boxes', caption: 'Castle phone boxes', alt: 'Selim Sarowar between two red phone boxes below the stone walls of Edinburgh Castle' }
-    - { file: 'edinburgh-victoria-street', caption: 'Victoria Street', alt: 'Selim Sarowar on the wet cobblestones of Victoria Street, with old stone houses and star lights behind' }
+    - { file: 'edinburgh-castle-rock', caption: 'Castle from below', alt: 'Edinburgh Castle on its rock above a row of old stone houses in low sun' }
+    - { file: 'edinburgh-castle-gate', caption: 'Castle gate', alt: 'Selim Sarowar on the cobbled road to Edinburgh Castle, with a gold garland around the gate behind' }
     - { file: 'edinburgh-ramparts', caption: 'On the castle walls', alt: 'Selim Sarowar on the castle walls, with the city and a Ferris wheel behind' }
     - { file: 'edinburgh-castle-esplanade', caption: 'Edinburgh Castle', alt: 'Selim Sarowar on the esplanade in front of the Edinburgh Castle gatehouse' }
-    - { file: 'edinburgh-dean-village', caption: 'Dean Village', alt: 'Selim Sarowar on a stone bridge in Dean Village, with old mill houses behind' }
+    - { file: 'edinburgh-victoria-street', caption: 'Victoria Street', alt: 'Selim Sarowar on the wet cobblestones of Victoria Street, with old stone houses and star lights behind' }
+    - { file: 'edinburgh-victoria-shops', caption: 'Victoria Street shops', alt: 'Curved row of white, orange, pink and blue shop fronts on Victoria Street' }
+    - { file: 'edinburgh-st-giles', caption: 'St Giles'' Cathedral', alt: 'St Giles'' Cathedral with its crown spire and a bronze statue in front' }
     - { file: 'edinburgh-arthurs-seat', caption: 'Arthur''s Seat', alt: 'Selim Sarowar on the rocky top of Arthur''s Seat, with Edinburgh below' }
+    - { file: 'edinburgh-summit-view', caption: 'View from Arthur''s Seat', alt: 'Edinburgh and the sea from the rocky top of Arthur''s Seat' }
+    - { file: 'edinburgh-dean-village', caption: 'Dean Village', alt: 'Selim Sarowar on a stone bridge in Dean Village, with old mill houses behind' }
+    - { file: 'edinburgh-dean-view', caption: 'Water of Leith', alt: 'Yellow and white houses above the small river in Dean Village' }
+    - { file: 'edinburgh-well-court', caption: 'Well Court', alt: 'Red stone building with a gold clock tower in Dean Village' }
     - { file: 'edinburgh-christmas-market', caption: 'Christmas market', alt: 'Ferris wheel, Scott Monument and rides lit in many colors at night' }
+    - { file: 'edinburgh-helter-skelter', caption: 'Helter skelter', alt: 'Striped helter skelter tower covered in lights at the Christmas market' }
     - { file: 'edinburgh-victoria-street-night', caption: 'Winter lights', alt: 'Selim Sarowar on Victoria Street under snowflake lights after dark' }
+    - { file: 'edinburgh-street-lights', caption: 'Victoria Street at dusk', alt: 'Snowflake lights hanging over Victoria Street at dusk' }
 
 - id: 'highlands'
   title: 'Scottish Highlands'
@@ -48,8 +64,15 @@
   text: 'A day trip through the snow-capped mountains of Glencoe, then out on Loch Ness by boat.'
   photos:
     - { file: 'highlands-glencoe-valley', caption: 'Glencoe valley', alt: 'Selim Sarowar in Glencoe, with steep brown mountains and snowy peaks behind' }
+    - { file: 'highlands-snow', caption: 'First snow', alt: 'Snowy mountain in low cloud above brown moorland' }
+    - { file: 'highlands-moor', caption: 'Moorland stop', alt: 'Selim Sarowar in a blue polo shirt in front of open moorland and hills' }
+    - { file: 'highlands-pass', caption: 'Through the glen', alt: 'Long view down Glencoe between mountains with snow on top' }
     - { file: 'highlands-glencoe', caption: 'Glencoe', alt: 'Selim Sarowar on moorland in Glencoe, with a snowy mountain in the clouds' }
+    - { file: 'highlands-ridges', caption: 'Glencoe ridges', alt: 'Two steep rocky ridges above the valley of Glencoe' }
     - { file: 'highlands-loch-ness', caption: 'Loch Ness cruise', alt: 'Selim Sarowar at the back of a boat on Loch Ness, with hills on both shores' }
+    - { file: 'highlands-urquhart', caption: 'Urquhart Castle', alt: 'Ruins of Urquhart Castle on the shore of Loch Ness, seen from the boat' }
+    - { file: 'highlands-wake', caption: 'Loch Ness', alt: 'White wake of the boat on dark blue Loch Ness, with hills on both sides' }
+    - { file: 'highlands-cow', caption: 'Roadside stop', alt: 'Selim Sarowar next to a life-size model of a black and white cow in a field' }
 
 - id: 'london'
   title: 'London'
@@ -60,10 +83,17 @@
   text: 'Westminster, Buckingham Palace and Tower Bridge, before the flight home.'
   photos:
     - { file: 'london-eye', caption: 'London Eye', alt: 'Selim Sarowar on Westminster Bridge, with the London Eye across the Thames' }
+    - { file: 'london-westminster', caption: 'Palace of Westminster', alt: 'Big Ben and the Palace of Westminster with lit windows under a pale blue sky' }
     - { file: 'london-big-ben', caption: 'Big Ben', alt: 'Selim Sarowar beside a red phone box, with Big Ben behind' }
     - { file: 'london-tower-bridge', caption: 'Tower Bridge', alt: 'Selim Sarowar by the Thames in front of Tower Bridge' }
+    - { file: 'london-tower-bridge-side', caption: 'Over the Thames', alt: 'Tower Bridge and its blue suspension chains above the Thames' }
+    - { file: 'london-tower-bridge-arch', caption: 'Crossing Tower Bridge', alt: 'Stone arch at the entrance of Tower Bridge with blue chains on both sides' }
     - { file: 'london-parliament', caption: 'Houses of Parliament', alt: 'Houses of Parliament and Big Ben at dusk with lit windows' }
     - { file: 'london-buckingham-palace', caption: 'Buckingham Palace', alt: 'Front of Buckingham Palace with its golden gates' }
+    - { file: 'london-victoria-memorial', caption: 'Victoria Memorial', alt: 'Victoria Memorial with a golden winged statue on top' }
+    - { file: 'london-eye-river', caption: 'South Bank', alt: 'London Eye and County Hall across the Thames, with a boat passing' }
+    - { file: 'london-stratford', caption: 'Stratford', alt: 'Green and gold leaf-shaped sculptures in front of towers in Stratford, London' }
+    - { file: 'london-whitechapel', caption: 'Whitechapel in Bangla', alt: 'Station sign that says Welcome to Whitechapel in English and Bangla' }
 
 - id: 'irc-2026'
   title: 'IRC 2026'
@@ -78,6 +108,7 @@
     - { file: 'irc-2026-team', caption: 'Our team', alt: 'Selim Sarowar taking a selfie with three teammates in front of the RaccoonBot AI Teacher poster and the robot arm' }
     - { file: 'irc-2026-hall', caption: 'Contest hall', alt: 'Teams and robot arms at rows of tables in the IRC 2026 hall, below blue contest banners' }
     - { file: 'irc-2026-raccoonbot', caption: 'RaccoonBot at our table', alt: 'Small white robot arm holding a pen over a whiteboard, with the RaccoonBot AI Teacher poster behind' }
+    - { file: 'irc-2026-tables', caption: 'Contest floor', alt: 'Long rows of white tables with teams at work in the IRC 2026 hall' }
     - { file: 'irc-2026-badge', caption: 'Contestant badge', alt: 'IRC 2026 contestant badge of Selim Sarowar in front of the robot arm' }
 
 - id: 'fix-2026'
@@ -93,8 +124,10 @@
     - { file: 'fix-2026-robot', caption: 'Humanoid', alt: 'Selim Sarowar pointing at a white wheeled humanoid robot at the SL Corporation booth' }
     - { file: 'fix-2026-group', caption: 'Our group', alt: 'Selim Sarowar and five others outside EXCO, below banners for FIX 2026 and the Robot Business Forum' }
     - { file: 'fix-2026-floor-plan', caption: 'Inside the expo', alt: 'Selim Sarowar and six others with visitor badges in front of the lit ITCE floor plan' }
-    - { file: 'fix-2026-exco', caption: 'EXCO', alt: 'Glass front of EXCO with large banners for FIX 2026 and the Robot Business Forum' }
+    - { file: 'fix-2026-humanoid-booth', caption: 'At the SL booth', alt: 'White wheeled humanoid robot behind a box carrier at the SL Corporation booth' }
     - { file: 'fix-2026-hyundai-wia', caption: 'Hyundai WIA', alt: 'Black Hyundai WIA mobile robot with two arms on top' }
+    - { file: 'fix-2026-hall', caption: 'Expo hall', alt: 'Blue and white booths in the FIX 2026 expo hall' }
+    - { file: 'fix-2026-exco', caption: 'EXCO', alt: 'Glass front of EXCO with large banners for FIX 2026 and the Robot Business Forum' }
     - { file: 'fix-2026-robot-hand', caption: 'Robot hand demo', alt: 'White robot arm with a multi-finger hand above a tray of metal parts' }
 
 - id: 'icml-2026'
@@ -108,7 +141,10 @@
     - { label: 'GST-VLA', url: 'https://openreview.net/forum?id=J57nR3hyAd' }
   photos:
     - { file: 'icml-2026-sign', caption: 'Welcome to ICML 2026', alt: 'Selim Sarowar in front of large letters that read Welcome to Coex, ICML 2026' }
+    - { file: 'icml-2026-screens', caption: 'Poster and talk screens', alt: 'Row of tall blue ICML screens in a dark hall with crowds below' }
     - { file: 'icml-2026-coex', caption: 'Coex', alt: 'Inside Coex, with a tall blue ICML screen between the escalators' }
+    - { file: 'icml-2026-job-wall', caption: 'Job wall', alt: 'Attendees reading a wall covered in hundreds of job and research flyers' }
+    - { file: 'icml-2026-session', caption: 'Evening session', alt: 'Blue screen announcing the WiML, Muslims in ML, LatinX and GlobalSouthML poster session' }
     - { file: 'icml-2026-gangnam-style', caption: 'Gangnam Style statue', alt: 'Large bronze sculpture of two crossed hands outside Coex' }
     - { file: 'icml-2026-seoul-night', caption: 'Seoul at night', alt: 'Seoul high-rises lit up under low clouds at night' }
 
@@ -123,6 +159,7 @@
     - { file: 'ieie-2026-stage', caption: 'Main stage', alt: 'Selim Sarowar on the stage of the IEIE 80th anniversary conference, between glowing blue cubes' }
     - { file: 'ieie-2026-group', caption: 'Our group', alt: 'Selim Sarowar and five others in front of a wall of photos from 80 years of IEIE' }
     - { file: 'ieie-2026-hotel', caption: 'Lotte Hotel Jeju', alt: 'Lawn and cream buildings of Lotte Hotel Jeju under a gray sky' }
+    - { file: 'ieie-2026-square', caption: 'Tapdong Square', alt: 'Selim Sarowar beside a red and yellow Tapdong Square sign in Jeju' }
 
 - id: 'gks-2026'
   title: 'GKS Research Talk'
@@ -145,7 +182,11 @@
     - { file: 'ceic-2025-airport', caption: 'Jeju airport', alt: 'Selim Sarowar between two stone grandfather statues in Santa hats at Jeju International Airport' }
     - { file: 'ceic-2025-beach', caption: 'Jeju beach', alt: 'Selim Sarowar on a sandy beach with a green hill across the blue water' }
     - { file: 'ceic-2025-coast', caption: 'Jeju coast', alt: 'Selim Sarowar pointing along a coast of black volcanic rock' }
+    - { file: 'ceic-2025-swing', caption: 'Beach swing', alt: 'Selim Sarowar on a wooden swing at the edge of a sandy beach' }
+    - { file: 'ceic-2025-cove', caption: 'Lava cliffs', alt: 'Turquoise sea breaking on black lava cliffs in Jeju' }
+    - { file: 'ceic-2025-waves', caption: 'Windy shore', alt: 'Selim Sarowar with open arms on a shore of dark round rocks, with waves behind' }
     - { file: 'ceic-2025-rocks', caption: 'Volcanic rocks', alt: 'Selim Sarowar sitting on volcanic rock beside the sea' }
+    - { file: 'ceic-2025-sand', caption: 'White sand', alt: 'Wide beach of pale sand under a blue sky, with a green hill at the end' }
 
 - id: 'ieie-2025'
   title: 'IEIE Fall Conference 2025'
@@ -157,6 +198,7 @@
   photos:
     - { file: 'ieie-2025-resort', caption: 'Gonjiam Resort', alt: 'Gonjiam Resort with teal roofs and red autumn trees below a bare ski slope' }
     - { file: 'ieie-2025-posters', caption: 'Poster session', alt: 'Selim Sarowar in a gray jacket in front of a conference poster' }
+    - { file: 'ieie-2025-pond', caption: 'Lunch by the pond', alt: 'Korean pancake on an outdoor table beside a pond with fountains and red autumn trees' }
     - { file: 'ieie-2025-dinner', caption: 'Conference dinner', alt: 'Dark hall with round dinner tables and a pink screen at the front' }
 
 - id: 'un-forum-2025'
@@ -168,7 +210,9 @@
   text: 'I was a delegate at the 2025 Jeju International Future Generation Forum.'
   photos:
     - { file: 'un-forum-2025-coast', caption: 'By the sea wall', alt: 'Selim Sarowar with open arms on a sea wall, with small islands behind' }
+    - { file: 'un-forum-2025-dusk', caption: 'After sunset', alt: 'Selim Sarowar from behind, looking at an orange sky over the sea' }
     - { file: 'un-forum-2025-sea', caption: 'Seogwipo coast', alt: 'Dark volcanic shore and deep blue sea with an island on the horizon' }
+    - { file: 'un-forum-2025-sunset', caption: 'Seogwipo sunset', alt: 'Sun setting over the sea behind dark volcanic rocks' }
     - { file: 'un-forum-2025-airport', caption: 'Hello Jeju', alt: 'Selim Sarowar beside a mossy Hello Jeju sign at the airport' }
 
 - id: 'ifwy-2025'
@@ -194,6 +238,7 @@
   photos:
     - { file: 'kaist-2025-campus', caption: 'KAIST campus', alt: 'Selim Sarowar beside the KAIST sign, with a glass building and a colorful sculpture behind' }
     - { file: 'kaist-2025-sign', caption: 'KAIST sign', alt: 'Selim Sarowar next to the KAIST sign below a building with a raised glass box' }
+    - { file: 'kaist-2025-steps', caption: 'Campus steps', alt: 'Selim Sarowar on wide indoor steps below a colorful glass ceiling' }
     - { file: 'kaist-2025-mascot', caption: 'Campus mascot', alt: 'Large blue mascot in a white KAIST shirt' }
 
 - id: 'taiwan'
@@ -205,8 +250,15 @@
   text: 'A year as a research assistant at National Tsing Hua University, with weekends outdoors.'
   photos:
     - { file: 'taiwan-waterfall', caption: 'Waterfall', alt: 'Selim Sarowar in a pink shirt in front of a wide waterfall' }
+    - { file: 'taiwan-east-gate', caption: 'Hsinchu East Gate', alt: 'Old Hsinchu East Gate with a red tiled roof in front of a modern tower' }
     - { file: 'taiwan-trail', caption: 'Mountain trail', alt: 'Selim Sarowar in sunglasses at a wooden signpost in a misty forest' }
+    - { file: 'taiwan-lake', caption: 'Campus lake', alt: 'Footbridge with brown railings to a small pavilion on a lake' }
     - { file: 'taiwan-ridge', caption: 'On the ridge', alt: 'Selim Sarowar on a rocky ridge with a rope rail, with clouds behind' }
+    - { file: 'taiwan-diwali', caption: 'Diwali at NTHU', alt: 'Selim Sarowar in a pale blue panjabi in front of flowers and gold NTHU Diwali balloons' }
+    - { file: 'taiwan-temple', caption: 'Temple', alt: 'Taiwanese temple with an orange tiled roof and dragon figures' }
+    - { file: 'taiwan-qualcomm', caption: 'Qualcomm in Hsinchu', alt: 'Selim Sarowar next to a lit Qualcomm sign at night' }
+    - { file: 'taiwan-low-tide', caption: 'Low tide', alt: 'Selim Sarowar on a wide mudflat under a blue evening sky' }
+    - { file: 'taiwan-taipei-101', caption: 'Taipei 101', alt: 'Taipei 101 lit up at night, seen from the street' }
 
 - id: 'kiit'
   title: 'KIIT'
@@ -220,4 +272,6 @@
   photos:
     - { file: 'kiit-2023-convocation', caption: 'Convocation', alt: 'Hall full of graduates in blue robes at the KIIT convocation' }
     - { file: 'kiit-2023-degree', caption: 'With my degree', alt: 'Selim Sarowar in a blue graduation robe, holding a degree folder' }
+    - { file: 'kiit-2023-receiving', caption: 'Receiving my degree', alt: 'Selim Sarowar and the Vice Chancellor of KIIT holding his open B.Tech degree on stage' }
+    - { file: 'kiit-2023-y20-opening', caption: 'Y20 opening', alt: 'Folk dancers on stage at the inaugural ceremony of the Y20 Consultation at KIIT' }
     - { file: 'kiit-2023-y20', caption: 'Y20 Consultation', alt: 'Selim Sarowar in a mask in front of a wall with G20, Y20 and KIIT logos' }

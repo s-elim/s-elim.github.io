@@ -4168,89 +4168,190 @@
   }
 
   /* ---- Gallery --------------------------------------------------------- */
-  // Row breaks for a justified photo grid: each row fills the width, and the
-  // breaks chosen keep every row height as close to `target` as they can.
-  // Returns the index that ends each row.
-  function galleryBreaks(ratios, width, gap, target) {
-    var cost = [0], from = [0];
-    for (var end = 1; end <= ratios.length; end++) {
-      cost[end] = Infinity;
-      var sum = 0;
-      for (var start = end - 1; start >= 0; start--) {
-        sum += ratios[start];
-        var h = (width - gap * (end - start - 1)) / sum;
-        if (h <= 0) break;
-        var off = Math.max(h / target, target / h) - 1;
-        var total = cost[start] + off * off;
-        if (total < cost[end]) { cost[end] = total; from[end] = start; }
-      }
-    }
-    var ends = [];
-    for (var e = ratios.length; e > 0; e = from[e]) ends.unshift(e);
-    return ends;
-  }
+  // Each event is a strip of photos that scrolls sideways. That part is plain
+  // CSS, so touch and pages without JS work too. This adds the arrows, the
+  // pause button, an endless loop and the automatic slides.
+  var GALLERY_DELAY = 4200;
 
-  function layoutGalleryGrid(grid, width) {
-    var items = Array.prototype.slice.call(grid.children);
-    var ratios = items.map(function (li) { return parseFloat(li.style.getPropertyValue("--ar")); });
-    var gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
-    var target = Math.max(210, Math.min(480, width * 0.23));
-    var start = 0;
-    galleryBreaks(ratios, width, gap, target).forEach(function (end) {
-      var sum = ratios.slice(start, end).reduce(function (a, b) { return a + b; }, 0);
-      // The cap only bites when an event is too small to fill a row.
-      var h = Math.min((width - gap * (end - start - 1)) / sum, target * 1.7);
-      for (var i = start; i < end; i++) {
-        // Rounded down so the widths can never add up past the row and wrap.
-        var w = Math.floor(h * ratios[i] * 100) / 100;
-        items[i].style.flex = "0 0 " + w + "px";
-        items[i].querySelector("img").sizes = Math.ceil(w) + "px";
-      }
-      start = end;
-    });
+  function galleryIcon(shape) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shape + "</svg>";
   }
+  var GALLERY_ICONS = {
+    prev: galleryIcon('<polyline points="15 5 8 12 15 19"></polyline>'),
+    next: galleryIcon('<polyline points="9 5 16 12 9 19"></polyline>'),
+    close: galleryIcon('<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'),
+    pause: galleryIcon('<line x1="9" y1="6" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="18"></line>'),
+    play: galleryIcon('<polygon points="8 5 19 12 8 19"></polygon>')
+  };
 
   function initGallery() {
-    var grids = Array.prototype.slice.call(document.querySelectorAll(".gal-grid"));
-    if (!grids.length) return;
+    var sections = Array.prototype.slice.call(document.querySelectorAll(".gal-event"));
+    if (!sections.length) return;
+    var photos = Array.prototype.slice.call(document.querySelectorAll(".gal-photo"));
+    photos.forEach(function (photo, i) { photo.setAttribute("data-i", i); });
 
-    // Measured before the rows are set: the new rows can bring in a scrollbar,
-    // which narrows the page, and the observer has to see that as a change.
+    // One switch for every strip: whoever wants the page still presses once.
+    var auto = { paused: prefersReduced, buttons: [] };
+    auto.set = function (paused) {
+      auto.paused = paused;
+      auto.buttons.forEach(function (btn) {
+        btn.innerHTML = paused ? GALLERY_ICONS.play : GALLERY_ICONS.pause;
+        btn.setAttribute("aria-label", paused ? "Start automatic slides" : "Pause automatic slides");
+      });
+    };
+    sections.forEach(function (section, i) { initGalleryStrip(section, i, auto); });
+    auto.set(auto.paused);
+    initGalleryViewer(photos);
+  }
+
+  function initGalleryStrip(section, order, auto) {
+    var grid = section.querySelector(".gal-grid");
+    var items = Array.prototype.slice.call(grid.children);
+    var clones = [];     // copies of the first photos after the last: the loop
+    var at = 0;          // index of the photo at the left edge
+    var wrapping = false; // on the way from the last photo to the first clone
     var laidOutAt = 0;
+    var onScreen = !("IntersectionObserver" in window); // any part of the strip
+    var visible = onScreen;                             // most of it
+    var quietUntil = 0;
+    var settleTimer = 0;
+    var goal = null;     // where the slide in progress ends, and its latest finish
+    var goalUntil = 0;
+
+    var bar = document.createElement("div");
+    bar.className = "gal-ctrl";
+    bar.innerHTML = '<span class="gal-ctrl__count"></span>' +
+      '<button type="button" class="gal-ctrl__btn gal-ctrl__btn--auto"></button>' +
+      '<button type="button" class="gal-ctrl__btn gal-ctrl__btn--prev" aria-label="Previous photo">' + GALLERY_ICONS.prev + "</button>" +
+      '<button type="button" class="gal-ctrl__btn gal-ctrl__btn--next" aria-label="Next photo">' + GALLERY_ICONS.next + "</button>";
+    section.querySelector(".gal-event__head").appendChild(bar);
+    var count = bar.querySelector(".gal-ctrl__count");
+    var autoBtn = bar.querySelector(".gal-ctrl__btn--auto");
+    auto.buttons.push(autoBtn);
+
+    function left(i) { return (items[i] || clones[i - items.length]).offsetLeft; }
+    function hold(ms) { quietUntil = Date.now() + ms; }
+    // Fetch the photos a slide can reach early, or they would come in blank:
+    // the next ones, plus the last and the clones for a step back from the first.
+    function fetchNext() {
+      items.slice(at, at + 7).concat(items.slice(-2), clones).forEach(function (li) { li.querySelector("img").loading = "eager"; });
+    }
+    function showAt(i) {
+      at = i;
+      count.textContent = (i + 1) + " / " + items.length;
+      if (onScreen) fetchNext();
+    }
+
     function layout() {
-      // Not clientWidth: that rounds up, and rows a fraction too wide wrap.
-      var width = grids[0].getBoundingClientRect().width;
-      // Zero while the page is hidden: laying out then would give invalid sizes
-      // and make the browser fetch every photo again.
+      var width = grid.getBoundingClientRect().width;
+      // Zero while the page is hidden: nothing to measure then.
       if (!width || width === laidOutAt) return;
       laidOutAt = width;
-      grids.forEach(function (grid) { layoutGalleryGrid(grid, width); });
+      clones.forEach(function (li) { li.remove(); });
+      clones = [];
+      var slides = grid.scrollWidth > grid.clientWidth + 1;
+      section.classList.toggle("is-sliding", slides);
+      if (!slides) {
+        // CSS stretched these photos to fill the row, past the size in the HTML.
+        items.forEach(function (li) { li.querySelector("img").sizes = Math.ceil(li.getBoundingClientRect().width) + "px"; });
+        return;
+      }
+      for (var i = 0, sum = 0; sum < width; i++) {
+        var source = items[i % items.length];
+        var clone = source.cloneNode(true);
+        clone.classList.add("is-clone");
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelector("a").tabIndex = -1;
+        clones.push(grid.appendChild(clone));
+        sum += source.offsetWidth;
+      }
+      wrapping = false;
+      goal = null;
+      grid.scrollLeft = left(at);
+      showAt(at);
     }
+
+    function settled() {
+      if (!clones.length) return;
+      // A busy page can pause a slide halfway: that is not its end.
+      if (goal !== null && Math.abs(grid.scrollLeft - goal) > 2 && Date.now() < goalUntil) {
+        settleTimer = setTimeout(settled, 130);
+        return;
+      }
+      goal = null;
+      var lap = left(items.length);
+      wrapping = false;
+      // Past the last photo the clones show the first ones: step back one lap.
+      if (grid.scrollLeft >= lap - 2) grid.scrollLeft -= lap;
+      var nearest = 0;
+      items.forEach(function (li, i) {
+        if (Math.abs(li.offsetLeft - grid.scrollLeft) < Math.abs(left(nearest) - grid.scrollLeft)) nearest = i;
+      });
+      showAt(nearest);
+    }
+
+    function go(dir) {
+      if (wrapping) { grid.scrollLeft = 0; wrapping = false; }
+      if (dir < 0 && at === 0) { grid.scrollLeft = left(items.length); at = items.length; }
+      var next = at + dir;
+      wrapping = next === items.length;
+      goal = left(next);
+      goalUntil = Date.now() + 1500;
+      grid.scrollTo({ left: goal, behavior: prefersReduced ? "auto" : "smooth" });
+      showAt(next % items.length);
+    }
+
+    function tick() {
+      var wait = quietUntil - Date.now();
+      var ready = clones.length && visible && !auto.paused && !document.hidden &&
+        !document.querySelector(".gal-view[open]") && !section.querySelector(".gal-grid:focus-visible, .gal-photo:focus-visible:not(.is-returned)");
+      if (ready && wait > 0) { setTimeout(tick, wait); return; }
+      if (ready) go(1);
+      setTimeout(tick, GALLERY_DELAY);
+    }
+
+    autoBtn.addEventListener("click", function () { auto.set(!auto.paused); });
+    bar.querySelector(".gal-ctrl__btn--prev").addEventListener("click", function () { hold(7000); go(-1); });
+    bar.querySelector(".gal-ctrl__btn--next").addEventListener("click", function () { hold(7000); go(1); });
+    grid.addEventListener("scroll", function () { clearTimeout(settleTimer); settleTimer = setTimeout(settled, 130); }, { passive: true });
+    // A moving mouse is about to click, a resting one is not: hold only for the
+    // first. Scrolling the page under a still mouse reports no movement.
+    grid.addEventListener("pointermove", function (e) { if (e.movementX || e.movementY) hold(2500); });
+    ["touchstart", "touchend", "wheel"].forEach(function (type) {
+      grid.addEventListener(type, function (e) { if (type !== "wheel" || e.deltaX) { goal = null; hold(6000); } }, { passive: true });
+    });
+
     layout();
-    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(grids[0]);
+    if ("ResizeObserver" in window) new ResizeObserver(function () { requestAnimationFrame(layout); }).observe(grid);
     else window.addEventListener("resize", layout);
-    initGalleryViewer(Array.prototype.slice.call(document.querySelectorAll(".gal-photo")));
+    if (!visible) {
+      new IntersectionObserver(function (entries) {
+        var now = entries[entries.length - 1];
+        onScreen = now.isIntersecting;
+        visible = now.intersectionRatio >= 0.6;
+        if (onScreen) fetchNext();
+      }, { threshold: [0, 0.6] }).observe(grid);
+    }
+    // Neighbouring strips start at different times, so they never move together.
+    setTimeout(tick, 2600 + (order % 3) * 1400);
   }
 
   // Full-screen viewer. Without <dialog> or JS the links still open the photo.
   function initGalleryViewer(photos) {
     var view = document.createElement("dialog");
     if (!view.showModal) return;
-    function icon(points) {
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="' + points + '"></polyline></svg>';
-    }
     view.className = "gal-view";
     view.setAttribute("aria-label", "Photo viewer");
     view.innerHTML = '<img class="gal-view__img" alt="">' +
       '<p class="gal-view__bar" aria-live="polite"><strong></strong><span></span><span></span></p>' +
-      '<button type="button" class="gal-view__btn gal-view__btn--prev" aria-label="Previous photo">' + icon("15 5 8 12 15 19") + "</button>" +
-      '<button type="button" class="gal-view__btn gal-view__btn--next" aria-label="Next photo">' + icon("9 5 16 12 9 19") + "</button>" +
-      '<button type="button" class="gal-view__btn gal-view__btn--close" aria-label="Close">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>';
+      '<button type="button" class="gal-view__btn gal-view__btn--prev" aria-label="Previous photo">' + GALLERY_ICONS.prev + "</button>" +
+      '<button type="button" class="gal-view__btn gal-view__btn--next" aria-label="Next photo">' + GALLERY_ICONS.next + "</button>" +
+      '<button type="button" class="gal-view__btn gal-view__btn--close" aria-label="Close">' + GALLERY_ICONS.close + "</button>";
     document.body.appendChild(view);
     var img = view.querySelector("img");
     var text = view.querySelectorAll(".gal-view__bar > *");
     var at = 0;
+    var byMouse = false;
 
     function show(i) {
       at = (i + photos.length) % photos.length;
@@ -4272,18 +4373,30 @@
       text[2].textContent = (at + 1) + " / " + photos.length;
     }
 
-    photos.forEach(function (photo, i) {
-      photo.addEventListener("click", function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // new tab still works
+    // On the strips, not the photos: the loop's clones open the same photo.
+    document.querySelectorAll(".gal-grid").forEach(function (grid) {
+      grid.addEventListener("click", function (e) {
+        var photo = e.target.closest(".gal-photo");
+        if (!photo || e.ctrlKey || e.metaKey || e.shiftKey) return; // new tab still works
         e.preventDefault();
-        show(i);
+        show(Number(photo.getAttribute("data-i")));
+        // Only the keyboard shows a focus ring (the click count is 1 for Enter
+        // in Firefox). A photo that got the ring back below still counts as mouse.
+        byMouse = !photo.matches(":focus-visible") || photo.classList.contains("is-returned");
         document.body.style.overflow = "hidden";
         view.showModal();
       });
     });
     view.addEventListener("close", function () {
       document.body.style.overflow = "";
-      photos[at].focus();
+      var photo = photos[at];
+      // Focus returns to the photo. That stops a strip for keyboard users only:
+      // after a mouse click it would stay stopped for no visible reason.
+      if (byMouse) {
+        photo.classList.add("is-returned");
+        photo.addEventListener("blur", function () { photo.classList.remove("is-returned"); }, { once: true });
+      }
+      photo.focus();
     });
     view.addEventListener("click", function (e) {
       if (e.target.closest(".gal-view__btn--prev")) show(at - 1);
