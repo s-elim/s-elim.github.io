@@ -4172,6 +4172,7 @@
   // CSS, so touch and pages without JS work too. This adds the arrows, the
   // pause button, an endless loop and the automatic slides.
   var GALLERY_DELAY = 2000;
+  var GALLERY_SLIDE_MS = 480;
 
   function galleryIcon(shape) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shape + "</svg>";
@@ -4209,14 +4210,14 @@
     var items = Array.prototype.slice.call(grid.children);
     var clones = [];     // copies of the first photos after the last: the loop
     var at = 0;          // index of the photo at the left edge
-    var wrapping = false; // on the way from the last photo to the first clone
     var laidOutAt = 0;
     var onScreen = !("IntersectionObserver" in window); // any part of the strip
-    var visible = onScreen;                             // most of it
+    var visible = onScreen;
     var quietUntil = 0;
     var settleTimer = 0;
-    var goal = null;     // where the slide in progress ends, and its latest finish
-    var goalUntil = 0;
+    var animFrame = 0;
+    var animating = false;
+    var wrapping = false; // animating from last photo onto clone[0]
 
     var bar = document.createElement("div");
     bar.className = "gal-ctrl";
@@ -4229,8 +4230,46 @@
     var autoBtn = bar.querySelector(".gal-ctrl__btn--auto");
     auto.buttons.push(autoBtn);
 
-    function left(i) { return (items[i] || clones[i - items.length]).offsetLeft; }
+    function left(i) {
+      var el = items[i] || clones[i - items.length];
+      return el.getBoundingClientRect().left - grid.getBoundingClientRect().left + grid.scrollLeft;
+    }
     function hold(ms) { quietUntil = Date.now() + ms; }
+    function cancelAnim() {
+      if (animFrame) { cancelAnimationFrame(animFrame); animFrame = 0; }
+      animating = false;
+      grid.style.scrollSnapType = "";
+    }
+    function slideTo(target, onDone) {
+      cancelAnim();
+      var start = grid.scrollLeft;
+      var delta = target - start;
+      animating = true;
+      grid.style.scrollSnapType = "none";
+      if (prefersReduced || Math.abs(delta) < 1) {
+        grid.scrollLeft = target;
+        if (onDone) onDone();
+        animating = false;
+        grid.style.scrollSnapType = "";
+        return;
+      }
+      var startedAt = performance.now();
+      function step(now) {
+        var p = Math.min(1, (now - startedAt) / GALLERY_SLIDE_MS);
+        var eased = 1 - Math.pow(1 - p, 3);
+        grid.scrollLeft = start + delta * eased;
+        if (p < 1) {
+          animFrame = requestAnimationFrame(step);
+          return;
+        }
+        animFrame = 0;
+        grid.scrollLeft = target;
+        if (onDone) onDone();
+        animating = false;
+        grid.style.scrollSnapType = "";
+      }
+      animFrame = requestAnimationFrame(step);
+    }
     // Fetch the photos a slide can reach early, or they would come in blank:
     // the next ones, plus the last and the clones for a step back from the first.
     function fetchNext() {
@@ -4246,13 +4285,17 @@
       var width = grid.getBoundingClientRect().width;
       // Zero while the page is hidden: nothing to measure then.
       if (!width || width === laidOutAt) return;
+      cancelAnim();
+      wrapping = false;
       laidOutAt = width;
       clones.forEach(function (li) { li.remove(); });
       clones = [];
       var slides = grid.scrollWidth > grid.clientWidth + 1;
       section.classList.toggle("is-sliding", slides);
       if (!slides) {
+        grid.style.scrollSnapType = "none";
         grid.scrollLeft = 0;
+        grid.style.scrollSnapType = "";
         // CSS stretched these photos to fill the row, past the size in the HTML.
         items.forEach(function (li) { li.querySelector("img").sizes = Math.ceil(li.getBoundingClientRect().width) + "px"; });
         return;
@@ -4266,40 +4309,61 @@
         clones.push(grid.appendChild(clone));
         sum += source.offsetWidth;
       }
-      wrapping = false;
-      goal = null;
+      grid.style.scrollSnapType = "none";
       grid.scrollLeft = left(at);
+      grid.style.scrollSnapType = "";
       showAt(at);
     }
 
     function settled() {
-      if (!clones.length) return;
-      // A busy page can pause a slide halfway: that is not its end.
-      if (goal !== null && Math.abs(grid.scrollLeft - goal) > 2 && Date.now() < goalUntil) {
-        settleTimer = setTimeout(settled, 130);
-        return;
-      }
-      goal = null;
+      if (!clones.length || animating) return;
       var lap = left(items.length);
       wrapping = false;
       // Past the last photo the clones show the first ones: step back one lap.
-      if (grid.scrollLeft >= lap - 2) grid.scrollLeft -= lap;
+      if (grid.scrollLeft >= lap - 2) {
+        grid.style.scrollSnapType = "none";
+        grid.scrollLeft -= lap;
+        void grid.offsetWidth;
+        grid.style.scrollSnapType = "";
+      }
       var nearest = 0;
       items.forEach(function (li, i) {
-        if (Math.abs(li.offsetLeft - grid.scrollLeft) < Math.abs(left(nearest) - grid.scrollLeft)) nearest = i;
+        if (Math.abs(left(i) - grid.scrollLeft) < Math.abs(left(nearest) - grid.scrollLeft)) nearest = i;
       });
       showAt(nearest);
     }
 
     function go(dir) {
-      if (wrapping) { grid.scrollLeft = 0; wrapping = false; void grid.offsetWidth; }
-      if (dir < 0 && at === 0) { grid.scrollLeft = left(items.length); at = items.length; void grid.offsetWidth; }
+      if (!clones.length) return;
+      var wasWrapping = wrapping;
+      cancelAnim();
+      wrapping = false;
+      var lap = left(items.length);
+      if (wasWrapping || grid.scrollLeft >= lap - 2) {
+        grid.style.scrollSnapType = "none";
+        grid.scrollLeft = wasWrapping ? 0 : grid.scrollLeft - lap;
+        void grid.offsetWidth;
+        grid.style.scrollSnapType = "";
+      }
+      if (dir < 0 && at === 0) {
+        grid.style.scrollSnapType = "none";
+        grid.scrollLeft = lap;
+        at = items.length;
+        void grid.offsetWidth;
+        grid.style.scrollSnapType = "";
+      }
       var next = at + dir;
-      wrapping = next === items.length;
-      goal = left(next);
-      goalUntil = Date.now() + 1500;
-      grid.scrollTo({ left: goal, behavior: prefersReduced ? "auto" : "smooth" });
-      showAt(next % items.length);
+      if (next >= items.length) {
+        wrapping = true;
+        showAt(0);
+        slideTo(lap, function () {
+          wrapping = false;
+          grid.scrollLeft = 0;
+        });
+      } else {
+        showAt(next);
+        slideTo(left(next));
+      }
     }
 
     function tick() {
@@ -4307,20 +4371,27 @@
       var ready = clones.length && visible && !auto.paused && !document.hidden &&
         !document.querySelector(".gal-view[open]") && !section.querySelector(".gal-grid:focus-visible, .gal-photo:focus-visible:not(.is-returned)");
       if (ready && wait > 0) { setTimeout(tick, wait); return; }
-      if (ready) go(1);
-      setTimeout(tick, GALLERY_DELAY);
+      try {
+        if (ready) go(1);
+      } finally {
+        setTimeout(tick, GALLERY_DELAY);
+      }
     }
 
     autoBtn.addEventListener("click", function () { auto.set(!auto.paused); });
     bar.querySelector(".gal-ctrl__btn--prev").addEventListener("click", function () { hold(4000); go(-1); });
     bar.querySelector(".gal-ctrl__btn--next").addEventListener("click", function () { hold(4000); go(1); });
-    grid.addEventListener("scroll", function () { clearTimeout(settleTimer); settleTimer = setTimeout(settled, 130); }, { passive: true });
-    // A moving mouse is about to click, a resting one is not: hold only for the
-    // first. Scrolling the page under a still mouse reports no movement.
-    grid.addEventListener("pointermove", function (e) { if (e.movementX || e.movementY) hold(1500); });
-    ["touchstart", "touchend", "wheel"].forEach(function (type) {
-      grid.addEventListener(type, function (e) { if (type !== "wheel" || e.deltaX) { goal = null; hold(6000); } }, { passive: true });
+    grid.addEventListener("scroll", function () {
+      if (animating) return;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settled, 150);
+    }, { passive: true });
+    ["pointerdown", "touchstart"].forEach(function (type) {
+      grid.addEventListener(type, function () { cancelAnim(); wrapping = false; hold(4000); }, { passive: true });
     });
+    grid.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { cancelAnim(); wrapping = false; hold(4000); }
+    }, { passive: true });
 
     layout();
     if ("ResizeObserver" in window) new ResizeObserver(function () { requestAnimationFrame(layout); }).observe(grid);
@@ -4332,6 +4403,12 @@
         visible = now.isIntersecting && now.intersectionRatio >= 0.05;
         if (onScreen) fetchNext();
       }, { threshold: [0, 0.05] }).observe(grid);
+      var initRect = grid.getBoundingClientRect();
+      if (initRect.bottom > 0 && initRect.top < window.innerHeight) {
+        onScreen = true;
+        visible = true;
+        fetchNext();
+      }
     }
     // Neighbouring strips start at different times, so they never move together.
     setTimeout(tick, 800 + (order % 4) * 500);
