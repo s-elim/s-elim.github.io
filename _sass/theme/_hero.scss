@@ -3,21 +3,8 @@
 // ==========================================================================
 
 // ---- Home hero (full width) ----
-// The hero reads off a 15px root while the rest of the site stays at 17px
-// (html { font-size: 106.25% }). Custom properties inherit, so rescaling the
-// type tokens here by 15/17 takes the name, role, chips, quick links and
-// buttons down together, in proportion. Everything in .hero sizes from a
-// --fs-* token or an em, so nothing is left behind at the old scale.
+// Inherits the site-wide --fs-* tokens directly from :root (15px root in _base.scss).
 .hero {
-  --fs-xs:   .6618rem;  // 11.25px
-  --fs-sm:   .7721rem;  // 13.12px
-  --fs-base: .8824rem;  // 15.00px
-  --fs-lg:   .9926rem;  // 16.88px
-  --fs-xl:  1.2132rem;  // 20.62px
-  --fs-2xl: 1.5441rem;  // 26.25px
-  --fs-3xl: 1.9853rem;  // 33.75px
-  --fs-4xl: 2.6471rem;  // 45.00px
-
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   gap: 2.25rem;
