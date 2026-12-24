@@ -1,0 +1,231 @@
+// ==========================================================================
+//  Gallery - event sections with justified photo rows and a bright viewer
+//  Each event sets --ev, its accent color, inline from _data/gallery.yml.
+// ==========================================================================
+
+$gal-gap: 12px; // initGallery reads the rendered gap, so change it only here
+
+// Country flags: a hairline keeps the white ones (England, Korea) visible.
+.gal-jump .fi, .gal-event__title .fi {
+  flex: none;
+  margin: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-strong) 22%, transparent);
+}
+
+.gal-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 2.25rem;
+}
+.gal-jump__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .55rem .45rem .8rem;
+  font-family: var(--font-head);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-strong);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--ev) 45%, var(--border));
+  border-radius: var(--radius-pill);
+  transition: color .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease);
+  .fi { font-size: 1.1em; }
+  .gal-jump__count {
+    min-width: 1.6rem;
+    padding: .05rem .45rem;
+    font-size: var(--fs-xs);
+    text-align: center;
+    color: #ffffff;
+    background: var(--ev);
+    border-radius: var(--radius-pill);
+  }
+  &:hover, &:focus-visible {
+    color: #ffffff;
+    background: var(--ev);
+    border-color: var(--ev);
+  }
+  &:hover .gal-jump__count, &:focus-visible .gal-jump__count { color: var(--ev); background: #ffffff; }
+}
+
+.gal-event {
+  scroll-margin-top: 88px;
+  & + & { margin-top: 3.5rem; }
+}
+.gal-event__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: .2rem 1.1rem;
+  margin-bottom: 1.1rem;
+  padding-left: 1rem;
+  border-left: 5px solid var(--ev);
+  border-radius: 3px;
+}
+.gal-event__title {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+}
+.gal-event__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .6rem;
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 500;
+  color: var(--text);
+}
+.gal-event__date {
+  color: var(--muted);
+  &::before { content: "·"; margin-right: .6rem; }
+}
+.gal-event__text { grid-column: 1 / -1; margin: 0; }
+
+// Rows: flex-grow and basis share the photo's ratio, so photos in one row get
+// the same height and fill the width. initGallery then sets exact row breaks.
+.gal-grid {
+  --row-h: 260px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gal-gap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gal-item {
+  flex: var(--ar) 1 calc(var(--ar) * var(--row-h));
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size; // the caption shrinks with its tile
+}
+.gal-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ar);
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .3s var(--ease);
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s var(--ease);
+  }
+  &:hover { box-shadow: var(--shadow-lg); }
+  &:hover > img { transform: scale(1.04); }
+  &:focus-visible { outline: 3px solid var(--ev); outline-offset: 3px; border-radius: var(--radius); }
+}
+.gal-photo__cap {
+  position: absolute;
+  left: .7rem;
+  bottom: .7rem;
+  max-width: calc(100% - 1.4rem);
+  padding: .22rem .7rem;
+  font-family: var(--font-head);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #0f172a;
+  background: rgba(255, 255, 255, .92);
+  border-radius: var(--radius-sm);
+  transition: color .2s var(--ease), background-color .2s var(--ease);
+}
+@container (max-width: 230px) {
+  .gal-photo__cap { left: .4rem; bottom: .4rem; max-width: calc(100% - .8rem); padding: .12rem .45rem; font-size: var(--fs-xs); }
+}
+@container (max-width: 120px) {
+  .gal-photo__cap { left: .25rem; bottom: .25rem; max-width: calc(100% - .5rem); padding: .1rem .35rem; font-size: .68rem; }
+}
+.gal-photo:hover .gal-photo__cap,
+.gal-photo:focus-visible .gal-photo__cap { color: #ffffff; background: var(--ev); }
+
+// --- Viewer (native <dialog>: focus trap, Esc and focus return come free) ---
+.gal-view {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  background: var(--bg);
+  &[open] {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    align-items: center;
+    animation: gal-in .22s var(--ease);
+  }
+  &::backdrop { background: var(--bg); }
+}
+@keyframes gal-in { from { opacity: 0; } to { opacity: 1; } }
+
+.gal-view__img {
+  // The CSS min() goes through interpolation: Sass would evaluate its own.
+  width: #{"min(calc(var(--w) * 1px), calc(100vw - 2rem), calc((100dvh - 6.5rem) * var(--ar)))"};
+  aspect-ratio: var(--ar);
+  margin-top: 1rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+.gal-view__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: .1rem .8rem;
+  min-height: 4rem;
+  margin: 0;
+  padding: .9rem 1rem;
+  text-align: center;
+  > strong { font-family: var(--font-head); font-size: var(--fs-lg); }
+  > span { color: var(--muted); font-size: var(--fs-sm); }
+}
+.gal-view__btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--text-strong);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: color .2s var(--ease), background-color .2s var(--ease);
+  &:hover { color: var(--accent-contrast); background: var(--accent); }
+  svg { width: 22px; height: 22px; }
+}
+.gal-view__btn--close { top: 1rem; right: 1rem; }
+.gal-view__btn--prev { left: 1rem; top: calc(50% - 3.5rem); }
+.gal-view__btn--next { right: 1rem; top: calc(50% - 3.5rem); }
+
+@media (max-width: $bp-md) {
+  .gal-jump { gap: .45rem; margin-bottom: 1.75rem; }
+  .gal-grid { --row-h: 200px; gap: 8px; }
+  .gal-event__head { grid-template-columns: 1fr; }
+  .gal-event__date { flex-basis: 100%; &::before { display: none; } }
+  .gal-view__btn--prev, .gal-view__btn--next { top: auto; bottom: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gal-photo > img, .gal-photo { transition: none; }
+  .gal-photo:hover > img { transform: none; }
+  .gal-view[open] { animation: none; }
+}
+@media print {
+  .gal-jump { display: none; }
+  .gal-item { flex: var(--ar) 1 calc(var(--ar) * 180px) !important; } // over the screen's inline widths
+  .gal-event__head { break-inside: avoid; break-after: avoid; }
+}

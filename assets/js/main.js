@@ -3618,7 +3618,7 @@
           .slice(0, 12)
           .map(function (r) { return r.it; });
       } else if (items) {
-        list = items.filter(function (it) { return it.k === "Page"; }).slice(0, 5);
+        list = items.filter(function (it) { return it.k === "Page"; }).slice(0, 6);
       }
       // Always offer the rankings lookup: 800 universities stay out of this index.
       if (q) {
@@ -4167,6 +4167,149 @@
     refresh();
   }
 
+  /* ---- Gallery --------------------------------------------------------- */
+  // Row breaks for a justified photo grid: each row fills the width, and the
+  // breaks chosen keep every row height as close to `target` as they can.
+  // Returns the index that ends each row.
+  function galleryBreaks(ratios, width, gap, target) {
+    var cost = [0], from = [0];
+    for (var end = 1; end <= ratios.length; end++) {
+      cost[end] = Infinity;
+      var sum = 0;
+      for (var start = end - 1; start >= 0; start--) {
+        sum += ratios[start];
+        var h = (width - gap * (end - start - 1)) / sum;
+        if (h <= 0) break;
+        var off = Math.max(h / target, target / h) - 1;
+        var total = cost[start] + off * off;
+        if (total < cost[end]) { cost[end] = total; from[end] = start; }
+      }
+    }
+    var ends = [];
+    for (var e = ratios.length; e > 0; e = from[e]) ends.unshift(e);
+    return ends;
+  }
+
+  function layoutGalleryGrid(grid, width) {
+    var items = Array.prototype.slice.call(grid.children);
+    var ratios = items.map(function (li) { return parseFloat(li.style.getPropertyValue("--ar")); });
+    var gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+    var target = Math.max(210, Math.min(480, width * 0.23));
+    var start = 0;
+    galleryBreaks(ratios, width, gap, target).forEach(function (end) {
+      var sum = ratios.slice(start, end).reduce(function (a, b) { return a + b; }, 0);
+      // The cap only bites when an event is too small to fill a row.
+      var h = Math.min((width - gap * (end - start - 1)) / sum, target * 1.7);
+      for (var i = start; i < end; i++) {
+        // Rounded down so the widths can never add up past the row and wrap.
+        var w = Math.floor(h * ratios[i] * 100) / 100;
+        items[i].style.flex = "0 0 " + w + "px";
+        items[i].querySelector("img").sizes = Math.ceil(w) + "px";
+      }
+      start = end;
+    });
+  }
+
+  function initGallery() {
+    var grids = Array.prototype.slice.call(document.querySelectorAll(".gal-grid"));
+    if (!grids.length) return;
+
+    // Measured before the rows are set: the new rows can bring in a scrollbar,
+    // which narrows the page, and the observer has to see that as a change.
+    var laidOutAt = 0;
+    function layout() {
+      // Not clientWidth: that rounds up, and rows a fraction too wide wrap.
+      var width = grids[0].getBoundingClientRect().width;
+      // Zero while the page is hidden: laying out then would give invalid sizes
+      // and make the browser fetch every photo again.
+      if (!width || width === laidOutAt) return;
+      laidOutAt = width;
+      grids.forEach(function (grid) { layoutGalleryGrid(grid, width); });
+    }
+    layout();
+    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(grids[0]);
+    else window.addEventListener("resize", layout);
+    initGalleryViewer(Array.prototype.slice.call(document.querySelectorAll(".gal-photo")));
+  }
+
+  // Full-screen viewer. Without <dialog> or JS the links still open the photo.
+  function initGalleryViewer(photos) {
+    var view = document.createElement("dialog");
+    if (!view.showModal) return;
+    function icon(points) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="' + points + '"></polyline></svg>';
+    }
+    view.className = "gal-view";
+    view.setAttribute("aria-label", "Photo viewer");
+    view.innerHTML = '<img class="gal-view__img" alt="">' +
+      '<p class="gal-view__bar" aria-live="polite"><strong></strong><span></span><span></span></p>' +
+      '<button type="button" class="gal-view__btn gal-view__btn--prev" aria-label="Previous photo">' + icon("15 5 8 12 15 19") + "</button>" +
+      '<button type="button" class="gal-view__btn gal-view__btn--next" aria-label="Next photo">' + icon("9 5 16 12 9 19") + "</button>" +
+      '<button type="button" class="gal-view__btn gal-view__btn--close" aria-label="Close">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>';
+    document.body.appendChild(view);
+    var img = view.querySelector("img");
+    var text = view.querySelectorAll(".gal-view__bar > *");
+    var at = 0;
+
+    function show(i) {
+      at = (i + photos.length) % photos.length;
+      var photo = photos[at];
+      var thumb = photo.querySelector("img");
+      img.style.setProperty("--ar", thumb.getAttribute("width") / thumb.getAttribute("height"));
+      img.style.setProperty("--w", thumb.getAttribute("width"));
+      img.alt = thumb.alt;
+      // Clear the last photo first, or it stays up, stretched, on a slow line.
+      // The grid copy shows at once; the full photo takes over when it lands.
+      img.removeAttribute("src");
+      img.src = thumb.currentSrc || thumb.src;
+      var full = new Image();
+      full.onload = function () { if (photos[at] === photo) img.src = full.src; };
+      full.src = photo.href;
+      new Image().src = photos[(at + 1) % photos.length].href;
+      text[0].textContent = photo.querySelector(".gal-photo__cap").textContent;
+      text[1].textContent = photo.getAttribute("data-event") + ", " + photo.getAttribute("data-date");
+      text[2].textContent = (at + 1) + " / " + photos.length;
+    }
+
+    photos.forEach(function (photo, i) {
+      photo.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // new tab still works
+        e.preventDefault();
+        show(i);
+        document.body.style.overflow = "hidden";
+        view.showModal();
+      });
+    });
+    view.addEventListener("close", function () {
+      document.body.style.overflow = "";
+      photos[at].focus();
+    });
+    view.addEventListener("click", function (e) {
+      if (e.target.closest(".gal-view__btn--prev")) show(at - 1);
+      else if (e.target.closest(".gal-view__btn--next")) show(at + 1);
+      else if (e.target !== img) view.close();
+    });
+    view.addEventListener("keydown", function (e) {
+      e.stopPropagation(); // keeps "/" and Ctrl+K from opening search behind it
+      if (e.key === "ArrowLeft") show(at - 1);
+      else if (e.key === "ArrowRight") show(at + 1);
+    });
+    // Swipe sideways to change photo; panning a zoomed-in photo is left alone.
+    var from = null;
+    view.addEventListener("touchstart", function (e) {
+      var zoomed = window.visualViewport && window.visualViewport.scale > 1.01;
+      from = e.touches.length === 1 && !zoomed ? e.touches[0] : null;
+    }, { passive: true });
+    view.addEventListener("touchend", function (e) {
+      if (!from) return;
+      var dx = e.changedTouches[0].clientX - from.clientX;
+      var dy = e.changedTouches[0].clientY - from.clientY;
+      from = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+    });
+  }
+
   /* ---- Boot ---------------------------------------------------------- */
   function safe(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }
   function boot() {
@@ -4185,6 +4328,7 @@
     safe(initActivityFilter);
     safe(initUpdatesScroll);
     safe(initLightbox);
+    safe(initGallery);
     safe(initModals);
     safe(initMessageForm);
     safe(initDeadlineTracker);

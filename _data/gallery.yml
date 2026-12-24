@@ -1,0 +1,223 @@
+# Gallery page (/gallery/), newest event first; the UK trip runs in travel order.
+#   id     - anchor on the page (/gallery/#edinburgh)
+#   flag   - flag-icons code; color - accent for the heading and its jump chip
+#   photos - `file` is the slug made by scripts/gallery_images.py, which also
+#            writes the sizes to _data/gallery_sizes.yml. Only add photos of
+#            people who agreed to be on the site.
+- id: 'bmvc-2026'
+  title: 'BMVC 2026'
+  place: 'Lancaster, England'
+  flag: 'gb-eng'
+  date: '23 to 26 November 2026'
+  color: '#c2185b'
+  text: 'I presented GaussVLA, my first-author paper on geometry-aware spatial reasoning for robots, at the 37th British Machine Vision Conference.'
+  links:
+    - { label: 'GaussVLA project page', url: 'https://gaussvla.github.io/GaussVLA/' }
+  photos:
+    - { file: 'bmvc-2026-main-hall', caption: 'Main Hall', alt: 'BMVC 2026 title slide on the stage of the Main Hall, below a tall red-lit pipe organ and a painted ceiling' }
+    - { file: 'bmvc-2026-day-1', caption: 'Day 1', alt: 'Selim Sarowar beside a red BMVC 2026 flag at the entrance of Lancaster Town Hall' }
+    - { file: 'bmvc-2026-gaussvla-poster', caption: 'GaussVLA poster', alt: 'Selim Sarowar in a gray suit next to the GaussVLA poster' }
+    - { file: 'bmvc-2026-poster-hall', caption: 'Poster hall', alt: 'Rows of poster boards under brass chandeliers in a wood-paneled hall' }
+    - { file: 'bmvc-2026-vedaldi-keynote', caption: 'Keynote by Andrea Vedaldi', alt: 'Andrea Vedaldi on stage with a slide on the Visual Geometry Grounded Transformer (VGGT)' }
+    - { file: 'bmvc-2026-lancaster-castle', caption: 'Lancaster Castle', alt: 'Selim Sarowar in front of the Lancaster Castle gatehouse, lit red at night' }
+    - { file: 'bmvc-2026-williamson-park', caption: 'Williamson Park', alt: 'Selim Sarowar on a stone balcony in Williamson Park, with Lancaster and the bay behind' }
+
+- id: 'edinburgh'
+  title: 'Edinburgh'
+  place: 'Scotland'
+  flag: 'gb-sct'
+  date: '27 and 29 November 2026'
+  color: '#00796b'
+  text: 'The castle, the Old Town and the climb up Arthur''s Seat, after the conference.'
+  photos:
+    - { file: 'edinburgh-phone-boxes', caption: 'Castle phone boxes', alt: 'Selim Sarowar between two red phone boxes below the stone walls of Edinburgh Castle' }
+    - { file: 'edinburgh-victoria-street', caption: 'Victoria Street', alt: 'Selim Sarowar on the wet cobblestones of Victoria Street, with old stone houses and star lights behind' }
+    - { file: 'edinburgh-ramparts', caption: 'On the castle walls', alt: 'Selim Sarowar on the castle walls, with the city and a Ferris wheel behind' }
+    - { file: 'edinburgh-castle-esplanade', caption: 'Edinburgh Castle', alt: 'Selim Sarowar on the esplanade in front of the Edinburgh Castle gatehouse' }
+    - { file: 'edinburgh-dean-village', caption: 'Dean Village', alt: 'Selim Sarowar on a stone bridge in Dean Village, with old mill houses behind' }
+    - { file: 'edinburgh-arthurs-seat', caption: 'Arthur''s Seat', alt: 'Selim Sarowar on the rocky top of Arthur''s Seat, with Edinburgh below' }
+    - { file: 'edinburgh-christmas-market', caption: 'Christmas market', alt: 'Ferris wheel, Scott Monument and rides lit in many colors at night' }
+    - { file: 'edinburgh-victoria-street-night', caption: 'Winter lights', alt: 'Selim Sarowar on Victoria Street under snowflake lights after dark' }
+
+- id: 'highlands'
+  title: 'Scottish Highlands'
+  place: 'Glencoe and Loch Ness, Scotland'
+  flag: 'gb-sct'
+  date: '28 November 2026'
+  color: '#2e7d32'
+  text: 'A day trip through the snow-capped mountains of Glencoe, then out on Loch Ness by boat.'
+  photos:
+    - { file: 'highlands-glencoe-valley', caption: 'Glencoe valley', alt: 'Selim Sarowar in Glencoe, with steep brown mountains and snowy peaks behind' }
+    - { file: 'highlands-glencoe', caption: 'Glencoe', alt: 'Selim Sarowar on moorland in Glencoe, with a snowy mountain in the clouds' }
+    - { file: 'highlands-loch-ness', caption: 'Loch Ness cruise', alt: 'Selim Sarowar at the back of a boat on Loch Ness, with hills on both shores' }
+
+- id: 'london'
+  title: 'London'
+  place: 'England'
+  flag: 'gb-eng'
+  date: '1 and 2 December 2026'
+  color: '#1565c0'
+  text: 'Westminster, Buckingham Palace and Tower Bridge, before the flight home.'
+  photos:
+    - { file: 'london-eye', caption: 'London Eye', alt: 'Selim Sarowar on Westminster Bridge, with the London Eye across the Thames' }
+    - { file: 'london-big-ben', caption: 'Big Ben', alt: 'Selim Sarowar beside a red phone box, with Big Ben behind' }
+    - { file: 'london-tower-bridge', caption: 'Tower Bridge', alt: 'Selim Sarowar by the Thames in front of Tower Bridge' }
+    - { file: 'london-parliament', caption: 'Houses of Parliament', alt: 'Houses of Parliament and Big Ben at dusk with lit windows' }
+    - { file: 'london-buckingham-palace', caption: 'Buckingham Palace', alt: 'Front of Buckingham Palace with its golden gates' }
+
+- id: 'irc-2026'
+  title: 'IRC 2026'
+  place: 'EXCO, Daegu, South Korea'
+  flag: 'kr'
+  date: '13 November 2026'
+  color: '#6a1b9a'
+  text: 'Our team entered RaccoonBot AI Teacher in the Manipulator category of the International Robot Contest.'
+  links:
+    - { label: 'RaccoonBot AI Teacher', url: 'https://jk070599999-png.github.io/raccoon_ai_teacher/' }
+  photos:
+    - { file: 'irc-2026-team', caption: 'Our team', alt: 'Selim Sarowar taking a selfie with three teammates in front of the RaccoonBot AI Teacher poster and the robot arm' }
+    - { file: 'irc-2026-hall', caption: 'Contest hall', alt: 'Teams and robot arms at rows of tables in the IRC 2026 hall, below blue contest banners' }
+    - { file: 'irc-2026-raccoonbot', caption: 'RaccoonBot at our table', alt: 'Small white robot arm holding a pen over a whiteboard, with the RaccoonBot AI Teacher poster behind' }
+    - { file: 'irc-2026-badge', caption: 'Contestant badge', alt: 'IRC 2026 contestant badge of Selim Sarowar in front of the robot arm' }
+
+- id: 'fix-2026'
+  title: 'FIX 2026'
+  place: 'EXCO, Daegu, South Korea'
+  flag: 'kr'
+  date: '22 October 2026'
+  color: '#d84315'
+  text: 'A day at the Future Innovation Tech Expo, looking at humanoids, mobile manipulators and robot hands.'
+  links:
+    - { label: 'FIX', url: 'https://www.fixkorea.or.kr/' }
+  photos:
+    - { file: 'fix-2026-robot', caption: 'Humanoid', alt: 'Selim Sarowar pointing at a white wheeled humanoid robot at the SL Corporation booth' }
+    - { file: 'fix-2026-group', caption: 'Our group', alt: 'Selim Sarowar and five others outside EXCO, below banners for FIX 2026 and the Robot Business Forum' }
+    - { file: 'fix-2026-floor-plan', caption: 'Inside the expo', alt: 'Selim Sarowar and six others with visitor badges in front of the lit ITCE floor plan' }
+    - { file: 'fix-2026-exco', caption: 'EXCO', alt: 'Glass front of EXCO with large banners for FIX 2026 and the Robot Business Forum' }
+    - { file: 'fix-2026-hyundai-wia', caption: 'Hyundai WIA', alt: 'Black Hyundai WIA mobile robot with two arms on top' }
+    - { file: 'fix-2026-robot-hand', caption: 'Robot hand demo', alt: 'White robot arm with a multi-finger hand above a tray of metal parts' }
+
+- id: 'icml-2026'
+  title: 'ICML 2026'
+  place: 'Coex, Seoul, South Korea'
+  flag: 'kr'
+  date: '8 and 9 July 2026'
+  color: '#283593'
+  text: 'The 43rd International Conference on Machine Learning. Our paper GST-VLA was accepted at one of its workshops.'
+  links:
+    - { label: 'GST-VLA', url: 'https://openreview.net/forum?id=J57nR3hyAd' }
+  photos:
+    - { file: 'icml-2026-sign', caption: 'Welcome to ICML 2026', alt: 'Selim Sarowar in front of large letters that read Welcome to Coex, ICML 2026' }
+    - { file: 'icml-2026-coex', caption: 'Coex', alt: 'Inside Coex, with a tall blue ICML screen between the escalators' }
+    - { file: 'icml-2026-gangnam-style', caption: 'Gangnam Style statue', alt: 'Large bronze sculpture of two crossed hands outside Coex' }
+    - { file: 'icml-2026-seoul-night', caption: 'Seoul at night', alt: 'Seoul high-rises lit up under low clouds at night' }
+
+- id: 'ieie-2026'
+  title: 'IEIE Summer Conference 2026'
+  place: 'Lotte Hotel Jeju, South Korea'
+  flag: 'kr'
+  date: '23 to 26 June 2026'
+  color: '#00838f'
+  text: 'The summer conference of the Institute of Electronics and Information Engineers, held with its 80th anniversary.'
+  photos:
+    - { file: 'ieie-2026-stage', caption: 'Main stage', alt: 'Selim Sarowar on the stage of the IEIE 80th anniversary conference, between glowing blue cubes' }
+    - { file: 'ieie-2026-group', caption: 'Our group', alt: 'Selim Sarowar and five others in front of a wall of photos from 80 years of IEIE' }
+    - { file: 'ieie-2026-hotel', caption: 'Lotte Hotel Jeju', alt: 'Lawn and cream buildings of Lotte Hotel Jeju under a gray sky' }
+
+- id: 'gks-2026'
+  title: 'GKS Research Talk'
+  place: 'South Korea'
+  flag: 'kr'
+  date: 'May 2026'
+  color: '#ad1457'
+  text: 'I spoke at a meeting where Global Korea Scholarship students share their research.'
+  photos:
+    - { file: 'gks-2026-talk', caption: 'My talk', alt: 'Selim Sarowar speaking into a microphone beside a slide, with students on sofas in front' }
+
+- id: 'ceic-2025'
+  title: 'CEIC 2025'
+  place: 'Jeju National University, South Korea'
+  flag: 'kr'
+  date: '10 to 12 December 2025'
+  color: '#0277bd'
+  text: 'I gave an oral talk on VLMPE, a review of 3D pose estimation for hand grasping with vision-language models, and saw the Jeju coast.'
+  photos:
+    - { file: 'ceic-2025-airport', caption: 'Jeju airport', alt: 'Selim Sarowar between two stone grandfather statues in Santa hats at Jeju International Airport' }
+    - { file: 'ceic-2025-beach', caption: 'Jeju beach', alt: 'Selim Sarowar on a sandy beach with a green hill across the blue water' }
+    - { file: 'ceic-2025-coast', caption: 'Jeju coast', alt: 'Selim Sarowar pointing along a coast of black volcanic rock' }
+    - { file: 'ceic-2025-rocks', caption: 'Volcanic rocks', alt: 'Selim Sarowar sitting on volcanic rock beside the sea' }
+
+- id: 'ieie-2025'
+  title: 'IEIE Fall Conference 2025'
+  place: 'Gonjiam Resort, South Korea'
+  flag: 'kr'
+  date: '28 and 29 November 2025'
+  color: '#bf360c'
+  text: 'I gave an oral talk at the fall AI conference of the Institute of Electronics and Information Engineers.'
+  photos:
+    - { file: 'ieie-2025-resort', caption: 'Gonjiam Resort', alt: 'Gonjiam Resort with teal roofs and red autumn trees below a bare ski slope' }
+    - { file: 'ieie-2025-posters', caption: 'Poster session', alt: 'Selim Sarowar in a gray jacket in front of a conference poster' }
+    - { file: 'ieie-2025-dinner', caption: 'Conference dinner', alt: 'Dark hall with round dinner tables and a pink screen at the front' }
+
+- id: 'un-forum-2025'
+  title: 'UN Jeju Forum'
+  place: 'Seogwipo, Jeju, South Korea'
+  flag: 'kr'
+  date: '14 to 16 November 2025'
+  color: '#1976d2'
+  text: 'I was a delegate at the 2025 Jeju International Future Generation Forum.'
+  photos:
+    - { file: 'un-forum-2025-coast', caption: 'By the sea wall', alt: 'Selim Sarowar with open arms on a sea wall, with small islands behind' }
+    - { file: 'un-forum-2025-sea', caption: 'Seogwipo coast', alt: 'Dark volcanic shore and deep blue sea with an island on the horizon' }
+    - { file: 'un-forum-2025-airport', caption: 'Hello Jeju', alt: 'Selim Sarowar beside a mossy Hello Jeju sign at the airport' }
+
+- id: 'ifwy-2025'
+  title: 'IFWY 2025'
+  place: 'Seoul, South Korea'
+  flag: 'kr'
+  date: 'October 2025'
+  color: '#303f9f'
+  text: 'I was a delegate at the International Forum: We, the Youth.'
+  links:
+    - { label: 'IFWY', url: 'https://www.ifwy.org/en/index.php' }
+  photos:
+    - { file: 'ifwy-2025-stage', caption: 'Final conference', alt: 'A team presenting on technological innovations at the IFWY 2025 final conference' }
+    - { file: 'ifwy-2025-speech', caption: 'At the microphone', alt: 'Selim Sarowar speaking at a standing microphone in front of a blue We, the Youth wall' }
+
+- id: 'kaist-2025'
+  title: 'KAIST'
+  place: 'Daejeon, South Korea'
+  flag: 'kr'
+  date: 'August 2025'
+  color: '#0d47a1'
+  text: 'A visit to the KAIST campus.'
+  photos:
+    - { file: 'kaist-2025-campus', caption: 'KAIST campus', alt: 'Selim Sarowar beside the KAIST sign, with a glass building and a colorful sculpture behind' }
+    - { file: 'kaist-2025-sign', caption: 'KAIST sign', alt: 'Selim Sarowar next to the KAIST sign below a building with a raised glass box' }
+    - { file: 'kaist-2025-mascot', caption: 'Campus mascot', alt: 'Large blue mascot in a white KAIST shirt' }
+
+- id: 'taiwan'
+  title: 'Taiwan'
+  place: 'Hsinchu, Taiwan'
+  flag: 'tw'
+  date: 'September 2023 to August 2024'
+  color: '#c62828'
+  text: 'A year as a research assistant at National Tsing Hua University, with weekends outdoors.'
+  photos:
+    - { file: 'taiwan-waterfall', caption: 'Waterfall', alt: 'Selim Sarowar in a pink shirt in front of a wide waterfall' }
+    - { file: 'taiwan-trail', caption: 'Mountain trail', alt: 'Selim Sarowar in sunglasses at a wooden signpost in a misty forest' }
+    - { file: 'taiwan-ridge', caption: 'On the ridge', alt: 'Selim Sarowar on a rocky ridge with a rope rail, with clouds behind' }
+
+- id: 'kiit'
+  title: 'KIIT'
+  place: 'Bhubaneswar, India'
+  flag: 'in'
+  date: 'April and June 2023'
+  color: '#2e7d32'
+  text: 'My B.Tech convocation on 18 June 2023, and the Y20 Consultation on campus that April.'
+  links:
+    - { label: 'KIIT', url: 'https://kiit.ac.in/' }
+  photos:
+    - { file: 'kiit-2023-convocation', caption: 'Convocation', alt: 'Hall full of graduates in blue robes at the KIIT convocation' }
+    - { file: 'kiit-2023-degree', caption: 'With my degree', alt: 'Selim Sarowar in a blue graduation robe, holding a degree folder' }
+    - { file: 'kiit-2023-y20', caption: 'Y20 Consultation', alt: 'Selim Sarowar in a mask in front of a wall with G20, Y20 and KIIT logos' }

@@ -1,0 +1,37 @@
+---
+layout: archive
+title: "Gallery"
+permalink: /gallery/
+wide: true
+subtitle: "Conferences, campuses and the places they took me."
+description: "Photos of Md Selim Sarowar at conferences and on research trips: BMVC 2026 in England and Scotland, ICML 2026 in Seoul, robot events in Daegu, forums in Seoul and Jeju, and earlier years in Taiwan and India."
+og_image: "/images/gallery/og.jpg"
+---
+{%- comment -%} Events and captions: _data/gallery.yml. Row layout and viewer: initGallery in main.js. {%- endcomment -%}
+<nav class="gal-jump" aria-label="Gallery events">
+  {% for ev in site.data.gallery %}
+  <a class="gal-jump__chip" href="#{{ ev.id }}" style="--ev: {{ ev.color }}"><span class="fi fi-{{ ev.flag }}" aria-hidden="true"></span>{{ ev.title | escape }} <span class="gal-jump__count">{{ ev.photos | size }}</span></a>
+  {% endfor %}
+</nav>
+
+{% for ev in site.data.gallery %}
+<section class="gal-event" id="{{ ev.id }}" style="--ev: {{ ev.color }}" aria-labelledby="{{ ev.id }}-title">
+  <header class="gal-event__head">
+    <h2 class="gal-event__title" id="{{ ev.id }}-title"><span class="fi fi-{{ ev.flag }}" aria-hidden="true"></span>{{ ev.title | escape }}</h2>
+    <p class="gal-event__meta">{{ ev.place | escape }}<span class="gal-event__date">{{ ev.date | escape }}</span></p>
+    <p class="gal-event__text">{{ ev.text }}{% for l in ev.links %} <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label | escape }}&nbsp;&rarr;</a>{% endfor %}</p>
+  </header>
+  <ul class="gal-grid">
+    {% for p in ev.photos %}
+    {%- assign size = site.data.gallery_sizes[p.file] -%}
+    {%- assign base = "/images/gallery/" | append: p.file | relative_url -%}
+    <li class="gal-item" style="--ar: {{ size.w | times: 1.0 | divided_by: size.h | round: 4 }}">
+      <a class="gal-photo" href="{{ base }}.webp" data-event="{{ ev.title | escape }}" data-date="{{ ev.date | escape }}">
+        <img src="{{ base }}-md.webp" srcset="{{ base }}-sm.webp {{ size.sm }}w, {{ base }}-md.webp {{ size.md }}w, {{ base }}.webp {{ size.w }}w" sizes="(max-width: 768px) 92vw, 45vw" width="{{ size.w }}" height="{{ size.h }}" alt="{{ p.alt | escape }}"{% unless forloop.parentloop.first %} loading="lazy"{% endunless %} decoding="async">
+        <span class="gal-photo__cap">{{ p.caption | escape }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
