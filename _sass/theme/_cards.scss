@@ -249,6 +249,7 @@ button.pub-card__media:hover {
 .pub-tag--published,
 .pub-tag--accepted,
 .pub-tag--granted,
+.pub-tag--review,
 .pub-tag--venue {
   --tag-c: var(--accent);
   font-weight: 700;
@@ -269,6 +270,7 @@ button.pub-card__media:hover {
 .pub-tag--published:hover,
 .pub-tag--accepted:hover,
 .pub-tag--granted:hover,
+.pub-tag--review:hover,
 .pub-tag--venue:hover {
   transform: translateY(-2px) scale(1.08);
   color: var(--tag-fg-hover) !important;
@@ -280,23 +282,12 @@ button.pub-card__media:hover {
 .pub-tag--venue,
 .pub-tag--custom,
 .pub-tag--impact { --tag-c: var(--accent); }
-// Status pills (Published / Accepted / Granted) share the Impact pill's look; only the leading icon differs.
+// Status pills (Published / Accepted / Granted / Under Review / Preprint) share the Impact pill's look; only the leading icon differs.
 .pub-tag--published,
 .pub-tag--accepted,
-.pub-tag--granted {
-  i { margin-right: .25rem; font-size: 10px; }
-}
-// Not peer reviewed yet: amber and still, so it never reads as an acceptance.
+.pub-tag--granted,
 .pub-tag--review {
-  color: #92400e !important;
-  border-color: #e3b04b !important;
-  background: #fff7e0 !important;
-  i { margin-right: .3rem; font-size: 10px; }
-}
-:root[data-theme="dark"] .pub-tag--review {
-  color: #fcd34d !important;
-  border-color: #a16207 !important;
-  background: rgba(161, 98, 7, .22) !important;
+  i { margin-right: .25rem; font-size: 10px; }
 }
 @keyframes tag-glow {
   0%, 100% { box-shadow: 0 0 3px color-mix(in srgb, var(--tag-c, var(--accent)) 25%, transparent); }
@@ -693,7 +684,6 @@ a.stat > span { display: block; }
 .project-cat-card[id] { scroll-margin-top: 84px; }
 .stat__num { font-family: var(--font-head); font-weight: 800; font-size: var(--fs-2xl); color: var(--cat, var(--accent)); line-height: 1; font-variant-numeric: tabular-nums; }
 .stat__label { font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-top: .3rem; }
-.stat__note { margin-top: .2rem; font-size: var(--fs-xs); line-height: 1.4; color: var(--text); }
 
 // On very narrow phones a long impact pill ("SCIE-Q1, IF: 30.4, Top 1%") cannot
 // shrink, so it overflowed the card and scrolled the page sideways. Let the

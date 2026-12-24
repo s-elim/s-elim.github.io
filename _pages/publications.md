@@ -10,20 +10,16 @@ description: "Peer-reviewed publications and preprints by Md Selim Sarowar acros
 {% assign total = pubs | size %}
 {% comment %}"out" means published or accepted; preprints and patents never count as papers that are out.{% endcomment %}
 {% assign prepcount = 0 %}{% assign patents = 0 %}{% assign out = 0 %}{% assign review = 0 %}
-{% assign q1_out = 0 %}{% assign q1_review = 0 %}{% assign flag_out = 0 %}{% assign flag_review = 0 %}{% assign flag_ws = 0 %}
+{% assign q1_out = 0 %}{% assign flag_out = 0 %}
 {% for pub in pubs %}
   {% assign is_q1 = false %}{% if pub.impact contains "SCIE-Q1" %}{% assign is_q1 = true %}{% endif %}
   {% if pub.type == "patent" %}{% assign patents = patents | plus: 1 %}
   {% elsif pub.status == "In Preparation" %}{% assign prepcount = prepcount | plus: 1 %}
-  {% elsif pub.status == "Under Review" %}
-    {% assign review = review | plus: 1 %}
-    {% if is_q1 %}{% assign q1_review = q1_review | plus: 1 %}{% endif %}
-    {% if pub.rank %}{% assign flag_review = flag_review | plus: 1 %}{% endif %}
+  {% elsif pub.status == "Under Review" %}{% assign review = review | plus: 1 %}
   {% elsif pub.type != "preprint" %}
     {% assign out = out | plus: 1 %}
     {% if is_q1 %}{% assign q1_out = q1_out | plus: 1 %}{% endif %}
-    {% if pub.rank and pub.type == "workshop" %}{% assign flag_ws = flag_ws | plus: 1 %}
-    {% elsif pub.rank %}{% assign flag_out = flag_out | plus: 1 %}{% endif %}
+    {% if pub.rank and pub.type != "workshop" %}{% assign flag_out = flag_out | plus: 1 %}{% endif %}
   {% endif %}
 {% endfor %}
 {% assign years = pubs | map: "year" | uniq %}
@@ -31,8 +27,8 @@ description: "Peer-reviewed publications and preprints by Md Selim Sarowar acros
 <div class="stat-row reveal">
   <div class="stat"><div class="stat__num">{{ out }}</div><div class="stat__label">Published or Accepted</div></div>
   <div class="stat"><div class="stat__num">{{ review }}</div><div class="stat__label">Under Review</div></div>
-  <div class="stat"><div class="stat__num">{{ flag_out }}</div><div class="stat__label">Flagship Conference (A* &amp; A Rank)</div><div class="stat__note">accepted, plus {{ flag_ws }} workshop paper and {{ flag_review }} under review</div></div>
-  <div class="stat"><div class="stat__num">{{ q1_out }}</div><div class="stat__label">SCIE-Q1 Journals</div><div class="stat__note">published, plus {{ q1_review }} under review</div></div>
+  <div class="stat"><div class="stat__num">{{ flag_out }}</div><div class="stat__label">Flagship Conference (A* &amp; A Rank)</div></div>
+  <div class="stat"><div class="stat__num">{{ q1_out }}</div><div class="stat__label">SCIE-Q1 Journals</div></div>
   <div class="stat"><div class="stat__num">{{ patents }}</div><div class="stat__label">Patents</div></div>
   {% if prepcount > 0 %}<div class="stat"><div class="stat__num">{{ prepcount }}</div><div class="stat__label">In Preparation</div></div>{% endif %}
 </div>
