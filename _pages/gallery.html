@@ -28,11 +28,13 @@ og_image: "/images/gallery/og.jpg"
     {%- assign base = "/images/gallery/" | append: p.file | relative_url -%}
     {%- comment -%} sizes repeats --gal-h of _gallery.scss, times the photo's ratio. {%- endcomment -%}
     {%- assign ar = size.w | times: 1.0 | divided_by: size.h | round: 4 -%}
-    {%- assign ar_card = ar | at_most: 1.65 -%}
-    {%- assign ar_phone = ar | at_most: 1.45 -%}
     <li class="gal-item" style="--ar: {{ ar }}">
       <a class="gal-photo" href="{{ base }}.webp" data-event="{{ ev.title | escape }}" data-date="{{ ev.date | escape }}">
-        <img src="{{ base }}-md.webp" srcset="{{ base }}-sm.webp {{ size.sm }}w, {{ base }}-md.webp {{ size.md }}w, {{ base }}.webp {{ size.w }}w" sizes="(max-width: 768px) {{ ar_phone | times: 60 | round }}vw, (max-width: 960px) clamp({{ ar_card | times: 240 | round }}px, {{ ar_card | times: 46 | round: 1 }}vw, {{ ar_card | times: 360 | round }}px), clamp({{ ar_card | times: 230 | round }}px, {{ ar_card | times: 21 | round: 1 }}vw, {{ ar_card | times: 330 | round }}px)" width="{{ size.w }}" height="{{ size.h }}" alt="{{ p.alt | escape }}"{% unless forloop.parentloop.index <= 2 and forloop.index <= 3 %} loading="lazy"{% endunless %} decoding="async">
+        {%- if forloop.parentloop.index <= 2 and forloop.index <= 3 %}
+        <img src="{{ base }}-sm.webp" width="{{ size.w }}" height="{{ size.h }}" alt="{{ p.alt | escape }}" decoding="async">
+        {%- else %}
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ base }}-sm.webp" width="{{ size.w }}" height="{{ size.h }}" alt="{{ p.alt | escape }}" decoding="async"><noscript><img src="{{ base }}-sm.webp" width="{{ size.w }}" height="{{ size.h }}" alt="{{ p.alt | escape }}"></noscript>
+        {%- endif %}
         <span class="gal-photo__cap">{{ p.caption | escape }}</span>
       </a>
     </li>

@@ -4200,9 +4200,32 @@
         btn.setAttribute("aria-label", paused ? "Start automatic slides" : "Pause automatic slides");
       });
     };
-    sections.forEach(function (section, i) { initGalleryStrip(section, i, auto); });
+    var controllers = sections.map(function (section, i) { return initGalleryStrip(section, i, auto); });
     auto.set(auto.paused);
     initGalleryViewer(photos);
+
+    function stopAll() {
+      controllers.forEach(function (c) { c.stop(); });
+    }
+    window.addEventListener("pagehide", stopAll);
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) controllers.forEach(function (c) { c.resume(); });
+    });
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.closest(".gal-photo") || a.target === "_blank" || a.hasAttribute("download")) return;
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) === "#") return;
+      if (a.origin === window.location.origin && a.pathname !== window.location.pathname) stopAll();
+    });
+  }
+
+  function hydrateGalleryItem(li) {
+    var img = li && li.querySelector("img[data-src]");
+    if (!img) return;
+    img.src = img.getAttribute("data-src");
+    img.removeAttribute("data-src");
   }
 
   function initGalleryStrip(section, order, auto) {
@@ -4215,6 +4238,8 @@
     var visible = onScreen;
     var quietUntil = 0;
     var settleTimer = 0;
+    var tickTimer = 0;
+    var stopped = false;
     var animFrame = 0;
     var animating = false;
     var wrapping = false; // animating from last photo onto clone[0]
@@ -4270,10 +4295,12 @@
       }
       animFrame = requestAnimationFrame(step);
     }
-    // Fetch the photos a slide can reach early, or they would come in blank:
-    // the next ones, plus the last and the clones for a step back from the first.
+    // Hydrate only the visible window (3 photos), plus wrap clones near the end.
     function fetchNext() {
-      items.slice(at, at + 7).concat(items.slice(-2), clones).forEach(function (li) { li.querySelector("img").loading = "eager"; });
+      if (stopped) return;
+      var targets = items.slice(at, at + 3);
+      if (at >= items.length - 2 && clones.length) targets = targets.concat(clones.slice(0, 2));
+      targets.forEach(hydrateGalleryItem);
     }
     function showAt(i) {
       at = i;
@@ -4346,6 +4373,8 @@
         grid.style.scrollSnapType = "";
       }
       if (dir < 0 && at === 0) {
+        if (items.length > 0) hydrateGalleryItem(items[items.length - 1]);
+        if (items.length > 1) hydrateGalleryItem(items[items.length - 2]);
         grid.style.scrollSnapType = "none";
         grid.scrollLeft = lap;
         at = items.length;
@@ -4367,14 +4396,16 @@
     }
 
     function tick() {
+      tickTimer = 0;
+      if (stopped) return;
       var wait = quietUntil - Date.now();
       var ready = clones.length && visible && !auto.paused && !document.hidden &&
         !document.querySelector(".gal-view[open]") && !section.querySelector(".gal-grid:focus-visible, .gal-photo:focus-visible:not(.is-returned)");
-      if (ready && wait > 0) { setTimeout(tick, wait); return; }
+      if (ready && wait > 0) { tickTimer = setTimeout(tick, wait); return; }
       try {
         if (ready) go(1);
       } finally {
-        setTimeout(tick, GALLERY_DELAY);
+        if (!stopped) tickTimer = setTimeout(tick, GALLERY_DELAY);
       }
     }
 
@@ -4411,7 +4442,21 @@
       }
     }
     // Neighbouring strips start at different times, so they never move together.
-    setTimeout(tick, 800 + (order % 4) * 500);
+    tickTimer = setTimeout(tick, 800 + (order % 4) * 500);
+
+    return {
+      stop: function () {
+        stopped = true;
+        cancelAnim();
+        if (tickTimer) { clearTimeout(tickTimer); tickTimer = 0; }
+        if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; }
+      },
+      resume: function () {
+        if (!stopped) return;
+        stopped = false;
+        if (!tickTimer) tickTimer = setTimeout(tick, 800 + (order % 4) * 500);
+      }
+    };
   }
 
   // Full-screen viewer. Without <dialog> or JS the links still open the photo.
@@ -4440,8 +4485,13 @@
       img.alt = thumb.alt;
       // Clear the last photo first, or it stays up, stretched, on a slow line.
       // The grid copy shows at once; the full photo takes over when it lands.
+      var preview = thumb.getAttribute("data-src");
+      if (preview) {
+        thumb.src = preview;
+        thumb.removeAttribute("data-src");
+      }
       img.removeAttribute("src");
-      img.src = thumb.currentSrc || thumb.src;
+      img.src = preview || thumb.currentSrc || thumb.src;
       var full = new Image();
       full.onload = function () { if (photos[at] === photo) img.src = full.src; };
       full.src = photo.href;
@@ -4501,12 +4551,31 @@
     });
   }
 
+  /* ---- Nav link prefetch --------------------------------------------- */
+  function initNavPrefetch() {
+    if (navigator.connection && navigator.connection.saveData) return;
+    var seen = {};
+    function prefetch(e) {
+      var a = e.target.closest && e.target.closest(".nav-brand, .nav-link");
+      if (!a || !a.href || a.origin !== window.location.origin || a.pathname === window.location.pathname) return;
+      if (seen[a.href]) return;
+      seen[a.href] = true;
+      var link = document.createElement("link");
+      link.rel = "prefetch";
+      link.as = "document";
+      link.href = a.href;
+      document.head.appendChild(link);
+    }
+    document.addEventListener("pointerenter", prefetch, true);
+  }
+
   /* ---- Boot ---------------------------------------------------------- */
   function safe(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }
   function boot() {
     // Reveal first so a later failure never leaves content invisible.
     safe(initReveal);
     safe(initTheme);
+    safe(initNavPrefetch);
     safe(initAmbientBubbles);
     safe(initMobileNav);
     safe(initAccordions);

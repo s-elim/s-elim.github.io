@@ -58,6 +58,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  contain: layout style;
   padding: 1.15rem 1.25rem 1.2rem;
   background: var(--card-bg);
   border: 1px solid color-mix(in srgb, var(--ev) 24%, var(--border));
@@ -306,6 +307,7 @@
 // Without the script there are no arrows: show every photo in rows.
 @media (scripting: none) {
   .gal-grid { flex-wrap: wrap; }
+  .gal-photo > img[data-src] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gal-photo > img, .gal-photo { transition: none; }
