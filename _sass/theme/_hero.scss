@@ -278,14 +278,14 @@ a.chip.chip--open:hover .chip__cta, a.chip.chip--open:focus-visible .chip__cta {
 .profile-section { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); text-align: left; }
 .profile-section__title {
   font-family: var(--font-head);
-  font-size: .68rem;
+  font-size: type-floor(.68rem);
   font-weight: 700;
   letter-spacing: .09em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: .6rem;
 }
-.profile-cred { display: flex; gap: .5rem; margin-bottom: .6rem; font-size: .82rem; line-height: 1.35; }
+.profile-cred { display: flex; gap: .5rem; margin-bottom: .6rem; font-size: type-floor(.82rem); line-height: 1.35; }
 .profile-cred:last-child { margin-bottom: 0; }
 .profile-cred i { color: var(--accent); width: 16px; text-align: center; flex-shrink: 0; margin-top: .15rem; }
 .profile-cred span { color: var(--muted); }

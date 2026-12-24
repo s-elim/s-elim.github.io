@@ -20,7 +20,7 @@
 
 .rank-tags__label {
   font-family: var(--font-head);
-  font-size: 0.72rem;
+  font-size: type-floor(0.72rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -39,7 +39,7 @@
   border-radius: var(--radius-pill);
   padding: 0.35rem 0.95rem;
   font-family: var(--font-head);
-  font-size: 0.82rem;
+  font-size: type-floor(0.82rem);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s var(--ease);
@@ -57,7 +57,7 @@
   }
 
   .rank-tab__year {
-    font-size: 0.74rem;
+    font-size: type-floor(0.74rem);
     font-weight: 700;
     opacity: 0.75;
   }
@@ -95,7 +95,7 @@
   border-radius: var(--radius-pill);
   padding: 0.16rem 0.6rem;
   font-family: var(--font-head);
-  font-size: 0.74rem;
+  font-size: type-floor(0.74rem);
   font-weight: 600;
   line-height: 1.5;
   cursor: pointer;
@@ -115,7 +115,7 @@
 }
 
 .rank-chip__n {
-  font-size: 0.68rem;
+  font-size: type-floor(0.68rem);
   font-weight: 700;
   opacity: 0.65;
 }
@@ -127,7 +127,7 @@
   border: 0;
   padding: 0.2rem 0;
   font-family: var(--font-head);
-  font-size: 0.72rem;
+  font-size: type-floor(0.72rem);
   font-weight: 600;
   color: var(--accent);
   cursor: pointer;
@@ -140,7 +140,7 @@
 
 .rank-meta {
   margin: 0 0 0.7rem;
-  font-size: 0.78rem;
+  font-size: type-floor(0.78rem);
   line-height: 1.5;
   color: var(--muted);
 
@@ -166,7 +166,7 @@
   flex: 1 1 16rem;
   min-width: 0;
   padding: 0.45rem 0.85rem;
-  font-size: 0.88rem;
+  font-size: type-floor(0.88rem);
   font-family: var(--font-head);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -182,7 +182,7 @@
 
 .rank-count {
   font-family: var(--font-head);
-  font-size: 0.76rem;
+  font-size: type-floor(0.76rem);
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
@@ -203,7 +203,7 @@
 .rank-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.73rem;
+  font-size: type-floor(0.73rem);
   text-align: left;
 
   thead th {
@@ -215,7 +215,7 @@
     padding: 0.6rem 0.5rem;
     font-family: var(--font-head);
     font-weight: 600;
-    font-size: 0.70rem;
+    font-size: type-floor(0.70rem);
     color: var(--text-strong);
     letter-spacing: 0.02em;
     white-space: nowrap;
@@ -243,7 +243,7 @@
     padding: 1.6rem 0.5rem;
     text-align: center;
     color: var(--muted);
-    font-size: 0.78rem;
+    font-size: type-floor(0.78rem);
   }
 }
 
@@ -253,7 +253,7 @@
   text-align: center;
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: 0.72rem;
+  font-size: type-floor(0.72rem);
   color: var(--muted);
   white-space: nowrap;
 
@@ -297,7 +297,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   font-family: var(--font-head);
-  font-size: 0.60rem;
+  font-size: type-floor(0.60rem);
   font-weight: 700;
   color: var(--muted);
   white-space: nowrap;
@@ -312,14 +312,14 @@ tr:hover .rank-cross {
 
 .rank-loc {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: type-floor(0.72rem);
   white-space: nowrap;
 }
 
 /* Footnote --------------------------------------------------------------- */
 .rank-note {
   margin: 0.7rem 0 0;
-  font-size: 0.74rem;
+  font-size: type-floor(0.74rem);
   line-height: 1.5;
   color: var(--muted);
 
@@ -330,7 +330,7 @@ tr:hover .rank-cross {
 
 @media (max-width: 640px) {
   .rank-table {
-    font-size: 0.68rem;
+    font-size: type-floor(0.68rem);
     // Keep the table inside the phone instead of forcing a sideways swipe. With
     // table-layout: fixed the column widths come from the header row, so they
     // must be set on the th cells - widths on the body td cells are ignored.
@@ -351,7 +351,7 @@ tr:hover .rank-cross {
 
   .rank-pos {
     width: auto;
-    font-size: 0.68rem;
+    font-size: type-floor(0.68rem);
 
     span {
       min-width: 0;
@@ -367,7 +367,7 @@ tr:hover .rank-cross {
   .rank-loc {
     white-space: normal;
     width: auto;
-    font-size: 0.66rem;
+    font-size: type-floor(0.66rem);
     overflow-wrap: break-word;
   }
 
@@ -407,7 +407,7 @@ tr:hover .rank-cross {
   padding: 1.6rem 0.5rem;
   text-align: center;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: type-floor(0.85rem);
 }
 
 .rank-th-num { text-align: center; }

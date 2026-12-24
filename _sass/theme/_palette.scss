@@ -6,6 +6,7 @@
 .nav-search {
   display: inline-flex;
   align-items: center;
+  position: relative;
   gap: .45rem;
   padding: .3rem .6rem .3rem .55rem;
   background: var(--surface-2);
@@ -30,7 +31,7 @@
 .nav-search__kbd,
 .palette kbd {
   font-family: var(--font-mono, monospace);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1;
   padding: 3px 5px;
   color: var(--muted);
@@ -40,7 +41,14 @@
 }
 
 @media (max-width: 860px) {
-  .nav-search__label,
+  // Hidden from view, still read out as the button's name.
+  .nav-search__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
   .nav-search__kbd { display: none; }
   .nav-search { padding: .35rem; }
 }

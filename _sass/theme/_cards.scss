@@ -76,7 +76,7 @@
 }
 .pub-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 150px;
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 30%, 300px);
   grid-template-areas:
     "header header"
     "body   media";
@@ -84,7 +84,7 @@
   align-items: start;
   min-height: 204px;
   padding: 12px 14px;
-  font-size: .88rem;
+  font-size: type-floor(.88rem);
   transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
 }
 .pub-card:hover {
@@ -120,7 +120,8 @@
   align-items: center;
   justify-content: center;
   align-self: start;
-  min-height: 152px;
+  min-height: 0;
+  aspect-ratio: 1.75;
   padding: 6px;
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -129,7 +130,7 @@
 .pub-card__media img {
   display: block;
   width: 100%;
-  max-height: 140px;
+  height: 100%;
   object-fit: contain;
   background: #fff;
   border-radius: 4px;
@@ -188,7 +189,7 @@ button.pub-card__media:hover {
   max-width: 90vw;
   margin: 0;
   font-family: var(--font-head);
-  font-size: .9rem;
+  font-size: type-floor(.9rem);
   font-weight: 600;
   color: #e2e8f0;
   text-align: center;
@@ -202,7 +203,7 @@ button.pub-card__media:hover {
 }
 .pub-card__media--ph span {
   font-family: var(--font-head);
-  font-size: .9rem;
+  font-size: type-floor(.9rem);
   font-weight: 700;
   letter-spacing: .04em;
   color: var(--muted);
@@ -302,7 +303,7 @@ button.pub-card__media:hover {
   display: grid;
   gap: 4px;
   margin: 0 0 .7rem;
-  font-size: .84rem;
+  font-size: type-floor(.84rem);
   line-height: 1.4;
   color: var(--text);
 }
@@ -335,7 +336,7 @@ button.pub-card__media:hover {
     grid-template-areas: "header" "body" "media";
     min-height: 0;
   }
-  .pub-card__media { min-height: 0; max-width: 260px; }
+  .pub-card__media { margin-top: .8rem; }
   .pub-card__media--ph { display: none; }
 }
 
@@ -465,7 +466,7 @@ button.pub-card__media:hover {
 .pub-abstract.open, .bibtex-block.open { display: block; }
 .pub-abstract { font-size: var(--fs-sm); color: var(--text); }
 .bibtex-block { overflow-x: auto; }
-.bibtex-block pre { margin: 0; background: transparent; border: 0; padding: 0; color: var(--muted); font-size: .78rem; line-height: 1.55; white-space: pre; }
+.bibtex-block pre { margin: 0; background: transparent; border: 0; padding: 0; color: var(--muted); font-size: type-floor(.78rem); line-height: 1.55; white-space: pre; }
 
 // ---- Project category cards (Bootcamps / Research & Applied / Industry) ----
 // Per-section accent: modifiers set --cat, consumed by icon tile, count pill,

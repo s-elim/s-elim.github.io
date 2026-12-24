@@ -8,7 +8,9 @@
 //  Keep this libsass-compatible (GitHub Pages): no @use, no Sass min()/max().
 // ==========================================================================
 
-:root {
+// The theme switch stores data-theme="light", so that state needs these values too.
+:root,
+:root[data-theme="light"] {
   --bg:            #ffffff;
   --surface:       #ffffff;
   --surface-2:     #f5f7fa;
@@ -16,7 +18,7 @@
   --nav-bg:        rgba(255, 255, 255, 0.92);
   --text:          #3a4352;
   --text-strong:   #0b1324;
-  --muted:         #6b7383;
+  --muted:         #5f6777;
   --border:        #e6e9ef;
   --border-strong: #d3d9e2;
 
@@ -51,8 +53,8 @@
   --shadow-md: 0 4px 14px rgba(16, 24, 40, .06);
   --shadow-lg: 0 14px 36px rgba(16, 24, 40, .10);
 
-  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
-  --font-head:  "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Source Serif 4", "Source Serif 4 Fallback", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --font-head:  "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --radius:    12px;
   --radius-sm: 8px;
@@ -172,11 +174,11 @@ body { background: var(--bg); color: var(--text); }
 // --- Hero ------------------------------------------------------------------
 // Above the laptop breakpoint the hero is two columns: the intro on the left
 // and the "Research arc" panel on the right, with the portrait straddling the
-// panel's top edge. The panel column grows with the window (34vw, capped),
+// panel's top edge. The panel column grows with the window (40vw, capped),
 // so a wide screen fills the band that used to sit empty beside the bio.
 // _research-arc.scss derives its label layout breakpoint from this width.
 .hero.hero--clean {
-  --glance-w: clamp(380px, 34vw, 700px);
+  --glance-w: clamp(450px, 40vw, 700px);
   --avatar: 152px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--glance-w);
@@ -242,7 +244,7 @@ body { background: var(--bg); color: var(--text); }
   border-radius: 18px;
   box-shadow: var(--shadow-sm);
   padding: 1.2rem 1.35rem 1.15rem;
-  font-size: .9rem;
+  font-size: type-floor(.9rem);
   line-height: 1.5;
 }
 .glance__head {
@@ -257,7 +259,7 @@ body { background: var(--bg); color: var(--text); }
   align-items: center;
   gap: .5rem;
   font-family: var(--font-head);
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -301,16 +303,24 @@ body { background: var(--bg); color: var(--text); }
   margin: 0 0 1.1rem;
 }
 .hero--clean .hero__bio strong { color: var(--text-strong); font-weight: 600; }
+// Availability: a button-like pill, because it opens an email.
 .hero__status {
+  --open: #166534;
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  font-size: .9rem;
-  font-weight: 500;
-  color: var(--text);
+  gap: .55rem;
+  padding: .42rem .95rem .42rem .85rem;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--open);
+  background: rgba(22, 163, 74, .08);
+  border: 1px solid rgba(22, 163, 74, .38);
+  border-radius: var(--radius-pill);
   margin: 0 0 1.1rem;
   text-decoration: none;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
 }
+:root[data-theme="dark"] .hero__status { --open: #86efac; }
 .hero__status::before {
   content: "";
   width: 8px;
@@ -319,10 +329,15 @@ body { background: var(--bg); color: var(--text); }
   background: #16a34a;
   box-shadow: 0 0 0 3px rgba(22, 163, 74, .16);
 }
-a.hero__status:hover { color: var(--accent); }
+a.hero__status:hover {
+  color: var(--open);
+  background: rgba(22, 163, 74, .15);
+  border-color: #16a34a;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, .2);
+}
 .hero--clean .hero__chips { gap: .4rem; margin-bottom: 1.4rem; }
 .hero--clean .hero__chips .chip {
-  font-size: .82rem;
+  font-size: type-floor(.82rem);
   font-weight: 500;
   padding: .32rem .7rem;
   border-radius: 6px;
@@ -378,7 +393,7 @@ a.hero__status:hover { color: var(--accent); }
 .news-list { list-style: none; margin: 0; padding: 0; }
 .news-list__item {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
+  grid-template-columns: 9rem 1fr;
   gap: 1rem;
   padding: .7rem 0;
   border-bottom: 1px solid var(--border);
@@ -387,7 +402,7 @@ a.hero__status:hover { color: var(--accent); }
 }
 .news-list__item:last-child { border-bottom: 0; }
 .news-list__date {
-  font-size: .8rem;
+  font-size: type-floor(.8rem);
   font-weight: 600;
   color: var(--muted);
   text-transform: uppercase;
@@ -401,7 +416,7 @@ a.hero__status:hover { color: var(--accent); }
   border: 0;
   padding: 0;
   font: inherit;
-  font-size: .9rem;
+  font-size: type-floor(.9rem);
   font-weight: 600;
   color: var(--accent);
   cursor: pointer;
@@ -436,9 +451,9 @@ a.hero__status:hover { color: var(--accent); }
 }
 .award-list__icon { color: #c08a12; font-size: .95rem; }
 .award-list__title { font-weight: 600; color: var(--text-strong); font-size: .96rem; line-height: 1.45; word-break: keep-all; }
-.award-list__org { display: block; font-weight: 400; color: var(--muted); font-size: .86rem; margin-top: .1rem; }
-.award-list__detail { display: block; font-weight: 400; color: var(--text); font-size: .84rem; line-height: 1.5; margin-top: .2rem; }
-.award-list__date { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.award-list__org { display: block; font-weight: 400; color: var(--muted); font-size: type-floor(.86rem); margin-top: .1rem; }
+.award-list__detail { display: block; font-weight: 400; color: var(--text); font-size: type-floor(.84rem); line-height: 1.5; margin-top: .2rem; text-wrap: pretty; }
+.award-list__date { font-size: type-floor(.8rem); color: var(--muted); white-space: nowrap; }
 
 // Resources (the links that used to crowd the hero)
 .res-grid {
@@ -481,12 +496,80 @@ a.hero__status:hover { color: var(--accent); }
 }
 .res-card__body { min-width: 0; flex: 1; }
 .res-card__title { display: block; font-weight: 600; font-size: .95rem; }
-.res-card__sub { display: block; font-size: .82rem; color: var(--muted); margin-top: .1rem; }
+.res-card__sub { display: block; font-size: type-floor(.82rem); color: var(--muted); margin-top: .1rem; }
 .res-card .hero__link-badge { margin-left: auto; }
 .res-card .hero__link-badge:empty { display: none; }
 
-// Featured publications: bigger, legible thumbnails
-#featured-pubs.pub-grid { gap: 1.25rem; }
+// Links inside running text: underlined, so color is not the only cue.
+.news-list__text a,
+.gal-event__text a,
+.ideas__foot a,
+.xp-line a,
+.project-cat-card li a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  &:hover { text-decoration-color: currentColor; }
+}
+
+// Featured publications: one row of three, the figure across the top of each
+// card. Between phone and laptop the figure moves to the left of the text.
+#featured-pubs.pub-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+#featured-pubs .pub-card {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "media" "header" "body";
+  padding: 0;
+  overflow: hidden;
+}
+#featured-pubs .pub-card__media {
+  width: 100%;
+  margin: 0;
+  min-height: 0;
+  aspect-ratio: 2.1;
+  padding: .75rem;
+  background: #ffffff;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  img { max-height: none; height: 100%; border-radius: 0; }
+  &:focus-visible { outline-offset: -3px; } // the card clips anything outside it
+}
+// Dark mode dims the figure, so its frame takes the same dimmed white.
+:root[data-theme="dark"] #featured-pubs .pub-card__media { background: #dddddd; }
+#featured-pubs .pub-card__tags { min-height: 26px; }
+#featured-pubs .pub-card__header { margin: 0; padding: 1rem 1.15rem .4rem; }
+#featured-pubs .pub-card__title { font-size: 1.12rem; }
+#featured-pubs .pub-card__body {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding: 0 1.15rem 1.1rem;
+}
+#featured-pubs .pub-badges { margin-top: auto; }
+@media (max-width: $bp-lg) {
+  #featured-pubs.pub-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: #{$bp-sm + 1}) and (max-width: $bp-lg) {
+  #featured-pubs .pub-card {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "media header" "media body";
+    column-gap: 0;
+  }
+  #featured-pubs .pub-card__media {
+    align-self: stretch;
+    height: 100%;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+    img { height: auto; }
+  }
+}
 .pub-footnote { margin-top: 1rem; }
 
 // Footer: quieter
@@ -500,6 +583,9 @@ a.hero__status:hover { color: var(--accent); }
 @media (max-width: $bp-lg) {
   .hl-grid { grid-template-columns: 1fr 1fr; }
   .res-grid { grid-template-columns: 1fr 1fr; }
+  // The date drops under the text, so the description gets the full width.
+  .award-list__item { grid-template-columns: 1.4rem 1fr; row-gap: .15rem; }
+  .award-list__date { grid-column: 2; }
 }
 // Laptops and below: portrait, intro, then the panel full width.
 @media (max-width: $bp-lg) {
@@ -543,8 +629,8 @@ a.hero__status:hover { color: var(--accent); }
   .hero--clean .hero__avatar { justify-self: start; margin: 0; }
   .hero--clean .hero__chips,
   .hero--clean .hero__actions { justify-content: flex-start; }
-  .hero--clean .hero__status { align-items: flex-start; }
-  .hero--clean .hero__status::before { margin-top: .45rem; }
+  .hero--clean .hero__status { gap: .5rem; padding-inline: .7rem; font-size: .8rem; border-radius: 18px; text-wrap: balance; }
+  .hero--clean .hero__status::before { flex: none; }
   .res-card,
   .btn { min-height: 40px; }
 }

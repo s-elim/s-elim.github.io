@@ -37,6 +37,7 @@ Q_WIDE, Q_SMALL = 80, 78
 # Files that are icons/manifest assets or already tiny: never touch.
 SKIP = {
     "safari-pinned-tab.svg", "manifest.json", "browserconfig.xml",
+    "icon.svg", "icon-32.png", "icon-180.png",
     "mstile-144x144.png", "500x300.png", "bio-photo.jpg", "bio-photo-2.jpg",
 }
 

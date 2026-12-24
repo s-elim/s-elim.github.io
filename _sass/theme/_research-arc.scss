@@ -14,6 +14,8 @@
   --arc-wm:              #7c3aed;
   --arc-agency:          #ea7317;
   --arc-star:            #e0a106;
+  --arc-perception-text: #0e7490;
+  --arc-agency-text:     #a84a08;
   --arc-perception-soft: rgba(8, 145, 178, .11);
   --arc-vla-soft:        rgba(37, 99, 235, .10);
   --arc-wm-soft:         rgba(124, 58, 237, .10);
@@ -28,6 +30,8 @@
   --arc-wm:              #b794ff;
   --arc-agency:          #fb923c;
   --arc-star:            #fbbf24;
+  --arc-perception-text: #38bdf8;
+  --arc-agency-text:     #fb923c;
   --arc-perception-soft: rgba(56, 189, 248, .16);
   --arc-vla-soft:        rgba(127, 169, 255, .16);
   --arc-wm-soft:         rgba(183, 148, 255, .16);
@@ -41,7 +45,7 @@
 .glance--arc { padding-bottom: 1rem; }
 .glance__hint {
   font-family: var(--font-head);
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   font-weight: 600;
   letter-spacing: .04em;
   color: var(--muted);
@@ -109,10 +113,10 @@
   align-items: center;
   padding: .5rem 0;
 }
-.arc-layer--agency     { --c: var(--arc-agency);     --c-soft: var(--arc-agency-soft);     --c-prev: var(--arc-wm); }
-.arc-layer--world-models { --c: var(--arc-wm);       --c-soft: var(--arc-wm-soft);         --c-prev: var(--arc-vla); }
-.arc-layer--vla        { --c: var(--arc-vla);        --c-soft: var(--arc-vla-soft);        --c-prev: var(--arc-perception); }
-.arc-layer--perception { --c: var(--arc-perception); --c-soft: var(--arc-perception-soft); --c-prev: var(--arc-perception); }
+.arc-layer--agency     { --c: var(--arc-agency);     --c-text: var(--arc-agency-text); --c-soft: var(--arc-agency-soft);     --c-prev: var(--arc-wm); }
+.arc-layer--world-models { --c: var(--arc-wm);       --c-text: var(--arc-wm); --c-soft: var(--arc-wm-soft);         --c-prev: var(--arc-vla); }
+.arc-layer--vla        { --c: var(--arc-vla);        --c-text: var(--arc-vla); --c-soft: var(--arc-vla-soft);        --c-prev: var(--arc-perception); }
+.arc-layer--perception { --c: var(--arc-perception); --c-text: var(--arc-perception-text); --c-soft: var(--arc-perception-soft); --c-prev: var(--arc-perception); }
 .arc-layer::before {
   content: "";
   position: absolute;
@@ -144,16 +148,16 @@
 .arc-layer__key {
   display: block;
   font-family: var(--font-head);
-  font-size: .8rem;
+  font-size: type-floor(.8rem);
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--c);
+  color: var(--c-text);
 }
 .arc-layer__name {
   display: block;
   margin-top: .14rem;
-  font-size: .84rem;
+  font-size: type-floor(.84rem);
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -174,6 +178,7 @@
   display: inline-flex;
   align-items: center;
   gap: .4rem;
+  min-height: 20px;
   color: var(--text-strong);
   text-decoration: none;
   border-radius: 999px;
@@ -187,7 +192,7 @@
   box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 3px var(--c-soft);
   transition: transform .18s var(--ease), box-shadow .18s var(--ease);
 }
-.arc-node--pub { padding: .3rem; margin: -.3rem -.05rem; }
+.arc-node--pub { padding: 6px; margin: -6px -2px; } // 24px target around the 12px dot
 .arc-node--pub:hover .arc-node__dot,
 .arc-node--pub:focus-visible .arc-node__dot,
 .arc-node--pub.is-open .arc-node__dot {
@@ -196,11 +201,11 @@
 }
 .arc-node--review,
 .arc-node--prep {
-  padding: .22rem .62rem .22rem .5rem;
+  padding: .22rem .55rem .22rem .45rem;
   border: 1px solid var(--c);
   background: var(--c-soft);
   font-family: var(--font-head);
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   line-height: 1.25;
   transition: background .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
 }
@@ -220,6 +225,7 @@
 // The meta may wrap, so a chip can always shrink into its row instead of
 // pushing the panel (and the page) wider.
 .arc-node__meta { color: var(--muted); font-weight: 500; }
+:root[data-theme="dark"] .arc-node__meta { color: #a9b7cb; }
 .arc-node__name + .arc-node__meta { margin-left: -.05rem; }
 .arc-node--review:hover,
 .arc-node--prep:hover,
@@ -227,7 +233,7 @@
 .arc-node--prep:focus-visible,
 .arc-node--review.is-open,
 .arc-node--prep.is-open {
-  background: var(--c);
+  background: var(--c-text);
   color: var(--arc-on-hue);
   box-shadow: 0 4px 14px var(--c-soft);
 }
@@ -248,11 +254,11 @@
 .arc-node--pub.arc-node--named {
   max-width: 100%;
   margin: 0;
-  padding: .22rem .62rem .22rem .5rem;
+  padding: .22rem .55rem .22rem .45rem;
   border: 1px solid var(--c);
   background: var(--c-soft);
   font-family: var(--font-head);
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   line-height: 1.25;
   transition: background .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
 }
@@ -260,7 +266,7 @@
 .arc-node--pub.arc-node--named:hover,
 .arc-node--pub.arc-node--named:focus-visible,
 .arc-node--pub.arc-node--named.is-open {
-  background: var(--c);
+  background: var(--c-text);
   color: var(--arc-on-hue);
   box-shadow: 0 4px 14px var(--c-soft);
 }
@@ -295,7 +301,7 @@
   border-top: 3px solid var(--c);
   box-shadow: var(--shadow-lg);
   font-family: var(--font-body);
-  font-size: .78rem;
+  font-size: type-floor(.78rem);
   font-weight: 400;
   line-height: 1.45;
   color: var(--text);
@@ -324,13 +330,13 @@
 }
 .arc-card__title {
   display: block;
-  font-size: .8rem;
+  font-size: type-floor(.8rem);
   font-weight: 600;
   line-height: 1.38;
   color: var(--text-strong);
 }
 .arc-card__meta { display: block; margin-top: .3rem; color: var(--muted); }
-.arc-card__state { color: var(--c); font-weight: 600; }
+.arc-card__state { color: var(--c-text); font-weight: 600; }
 
 // --- Footer: counts + legend --------------------------------------------------------
 .arc-foot {
@@ -349,7 +355,7 @@
   align-items: baseline;
   gap: .1rem .5rem;
   margin: 0;
-  font-size: .78rem;
+  font-size: type-floor(.78rem);
   color: var(--muted);
 }
 .arc-counts a { color: inherit; text-decoration: none; white-space: nowrap; }
@@ -404,7 +410,7 @@
   border-left: 3px solid var(--accent);
   box-shadow: var(--shadow-lg);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   font-weight: 500;
   line-height: 1.42;
   color: var(--text-strong);
@@ -433,7 +439,7 @@
   padding-top: .78rem;
   border-top: 1px dashed var(--border);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: .78rem;
+  font-size: type-floor(.78rem);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -451,17 +457,18 @@
   border: 1px solid var(--border);
   background: var(--surface-2, rgba(148, 163, 184, .1));
   font-family: inherit;
-  font-size: .78rem;
+  font-size: type-floor(.78rem);
   font-weight: 600;
   color: var(--text-strong);
 }
 .arc-legend {
   display: flex;
   flex-wrap: wrap;
+  flex-basis: 100%; // always its own row, so late fonts cannot move the page
   gap: .25rem .75rem;
   margin: 0;
   font-family: var(--font-head);
-  font-size: .8rem;
+  font-size: type-floor(.8rem);
   font-weight: 500;
   letter-spacing: .02em;
   color: var(--muted);
@@ -543,9 +550,9 @@
 // --- Responsive ----------------------------------------------------------------------------
 // Two label layouts. SIDE: rail | label | nodes (needs roughly 330px of node
 // room so chips do not wrap on every row). STACKED: label above the nodes.
-// The panel is clamp(380px, 34vw, 700px) wide above $bp-lg (_redesign.scss),
+// The panel is clamp(450px, 40vw, 700px) wide above $bp-lg (_redesign.scss),
 // so SIDE only has that room from about 1760px up; between $bp-lg and there
-// the panel is 380-500px wide and the labels stack. Below $bp-lg the panel is
+// the panel is 450 to 700px wide and the labels stack. Below $bp-lg the panel is
 // full width again (SIDE), and phones stack once more.
 $arc-side-min: 1760px;
 
@@ -560,6 +567,9 @@ $arc-side-min: 1760px;
   .arc-layer__nodes { grid-column: 2; }
   .arc-layer__label { display: flex; align-items: baseline; gap: .55rem; }
   .arc-layer__name { margin-top: 0; }
+}
+@media (min-width: #{$bp-lg + 1}) and (max-width: 1180px) {
+  .arc-sep { display: none; } // keeps the counts on one line
 }
 @media (max-width: $bp-lg) {
   .arc { --label-w: minmax(9.5rem, 11rem); }

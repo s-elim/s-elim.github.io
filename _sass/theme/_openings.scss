@@ -209,7 +209,7 @@
   border-radius: var(--radius-pill);
   background: var(--surface-2);
   font-family: var(--font-head);
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   font-weight: 700;
   letter-spacing: .03em;
   text-transform: uppercase;
@@ -218,7 +218,7 @@
 
 .op-card__region {
   font-family: var(--font-head);
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   font-weight: 600;
   color: var(--muted);
 }
@@ -341,7 +341,7 @@
   align-items: center;
   gap: .4rem;
   color: var(--muted);
-  i { font-size: .75rem; }
+  i { font-size: type-floor(.75rem); }
 }
 
 // Chips
@@ -363,7 +363,7 @@
   color: var(--chip-fg);
   font-size: 11px;
   font-weight: 500;
-  i { font-size: .65rem; opacity: .75; }
+  i { font-size: type-floor(.65rem); opacity: .75; }
 }
 
 // Metadata strip
@@ -425,7 +425,7 @@
   background: var(--accent);
   color: #fff;
   font-family: var(--font-head);
-  font-size: .76rem;
+  font-size: type-floor(.76rem);
   font-weight: 600;
   text-decoration: none;
   transition: transform .2s var(--ease), opacity .2s var(--ease);
@@ -447,7 +447,7 @@
   background: var(--surface);
   color: var(--accent);
   font-family: var(--font-head);
-  font-size: .76rem;
+  font-size: type-floor(.76rem);
   font-weight: 600;
   cursor: pointer;
   transition: border-color .2s var(--ease), transform .2s var(--ease);
@@ -477,7 +477,7 @@
   gap: .4rem;
   margin: 0 0 .35rem;
   font-family: var(--font-head);
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -490,7 +490,7 @@
   padding-left: 1.15rem;
   display: grid;
   gap: .3rem;
-  li { font-size: .82rem; }
+  li { font-size: type-floor(.82rem); }
 }
 
 .op-facts {
@@ -501,13 +501,13 @@
 
   dt {
     font-family: var(--font-head);
-    font-size: .7rem;
+    font-size: type-floor(.7rem);
     font-weight: 700;
     color: var(--text-strong);
   }
   dd {
     margin: .1rem 0 0;
-    font-size: .8rem;
+    font-size: type-floor(.8rem);
     color: var(--text);
   }
 }
@@ -520,7 +520,7 @@
 }
 
 .op-align-text {
-  font-size: .8rem;
+  font-size: type-floor(.8rem);
   margin-bottom: .25rem !important;
   &:last-child { margin-bottom: 0 !important; }
   strong { color: var(--text-strong); }
@@ -535,7 +535,7 @@
   padding-left: 1.15rem;
   display: grid;
   gap: .25rem;
-  li { font-size: .78rem; color: var(--muted); }
+  li { font-size: type-floor(.78rem); color: var(--muted); }
 }
 .op-history-date {
   font-family: var(--font-mono);
@@ -579,7 +579,7 @@
   }
 
   .op-card__institution {
-    font-size: .82rem;
+    font-size: type-floor(.82rem);
   }
 
   .op-card__description {
@@ -601,7 +601,7 @@
 
   .op-card__deadline-pill {
     padding: 2px 7px;
-    font-size: .7rem;
+    font-size: type-floor(.7rem);
   }
 
   .op-card__details {

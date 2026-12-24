@@ -157,7 +157,7 @@
   background: var(--surface-2);
 }
 .xp-pill--current {
-  color: var(--good);
+  color: color-mix(in srgb, var(--good) 62%, var(--text-strong));
   border-color: var(--good);
   background: color-mix(in srgb, var(--good) 10%, transparent);
   font-weight: 700;

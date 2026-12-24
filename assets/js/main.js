@@ -695,7 +695,7 @@
 
   function dlBadgeMarkup(name, gap, urgent) {
     return '<span class="deadline-pill deadline-pill--' + (urgent ? "urgent" : "soon") +
-           '" style="font-size: 0.72em; padding: 1px 7px;">' +
+           '" style="padding: 1px 7px;">' +
            name + " &middot; " + gap + "</span>";
   }
 
@@ -3580,6 +3580,13 @@
 
     var openBtn = document.getElementById("palette-open");
     var closeBtn = document.getElementById("palette-close");
+    var kbd = document.getElementById("palette-kbd");
+    if (kbd && /Mac|iPhone|iPad/.test(navigator.platform)) {
+      kbd.textContent = "⌘K";
+      if (openBtn) {
+        openBtn.title = "Search (⌘K)";
+      }
+    }
     var home = box.getAttribute("data-home") || "/";
     var items = null, loading = false, active = 0, shown = [], lastFocus = null;
 

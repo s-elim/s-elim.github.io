@@ -37,11 +37,10 @@
 
 <link href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
 
-{% comment %} ---- Favicons (existing assets) ---- {% endcomment %}
-<link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png' | relative_url }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/favicon-16x16.png' | relative_url }}">
-<link rel="shortcut icon" href="{{ '/images/favicon.ico' | relative_url }}">
+{% comment %} ---- Tab and home-screen icons ---- {% endcomment %}
+<link rel="icon" type="image/svg+xml" href="{{ '/images/icon.svg' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/icon-32.png' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/icon-180.png' | relative_url }}">
 <meta name="theme-color" content="#3680e8">
 
 {% comment %} ---- No-flash theme init (before stylesheet) ---- {% endcomment %}
@@ -60,7 +59,7 @@
 {% comment %} ---- Fonts + styles ---- {% endcomment %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.github.build_revision | default: site.time | slugify }}">
 <link rel="stylesheet" href="{{ '/assets/css/academicons.css' | relative_url }}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">

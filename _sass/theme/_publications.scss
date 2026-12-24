@@ -141,7 +141,7 @@
   flex-wrap: wrap;
 }
 .pub-legend {
-  font-size: .82rem;
+  font-size: type-floor(.82rem);
   margin-top: 1.2rem;
 }
 .pub-footnote .pub-legend { margin-top: 0; }

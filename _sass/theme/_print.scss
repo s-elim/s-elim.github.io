@@ -167,4 +167,6 @@
   img { filter: none !important; }
   .container { max-width: 100%; padding-inline: 0; }
   .site-main { padding-block: 0; }
+  .hero__status,
+  :root[data-theme="dark"] .hero__status { --open: #166534; }
 }

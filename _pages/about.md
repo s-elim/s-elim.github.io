@@ -113,9 +113,9 @@ redirect_from:
               {%- assign href = pub.url | default: arc_pubs_url -%}
               {%- assign vclean = pub.venue | remove: " (Accepted)" -%}
               {%- if pub.type == "preprint" -%}{%- assign vclean = "preprints.org" -%}{%- endif -%}
-            <a class="arc-node arc-node--{{ kind }}{% if kind == 'pub' and pub.arc_label %} arc-node--named{% endif %}" href="{{ href }}"{% if pub.url %} target="_blank" rel="noopener"{% endif %} style="--j:{{ j }}" aria-label="{{ pub.title | escape }} &mdash; {{ vclean | escape }}, {{ pub.year }}, {{ st }}">
+            <a class="arc-node arc-node--{{ kind }}{% if kind == 'pub' and pub.arc_label %} arc-node--named{% endif %}" href="{{ href }}"{% if pub.url %} target="_blank" rel="noopener"{% endif %} style="--j:{{ j }}" aria-label="{% if kind != 'pub' or pub.arc_label %}{{ nm | escape }} {% if vshort %}{{ vshort | escape }} &middot; {% endif %}{{ st }}: {% endif %}{{ pub.title | escape }}, {{ vclean | escape }}, {{ pub.year }}{% if kind == 'pub' and pub.arc_label != true %}, {{ st }}{% endif %}">
               <span class="arc-node__dot" aria-hidden="true"></span>
-              {%- if kind != "pub" or pub.arc_label -%}<span class="arc-node__name">{{ nm | escape }}</span><span class="arc-node__meta">{% if vshort %}{{ vshort | escape }} &middot; {% endif %}{{ st }}</span>{%- endif -%}
+              {%- if kind != "pub" or pub.arc_label -%}<span class="arc-node__name">{{ nm | escape }}</span> <span class="arc-node__meta">{% if vshort %}{{ vshort | escape }} &middot; {% endif %}{{ st }}</span>{%- endif -%}
               <span class="arc-card" aria-hidden="true"><b class="arc-card__title">{{ pub.title | escape }}</b><span class="arc-card__meta">{{ vclean | escape }} &middot; {{ pub.year }} &middot; <span class="arc-card__state">{{ st }}</span></span></span>
             </a>
               {%- assign j = j | plus: 1 -%}
@@ -133,7 +133,7 @@ redirect_from:
         <a href="{{ arc_pubs_url }}"><b data-count="{{ glance_first }}">{{ glance_first }}</b> first-author</a><span class="arc-sep" aria-hidden="true">&middot;</span>
         <a href="{{ '/experience/' | relative_url }}"><b data-count="{{ site.data.reviewing | size }}">{{ site.data.reviewing | size }}</b> venues reviewed</a><span class="arc-sep" aria-hidden="true">&middot;</span>
         <a href="#awards"><b data-count="{{ site.data.awards | size }}">{{ site.data.awards | size }}</b> awards</a><span class="arc-sep" aria-hidden="true">&middot;</span>
-        <button type="button" class="arc-cadence js-modal-open" data-modal-target="#about-modal" aria-label="Roughly 80 hours per week working hour"><b>~80h</b>/wk<span class="arc-tip" role="tooltip">~80h/wk working hour</span></button>
+        <button type="button" class="arc-cadence js-modal-open" data-modal-target="#about-modal" aria-label="~80h/wk working hour"><b>~80h</b>/wk<span class="arc-tip" role="tooltip">~80h/wk working hour</span></button>
       </p>
       <p class="arc-legend" aria-label="Legend"><span><i class="arc-key arc-key--pub" aria-hidden="true"></i>Published</span><span><i class="arc-key arc-key--review" aria-hidden="true"></i>Under review</span><span><i class="arc-key arc-key--prep" aria-hidden="true"></i>In preparation</span></p>
     </div>
@@ -189,7 +189,7 @@ redirect_from:
 <div class="modal" id="rankings-modal" role="dialog" aria-modal="true" aria-labelledby="rankings-modal-title" data-rank-src="{{ '/assets/data/university-rankings.json' | relative_url }}">
   <div class="modal__dialog modal__dialog--wide">
     <div class="modal__head">
-      <h3 class="modal__title" id="rankings-modal-title"><i class="fas fa-trophy" aria-hidden="true"></i> World University Rankings &mdash; Top 400</h3>
+      <h3 class="modal__title" id="rankings-modal-title"><i class="fas fa-trophy" aria-hidden="true"></i> World University Rankings: Top 400</h3>
       <button type="button" class="modal__close js-modal-close" aria-label="Close university rankings popup">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
@@ -247,7 +247,7 @@ redirect_from:
           </table>
         </div>
         <p class="rank-note">
-          {{ src.note }} As published by <a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.short }} {{ src.edition }}</a> &mdash; reproduced for reference; rankings remain the property of their publisher.
+          {{ src.note }} As published by <a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.short }} {{ src.edition }}</a>, reproduced for reference; rankings remain the property of their publisher.
         </p>
       </div>
       {% endfor %}
@@ -259,7 +259,7 @@ redirect_from:
 <h2 class="section-title reveal">Selected Publications</h2>
 <div id="featured-pubs" class="pub-grid">
 {% assign featured = site.data.publications | where: "featured", true %}
-{% for pub in featured %}{% include pub-card.html pub=pub %}{% endfor %}
+{% for pub in featured %}{% include pub-card.html pub=pub sizes="(max-width: 560px) 92vw, (max-width: 1024px) 40vw, 31vw" %}{% endfor %}
 </div>
 <p class="pub-footnote reveal"><span class="pub-legend text-muted">* Corresponding author</span><a class="chip" href="{{ '/publications/' | relative_url }}">All publications <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
 
@@ -346,10 +346,11 @@ redirect_from:
     <span class="res-card__icon"><i class="fas fa-trophy" aria-hidden="true"></i></span>
     <span class="res-card__body"><span class="res-card__title">University Rankings</span><span class="res-card__sub">THE &amp; QS top 400</span></span>
   </button>
-  <button type="button" class="res-card js-modal-open" data-modal-target="#updates-modal">
-    <span class="res-card__icon"><i class="fas fa-bullhorn" aria-hidden="true"></i></span>
-    <span class="res-card__body"><span class="res-card__title">All Updates</span><span class="res-card__sub">Full news timeline</span></span>
-  </button>
+  <a class="res-card" href="{{ '/research-ideas/' | relative_url }}#dives">
+    <span class="res-card__icon"><i class="fas fa-microscope" aria-hidden="true"></i></span>
+    <span class="res-card__body"><span class="res-card__title">Deep Dives &amp; Courses</span><span class="res-card__sub">Paper teardowns and interactive lessons</span></span>
+    <span class="hero__link-badge"><span class="idea-count-pill">{{ site.data.deep_dives.dives | size }}</span></span>
+  </a>
 </div>
 <script type="application/json" id="deadlines-mini">[
     {%- assign dl_first = true -%}

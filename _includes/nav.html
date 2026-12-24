@@ -2,7 +2,7 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="container nav-inner">
     <a class="nav-brand" href="{{ '/' | relative_url }}">
-      <img class="nav-avatar" src="{{ '/images/profile-sm.webp' | relative_url }}" alt="Selim Sarowar" width="400" height="452" decoding="async">
+      <img class="nav-avatar" src="{{ '/images/profile-sm.webp' | relative_url }}" alt="" width="400" height="452" decoding="async">
       <span class="nav-title">Selim Sarowar</span>
     </a>
 
@@ -14,10 +14,10 @@
     </nav>
 
     <div class="nav-actions">
-      <button class="nav-search" id="palette-open" type="button" aria-label="Search the site" title="Search (Ctrl+K)">
+      <button class="nav-search" id="palette-open" type="button" aria-keyshortcuts="Control+K Meta+K" title="Search (Ctrl+K)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg>
         <span class="nav-search__label">Search</span>
-        <kbd class="nav-search__kbd">⌘K</kbd>
+        <kbd class="nav-search__kbd" id="palette-kbd">Ctrl K</kbd>
       </button>
 
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">

@@ -114,7 +114,7 @@ a.chip:hover { transform: translateY(-2px); border-color: var(--accent); color: 
   padding: 0.55rem 1.15rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-head);
-  font-size: 0.85rem;
+  font-size: type-floor(0.85rem);
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -137,7 +137,7 @@ a.chip:hover { transform: translateY(-2px); border-color: var(--accent); color: 
 }
 
 .btn--sm {
-  font-size: .78rem;
+  font-size: type-floor(.78rem);
   padding: .35rem .75rem;
 }
 
@@ -151,7 +151,7 @@ a.chip:hover { transform: translateY(-2px); border-color: var(--accent); color: 
 }
 .proj-figure { text-align: center; }
 .proj-meta {
-  font-size: .85rem;
+  font-size: type-floor(.85rem);
   margin: 0 0 .6rem;
 }
 .proj-repo { margin-top: .8rem; }
@@ -182,7 +182,7 @@ a.chip:hover { transform: translateY(-2px); border-color: var(--accent); color: 
   width: 100%;
   padding: .45rem .85rem;
   font-family: var(--font-head);
-  font-size: .84rem;
+  font-size: type-floor(.84rem);
   color: var(--text-strong);
   background: var(--surface-2);
   border: 1px solid var(--border);

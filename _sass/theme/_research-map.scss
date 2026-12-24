@@ -22,7 +22,7 @@
   align-items: center;
   gap: .4rem;
   margin: 0;
-  font-size: .76rem;
+  font-size: type-floor(.76rem);
   color: var(--muted);
 }
 .rmap__tools {
@@ -102,7 +102,7 @@
                         0 14px 40px rgba(37, 99, 235, .42); }
 }
 .rm-node__root-label {
-  font-size: .76rem;
+  font-size: type-floor(.76rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: .02em;
@@ -136,7 +136,7 @@
   filter: var(--img-dim);
 }
 .rm-node__label {
-  font-size: .82rem;
+  font-size: type-floor(.82rem);
   font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -147,7 +147,7 @@
   border: 1px solid color-mix(in srgb, var(--rm-color, #2563eb) 45%, var(--border));
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--rm-color, #2563eb) 12%, var(--surface));
-  font-size: .7rem;
+  font-size: type-floor(.7rem);
   font-weight: 600;
   color: var(--text);
 
@@ -232,7 +232,7 @@
 @media (max-width: $bp-md) {
   .rmap__stage { height: clamp(360px, 52vh, 460px); }
   .rm-node--topic { max-width: 180px; }
-  .rm-node__label { font-size: .74rem; }
+  .rm-node__label { font-size: type-floor(.74rem); }
   @keyframes rmap-panel-in {
     from { transform: translateY(16px); opacity: 0; }
     to   { transform: translateY(0);    opacity: 1; }

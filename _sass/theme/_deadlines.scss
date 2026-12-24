@@ -101,7 +101,7 @@
   background: var(--surface);
   color: var(--muted);
   font-family: var(--font-head);
-  font-size: .8rem;
+  font-size: type-floor(.8rem);
   font-weight: 600;
   cursor: pointer;
   transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease), transform .2s var(--ease);
@@ -114,7 +114,7 @@
   }
 }
 .dl-pill__count {
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   font-weight: 700;
   color: var(--muted);
 }
@@ -142,15 +142,16 @@
   transition: border-color .2s var(--ease);
 
   &:focus-within { border-color: var(--accent); }
-  > i { font-size: .78rem; }
+  > i { font-size: type-floor(.78rem); }
   input {
     border: 0;
     outline: 0;
     background: transparent;
     color: var(--text);
     font-family: var(--font-body);
-    font-size: .82rem;
-    width: 10.5rem;
+    font-size: type-floor(.82rem);
+    width: 15rem;
+    max-width: 100%;
     &::placeholder { color: var(--muted); }
   }
 }
@@ -169,7 +170,7 @@
   background: transparent;
   color: var(--muted);
   font-family: var(--font-head);
-  font-size: .78rem;
+  font-size: type-floor(.78rem);
   font-weight: 600;
   cursor: pointer;
   transition: background .2s var(--ease), color .2s var(--ease);
@@ -193,7 +194,7 @@
   background: var(--surface);
   color: var(--muted);
   font-family: var(--font-head);
-  font-size: .78rem;
+  font-size: type-floor(.78rem);
   font-weight: 600;
   cursor: pointer;
   transition: all .2s var(--ease);
@@ -223,7 +224,7 @@
 
 .deadlines__foot {
   margin-top: 1.4rem;
-  font-size: .78rem;
+  font-size: type-floor(.78rem);
   color: var(--muted);
   > i { color: var(--accent); }
 }
@@ -282,7 +283,7 @@
 }
 .dl-card__place {
   margin: .18rem 0 0;
-  font-size: .76rem;
+  font-size: type-floor(.76rem);
   color: var(--muted);
 }
 .dl-card__flag { font-size: .95em; }
@@ -297,7 +298,7 @@
   padding: 1px 7px;
   border-radius: 5px;
   font-family: var(--font-head);
-  font-size: .68rem;
+  font-size: type-floor(.68rem);
   font-weight: 800;
   letter-spacing: .01em;
   &--astar { color: #991b1b; background: #fee2e2; border: 1px solid #fca5a5; }
@@ -310,7 +311,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  font-size: .68rem;
+  font-size: type-floor(.68rem);
   &--robotics { color: #065f46; background: #d1fae5; }
   &--vision   { color: #1e40af; background: #dbeafe; }
   &--aiml     { color: #9a3412; background: #ffedd5; }
@@ -326,7 +327,7 @@
 .dl-card__stage {
   margin: 0 0 .25rem;
   font-family: var(--font-head);
-  font-size: .64rem;
+  font-size: type-floor(.64rem);
   font-weight: 700;
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -349,7 +350,7 @@
   color: var(--text-strong);
 }
 .dl-card__count-unit {
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   font-weight: 600;
   color: var(--muted);
 }
@@ -418,7 +419,7 @@
   justify-content: space-between;
   gap: .5rem;
   padding: .17rem 0;
-  font-size: .73rem;
+  font-size: type-floor(.73rem);
   color: var(--muted);
 }
 .dl-stage__dot {
@@ -439,7 +440,7 @@
 .dl-stage__date {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: .68rem;
+  font-size: type-floor(.68rem);
 }
 
 .dl-stage.is-done {
@@ -478,7 +479,7 @@
   border-top: 1px solid var(--border);
 }
 .dl-card__dates {
-  font-size: .7rem;
+  font-size: type-floor(.7rem);
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -495,7 +496,7 @@
   background: none;
   color: var(--accent);
   font-family: var(--font-head);
-  font-size: .72rem;
+  font-size: type-floor(.72rem);
   font-weight: 600;
   cursor: pointer;
 
@@ -507,7 +508,7 @@
 .dl-card__details {
   padding: .1rem 1rem .9rem;
   border-top: 1px dashed var(--border);
-  font-size: .75rem;
+  font-size: type-floor(.75rem);
 }
 .dl-card__note {
   margin: .65rem 0;
@@ -536,7 +537,7 @@
   align-items: center;
   gap: .35rem;
   font-weight: 600;
-  font-size: .74rem;
+  font-size: type-floor(.74rem);
 }
 
 // ---- Compact list view ----------------------------------------------------

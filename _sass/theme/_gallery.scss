@@ -220,7 +220,7 @@
   .gal-photo__cap { left: .4rem; bottom: .4rem; max-width: calc(100% - .8rem); padding: .12rem .45rem; font-size: var(--fs-xs); }
 }
 @container (max-width: 120px) {
-  .gal-photo__cap { left: .25rem; bottom: .25rem; max-width: calc(100% - .5rem); padding: .1rem .35rem; font-size: .68rem; }
+  .gal-photo__cap { left: .25rem; bottom: .25rem; max-width: calc(100% - .5rem); padding: .1rem .35rem; font-size: type-floor(.68rem); }
 }
 .gal-photo:hover .gal-photo__cap,
 .gal-photo:focus-visible .gal-photo__cap { color: #ffffff; background: var(--ev); }

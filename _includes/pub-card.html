@@ -93,9 +93,10 @@
     {% endif %}
   </div>
   {% if pub.image %}
+  {% assign pubfigsizes = include.sizes | default: "(max-width: 560px) 92vw, 300px" %}
   {% assign pubfigalt = pub.title | escape | prepend: "Figure from “" | append: "”" %}
   <button class="pub-card__media js-lightbox" type="button" data-full="{{ pub.image | relative_url }}" data-caption="{{ pub.title | escape }}" aria-label="Zoom figure from “{{ pub.title | escape }}”">
-    {% include figure-img.html src=pub.image alt=pubfigalt sizes="150px" %}
+    {% include figure-img.html src=pub.image alt=pubfigalt sizes=pubfigsizes %}
   </button>
   {% else %}
   {% assign phlabel = pub.thumb | default: vparts[0] | strip | truncate: 14 %}
