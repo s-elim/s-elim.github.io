@@ -287,14 +287,14 @@ body { background: var(--bg); color: var(--text); }
 }
 .hero--clean .hero__affil {
   display: block;
-  font-size: .92rem;
+  font-size: .95rem;
   color: var(--muted);
   margin: 0 0 1.1rem;
 }
 .hero--clean .hero__affil a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
 .hero--clean .hero__affil a:hover { color: var(--accent); }
 .hero--clean .hero__bio {
-  font-size: .96rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--text);
   max-width: none; // fill the intro column: Selim wants the bio lines to use the full width
