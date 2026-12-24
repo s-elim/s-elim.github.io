@@ -294,7 +294,18 @@
   .gal-grid { --gal-h: clamp(240px, 46vw, 360px); --gal-max-ar: 1.6; }
 }
 @media (max-width: $bp-md) {
-  .gal-jump { gap: .45rem; margin-bottom: 1.75rem; }
+  // One row to swipe, so the photos start on the first screen.
+  .gal-jump {
+    flex-wrap: nowrap;
+    gap: .45rem;
+    margin-bottom: 1.25rem;
+    padding: 3px;
+    margin-inline: -3px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+  .gal-jump__chip { flex: none; }
   .gal-event { padding: 1rem 1rem 1.05rem; }
   // One photo at a time: very wide ones are cropped here, whole in the viewer.
   .gal-grid { --gal-h: 60vw; --gal-max-ar: 1.45; gap: 8px; }

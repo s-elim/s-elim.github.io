@@ -150,17 +150,7 @@ a.chip:hover { transform: translateY(-2px); border-color: var(--accent); color: 
   border-radius: 6px;
 }
 .proj-figure { text-align: center; }
-.proj-meta {
-  font-size: type-floor(.85rem);
-  margin: 0 0 .6rem;
-}
 .proj-repo { margin-top: .8rem; }
-.proj-lead {
-  font-weight: 700;
-  font-size: .95rem;
-  margin-bottom: .6rem;
-  color: var(--text-strong);
-}
 .proj-points {
   list-style: disc;
   padding-left: 1.15rem;

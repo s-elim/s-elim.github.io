@@ -8,37 +8,33 @@ description: "Peer-reviewed publications and preprints by Md Selim Sarowar acros
 
 {% assign pubs = site.data.publications %}
 {% assign total = pubs | size %}
-{% assign prep = pubs | where: "status", "In Preparation" %}
-{% assign prepcount = prep | size %}
-{% assign published = 0 %}
+{% comment %}"out" means published or accepted; preprints and patents never count as papers that are out.{% endcomment %}
+{% assign prepcount = 0 %}{% assign patents = 0 %}{% assign out = 0 %}{% assign review = 0 %}
+{% assign q1_out = 0 %}{% assign q1_review = 0 %}{% assign flag_out = 0 %}{% assign flag_review = 0 %}{% assign flag_ws = 0 %}
 {% for pub in pubs %}
-  {% if pub.status != "In Preparation" and pub.type != "patent" %}
-    {% assign published = published | plus: 1 %}
-  {% endif %}
-{% endfor %}
-{% assign scie = 0 %}
-{% for pub in pubs %}
-  {% if pub.status != "In Preparation" %}
-    {% if pub.impact contains "SCIE-Q1" or pub.venue contains "SCIE-Q1" %}
-      {% assign scie = scie | plus: 1 %}
-    {% endif %}
-  {% endif %}
-{% endfor %}
-{% assign ranked = 0 %}
-{% for pub in pubs %}
-  {% if pub.status != "In Preparation" %}
-    {% if pub.rank %}
-      {% assign ranked = ranked | plus: 1 %}
-    {% endif %}
+  {% assign is_q1 = false %}{% if pub.impact contains "SCIE-Q1" %}{% assign is_q1 = true %}{% endif %}
+  {% if pub.type == "patent" %}{% assign patents = patents | plus: 1 %}
+  {% elsif pub.status == "In Preparation" %}{% assign prepcount = prepcount | plus: 1 %}
+  {% elsif pub.status == "Under Review" %}
+    {% assign review = review | plus: 1 %}
+    {% if is_q1 %}{% assign q1_review = q1_review | plus: 1 %}{% endif %}
+    {% if pub.rank %}{% assign flag_review = flag_review | plus: 1 %}{% endif %}
+  {% elsif pub.type != "preprint" %}
+    {% assign out = out | plus: 1 %}
+    {% if is_q1 %}{% assign q1_out = q1_out | plus: 1 %}{% endif %}
+    {% if pub.rank and pub.type == "workshop" %}{% assign flag_ws = flag_ws | plus: 1 %}
+    {% elsif pub.rank %}{% assign flag_out = flag_out | plus: 1 %}{% endif %}
   {% endif %}
 {% endfor %}
 {% assign years = pubs | map: "year" | uniq %}
 
 <div class="stat-row reveal">
-  <div class="stat"><div class="stat__num">{{ published }}</div><div class="stat__label">Publications</div></div>
-  <div class="stat"><div class="stat__num">{{ ranked }}</div><div class="stat__label">Flagship Conference (A* &amp; A Rank)</div></div>
-  <div class="stat"><div class="stat__num">{{ scie }}</div><div class="stat__label">SCIE-Q1 Journals</div></div>
-  <div class="stat"><div class="stat__num">{{ prepcount }}</div><div class="stat__label">In Preparation</div></div>
+  <div class="stat"><div class="stat__num">{{ out }}</div><div class="stat__label">Published or Accepted</div></div>
+  <div class="stat"><div class="stat__num">{{ review }}</div><div class="stat__label">Under Review</div></div>
+  <div class="stat"><div class="stat__num">{{ flag_out }}</div><div class="stat__label">Flagship Conference (A* &amp; A Rank)</div><div class="stat__note">accepted, plus {{ flag_ws }} workshop paper and {{ flag_review }} under review</div></div>
+  <div class="stat"><div class="stat__num">{{ q1_out }}</div><div class="stat__label">SCIE-Q1 Journals</div><div class="stat__note">published, plus {{ q1_review }} under review</div></div>
+  <div class="stat"><div class="stat__num">{{ patents }}</div><div class="stat__label">Patents</div></div>
+  {% if prepcount > 0 %}<div class="stat"><div class="stat__num">{{ prepcount }}</div><div class="stat__label">In Preparation</div></div>{% endif %}
 </div>
 
 <div class="pub-toolbar">
@@ -60,9 +56,15 @@ description: "Peer-reviewed publications and preprints by Md Selim Sarowar acros
     <button class="filter-chip" data-value="q1" type="button">Q1</button>
     <button class="filter-chip" data-value="toprank" type="button">A*/A</button>
   </div>
+  <div class="pub-toolbar__row">
   <div class="filter-chips filter-chips--years" data-group="year" role="group" aria-label="Filter by year">
     <button class="filter-chip is-active" data-value="all" type="button">All Years</button>
     {% for y in years %}<button class="filter-chip" data-value="{{ y }}" type="button">{{ y }}</button>{% endfor %}
+  </div>
+  <div class="filter-chips filter-chips--status" data-group="status" role="group" aria-label="Filter by status">
+    <button class="filter-chip is-active" data-value="all" type="button">Any Status</button>
+    <button class="filter-chip" data-value="out" type="button">Published / Accepted</button>
+    <button class="filter-chip" data-value="review" type="button">Under Review</button>
   </div>
   <div class="pub-actions">
     <button class="pub-action" id="pub-order" type="button" aria-pressed="false" title="Switch between newest-first and oldest-first">
@@ -74,6 +76,7 @@ description: "Peer-reviewed publications and preprints by Md Selim Sarowar acros
     <button class="pub-action" id="pub-reset" type="button" disabled title="Clear the search box and every active filter">
       <i class="fas fa-undo" aria-hidden="true"></i> Reset
     </button>
+  </div>
   </div>
 </div>
 

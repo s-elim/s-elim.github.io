@@ -179,6 +179,8 @@
   impact: 'SCIE-Q1/Top 3%, IF: 19'
   year: 2026
   type: 'preprint'
+  status: 'Under Review'
+  arc_venue: 'AI Review'
   image: '/images/what-matters-figure.webp'
   thumb: 'Preprint'
   url: 'https://www.preprints.org/manuscript/202606.1149'

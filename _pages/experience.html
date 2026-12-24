@@ -6,7 +6,14 @@ wide: true
 description: "Education, research, work, and teaching experience of Md Selim Sarowar across Yeungnam University, National Tsing Hua University, KIIT, and IIT Roorkee."
 ---
 
-<section class="project-cat-card reveal">
+<nav class="page-jump" aria-label="Jump to section">
+  <a href="#education">Education</a>
+  <a href="#work">Research &amp; Work</a>
+  <a href="#teaching">Teaching</a>
+  <a href="#reviewing">Reviewing</a>
+</nav>
+
+<section class="project-cat-card reveal" id="education">
   <header class="project-cat-card__header">
     <div class="project-cat-card__icon"><i class="fas fa-user-graduate" aria-hidden="true"></i></div>
     <div class="project-cat-card__titles">
@@ -26,20 +33,26 @@ description: "Education, research, work, and teaching experience of Md Selim Sar
             {% if edu.date %}<span class="xp-pill">{{ edu.date }}</span>{% endif %}
           </span>
         </div>
+        <div class="xp-cols">
+        <div>
         {% for d in edu.degrees %}
         <p class="xp-line"><i class="fas fa-graduation-cap" aria-hidden="true"></i> <span>{{ d }}</span></p>
         {% endfor %}
+        </div>
+        <div>
         {% if edu.thesis %}
         <p class="xp-line"><i class="fas fa-book" aria-hidden="true"></i> <span><strong>Thesis:</strong> {{ edu.thesis }}</span></p>
         {% endif %}
         {% if edu.extra %}<p class="xp-line xp-line--muted"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> <span>{{ edu.extra }}</span></p>{% endif %}
+        </div>
+        </div>
       </div>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="project-cat-card project-cat-card--research reveal">
+<section class="project-cat-card project-cat-card--research reveal" id="work">
   <header class="project-cat-card__header">
     <div class="project-cat-card__icon"><i class="fas fa-flask" aria-hidden="true"></i></div>
     <div class="project-cat-card__titles">
@@ -62,7 +75,7 @@ description: "Education, research, work, and teaching experience of Md Selim Sar
         {% if ex.org %}<p class="xp-line"><i class="fas fa-building" aria-hidden="true"></i> <span>{{ ex.org }}</span></p>{% endif %}
         {% if ex.extra %}<p class="xp-line xp-line--muted"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> <span>{{ ex.extra }}</span></p>{% endif %}
         {% if ex.points %}
-        <ul class="entry-points">
+        <ul class="entry-points{% if ex.points.size > 2 %} entry-points--cols{% endif %}">
           {% for pt in ex.points %}<li>{{ pt }}</li>{% endfor %}
         </ul>
         {% endif %}
@@ -72,7 +85,7 @@ description: "Education, research, work, and teaching experience of Md Selim Sar
   </div>
 </section>
 
-<section class="project-cat-card project-cat-card--teaching reveal">
+<section class="project-cat-card project-cat-card--teaching reveal" id="teaching">
   <header class="project-cat-card__header">
     <div class="project-cat-card__icon"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></div>
     <div class="project-cat-card__titles">
@@ -109,7 +122,7 @@ description: "Education, research, work, and teaching experience of Md Selim Sar
   </div>
 </section>
 
-<section class="project-cat-card project-cat-card--reviewing reveal">
+<section class="project-cat-card project-cat-card--reviewing reveal" id="reviewing">
   <header class="project-cat-card__header">
     <div class="project-cat-card__icon"><i class="fas fa-file-signature" aria-hidden="true"></i></div>
     <div class="project-cat-card__titles">
@@ -134,7 +147,7 @@ description: "Education, research, work, and teaching experience of Md Selim Sar
             {% for r in group %}
             <li class="reviewing-chip{% if rtype == 'Journal' %} reviewing-chip--stacked{% endif %}"{% if r.full_name %} title="{{ r.full_name }}"{% endif %}>
               <span class="reviewing-chip__venue">{{ r.venue }}</span>
-              {% if r.date %}<span class="reviewing-chip__date">{{ r.date }}</span>{% endif %}
+              {% unless r.venue contains r.date %}<span class="reviewing-chip__date">{{ r.date }}</span>{% endunless %}
             </li>
             {% endfor %}
           </ul>

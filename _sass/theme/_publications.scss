@@ -63,6 +63,27 @@
 
 .filter-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
 .filter-chips--years { margin-top: .5rem; }
+.pub-toolbar__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+.filter-chips--status { margin-top: .5rem; }
+.pub-toolbar__row .pub-actions { margin-top: .5rem; }
+@media (min-width: #{$bp-lg + 1}) {
+  .pub-toolbar__row .pub-actions { margin-left: auto; }
+}
+// Small screens: the toolbar scrolls away instead of covering the papers, and
+// each filter group is one row to swipe.
+@media (max-width: $bp-md) {
+  .pub-toolbar { position: static; }
+  .pub-toolbar .filter-chips {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    padding: 3px;
+    margin-inline: -3px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+  .pub-toolbar .filter-chip { flex: none; padding-block: .55em; }
+}
 .filter-chip__star { color: #f59e0b; margin-right: .2rem; }
 .filter-chip.is-active .filter-chip__star { color: inherit; }
 .filter-chip {

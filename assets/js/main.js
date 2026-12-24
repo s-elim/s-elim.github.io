@@ -1134,7 +1134,11 @@
         nums.forEach(function (el, i) { el.textContent = String(Math.round(targets[i] * eased)); });
         if (p < 1) window.requestAnimationFrame(frame);
       }
-      nums.forEach(function (el) { el.textContent = "0"; });
+      // Reserve the final digits first: a growing number would re-wrap the row and move the page.
+      nums.forEach(function (el, i) {
+        el.style.minWidth = String(targets[i]).length + "ch";
+        el.textContent = "0";
+      });
       window.requestAnimationFrame(frame);
     }
 

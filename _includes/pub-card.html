@@ -29,13 +29,17 @@
 {% if pub.type == "patent" and pub.status == "Granted" %}
   {% assign is_granted = true %}
 {% endif %}
-<article class="pub-card card reveal" data-type="{{ pub.type }}" data-year="{{ pub.year }}" data-author="{% if is_lead %}lead{% else %}coauthor{% endif %}" data-q1="{{ is_q1 }}" data-toprank="{{ is_toprank }}" data-search="{{ search | escape }}">
+{% assign pubstatus = "out" %}
+{% if pub.status == "Under Review" %}{% assign pubstatus = "review" %}{% elsif pub.status == "In Preparation" %}{% assign pubstatus = "prep" %}{% elsif pub.type == "patent" or pub.type == "preprint" %}{% assign pubstatus = pub.type %}{% endif %}
+<article class="pub-card card reveal" data-type="{{ pub.type }}" data-year="{{ pub.year }}" data-author="{% if is_lead %}lead{% else %}coauthor{% endif %}" data-q1="{{ is_q1 }}" data-toprank="{{ is_toprank }}" data-status="{{ pubstatus }}" data-search="{{ search | escape }}">
   <div class="pub-card__header">
     <div class="pub-card__tags">
       {% if pub.venue_short and pub.type != "patent" and pub.status != "In Preparation" %}<span class="pub-tag pub-tag--venue" title="Venue abbreviation">{{ pub.venue_short }}</span>{% endif %}
       {% if pub.impact %}<span class="pub-tag pub-tag--impact" title="Journal impact">{{ pub.impact }}</span>{% endif %}
       {% if pub.type == "journal" and pub.status == nil %}<span class="pub-tag pub-tag--published" title="Published in a peer-reviewed journal"><i class="fas fa-check-circle" aria-hidden="true"></i> Published</span>{% endif %}
       {% if is_accepted %}<span class="pub-tag pub-tag--accepted" title="Accepted for publication"><i class="fas fa-check-circle" aria-hidden="true"></i> Accepted</span>{% endif %}
+      {% if pub.status == "Under Review" %}<span class="pub-tag pub-tag--review" title="Submitted, not yet accepted"><i class="fas fa-hourglass-half" aria-hidden="true"></i> Under Review</span>{% endif %}
+      {% if pub.type == "preprint" %}<span class="pub-tag pub-tag--review" title="Posted online, not peer reviewed"><i class="fas fa-file-alt" aria-hidden="true"></i> Preprint</span>{% endif %}
       {% if is_granted %}<span class="pub-tag pub-tag--granted" title="Patent granted"><i class="fas fa-check-circle" aria-hidden="true"></i> Granted</span>{% endif %}
       {% if pub.rank and pub.status != "In Preparation" %}<span class="rank-box" title="CORE conference rank">Rank {{ pub.rank }}</span>{% endif %}
       {% if pub.custom_tag %}<span class="pub-tag pub-tag--custom" title="Affiliation/Publisher">{{ pub.custom_tag }}</span>{% endif %}
@@ -57,8 +61,8 @@
         {%- else -%}
           <span class="pub-card__venue-name">{{ vparts[0] | strip }}{% if pub.venue_short and pub.type != "patent" %} ({{ pub.venue_short }}){% endif %}</span>
           {%- if vrest != "" %} <span class="pub-venue-accepted">{{ vrest }}</span>{% endif -%}
-          {%- comment -%}the Granted pill already says this{%- endcomment -%}
-          {%- if pub.status and is_granted != true %} · <span class="pub-venue-accepted">{{ pub.status }}</span>{% endif -%}
+          {%- comment -%}the Granted and Under Review pills already say this{%- endcomment -%}
+          {%- if pub.status and is_granted != true and pub.status != "Under Review" %} · <span class="pub-venue-accepted">{{ pub.status }}</span>{% endif -%}
         {%- endif -%}
       </span>
       <span class="pub-card__authors">{{ authors }}</span>
@@ -93,7 +97,7 @@
     {% endif %}
   </div>
   {% if pub.image %}
-  {% assign pubfigsizes = include.sizes | default: "(max-width: 560px) 92vw, 300px" %}
+  {% assign pubfigsizes = include.sizes | default: "(max-width: 560px) 112px, 300px" %}
   {% assign pubfigalt = pub.title | escape | prepend: "Figure from “" | append: "”" %}
   <button class="pub-card__media js-lightbox" type="button" data-full="{{ pub.image | relative_url }}" data-caption="{{ pub.title | escape }}" aria-label="Zoom figure from “{{ pub.title | escape }}”">
     {% include figure-img.html src=pub.image alt=pubfigalt sizes=pubfigsizes %}

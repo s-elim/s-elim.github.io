@@ -74,6 +74,7 @@
   .carousel-rail,
   .pub-toolbar,
   .accordion-controls,
+  .page-jump,
   .skill-search-wrap,
   .hero__links,
   .hero__actions,
@@ -122,6 +123,10 @@
     overflow: visible !important;
   }
   .accordion__icon { display: none; }
+  .dive__more::details-content { content-visibility: visible !important; }
+  .dive__more > summary { display: none; }
+  .pub-tag--review,
+  :root[data-theme="dark"] .pub-tag--review { color: #92400e !important; background: #ffffff !important; }
 
   .updates-card__scroll,
   .updates-card--bare .updates-card__scroll {

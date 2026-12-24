@@ -12,7 +12,8 @@ redirect_from:
 {% assign p = site.data.profiles %}
 {%- comment -%}
   "Research arc" hero panel, all from _data/*.yml. The footer counts use the
-  same rule as /publications/ (patents and in-preparation work excluded);
+  same rule as /publications/ (accepted and under review counted apart; patents
+  and in-preparation work excluded, a preprint counts only while under review);
   first-author also counts a shared first authorship (dagger). The arc itself
   draws every non-patent paper with a `thrust` onto one of four layers:
   published work as beads, "Under Review" / "In Preparation" work as labelled
@@ -22,11 +23,13 @@ redirect_from:
   Within a layer: published beads first, then chips, each oldest to newest.
 {%- endcomment -%}
 {%- assign pubs = site.data.publications -%}
-{%- assign glance_pubs = 0 -%}
+{%- assign glance_out = 0 -%}
+{%- assign glance_review = 0 -%}
 {%- assign glance_first = 0 -%}
 {%- for pub in pubs -%}
   {%- if pub.status != "In Preparation" and pub.type != "patent" -%}
-    {%- assign glance_pubs = glance_pubs | plus: 1 -%}
+    {%- if pub.status == "Under Review" -%}{%- assign glance_review = glance_review | plus: 1 -%}
+    {%- elsif pub.type != "preprint" -%}{%- assign glance_out = glance_out | plus: 1 -%}{%- endif -%}
     {%- assign lead = pub.authors | remove: "*" | strip | slice: 0, 16 -%}
     {%- if lead == "Md Selim Sarowar" or pub.authors contains "Md Selim Sarowar†" -%}{%- assign glance_first = glance_first | plus: 1 -%}{%- endif -%}
   {%- endif -%}
@@ -112,7 +115,7 @@ redirect_from:
               {%- assign vshort = pub.arc_venue | default: pub.venue_short | default: pub.thumb -%}
               {%- assign href = pub.url | default: arc_pubs_url -%}
               {%- assign vclean = pub.venue | remove: " (Accepted)" -%}
-              {%- if pub.type == "preprint" -%}{%- assign vclean = "preprints.org" -%}{%- endif -%}
+              {%- if pub.type == "preprint" and pub.status == nil -%}{%- assign vclean = "preprints.org" -%}{%- endif -%}
             <a class="arc-node arc-node--{{ kind }}{% if kind == 'pub' and pub.arc_label %} arc-node--named{% endif %}" href="{{ href }}"{% if pub.url %} target="_blank" rel="noopener"{% endif %} style="--j:{{ j }}" aria-label="{% if kind != 'pub' or pub.arc_label %}{{ nm | escape }} {% if vshort %}{{ vshort | escape }} &middot; {% endif %}{{ st }}: {% endif %}{{ pub.title | escape }}, {{ vclean | escape }}, {{ pub.year }}{% if kind == 'pub' and pub.arc_label != true %}, {{ st }}{% endif %}">
               <span class="arc-node__dot" aria-hidden="true"></span>
               {%- if kind != "pub" or pub.arc_label -%}<span class="arc-node__name">{{ nm | escape }}</span> <span class="arc-node__meta">{% if vshort %}{{ vshort | escape }} &middot; {% endif %}{{ st }}</span>{%- endif -%}
@@ -129,10 +132,11 @@ redirect_from:
     </div>
     <div class="arc-foot">
       <p class="arc-counts">
-        <a href="{{ arc_pubs_url }}"><b data-count="{{ glance_pubs }}">{{ glance_pubs }}</b> papers</a><span class="arc-sep" aria-hidden="true">&middot;</span>
-        <a href="{{ arc_pubs_url }}"><b data-count="{{ glance_first }}">{{ glance_first }}</b> first-author</a><span class="arc-sep" aria-hidden="true">&middot;</span>
-        <a href="{{ '/experience/' | relative_url }}"><b data-count="{{ site.data.reviewing | size }}">{{ site.data.reviewing | size }}</b> venues reviewed</a><span class="arc-sep" aria-hidden="true">&middot;</span>
-        <a href="#awards"><b data-count="{{ site.data.awards | size }}">{{ site.data.awards | size }}</b> awards</a><span class="arc-sep" aria-hidden="true">&middot;</span>
+        <a href="{{ arc_pubs_url }}?status=out"><b data-count="{{ glance_out }}">{{ glance_out }}</b> accepted papers</a>
+        <a href="{{ arc_pubs_url }}?status=review"><b data-count="{{ glance_review }}">{{ glance_review }}</b> under review</a>
+        <a href="{{ arc_pubs_url }}"><b data-count="{{ glance_first }}">{{ glance_first }}</b> first-author</a>
+        <a href="{{ '/experience/' | relative_url }}"><b data-count="{{ site.data.reviewing | size }}">{{ site.data.reviewing | size }}</b> venues reviewed</a>
+        <a href="#awards"><b data-count="{{ site.data.awards | size }}">{{ site.data.awards | size }}</b> awards</a>
         <button type="button" class="arc-cadence js-modal-open" data-modal-target="#about-modal" aria-label="~80h/wk working hour"><b>~80h</b>/wk<span class="arc-tip" role="tooltip">~80h/wk working hour</span></button>
       </p>
       <p class="arc-legend" aria-label="Legend"><span><i class="arc-key arc-key--pub" aria-hidden="true"></i>Published</span><span><i class="arc-key arc-key--review" aria-hidden="true"></i>Under review</span><span><i class="arc-key arc-key--prep" aria-hidden="true"></i>In preparation</span></p>

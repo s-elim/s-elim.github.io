@@ -286,6 +286,18 @@ button.pub-card__media:hover {
 .pub-tag--granted {
   i { margin-right: .25rem; font-size: 10px; }
 }
+// Not peer reviewed yet: amber and still, so it never reads as an acceptance.
+.pub-tag--review {
+  color: #92400e !important;
+  border-color: #e3b04b !important;
+  background: #fff7e0 !important;
+  i { margin-right: .3rem; font-size: 10px; }
+}
+:root[data-theme="dark"] .pub-tag--review {
+  color: #fcd34d !important;
+  border-color: #a16207 !important;
+  background: rgba(161, 98, 7, .22) !important;
+}
 @keyframes tag-glow {
   0%, 100% { box-shadow: 0 0 3px color-mix(in srgb, var(--tag-c, var(--accent)) 25%, transparent); }
   50%      { box-shadow: 0 0 11px color-mix(in srgb, var(--tag-c, var(--accent)) 55%, transparent); }
@@ -331,13 +343,18 @@ button.pub-card__media:hover {
   .pub-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: $bp-sm) {
-  .pub-card {
-    grid-template-columns: 1fr;
-    grid-template-areas: "header" "body" "media";
+  // Phone: badges, then the title with a small figure beside it, then the rest.
+  #pub-list .pub-card {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    grid-template-areas: "tags tags" "title media" "body body";
     min-height: 0;
   }
-  .pub-card__media { margin-top: .8rem; }
-  .pub-card__media--ph { display: none; }
+  #pub-list .pub-card__header { display: contents; }
+  #pub-list .pub-card__tags { grid-area: tags; }
+  #pub-list .pub-card__title { grid-area: title; }
+  #pub-list .pub-card__body { margin-top: .55rem; }
+  #pub-list .pub-card__media { aspect-ratio: 1.45; padding: 4px; }
+  #pub-list .pub-card__media--ph span { font-size: 11px; }
 }
 
 // Venue / flagship badges
@@ -489,6 +506,7 @@ button.pub-card__media:hover {
 .project-double-grid .project-cat-card {
   margin-bottom: 0;
 }
+.project-col { display: grid; gap: inherit; min-width: 0; }
 @media (max-width: 900px) {
   .project-double-grid {
     grid-template-columns: 1fr;
@@ -552,6 +570,8 @@ button.pub-card__media:hover {
   white-space: nowrap;
 }
 .project-cat-card__body { padding: 1rem; }
+.project-cat-card--certs .project-cat-card__header { flex-wrap: wrap; border-bottom: 0; }
+.project-cat-card--certs .btn { margin-left: auto; }
 @media (max-width: $bp-sm) {
   .project-cat-card__count { display: none; }
 }
@@ -591,6 +611,16 @@ button.pub-card__media:hover {
   color: var(--text-strong);
 }
 .accordion__header:hover { color: var(--accent); }
+.accordion__text { min-width: 0; line-height: 1.35; > span { display: block; } }
+.accordion__text .accordion__sub { margin-top: .2rem; font-size: var(--fs-sm); font-weight: 400; color: var(--muted); }
+.accordion__badges { display: inline-flex; flex-wrap: wrap; gap: .4rem; flex-shrink: 0; margin-left: auto; }
+.accordion__badges + .accordion__icon { margin-left: 0; }
+@media (max-width: $bp-sm), (min-width: 901px) and (max-width: $bp-xl) {
+  // Narrow rows: badges drop under the title, so the open button stays in view.
+  .accordion__header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .accordion__icon { grid-area: 1 / 2; }
+  .accordion__badges { grid-area: 2 / 1 / auto / span 2; margin: 0; }
+}
 .accordion__icon { margin-left: auto; color: var(--muted); transition: transform .25s var(--ease); flex-shrink: 0; }
 .accordion__item.is-open .accordion__icon { transform: rotate(45deg); color: var(--accent); }
 .accordion__panel { max-height: 0; overflow: hidden; transition: max-height .4s var(--ease); }
@@ -658,8 +688,12 @@ button.pub-card__media:hover {
   border-color: var(--accent);
   box-shadow: var(--shadow-sm), 0 0 10px color-mix(in srgb, var(--accent) 12%, transparent);
 }
+a.stat { color: inherit; text-decoration: none; }
+a.stat > span { display: block; }
+.project-cat-card[id] { scroll-margin-top: 84px; }
 .stat__num { font-family: var(--font-head); font-weight: 800; font-size: var(--fs-2xl); color: var(--cat, var(--accent)); line-height: 1; font-variant-numeric: tabular-nums; }
 .stat__label { font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-top: .3rem; }
+.stat__note { margin-top: .2rem; font-size: var(--fs-xs); line-height: 1.4; color: var(--text); }
 
 // On very narrow phones a long impact pill ("SCIE-Q1, IF: 30.4, Top 1%") cannot
 // shrink, so it overflowed the card and scrolled the page sideways. Let the

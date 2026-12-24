@@ -1209,6 +1209,18 @@
   line-height: 1.65;
   color: var(--text);
 }
+.dive__more { margin: 0 0 .85rem; }
+.dive__more > summary {
+  width: fit-content;
+  padding: .3rem 0;
+  font-family: var(--font-head);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  &:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+.dive__more[open] > summary { margin-bottom: .5rem; }
 .dive__verdict {
   padding: .75rem .9rem;
   margin-bottom: .85rem;
