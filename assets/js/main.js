@@ -4171,7 +4171,7 @@
   // Each event is a strip of photos that scrolls sideways. That part is plain
   // CSS, so touch and pages without JS work too. This adds the arrows, the
   // pause button, an endless loop and the automatic slides.
-  var GALLERY_DELAY = 1500;
+  var GALLERY_DELAY = 2000;
 
   function galleryIcon(shape) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shape + "</svg>";
@@ -4191,7 +4191,7 @@
     photos.forEach(function (photo, i) { photo.setAttribute("data-i", i); });
 
     // One switch for every strip: whoever wants the page still presses once.
-    var auto = { paused: prefersReduced, buttons: [] };
+    var auto = { paused: false, buttons: [] };
     auto.set = function (paused) {
       auto.paused = paused;
       auto.buttons.forEach(function (btn) {
@@ -4257,7 +4257,7 @@
         items.forEach(function (li) { li.querySelector("img").sizes = Math.ceil(li.getBoundingClientRect().width) + "px"; });
         return;
       }
-      for (var i = 0, sum = 0; sum < width; i++) {
+      for (var i = 0, sum = 0; sum < width + 60; i++) {
         var source = items[i % items.length];
         var clone = source.cloneNode(true);
         clone.classList.add("is-clone");
@@ -4292,8 +4292,8 @@
     }
 
     function go(dir) {
-      if (wrapping) { grid.scrollLeft = 0; wrapping = false; }
-      if (dir < 0 && at === 0) { grid.scrollLeft = left(items.length); at = items.length; }
+      if (wrapping) { grid.scrollLeft = 0; wrapping = false; void grid.offsetWidth; }
+      if (dir < 0 && at === 0) { grid.scrollLeft = left(items.length); at = items.length; void grid.offsetWidth; }
       var next = at + dir;
       wrapping = next === items.length;
       goal = left(next);
@@ -4312,12 +4312,12 @@
     }
 
     autoBtn.addEventListener("click", function () { auto.set(!auto.paused); });
-    bar.querySelector(".gal-ctrl__btn--prev").addEventListener("click", function () { hold(7000); go(-1); });
-    bar.querySelector(".gal-ctrl__btn--next").addEventListener("click", function () { hold(7000); go(1); });
+    bar.querySelector(".gal-ctrl__btn--prev").addEventListener("click", function () { hold(4000); go(-1); });
+    bar.querySelector(".gal-ctrl__btn--next").addEventListener("click", function () { hold(4000); go(1); });
     grid.addEventListener("scroll", function () { clearTimeout(settleTimer); settleTimer = setTimeout(settled, 130); }, { passive: true });
     // A moving mouse is about to click, a resting one is not: hold only for the
     // first. Scrolling the page under a still mouse reports no movement.
-    grid.addEventListener("pointermove", function (e) { if (e.movementX || e.movementY) hold(2500); });
+    grid.addEventListener("pointermove", function (e) { if (e.movementX || e.movementY) hold(1500); });
     ["touchstart", "touchend", "wheel"].forEach(function (type) {
       grid.addEventListener(type, function (e) { if (type !== "wheel" || e.deltaX) { goal = null; hold(6000); } }, { passive: true });
     });
@@ -4329,12 +4329,12 @@
       new IntersectionObserver(function (entries) {
         var now = entries[entries.length - 1];
         onScreen = now.isIntersecting;
-        visible = now.intersectionRatio >= 0.6;
+        visible = now.isIntersecting && now.intersectionRatio >= 0.05;
         if (onScreen) fetchNext();
-      }, { threshold: [0, 0.6] }).observe(grid);
+      }, { threshold: [0, 0.05] }).observe(grid);
     }
     // Neighbouring strips start at different times, so they never move together.
-    setTimeout(tick, 1000 + (order % 4) * 375);
+    setTimeout(tick, 800 + (order % 4) * 500);
   }
 
   // Full-screen viewer. Without <dialog> or JS the links still open the photo.
