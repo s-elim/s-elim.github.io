@@ -113,7 +113,7 @@ body { background: var(--bg); color: var(--text); }
   letter-spacing: -0.01em;
 }
 .section-title {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 700;
   border-bottom: 0;
   padding-bottom: 0;
@@ -270,7 +270,7 @@ body { background: var(--bg); color: var(--text); }
   border-radius: 6px;
 }
 .hero--clean .hero__name {
-  font-size: 2.9rem;
+  font-size: 2.4rem;
   line-height: 1.08;
   font-weight: 700;
   color: var(--text-strong);
@@ -280,21 +280,21 @@ body { background: var(--bg); color: var(--text); }
 }
 .hero--clean .hero__role {
   display: block;
-  font-size: 1.08rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--text);
   margin: 0 0 .15rem;
 }
 .hero--clean .hero__affil {
   display: block;
-  font-size: .98rem;
+  font-size: .92rem;
   color: var(--muted);
   margin: 0 0 1.1rem;
 }
 .hero--clean .hero__affil a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
 .hero--clean .hero__affil a:hover { color: var(--accent); }
 .hero--clean .hero__bio {
-  font-size: 1.04rem;
+  font-size: .96rem;
   line-height: 1.7;
   color: var(--text);
   max-width: none; // fill the intro column: Selim wants the bio lines to use the full width
@@ -531,7 +531,7 @@ a.hero__status:hover { color: var(--accent); }
   }
   .hero--clean .glance { padding: 1.05rem 1.1rem 1rem; }
   .hero--clean .hero__intro { padding: 1.05rem 1.1rem 1.1rem; }
-  .hero--clean .hero__name { font-size: 2.15rem; }
+  .hero--clean .hero__name { font-size: 1.9rem; }
 }
 @media (max-width: $bp-sm) {
   .home-two,
@@ -539,7 +539,7 @@ a.hero__status:hover { color: var(--accent); }
   .hl-grid,
   .res-grid { grid-template-columns: 1fr; }
   .news-list__item { grid-template-columns: 1fr; gap: .15rem; }
-  .section-title { font-size: 1.4rem; margin-top: 2.5rem; }
+  .section-title { font-size: 1.25rem; margin-top: 2.5rem; }
   .hero--clean .hero__avatar { justify-self: start; margin: 0; }
   .hero--clean .hero__chips,
   .hero--clean .hero__actions { justify-content: flex-start; }
