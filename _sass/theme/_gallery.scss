@@ -48,57 +48,88 @@
   &:hover .gal-jump__count, &:focus-visible .gal-jump__count { color: var(--ev); background: #ffffff; }
 }
 
+.gal-events {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
 .gal-event {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.15rem 1.25rem 1.2rem;
+  background: var(--card-bg);
+  border: 1px solid color-mix(in srgb, var(--ev) 24%, var(--border));
+  border-top: 4px solid var(--ev);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
   scroll-margin-top: 88px;
-  & + & { margin-top: 3.5rem; }
+  transition: box-shadow .25s var(--ease), border-color .25s var(--ease);
+  &:hover {
+    border-color: color-mix(in srgb, var(--ev) 55%, var(--border));
+    box-shadow: var(--shadow-md);
+  }
+  &:target {
+    border-color: var(--ev);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ev) 45%, transparent), var(--shadow-md);
+  }
 }
 .gal-event__head {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  gap: .2rem 1.1rem;
-  margin-bottom: 1.1rem;
-  padding-left: 1rem;
-  border-left: 5px solid var(--ev);
-  border-radius: 3px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .3rem .75rem;
+  margin-bottom: .95rem;
 }
 .gal-event__title {
   display: flex;
   align-items: center;
-  gap: .65rem;
+  gap: .55rem;
+  min-width: 0;
   margin: 0;
   font-family: var(--font-serif);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+  color: var(--text-strong);
 }
 .gal-event__meta {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .25rem .6rem;
+  gap: .2rem .55rem;
   margin: 0;
   font-family: var(--font-head);
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--text);
 }
 .gal-event__date {
   color: var(--muted);
-  &::before { content: "·"; margin-right: .6rem; }
+  &::before { content: "·"; margin-right: .55rem; }
 }
-.gal-event__text { grid-column: 1 / 3; margin: 0; }
+.gal-event__text {
+  grid-column: 1 / -1;
+  margin: .1rem 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
 
 // Built by initGalleryStrip; shown only when the photos overflow the strip.
 .gal-ctrl {
   display: none;
-  grid-area: 1 / 3 / span 2;
-  align-self: end;
+  grid-area: 1 / 2;
+  align-self: start;
   align-items: center;
-  gap: .5rem;
+  flex-shrink: 0;
+  gap: .35rem;
   .is-sliding & { display: flex; }
 }
 .gal-ctrl__count {
-  margin-right: .35rem;
+  margin-right: .2rem;
   font-family: var(--font-head);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -108,8 +139,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   color: var(--ev);
   background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--ev) 45%, var(--border));
@@ -118,20 +149,20 @@
   transition: color .2s var(--ease), background-color .2s var(--ease);
   [data-theme="dark"] & { color: var(--text-strong); }
   &:hover { color: #ffffff; background: var(--ev); }
-  svg { width: 20px; height: 20px; }
+  svg { width: 16px; height: 16px; }
 }
 
 // The strip. flex-grow and flex-basis share the photo's ratio, so when all the
 // photos fit they stretch to fill the width and still line up in height; when
 // they do not fit, nothing grows and the strip scrolls.
 .gal-grid {
-  --gal-h: clamp(260px, 27vw, 560px);
-  --gal-max-ar: 9;
+  --gal-h: clamp(230px, 21vw, 330px);
+  --gal-max-ar: 1.65;
   position: relative; // offsetLeft of the photos counts from here
   display: flex;
-  gap: 12px;
-  margin: 0 0 -20px;
-  padding: 0 0 20px; // room for the hover shadow, which the scroller would cut
+  gap: 10px;
+  margin: auto 0 -12px;
+  padding: 2px 0 12px; // room for the hover shadow, which the scroller would cut
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -143,7 +174,8 @@
   --r: min(var(--ar), var(--gal-max-ar));
   flex: var(--r) 0 calc(var(--gal-h) * var(--r));
   min-width: 0;
-  max-width: #{"min(100%, calc(var(--gal-h) * 1.55 * var(--r)))"};
+  max-width: 100%;
+  height: var(--gal-h);
   margin: 0;
   scroll-snap-align: start;
   container-type: inline-size; // the caption shrinks with its tile
@@ -151,10 +183,11 @@
 .gal-photo {
   position: relative;
   display: block;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  aspect-ratio: var(--r);
   background: var(--surface-2);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
   transition: box-shadow .3s var(--ease);
   > img {
@@ -255,13 +288,15 @@
 .gal-view__btn--prev { left: 1rem; top: calc(50% - 3.5rem); }
 .gal-view__btn--next { right: 1rem; top: calc(50% - 3.5rem); }
 
+@media (max-width: 960px) {
+  .gal-events { grid-template-columns: 1fr; gap: 1.25rem; }
+  .gal-grid { --gal-h: clamp(240px, 46vw, 360px); --gal-max-ar: 1.6; }
+}
 @media (max-width: $bp-md) {
   .gal-jump { gap: .45rem; margin-bottom: 1.75rem; }
-  .gal-event__head { grid-template-columns: 1fr auto; }
-  .gal-event__meta, .gal-event__text { grid-column: 1 / -1; }
-  .gal-ctrl { grid-area: 1 / 2; align-self: center; }
+  .gal-event { padding: 1rem 1rem 1.05rem; }
   // One photo at a time: very wide ones are cropped here, whole in the viewer.
-  .gal-grid { --gal-h: 62vw; --gal-max-ar: 1.45; gap: 8px; }
+  .gal-grid { --gal-h: 60vw; --gal-max-ar: 1.45; gap: 8px; }
   .gal-event__date { flex-basis: 100%; &::before { display: none; } }
   .gal-view__btn--prev, .gal-view__btn--next { top: auto; bottom: 5.5rem; }
 }
@@ -279,6 +314,14 @@
 }
 @media print {
   .gal-jump, .gal-ctrl, .gal-item.is-clone { display: none !important; }
+  .gal-events { display: block; }
+  .gal-event {
+    break-inside: avoid;
+    box-shadow: none;
+    & + & { margin-top: 1.5rem; }
+  }
   .gal-grid { --gal-h: 170px; --gal-max-ar: 9; flex-wrap: wrap; overflow: visible; }
+  .gal-item { height: auto; }
+  .gal-photo { aspect-ratio: var(--r); height: auto; }
   .gal-event__head { break-inside: avoid; break-after: avoid; }
 }

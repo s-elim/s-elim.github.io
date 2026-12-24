@@ -4252,6 +4252,7 @@
       var slides = grid.scrollWidth > grid.clientWidth + 1;
       section.classList.toggle("is-sliding", slides);
       if (!slides) {
+        grid.scrollLeft = 0;
         // CSS stretched these photos to fill the row, past the size in the HTML.
         items.forEach(function (li) { li.querySelector("img").sizes = Math.ceil(li.getBoundingClientRect().width) + "px"; });
         return;
@@ -4333,7 +4334,7 @@
       }, { threshold: [0, 0.6] }).observe(grid);
     }
     // Neighbouring strips start at different times, so they never move together.
-    setTimeout(tick, 1000 + (order % 3) * 500);
+    setTimeout(tick, 1000 + (order % 4) * 375);
   }
 
   // Full-screen viewer. Without <dialog> or JS the links still open the photo.
