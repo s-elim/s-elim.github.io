@@ -27,28 +27,30 @@
 dives:
   - id: robot-frontier
     title: 'Robot Frontier: World Models and Agentic Robotics, Paper by Paper'
-    subtitle: 30 recent papers and their code, taken apart one by one and then read against each other
-    kicker: 'Paper dissections · 24 Dec 2026'
-    read: 45 min
+    subtitle: 36 recent papers, 35 of them with their code, taken apart one by one and then read against each other
+    kicker: 'Paper dissections · 25 Dec 2026'
+    read: 50 min
     cta: Open the dissections
     verdict_label: What the evidence supports
     summary: >-
-      Fourteen papers on world models for manipulation and sixteen on agentic robotics, June to December 2026. Five are
-      new since 24 December: Cardea, SwiftWAM, PEAR-Go, Datum-4B and AsyncRUA. Each paper gets the same treatment:
-      problem, novelty, research questions, method as an animated pipeline, data, training, evaluation, contributions,
-      limits, and what its repository shows that the paper does not. Across them: a map, the field story, eight
-      patterns, five disagreements with the experiment that would settle each, eight open problems, and four small labs.
-      Every statement links to a PDF page or a line of code, or is marked as our reading. The findings take about 45
+      Sixteen papers on world models for manipulation and twenty on agentic robotics, June to December 2026. Six are
+      new since 25 December: SlotWorld, DPC, Real2Worlds2Real, InSync, HomeBody and CORES. Each paper gets the same
+      treatment: problem, novelty, research questions, method as an animated pipeline, data, training, evaluation,
+      contributions, limits, and what its repository shows that the paper does not (CORES had released no code yet).
+      Across them: a map, the field story, eight patterns, five disagreements with the experiment that would settle
+      each, eight open problems, and four small labs.
+      Every statement links to a PDF page or a line of code, or is marked as our reading. The findings take about 50
       minutes, each paper about 20 more.
     verdict: >-
       Training a policy to predict the future helps; showing it the prediction at run time adds less, where both were
-      measured. Coding agents score high in simulators that stop the clock while the model thinks, so treat those
-      scores as optimistic for a robot. Where a paper gives the count, real-robot tests use 3 to 50 trials per task, and
-      several leads disappear in a significance test. Claude Opus 5.5 dissected the first 17 papers. Claude Opus 5.6
-      dissected seven of the later ones, redid HexaShell and revised SEAR when newer versions appeared, wrote the
-      synthesis and built the page. Gemini Neon (High) drafted the other six (Uni-MapX, Kinex, COHERE, PEAR-Go, Datum-4B
-      and AsyncRUA), and Claude Opus 5.6 checked and corrected them. A script confirmed that every quote behind a
-      statement exists in its source; nobody reran the papers' code.
+      measured. Policies that practiced in a learned or rebuilt world do work on real robots when that world gets contact
+      right. Coding agents score high in simulators that stop the clock while the model thinks, so treat those scores as
+      optimistic for a robot. Where a paper gives the count, real-robot tests use 3 to 50 trials per task, and several
+      leads disappear in a significance test. Claude Opus 5.5 dissected the first 17 papers. Claude Opus 5.6 dissected
+      ten of the later ones, redid HexaShell and revised SEAR when newer versions appeared, wrote the synthesis and built
+      the page. Gemini Neon (High) drafted the other nine (Uni-MapX, Kinex, COHERE, PEAR-Go, Datum-4B, AsyncRUA,
+      Real2Worlds2Real, InSync and HomeBody), and Claude Opus 5.6 checked and corrected them. A script confirmed that
+      every quote behind a statement exists in its source; nobody reran the papers' code.
     highlights:
       - >-
         Learning to predict matters more than looking at the prediction, on average. The future loss takes V-JEPA Policy
@@ -59,9 +61,10 @@ dives:
         success on 699 simulated rollouts, and 91% of those were false. RoboScript's agent accepted the scene in 23 of 82
         failed episodes (sim).
       - >-
-        Code and trained policies break in different places. When LIBERO-PRO shifts the scene, X-Harness does better with
-        3D primitives alone (56.9%) than with the trained policy added as a tool (48.4%). When a fault moves the camera
-        in SEAR, code falls to 9% and the trained policy keeps 69% (all sim).
+        Practice can leave the robot. In SlotWorld, 29 s of training inside a small learned model beat 15.6 GPU hours inside
+        a video model, 18 to 2 in 20 real air hockey games; a policy from a plain physics simulator of the table drew 10 to
+        10 with a longer trained SlotWorld policy. In Real2Worlds2Real, refining a policy in a rebuilt world ties with
+        refining it on the robot, 137 against 127 of 150 real trials (p = 0.11).
       - >-
         With 20 real trials per side, a lead of four successes or fewer never reaches significance (our calculation,
         two-sided Fisher test). Cardea's and VR4WAM's 9 against 6 both miss it; FAR's 12 of 20 against 0 on a fast
