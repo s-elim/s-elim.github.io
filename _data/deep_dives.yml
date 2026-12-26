@@ -27,31 +27,37 @@
 dives:
   - id: robot-frontier
     title: 'Robot Frontier: World Models and Agentic Robotics, Paper by Paper'
-    subtitle: 36 recent papers, 35 of them with their code, taken apart one by one and then read against each other
-    kicker: 'Paper dissections · 25 Dec 2026'
+    subtitle: 37 recent papers, 36 of them with their code, taken apart one by one, with a guided tour through the figures of each
+    kicker: 'Paper dissections · 27 Dec 2026'
     read: 50 min
     cta: Open the dissections
     verdict_label: What the evidence supports
     summary: >-
-      Sixteen papers on world models for manipulation and twenty on agentic robotics, June to December 2026. Six are
-      new since 25 December: SlotWorld, DPC, Real2Worlds2Real, InSync, HomeBody and CORES. Each paper gets the same
+      Seventeen papers on world models for robots and twenty on agentic robotics, June to December 2026. New since 26
+      December: MimicNow, which trains a humanoid motion policy inside a learned model, and a tour through the original
+      framework figures of every paper, for readers who are new to robotics. After the tour each paper gets the same
       treatment: problem, novelty, research questions, method as an animated pipeline, data, training, evaluation,
       contributions, limits, and what its repository shows that the paper does not (CORES had released no code yet).
       Across them: a map, the field story, eight patterns, five disagreements with the experiment that would settle
       each, eight open problems, and four small labs.
       Every statement links to a PDF page or a line of code, or is marked as our reading. The findings take about 50
-      minutes, each paper about 20 more.
+      minutes, a figure tour about six, and the rest of a paper about 20.
     verdict: >-
       Training a policy to predict the future helps; showing it the prediction at run time adds less, where both were
       measured. Policies that practiced in a learned or rebuilt world do work on real robots when that world gets contact
       right. Coding agents score high in simulators that stop the clock while the model thinks, so treat those scores as
       optimistic for a robot. Where a paper gives the count, real-robot tests use 3 to 50 trials per task, and several
-      leads disappear in a significance test. Claude Opus 5.5 dissected the first 17 papers. Claude Opus 5.6 dissected
-      ten of the later ones, redid HexaShell and revised SEAR when newer versions appeared, wrote the synthesis and built
-      the page. Gemini Neon (High) drafted the other nine (Uni-MapX, Kinex, COHERE, PEAR-Go, Datum-4B, AsyncRUA,
+      leads disappear in a significance test. The figures were made by the papers' authors and stand here unchanged, each
+      with its paper named below it. Claude Opus 5.5 dissected the first 17 papers. Claude Opus 5.6 dissected eleven of the
+      later ones, redid HexaShell and revised SEAR when newer versions appeared, explained the figures, wrote the synthesis
+      and built the page. Gemini Neon (High) drafted the other nine (Uni-MapX, Kinex, COHERE, PEAR-Go, Datum-4B, AsyncRUA,
       Real2Worlds2Real, InSync and HomeBody), and Claude Opus 5.6 checked and corrected them. A script confirmed that
       every quote behind a statement exists in its source; nobody reran the papers' code.
     highlights:
+      - >-
+        Start with the pictures. 110 original figures from 37 papers, lit up one part at a time, 858 parts in all: first in
+        everyday words, then exactly, with the page behind it. Below each figure stands what it leaves out. A glossary
+        explains 169 terms, and a row of 6 figures shows beginners where to begin.
       - >-
         Learning to predict matters more than looking at the prediction, on average. The future loss takes V-JEPA Policy
         from 91.65 to 97.25% on LIBERO, and showing LaWAM the decoded future adds 1.2 points. Single tasks can swing:
@@ -65,10 +71,6 @@ dives:
         a video model, 18 to 2 in 20 real air hockey games; a policy from a plain physics simulator of the table drew 10 to
         10 with a longer trained SlotWorld policy. In Real2Worlds2Real, refining a policy in a rebuilt world ties with
         refining it on the robot, 137 against 127 of 150 real trials (p = 0.11).
-      - >-
-        With 20 real trials per side, a lead of four successes or fewer never reaches significance (our calculation,
-        two-sided Fisher test). Cardea's and VR4WAM's 9 against 6 both miss it; FAR's 12 of 20 against 0 on a fast
-        conveyor passes.
     page: /learn/robot-frontier/
     tags: [world models, world-action models, JEPA, agentic robotics, coding agents, robot manipulation, evaluation, paper dissections, reproducibility]
 
