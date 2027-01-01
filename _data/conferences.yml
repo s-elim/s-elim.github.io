@@ -62,7 +62,7 @@
 #  note goes away in the month the site confirms them. Category, rank and
 #  other notes are never touched. HRI, Humanoids and SIGGRAPH Asia are in
 #  neither list and stay hand-maintained. Rules: scripts/deadlines/merge.py.
-#  Last automated update: 2026-12-02 (5 venues changed)
+#  Last automated update: 2027-01-01 (14 venues changed)
 # ==========================================================================
 
 # ---- Robotics -------------------------------------------------------------
@@ -242,10 +242,20 @@
   flag: "🇭🇰"
   dates: October 2-8, 2027
   website: https://iccv.thecvf.com/
-  note: Call for papers not released. ICCV 2025 closed in early March, so expect a March 2027 deadline.
+  note: Dates come from the ccf-deadlines community list and are not yet confirmed on the official site.
   timeline:
+    - label: Abstract Submission
+      date: 2027-03-04
+      tz: AoE
     - label: Paper Submission
-      date: tba
+      date: 2027-03-11
+      tz: AoE
+    - label: Rebuttal Ends
+      date: 2027-05-12
+      tz: AoE
+    - label: Notification
+      date: 2027-06-09
+      tz: AoE
 
 - name: MICCAI
   edition: 2027
@@ -346,11 +356,15 @@
   rank: "A*"
   location: Kobe, Japan
   flag: "🇯🇵"
+  dates: October 11-15, 2027
   website: https://www.ieeeismar.net/2027/
-  note: ISMAR 2027 is confirmed for Kobe but has not posted deadlines. ISMAR 2026 closed 16 Mar 2026.
   timeline:
+    - label: Abstract Submission
+      date: 2027-03-08
+      tz: AoE
     - label: Paper Submission
-      date: tba
+      date: 2027-03-15
+      tz: AoE
 
 - name: ICDAR
   edition: 2027
@@ -389,7 +403,7 @@
   website: https://ieee-cas.org/event/conference/2027-ieee-international-conference-multimedia-expo-icme
   timeline:
     - label: Paper Submission
-      date: 2026-12-30
+      date: 2027-01-10
       tz: AoE
     - label: Rebuttal Ends
       date: 2027-03-04
@@ -402,36 +416,34 @@
   edition: 2027
   category: vision
   rank: "A"
-  location: TBA
-  website: https://ieeevis.org/year/2026/welcome
-  note: IEEE VIS 2026 closed 31 Mar 2026 and runs November 9-13, 2026 in Boston, Massachusetts, USA. The 2027 call is not out yet.
+  location: Chicago, Illinois, USA
+  flag: "🇺🇸"
+  dates: November 7-12, 2027
+  website: https://ieeevis.org/year/2027/welcome/
+  note: Dates come from the ccf-deadlines community list and are not yet confirmed on the official site.
   timeline:
+    - label: Abstract Submission
+      date: 2027-03-21
+      tz: AoE
     - label: Paper Submission
-      date: tba
+      date: 2027-03-31
+      tz: AoE
+    - label: Notification
+      date: 2027-07-15
+      tz: AoE
 
 # ---- General AI, machine learning & NLP ----------------------------------
 
 - name: ICLR
-  edition: 2027
+  edition: 2028
   category: aiml
   rank: "A*"
-  location: San Francisco, CA, USA
-  flag: "🇺🇸"
-  dates: April 26-30, 2027
+  location: TBA
   website: https://iclr.cc/Conferences/2027
+  note: ICLR 2027 closed 25 Sep 2026. The 2028 call is not out yet.
   timeline:
-    - label: Abstract Deadline
-      date: 2026-09-18
-      tz: AoE
     - label: Paper Submission
-      date: 2026-09-25
-      tz: AoE
-    - label: Reviews Released
-      date: 2026-11-05
-    - label: Author Discussion Ends
-      date: 2026-11-18
-    - label: Final Decisions
-      date: 2026-12-16
+      date: tba
 
 - name: WWW
   edition: 2028
@@ -521,12 +533,14 @@
   edition: 2027
   category: aiml
   rank: "A*"
-  location: TBA
-  website: https://2026.emnlp.org/
-  note: EMNLP 2026 closed its ARR cycle 25 May 2026 and runs 24-29 Oct 2026 in Budapest. The 2027 call is not out yet.
+  location: Barceló Maya Riviera, Mexico
+  flag: "🇲🇽"
+  dates: November 2-7, 2027
+  website: https://2027.emnlp.org/
   timeline:
-    - label: ARR Submission
-      date: tba
+    - label: Paper Submission
+      date: 2027-04-05
+      tz: AoE
 
 - name: AAAI
   edition: 2028
@@ -543,12 +557,21 @@
   edition: 2027
   category: aiml
   rank: "A"
-  location: TBA
+  location: Toronto, Canada
+  flag: "🇨🇦"
+  dates: August 17-19, 2027
   website: https://www.auai.org/
-  note: UAI 2026 closed 25 Feb 2026 and runs 17-21 Aug 2026 in Amsterdam. The 2027 call is not out yet.
+  note: Dates come from the ccf-deadlines community list and are not yet confirmed on the official site.
   timeline:
     - label: Paper Submission
-      date: tba
+      date: 2027-02-26
+      tz: AoE
+    - label: Rebuttal Ends
+      date: 2027-05-07
+      tz: AoE
+    - label: Notification
+      date: 2027-06-01
+      tz: AoE
 
 - name: Interspeech
   edition: 2027
@@ -568,57 +591,37 @@
       date: 2027-06-02
 
 - name: ECIR
-  edition: 2027
+  edition: 2028
   category: aiml
   rank: "A"
-  location: Southampton, UK
-  flag: "🇬🇧"
-  dates: March 21-25, 2027
+  location: TBA
   website: https://ecir2027.co.uk/
+  note: ECIR 2027 closed 5 Oct 2026. The 2028 call is not out yet.
   timeline:
-    - label: Abstract Deadline
-      date: 2026-09-21
-      tz: AoE
     - label: Paper Submission
-      date: 2026-10-05
-      tz: AoE
-    - label: Notification
-      date: 2026-12-07
+      date: tba
 
 - name: AAMAS
-  edition: 2027
+  edition: 2028
   category: aiml
   rank: "A*"
-  location: Hanoi, Vietnam
-  flag: "🇻🇳"
-  dates: May 3-7, 2027
+  location: TBA
   website: https://warwick.ac.uk/fac/sci/dcs/aamas2027/
+  note: AAMAS 2027 closed 8 Oct 2026. The 2028 call is not out yet.
   timeline:
-    - label: Abstract Deadline
-      date: 2026-10-01
-      tz: AoE
     - label: Paper Submission
-      date: 2026-10-08
-      tz: AoE
-    - label: Author Notification
-      date: 2026-12-21
+      date: tba
 
 - name: NAACL
-  edition: 2027
+  edition: 2028
   category: aiml
   rank: "A"
-  location: San Francisco, California, USA
-  flag: "🇺🇸"
-  dates: June 1-5, 2027
+  location: TBA
   website: https://2027.naacl.org/
+  note: NAACL 2027 closed 12 Oct 2026. The 2028 call is not out yet.
   timeline:
-    - label: ARR Submission
-      date: 2026-10-12
-      time: "23:59"
-      tz: AoE
-    - label: Commitment Deadline
-      date: 2026-12-23
-      tz: AoE
+    - label: Paper Submission
+      date: tba
 
 - name: COLT
   edition: 2027
@@ -770,7 +773,7 @@
   note: The official site gives no timezone for these dates.
   timeline:
     - label: Paper Submission
-      date: 2027-04-14
+      date: 2027-04-30
     - label: Phase 1 Notification
       date: 2027-05-15
     - label: Author Notification
@@ -784,10 +787,17 @@
   flag: "🇳🇱"
   dates: August 30 - September 3, 2027
   website: https://ecmlpkdd.org/2027/
-  note: ECML-PKDD 2027 is confirmed for Eindhoven, The Netherlands, but the call for papers is not out yet.
+  note: Dates come from the ccf-deadlines community list and are not yet confirmed on the official site.
   timeline:
+    - label: Abstract Submission
+      date: 2027-03-05
+      tz: AoE
     - label: Paper Submission
-      date: tba
+      date: 2027-03-12
+      tz: AoE
+    - label: Notification
+      date: 2027-05-26
+      tz: AoE
 
 - name: GECCO
   edition: 2027
@@ -839,10 +849,20 @@
   flag: "🇺🇸"
   dates: August 23-27, 2027
   website: https://recsys.acm.org/recsys27/
-  note: RecSys 2027 is confirmed for Honolulu but has not posted deadlines. RecSys 2026 closed 21 Apr 2026.
+  note: Dates come from the ccf-deadlines community list and are not yet confirmed on the official site.
   timeline:
+    - label: Abstract Submission
+      date: 2027-04-01
+      tz: AoE
     - label: Paper Submission
-      date: tba
+      date: 2027-04-08
+      tz: AoE
+    - label: Rebuttal Ends
+      date: 2027-05-20
+      tz: AoE
+    - label: Notification
+      date: 2027-06-24
+      tz: AoE
 
 - name: SDM
   edition: 2027
@@ -856,27 +876,15 @@
       date: tba
 
 - name: WSDM
-  edition: 2027
+  edition: 2028
   category: aiml
   rank: "A"
-  location: Hong Kong SAR, China
-  flag: "🇭🇰"
-  dates: February 15-19, 2027
+  location: TBA
   website: https://wsdm-conference.org/2027/
+  note: WSDM 2027 closed 24 Aug 2026. The 2028 call is not out yet.
   timeline:
-    - label: Full Paper Abstract
-      date: 2026-08-17
-      tz: AoE
-    - label: Full Paper Submission
-      date: 2026-08-24
-      tz: AoE
-    - label: Full Paper Notification
-      date: 2026-11-02
-    - label: Short Paper Submission
-      date: 2026-11-17
-      tz: AoE
-    - label: Short Paper Notification
-      date: 2026-12-18
+    - label: Paper Submission
+      date: tba
 
 # ---- Human-computer interaction ------------------------------------------
 
